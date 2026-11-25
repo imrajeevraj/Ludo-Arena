@@ -1,0 +1,192 @@
+import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import { Dice3DRotation } from '../../core/models/animation.models';
+
+const PIP_PATTERNS: Record<number, number[]> = {
+  1: [5],
+  2: [1, 9],
+  3: [1, 5, 9],
+  4: [1, 3, 7, 9],
+  5: [1, 3, 5, 7, 9],
+  6: [1, 3, 4, 6, 7, 9]
+};
+
+const DEFAULT_ROTATIONS: Record<number, Dice3DRotation> = {
+  1: { x: 0, y: 0, z: 0 },
+  2: { x: 0, y: 180, z: 0 },
+  3: { x: 0, y: -90, z: 0 },
+  4: { x: 0, y: 90, z: 0 },
+  5: { x: -90, y: 0, z: 0 },
+  6: { x: 90, y: 0, z: 0 }
+};
+
+@Component({
+  selector: 'app-dice-3d',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <button
+      type="button"
+      class="dice-3d-stage"
+      [class.is-rolling]="rolling()"
+      [class.can-roll]="!disabled()"
+      [disabled]="disabled()"
+      [attr.aria-label]="label() + ', showing ' + value()"
+      (click)="roll.emit()">
+      <span
+        class="dice-ground-shadow"
+        aria-hidden="true"
+        [style.transform]="'translateX(-50%) scale(' + shadowScale() + ')'"
+        [style.opacity]="shadowOpacity()"
+        [style.filter]="'blur(' + shadowBlurPx() + 'px)'"></span>
+
+      <span
+        class="dice-lift-wrapper"
+        aria-hidden="true"
+        [style.transform]="'translate3d(0, ' + liftPx() + 'px, 0) scale(' + scale() + ')'">
+        <span
+          class="dice-cube"
+          [style.transform]="cubeTransform()">
+          @for (face of faces; track face.num) {
+            <span class="cube-face" [class]="'face-' + face.pos">
+              @for (pip of ninePips; track pip) {
+                <i [class.visible]="pipsForFace(face.num).includes(pip)"></i>
+              }
+            </span>
+          }
+        </span>
+      </span>
+    </button>
+  `,
+  styles: [`
+    :host {
+      display: inline-flex;
+      width: 100%;
+      height: 100%;
+      --cube-size: clamp(42px, 11.2vw, 56px);
+      --half-cube: calc(var(--cube-size) / 2);
+    }
+
+    .dice-3d-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      perspective: 360px;
+      cursor: pointer;
+      overflow: visible;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .dice-3d-stage:disabled {
+      cursor: default;
+      opacity: 1;
+    }
+
+    .dice-3d-stage.can-roll:hover .dice-lift-wrapper {
+      filter: brightness(1.04);
+    }
+
+    .dice-ground-shadow {
+      position: absolute;
+      bottom: 4%;
+      left: 50%;
+      width: 78%;
+      height: 22%;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(9, 13, 28, 0.72) 0%, rgba(9, 13, 28, 0) 75%);
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    .dice-lift-wrapper {
+      width: var(--cube-size);
+      height: var(--cube-size);
+      display: grid;
+      place-items: center;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .dice-cube {
+      position: relative;
+      width: var(--cube-size);
+      height: var(--cube-size);
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .cube-face {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+      place-items: center;
+      gap: 2px;
+      padding: 13.5%;
+      border: 1.5px solid #4b5563;
+      border-radius: 9px;
+      background: linear-gradient(155deg, #ffffff 0%, #eceef2 42%, #c3c7cf 82%, #a2a7b0 100%);
+      box-shadow:
+        inset 0 2px 2px rgba(255, 255, 255, 0.96),
+        inset 0 -2px 3px rgba(30, 41, 59, 0.28);
+      backface-visibility: hidden;
+    }
+
+    .face-front  { transform: rotateY(0deg) translateZ(var(--half-cube)); }
+    .face-back   { transform: rotateY(180deg) translateZ(var(--half-cube)); }
+    .face-right  { transform: rotateY(90deg) translateZ(var(--half-cube)); }
+    .face-left   { transform: rotateY(-90deg) translateZ(var(--half-cube)); }
+    .face-top    { transform: rotateX(90deg) translateZ(var(--half-cube)); }
+    .face-bottom { transform: rotateX(-90deg) translateZ(var(--half-cube)); }
+
+    .cube-face i {
+      width: 78%;
+      height: 78%;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .cube-face i.visible {
+      background: radial-gradient(circle at 36% 34%, #2f2f35 0%, #09090b 65%, #000000 100%);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.22),
+        0 0.5px 0.5px rgba(255, 255, 255, 0.6);
+    }
+  `]
+})
+export class Dice3DComponent {
+  value = input(1);
+  label = input('Dice');
+  disabled = input(true);
+  rolling = input(false);
+  rotation = input<Dice3DRotation | null>(null);
+  scale = input(1);
+  liftPx = input(0);
+  shadowScale = input(1);
+  shadowBlurPx = input(4);
+  shadowOpacity = input(0.35);
+  roll = output<void>();
+
+  readonly ninePips = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+  readonly faces = [
+    { num: 1, pos: 'front' },
+    { num: 2, pos: 'back' },
+    { num: 3, pos: 'right' },
+    { num: 4, pos: 'left' },
+    { num: 5, pos: 'top' },
+    { num: 6, pos: 'bottom' }
+  ] as const;
+
+  readonly cubeTransform = computed(() => {
+    const customRot = this.rotation();
+    const rot = customRot ?? DEFAULT_ROTATIONS[this.value()] ?? DEFAULT_ROTATIONS[1];
+    return `rotateX(${rot.x.toFixed(1)}deg) rotateY(${rot.y.toFixed(1)}deg) rotateZ(${rot.z.toFixed(1)}deg)`;
+  });
+
+  pipsForFace(faceNumber: number): number[] {
+    return PIP_PATTERNS[faceNumber] ?? PIP_PATTERNS[1];
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Ludo Arena",
+  "short_name": "Ludo Arena",
+  "display": "standalone",
+  "theme_color": "#172033",
+  "background_color": "#edf3fc",
+  "scope": "./",
+  "start_url": "./",
+  "icons": [
+    { "src": "icons/ludo-arena.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

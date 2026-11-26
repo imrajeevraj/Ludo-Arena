@@ -1,0 +1,50 @@
+﻿[
+    {
+        "RelativePath":  "dist\\ludo-arena\\3rdpartylicenses.txt",
+        "Length":  20607
+    },
+    {
+        "RelativePath":  "dist\\ludo-arena\\prerendered-routes.json",
+        "Length":  18
+    },
+    {
+        "RelativePath":  "dist\\ludo-arena\\browser\\index.html",
+        "Length":  2034
+    },
+    {
+        "RelativePath":  "dist\\ludo-arena\\browser\\main-3U535OGN.js",
+        "Length":  375147
+    },
+    {
+        "RelativePath":  "dist\\ludo-arena\\browser\\manifest.webmanifest",
+        "Length":  310
+    },
+    {
+        "RelativePath":  "dist\\ludo-arena\\browser\\ngsw-worker.js",
+        "Length":  84828
+    },
+    {
+        "RelativePath":  "dist\\ludo-arena\\browser\\ngsw.json",
+        "Length":  1560
+    },
+    {
+        "RelativePath":  "dist\\ludo-arena\\browser\\safety-worker.js",
+        "Length":  785
+    },
+    {
+        "RelativePath":  "dist\\ludo-arena\\browser\\styles-RF2LNZKS.css",
+        "Length":  21677
+    },
+    {
+        "RelativePath":  "dist\\ludo-arena\\browser\\worker-basic.min.js",
+        "Length":  785
+    },
+    {
+        "RelativePath":  "dist\\ludo-arena\\browser\\icons\\ludo-arena.svg",
+        "Length":  828
+    },
+    {
+        "RelativePath":  "dist\\ludo-arena\\browser\\icons\\ludo-pattern.svg",
+        "Length":  1957
+    }
+]

@@ -1,0 +1,124 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "Ludo Arena",
+  "auditedCommit": "efbc038009f891fa463a60f184ae7afaa676abb5",
+  "environment": {
+    "os": "Microsoft Windows NT 10.0.26300.0 (x64)",
+    "cpu": "13th Gen Intel(R) Core(TM) i5-13420H (8C/12T)",
+    "ramBytes": 16869122048,
+    "nodeVersion": "v20.20.0",
+    "npmVersion": "11.12.1",
+    "angularVersion": "21.2.26",
+    "angularCliVersion": "21.2.30",
+    "typescriptVersion": "5.9.3",
+    "vitestVersion": "4.1.12",
+    "chromeVersion": "158.0.8127.37"
+  },
+  "repository": {
+    "trackedFilesAtBaseline": 55,
+    "sourceSpecFilesAtBaseline": 4
+  },
+  "build": {
+    "production": {
+      "exitCode": 0,
+      "bundlerDurationSeconds": 2.608,
+      "mainJsRawBytes": 375147,
+      "mainJsTransferEstimateKb": 94.46,
+      "stylesCssRawBytes": 21677,
+      "stylesCssTransferEstimateKb": 4.74,
+      "initialTotalRawKb": 396.82,
+      "initialTotalTransferEstimateKb": 99.2,
+      "serviceWorkerGenerated": true
+    },
+    "development": {
+      "exitCode": 0,
+      "bundlerDurationSeconds": 3.397,
+      "initialTotalRawMb": 1.76,
+      "sourceMapsEnabled": true
+    },
+    "typecheck": {
+      "tsconfigAppExitCode": 0,
+      "tsconfigSpecExitCode": 0
+    }
+  },
+  "testing": {
+    "baselineA": {
+      "suitesTotal": 4,
+      "suitesPassed": 4,
+      "testsTotal": 29,
+      "testsPassed": 29,
+      "testsFailed": 0,
+      "testsSkipped": 0,
+      "durationSeconds": 4.04,
+      "coverageV8": {
+        "statementsPct": 67.14,
+        "branchesPct": 64.55,
+        "functionsPct": 64.96,
+        "linesPct": 74.1
+      }
+    },
+    "baselineB": {
+      "suitesTotal": 12,
+      "suitesPassed": 6,
+      "suitesFailedExpectedGates": 6,
+      "testsTotal": 58,
+      "testsPassed": 33,
+      "testsFailedExpectedDefectGates": 25,
+      "unexpectedRegressions": 0,
+      "durationSeconds": 5.67
+    }
+  },
+  "simulations": {
+    "diceProbability": {
+      "seed": 20261126,
+      "prng": "Mulberry32",
+      "primaryRolls": 1600000,
+      "strategicAuditRolls": 200000,
+      "totalRolls": 1800000,
+      "cellsTested": 16,
+      "cellsPassingNominalAlpha0_05": 16,
+      "cellsPassingBonferroniAlpha0_000625": 16
+    },
+    "fullMatches": {
+      "totalMatches": 70000,
+      "completedMatches": 70000,
+      "stalledMatches": 0,
+      "invalidMoves": 0,
+      "rec005PhantomTurnsObserved": 10761,
+      "rec008SafeSquareMistakesIn10kAiMatches": 5154,
+      "aiDifficultyWinRates4PClassicPct": {
+        "easy": 16.3,
+        "medium": 31.89,
+        "hard": 35.52
+      }
+    }
+  },
+  "performance": {
+    "diceRoll10kP50Ms": 0.0001,
+    "diceRoll10kP95Ms": 0.0002,
+    "legalMovePreview10kP50Ms": 0.0009,
+    "legalMovePreview10kP95Ms": 0.0029,
+    "saveRoundTrip300TurnsBytes": 19628,
+    "saveRoundTrip300TurnsP95Ms": 0.1617,
+    "browserDomInteractiveMs": 17.8,
+    "browserLoadEventEndMs": 58.2,
+    "browserCls": 0,
+    "browserInitialJsHeapBytes": 3590152
+  },
+  "security": {
+    "npmAuditTotalVulnerabilities": 16,
+    "prodRuntimeVulnerabilities": 0,
+    "devToolingModerateVulnerabilities": 16,
+    "thirdPartyNetworkRequests": 0,
+    "exposedSecrets": 0
+  },
+  "responsiveAndPwa": {
+    "viewportsTested": 10,
+    "viewportsPassingWithoutOverflow": 7,
+    "viewportsWithVerticalOverflow": ["844x390 (+88px)", "1024x768 (+44px)", "1366x768 (+44px)"],
+    "screenshotsCaptured": 18,
+    "serviceWorkerActivated": true,
+    "offlineReloadPassed": true,
+    "offlineGameplayPassed": true
+  }
+}

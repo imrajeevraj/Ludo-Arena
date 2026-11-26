@@ -1,0 +1,741 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "Ludo Arena",
+  "organization": "SMVM Software",
+  "auditedCommit": "efbc038009f891fa463a60f184ae7afaa676abb5",
+  "auditBranch": "audit/phase-00-baseline",
+  "generatedAt": "2026-11-26T01:50:00+05:30",
+  "summary": {
+    "total": 32,
+    "byStatus": {
+      "CONFIRMED": 28,
+      "PARTIALLY_CONFIRMED": 3,
+      "DESIGN_DECISION_REQUIRED": 1,
+      "NOT_REPRODUCIBLE": 0,
+      "ALREADY_RESOLVED": 0,
+      "BLOCKED": 0,
+      "NOT_APPLICABLE": 0
+    },
+    "bySeverity": {
+      "Critical": 4,
+      "High": 9,
+      "Medium": 14,
+      "Low": 5,
+      "Informational": 0
+    }
+  },
+  "findings": [
+    {
+      "id": "REC-001",
+      "title": "Human intervention during computer turns",
+      "origin": "previous_audit",
+      "severity": "High",
+      "status": "CONFIRMED",
+      "affectedFiles": [
+        { "path": "src/app/app.ts", "lines": "335-344" },
+        { "path": "src/app/features/game/ludo-board.component.ts", "lines": "104,136,490-500" }
+      ],
+      "sourceCommit": "efbc038009f891fa463a60f184ae7afaa676abb5",
+      "expectedBehavior": "Human actions must never control or override a computer player's scheduled token move.",
+      "actualBehavior": "App.selectToken lacks a computer-turn guard and LudoBoardComponent leaves board cells and yard buttons selectable during the 420ms bot delay, allowing human clicks to cancel the bot timer and move any legal bot token.",
+      "reproductionSteps": [
+        "Start a Human vs Computer match.",
+        "Wait for the computer to roll a 6 or have multiple movable tokens.",
+        "Within the 420ms botSelectDelayMs window, click a highlighted computer token on the board or yard."
+      ],
+      "testCase": "src/tests/regression/bot-authorization/bot-authorization.regression.spec.ts (REC-001a, REC-001b)",
+      "evidence": "audit/evidence/tests/baseline-b-tests.txt",
+      "rootCause": "Missing fromComputer parameter and currentPlayer.type === 'human' guard in App.selectToken and LudoBoardComponent.selectableTokens/isCurrentToken.",
+      "recommendedCorrection": "Add fromComputer = false parameter to App.selectToken, reject unflagged calls when currentPlayer.type !== 'human', and disable selectable cell/yard bindings on computer turns.",
+      "assignedPhase": "Phase 01"
+    },
+    {
+      "id": "REC-002",
+      "title": "Invalid authoritative dice handling",
+      "origin": "previous_audit",
+      "severity": "Critical",
+      "status": "CONFIRMED",
+      "affectedFiles": [
+        { "path": "src/app/core/engine/game-engine.ts", "lines": "105-143,176-179" }
+      ],
+      "sourceCommit": "efbc038009f891fa463a60f184ae7afaa676abb5",
+      "expectedBehavior": "Engine accepts only integer dice in 1..6 and requires move(tokenIndex, dice) to match authoritative engine.dice.",
+      "actualBehavior": "legalMoves accepts 0, negative, >6, and fractional dice values (2.5 mutates token position before throwing TypeError), and move() accepts a dice argument different from engine.dice.",
+      "reproductionSteps": [
+        "Place token 0 at position 10 and call engine.legalMoves(0), legalMoves(-1), legalMoves(47), or legalMoves(2.5).",
+        "Set engine.dice = 2 in SELECTING_TOKEN and call engine.move(0, 6)."
+      ],
+      "testCase": "src/tests/regression/dice-validation/dice-validation.regression.spec.ts (REC-002a, REC-002b)",
+      "evidence": "audit/evidence/tests/baseline-b-tests.txt",
+      "rootCause": "No integer/range check on dice parameter and no equality check against this.dice in GameEngine.move.",
+      "recommendedCorrection": "Enforce Number.isInteger(dice) && dice >= 1 && dice <= 6 in legalMoves/getStepPositions/move/rollNoMove and require dice === this.dice in move().",
+      "assignedPhase": "Phase 01"
+    },
+    {
+      "id": "REC-003",
+      "title": "Animation failure permanently freezes gameplay",
+      "origin": "previous_audit",
+      "severity": "Critical",
+      "status": "CONFIRMED",
+      "affectedFiles": [
+        { "path": "src/app/app.ts", "lines": "259,268-281,358-416" }
+      ],
+      "sourceCommit": "efbc038009f891fa463a60f184ae7afaa676abb5",
+      "expectedBehavior": "Dice, hop, or capture animation failures either complete the authoritative action safely or restore a playable turn state.",
+      "actualBehavior": "Dice animation rejection leaves engine.phase stuck in 'ROLLING'; token hop or capture animation rejection is unhandled, leaving animatingMove = true, engine.phase = 'MOVING'/'RESOLVING_TURN', and Exit/Restart buttons disabled.",
+      "reproductionSteps": [
+        "Mock diceAnimation.animateRoll or tokenAnimation.animateTokenHops to reject once during rollDice() or selectToken().",
+        "Observe engine.phase stuck in ROLLING or MOVING with all subsequent actions blocked."
+      ],
+      "testCase": "src/tests/regression/animation-recovery/animation-recovery.regression.spec.ts (REC-003a, REC-003b)",
+      "evidence": "audit/evidence/tests/baseline-b-tests.txt",
+      "rootCause": "rollDice catch block omits resetting engine.phase; selectToken awaits animateTokenHops and animateCaptures without try/catch/finally.",
+      "recommendedCorrection": "Recover or commit authoritative roll in rollDice catch, and wrap animateTokenHops/animateCaptures in try/catch/finally that guarantees turn resolution and animatingMove = false.",
+      "assignedPhase": "Phase 01"
+    },
+    {
+      "id": "REC-004",
+      "title": "Missing Continue Game flow on Home screen",
+      "origin": "previous_audit",
+      "severity": "High",
+      "status": "CONFIRMED",
+      "affectedFiles": [
+        { "path": "src/app/app.html", "lines": "18-22" },
+        { "path": "src/app/app.ts", "lines": "510-515" }
+      ],
+      "sourceCommit": "efbc038009f891fa463a60f184ae7afaa676abb5",
+      "expectedBehavior": "After Save and Exit, the Home screen exposes a Continue/Resume button without requiring a browser refresh.",
+      "actualBehavior": "backHome() saves to localStorage and displays Home with no Continue button; clicking any Play button enters Setup and overwrites the saved match.",
+      "reproductionSteps": [
+        "Start any match and click the top-left Save and Exit button.",
+        "Inspect available actions on the Home screen."
+      ],
+      "testCase": "src/tests/regression/persistence/persistence-integrity.regression.spec.ts (REC-004)",
+      "evidence": "audit/evidence/screenshots/17-home-after-save-exit-1366x768.png",
+      "rootCause": "Restore logic exists exclusively inside ngOnInit() with no resumeSavedGame() method or Home CTA.",
+      "recommendedCorrection": "Extract restoreSavedMatch() and render a primary Continue Saved Match button on Home whenever a valid save exists.",
+      "assignedPhase": "Phase 02"
+    },
+    {
+      "id": "REC-005",
+      "title": "Finished player receives bonus turn and blocks immediate GAME_OVER",
+      "origin": "previous_audit",
+      "severity": "Critical",
+      "status": "CONFIRMED",
+      "affectedFiles": [
+        { "path": "src/app/core/engine/game-engine.ts", "lines": "141,145-160" }
+      ],
+      "sourceCommit": "efbc038009f891fa463a60f184ae7afaa676abb5",
+      "expectedBehavior": "Finishing a 4th token ranks the player, grants no extra turn even on a 6, and ends the match immediately if ranking.length >= players.length - 1.",
+      "actualBehavior": "resolveTurn checks extra (dice === 6) before checking player.finished === 4 or match completion, granting phantom turns to finished players (10,761 times in 70,000 simulated matches).",
+      "reproductionSteps": [
+        "Set Player 1 tokens to [57, 57, 57, 51] (finished = 3) in a 2P or 4P match.",
+        "Execute move(3, 6) followed by resolveTurn(6, 0, true)."
+      ],
+      "testCase": "src/tests/regression/player-ranking/player-ranking.regression.spec.ts (REC-005a, REC-005b)",
+      "evidence": "audit/evidence/simulations/match-simulations-70k.json",
+      "rootCause": "Missing finished-player and game-over check before if (extra) early return in GameEngine.resolveTurn.",
+      "recommendedCorrection": "Check this.currentPlayer.finished === 4 || this.ranking.length >= this.players.length - 1 at the start of resolveTurn() and immediately call nextTurn().",
+      "assignedPhase": "Phase 01"
+    },
+    {
+      "id": "REC-006",
+      "title": "Invalid custom dice configuration diverges from active probabilities",
+      "origin": "previous_audit",
+      "severity": "High",
+      "status": "CONFIRMED",
+      "affectedFiles": [
+        { "path": "src/app/app.ts", "lines": "186-194" },
+        { "path": "src/app/app.html", "lines": "71-76" }
+      ],
+      "sourceCommit": "efbc038009f891fa463a60f184ae7afaa676abb5",
+      "expectedBehavior": "Invalid, empty, or out-of-range custom probabilities are rejected/clamped and displayed UI values always match active probabilities.",
+      "actualBehavior": "applyDicePreset silently returns on <=0 or >=100 while UI renders the invalid value and retains stale diceService.config; NaN throws uncaught RangeError.",
+      "reproductionSteps": [
+        "Select Advantage -> Custom in Game Setup.",
+        "Enter 120 or 0 or clear the input field and inspect UI text vs diceService.config."
+      ],
+      "testCase": "src/tests/regression/dice-validation/dice-validation.regression.spec.ts (REC-006)",
+      "evidence": "audit/evidence/tests/baseline-b-tests.txt",
+      "rootCause": "Silent early return in App.applyDicePreset without input clamping, Number.isFinite check, or form validation state.",
+      "recommendedCorrection": "Validate Number.isFinite, clamp or block Start Game with explicit error feedback outside [1, 99], and bind disclosure text to diceService.config.",
+      "assignedPhase": "Phase 01"
+    },
+    {
+      "id": "REC-007",
+      "title": "Invalid saved-state cross-field invariants cause infinite loop or deadlock",
+      "origin": "previous_audit",
+      "severity": "Critical",
+      "status": "CONFIRMED",
+      "affectedFiles": [
+        { "path": "src/app/app.ts", "lines": "613-681" },
+        { "path": "src/app/core/engine/game-engine.ts", "lines": "169-171" }
+      ],
+      "sourceCommit": "efbc038009f891fa463a60f184ae7afaa676abb5",
+      "expectedBehavior": "Syntactically valid JSON snapshots with inconsistent game invariants are rejected safely.",
+      "actualBehavior": "isValidSave accepts mismatched player.finished counts (all players finished:4 triggers synchronous infinite while loop in nextTurn()), SELECTING_TOKEN with 0 legal moves (deadlock), duplicate ranking IDs, and active finished players.",
+      "reproductionSteps": [
+        "Save JSON with phase='SELECTING_TOKEN', dice=3, and all tokens at -1, then initialize App.",
+        "Save JSON with tokens=[57,57,57,57] and finished=0, or duplicate ranking=[1,1], then initialize App."
+      ],
+      "testCase": "src/tests/regression/persistence/persistence-integrity.regression.spec.ts (REC-007a, REC-007b, REC-007c)",
+      "evidence": "audit/evidence/tests/baseline-b-tests.txt",
+      "rootCause": "isValidSave checks individual field bounds but omits cross-field invariants between tokens, finished, ranking, currentPlayerIndex, phase, and legalMoves.",
+      "recommendedCorrection": "Enforce cross-field invariants in GameSaveSchemaValidator and bound the while loop in GameEngine.nextTurn().",
+      "assignedPhase": "Phase 02"
+    },
+    {
+      "id": "REC-008",
+      "title": "Hard AI rewards impossible captures on safe squares",
+      "origin": "previous_audit",
+      "severity": "Medium",
+      "status": "CONFIRMED",
+      "affectedFiles": [
+        { "path": "src/app/core/services/bot-player.service.ts", "lines": "19-30" }
+      ],
+      "sourceCommit": "efbc038009f891fa463a60f184ae7afaa676abb5",
+      "expectedBehavior": "Hard AI awards capture score bonuses only when landing on unprotected opponent tokens.",
+      "actualBehavior": "Awards +60 even when destination is in SAFE_SQUARES (5,154 false safe-square choices across 10,000 simulated matches).",
+      "reproductionSteps": [
+        "Place opponent token on safe star square [2,6] (Green pos 47) and give Red Hard bot tokens at 5 and 40 with dice = 3.",
+        "Call chooseMove(engine, 'hard')."
+      ],
+      "testCase": "src/tests/regression/bot-authorization/bot-authorization.regression.spec.ts (REC-008)",
+      "evidence": "audit/evidence/simulations/match-simulations-70k.json",
+      "rootCause": "BotPlayerService omits SAFE_SQUARES check instead of delegating to engine.previewCaptures().",
+      "recommendedCorrection": "Compute capture bonus via engine.previewCaptures(tokenIndex, dice).length * 60.",
+      "assignedPhase": "Phase 03"
+    },
+    {
+      "id": "REC-009",
+      "title": "Replay loses restored match configuration",
+      "origin": "previous_audit",
+      "severity": "High",
+      "status": "CONFIRMED",
+      "affectedFiles": [
+        { "path": "src/app/app.ts", "lines": "98-115,214-225,504-508" }
+      ],
+      "sourceCommit": "efbc038009f891fa463a60f184ae7afaa676abb5",
+      "expectedBehavior": "Replaying a restored match preserves player count, names, colors, and human/computer types.",
+      "actualBehavior": "ngOnInit restores engine.players without updating playerCount, selectedColors, playerNames, or types, so replayMatch() resets to 4-player all-human defaults.",
+      "reproductionSteps": [
+        "Restore a 2-player Yellow (Human) vs Red (Computer) GAME_OVER save.",
+        "Click Play Again (replayMatch())."
+      ],
+      "testCase": "src/tests/regression/persistence/persistence-integrity.regression.spec.ts (REC-009)",
+      "evidence": "audit/evidence/tests/baseline-b-tests.txt",
+      "rootCause": "Setup state fields on App are disconnected from restored engine.players.",
+      "recommendedCorrection": "Populate playerCount, selectedColors, playerNames, and types from state.players on restore.",
+      "assignedPhase": "Phase 02"
+    },
+    {
+      "id": "REC-010",
+      "title": "Unbounded history storage in memory and LocalStorage",
+      "origin": "previous_audit",
+      "severity": "Medium",
+      "status": "CONFIRMED",
+      "affectedFiles": [
+        { "path": "src/app/core/services/dice.service.ts", "lines": "15,64" },
+        { "path": "src/app/core/engine/game-engine.ts", "lines": "18,139" },
+        { "path": "src/app/app.ts", "lines": "474,653" }
+      ],
+      "sourceCommit": "efbc038009f891fa463a60f184ae7afaa676abb5",
+      "expectedBehavior": "Roll and turn histories are bounded and reset across matches.",
+      "actualBehavior": "DiceProbabilityService.history is never cleared across matches, and GameEngine.history grows without bound in LocalStorage.",
+      "reproductionSteps": [
+        "Roll dice, start a new match via startGame(), and inspect diceService.history.length.",
+        "Run prolonged matches and measure serialized ludo-arena-save payload growth."
+      ],
+      "testCase": "src/tests/regression/persistence/persistence-integrity.regression.spec.ts (REC-010)",
+      "evidence": "audit/evidence/performance/engine-and-persistence-benchmarks.json",
+      "rootCause": "No resetHistory() call on match start and no ring-buffer cap on history arrays.",
+      "recommendedCorrection": "Reset diceService.history on startGame() and cap engine.history/diceService.history to 250 entries.",
+      "assignedPhase": "Phase 02"
+    },
+    {
+      "id": "REC-011",
+      "title": "Capture animation cancellation allows stale turn completion and save resurrection",
+      "origin": "suspected_register",
+      "severity": "High",
+      "status": "CONFIRMED",
+      "affectedFiles": [
+        { "path": "src/app/app.ts", "lines": "398-446" },
+        { "path": "src/app/core/services/token-animation.service.ts", "lines": "130-143" }
+      ],
+      "sourceCommit": "efbc038009f891fa463a60f184ae7afaa676abb5",
+      "expectedBehavior": "Cancelling animations during animateCaptures aborts stale post-capture state mutations and saves.",
+      "actualBehavior": "tokenAnimation.cancel() resolves animateCaptures, and selectToken ignores completeTurn(epoch) === false, calling resolveTurn(), save(), and scheduleComputerTurn() on the reset session.",
+      "reproductionSteps": [
+        "Trigger a capture move and invoke restart() while animateCaptures is awaiting.",
+        "Observe localStorage['ludo-arena-save'] re-populated after restart() cleared it."
+      ],
+      "testCase": "src/tests/regression/animation-recovery/animation-recovery.regression.spec.ts (REC-011)",
+      "evidence": "audit/evidence/tests/baseline-b-tests.txt",
+      "rootCause": "Missing epoch validation after await tokenAnimation.animateCaptures() and ignored return value of coordinator.completeTurn(epoch).",
+      "recommendedCorrection": "Check if (!this.coordinator.completeTurn(epoch)) return; immediately after animateCaptures before resolving turn or saving.",
+      "assignedPhase": "Phase 01"
+    },
+    {
+      "id": "REC-012",
+      "title": "Classic (advantage: false) affected by strategicBonus when smartBoost > 0",
+      "origin": "suspected_register",
+      "severity": "Low",
+      "status": "PARTIALLY_CONFIRMED",
+      "affectedFiles": [
+        { "path": "src/app/core/services/dice.service.ts", "lines": "38-50" }
+      ],
+      "sourceCommit": "efbc038009f891fa463a60f184ae7afaa676abb5",
+      "expectedBehavior": "Whenever config.advantage is false, roll() remains strictly uniform 1/6 regardless of optional inputs.",
+      "actualBehavior": "Fair in normal UI (fair preset sets smartBoost=0 and rollDice omits strategicBonus), but service method roll() applies smartBoost even when config.advantage === false if config.smartBoost > 0.",
+      "reproductionSteps": [
+        "Call dice.setPreset('strong'), set dice.config.advantage = false, and sample dice.roll('blue', [6])."
+      ],
+      "testCase": "src/tests/regression/dice-validation/dice-validation.regression.spec.ts (REC-012)",
+      "evidence": "audit/evidence/probability/dice-probability-1.6M.json",
+      "rootCause": "Line 39 checks if (strategicBonus?.length) without checking this.config.advantage.",
+      "recommendedCorrection": "Gate strategicBonus adjustment behind this.config.advantage && this.config.smartBoost > 0.",
+      "assignedPhase": "Phase 01"
+    },
+    {
+      "id": "REC-013",
+      "title": "Dormant smartBoost configuration",
+      "origin": "suspected_register",
+      "severity": "Low",
+      "status": "CONFIRMED",
+      "affectedFiles": [
+        { "path": "src/app/core/services/dice.service.ts", "lines": "10-12,39-50" },
+        { "path": "src/app/app.ts", "lines": "263" }
+      ],
+      "sourceCommit": "efbc038009f891fa463a60f184ae7afaa676abb5",
+      "expectedBehavior": "All probability modifiers are either wired and disclosed to players or removed.",
+      "actualBehavior": "smartBoost is set to 0.08 (mild) and 0.12 (strong) but strategicBonus is never passed anywhere in application code.",
+      "reproductionSteps": [
+        "Inspect all call sites of diceService.roll() across src/."
+      ],
+      "testCase": "src/tests/regression/dice-validation/dice-validation.regression.spec.ts (REC-013)",
+      "evidence": "audit/07_DICE_PROBABILITY_AUDIT.md",
+      "rootCause": "Unfinished or abandoned strategic probability feature left in DiceConfiguration.",
+      "recommendedCorrection": "Remove or set smartBoost to 0 across presets so disclosed static face weights remain authoritative.",
+      "assignedPhase": "Phase 01"
+    },
+    {
+      "id": "REC-014",
+      "title": "Home-screen settings and Setup Back button overwrite or corrupt saved match",
+      "origin": "suspected_register",
+      "severity": "High",
+      "status": "CONFIRMED",
+      "affectedFiles": [
+        { "path": "src/app/app.html", "lines": "32,176,182" },
+        { "path": "src/app/app.ts", "lines": "469-495,510-515" }
+      ],
+      "sourceCommit": "efbc038009f891fa463a60f184ae7afaa676abb5",
+      "expectedBehavior": "Changing settings on Home saves preferences without writing invalid match snapshots, and Setup Back does not resurrect aborted matches.",
+      "actualBehavior": "Settings ngModelChange and Setup backHome() unconditionally call save(), writing players:[] (rejected on reload, losing preferences) or re-saving aborted engine state.",
+      "reproductionSteps": [
+        "Open Game Settings on initial Home screen, change difficulty to Hard, and inspect localStorage['ludo-arena-save']."
+      ],
+      "testCase": "src/tests/regression/persistence/persistence-integrity.regression.spec.ts (REC-014)",
+      "evidence": "audit/evidence/tests/baseline-b-tests.txt",
+      "rootCause": "User preferences and active match state are conflated in a single unconditional save() method.",
+      "recommendedCorrection": "Persist user preferences in ludo-arena-prefs and restrict save() to active in-game matches.",
+      "assignedPhase": "Phase 02"
+    },
+    {
+      "id": "REC-015",
+      "title": "UI rules, announcements, and engine disagree on bonus turns and three-sixes",
+      "origin": "suspected_register",
+      "severity": "Medium",
+      "status": "CONFIRMED",
+      "affectedFiles": [
+        { "path": "src/app/app.html", "lines": "160-166" },
+        { "path": "src/app/app.ts", "lines": "298-307,424-430" },
+        { "path": "src/app/core/engine/game-engine.ts", "lines": "145-153" }
+      ],
+      "sourceCommit": "efbc038009f891fa463a60f184ae7afaa676abb5",
+      "expectedBehavior": "Rules modal, status announcements, and GameEngine agree on bonus-turn triggers and consecutive-sixes forfeiture.",
+      "actualBehavior": "Rules modal omits the three-sixes rule; GameEngine ignores _reachedHome while App has a 'Token reached home! Roll again' branch; App forfeits 3rd six pre-move while GameEngine forfeits post-move.",
+      "reproductionSteps": [
+        "Open How to Play modal and inspect rules list; finish a token with dice 1..5 and compare announcement vs turn behavior."
+      ],
+      "testCase": "src/tests/regression/turn-management/turn-management.regression.spec.ts (REC-015)",
+      "evidence": "audit/evidence/tests/baseline-b-tests.txt",
+      "rootCause": "Rule logic split inconsistently between App controller, GameEngine, and static HTML copy.",
+      "recommendedCorrection": "Unify rule handling inside GameEngine and update How to Play rules copy.",
+      "assignedPhase": "Phase 01"
+    },
+    {
+      "id": "REC-016",
+      "title": "Custom probability restoration accepts non-numeric types",
+      "origin": "suspected_register",
+      "severity": "Medium",
+      "status": "CONFIRMED",
+      "affectedFiles": [
+        { "path": "src/app/app.ts", "lines": "673-674" }
+      ],
+      "sourceCommit": "efbc038009f891fa463a60f184ae7afaa676abb5",
+      "expectedBehavior": "isValidSave requires customBlueSix and customRedSix to be finite numbers.",
+      "actualBehavior": "Missing typeof === 'number' check allows booleans (true) and numeric strings ('25') via relational coercion.",
+      "reproductionSteps": [
+        "Store valid save with customBlueSix: true and customRedSix: '25' and mount App."
+      ],
+      "testCase": "src/tests/regression/persistence/persistence-integrity.regression.spec.ts (REC-016)",
+      "evidence": "audit/evidence/tests/baseline-b-tests.txt",
+      "rootCause": "Relational operators (> 0 && < 100) coerce non-number JS primitives.",
+      "recommendedCorrection": "Require typeof value === 'number' && Number.isFinite(value) in isValidSave.",
+      "assignedPhase": "Phase 02"
+    },
+    {
+      "id": "REC-017",
+      "title": "Colored start-square safe protection undisclosed in UI and rules",
+      "origin": "suspected_register",
+      "severity": "Low",
+      "status": "PARTIALLY_CONFIRMED",
+      "affectedFiles": [
+        { "path": "src/app/core/engine/game-engine.ts", "lines": "12" },
+        { "path": "src/app/features/game/ludo-board.component.ts", "lines": "415-422,508-517" },
+        { "path": "src/app/app.html", "lines": "163" }
+      ],
+      "sourceCommit": "efbc038009f891fa463a60f184ae7afaa676abb5",
+      "expectedBehavior": "All 8 SAFE_SQUARES are consistently indicated in board visuals, ARIA labels, and rules.",
+      "actualBehavior": "Coordinate geometry matches across all 4 orientations, but only the 4 star cells are labeled/marked as safe while the 4 colored start cells are also protected in SAFE_SQUARES without disclosure.",
+      "reproductionSteps": [
+        "Compare SAFE_SQUARES (8 entries) in game-engine.ts with isStarCell (4 entries) and How to Play text."
+      ],
+      "testCase": "audit/scripts/run-phase00-simulations.ts (verifyBoardGeometry)",
+      "evidence": "audit/evidence/tests/board-geometry-verification.json",
+      "rootCause": "UI safe indicators only check the 4 mid-arm star cells and omit the 4 start cells.",
+      "recommendedCorrection": "Label start squares as safe in cellLabel/Rules and optionally display a subtle safe marker.",
+      "assignedPhase": "Phase 05"
+    },
+    {
+      "id": "REC-018",
+      "title": "Unhandled storage SecurityError crashes initialization",
+      "origin": "suspected_register",
+      "severity": "High",
+      "status": "CONFIRMED",
+      "affectedFiles": [
+        { "path": "src/app/app.ts", "lines": "83-84,499,506,554,561" },
+        { "path": "src/app/core/services/game-persistence.service.ts", "lines": "7-23" }
+      ],
+      "sourceCommit": "efbc038009f891fa463a60f184ae7afaa676abb5",
+      "expectedBehavior": "Unavailable or restricted LocalStorage degrades gracefully without throwing uncaught exceptions.",
+      "actualBehavior": "localStorage.getItem('ludo-arena-theme') in ngOnInit is outside try/catch and throws uncaught SecurityError, aborting App mount.",
+      "reproductionSteps": [
+        "Mock Storage.prototype.getItem to throw DOMException('Access denied', 'SecurityError') and mount App."
+      ],
+      "testCase": "src/tests/regression/persistence/persistence-integrity.regression.spec.ts (REC-018)",
+      "evidence": "audit/evidence/tests/baseline-b-tests.txt",
+      "rootCause": "Direct unguarded localStorage calls in App.ngOnInit, toggleTheme, toggleSound, and GamePersistenceService.clear.",
+      "recommendedCorrection": "Wrap all Web Storage access in GamePersistenceService with try/catch and in-memory fallback.",
+      "assignedPhase": "Phase 02"
+    },
+    {
+      "id": "REC-019",
+      "title": "Modal dialogs lack keyboard focus management and Escape dismissal",
+      "origin": "suspected_register",
+      "severity": "Medium",
+      "status": "CONFIRMED",
+      "affectedFiles": [
+        { "path": "src/app/app.html", "lines": "154-189" },
+        { "path": "src/app/features/game/winner-celebration.component.ts", "lines": "8-35" }
+      ],
+      "sourceCommit": "efbc038009f891fa463a60f184ae7afaa676abb5",
+      "expectedBehavior": "Modals move focus inside on open, trap Tab focus, close on Escape, and restore focus on close.",
+      "actualBehavior": "Focus stays on background button, Escape fails to close Rules/Settings/Winner modals, and Tab escapes into background controls.",
+      "reproductionSteps": [
+        "Open How to Play modal, press Escape, and press Tab 5 times."
+      ],
+      "testCase": "audit/scripts/run-browser-audit.mjs (modalAccessibility)",
+      "evidence": "audit/evidence/accessibility/browser-accessibility-and-responsive.json",
+      "rootCause": "Plain div modal markup with no keydown.escape binding, focus trap, or native <dialog> usage.",
+      "recommendedCorrection": "Use native HTML <dialog>.showModal() or an accessible dialog focus-trap directive.",
+      "assignedPhase": "Phase 05"
+    },
+    {
+      "id": "REC-020",
+      "title": "setTimeout animation scheduling causes frame jitter and background-tab slowdown",
+      "origin": "suspected_register",
+      "severity": "Medium",
+      "status": "CONFIRMED",
+      "affectedFiles": [
+        { "path": "src/app/core/services/dice-animation.service.ts", "lines": "276" },
+        { "path": "src/app/core/services/token-animation.service.ts", "lines": "360,401,525,587,605-611" }
+      ],
+      "sourceCommit": "efbc038009f891fa463a60f184ae7afaa676abb5",
+      "expectedBehavior": "Foreground animations sync to requestAnimationFrame and backgrounded multi-step hops settle promptly without leaking timers.",
+      "actualBehavior": "setTimeout loops are unaligned with vsync (42.6 FPS measured in headless run), stretch 6-hop moves to 7+ seconds under 1Hz background throttling, and leave triggerFinishPop timer untracked.",
+      "reproductionSteps": [
+        "Inspect frame loops in DiceAnimationService and TokenAnimationService; background tab during a 6-step bot move."
+      ],
+      "testCase": "audit/scripts/run-browser-audit.mjs (diceRollFrameStats)",
+      "evidence": "audit/evidence/performance/browser-runtime-performance.json",
+      "rootCause": "Use of setTimeout instead of requestAnimationFrame + visibilitychange handling.",
+      "recommendedCorrection": "Migrate frame loops to requestAnimationFrame with hidden-document fast-forward and track finish-pop timer.",
+      "assignedPhase": "Phase 04"
+    },
+    {
+      "id": "REC-021",
+      "title": "Landscape and 768px-height viewports suffer pod overlap, tiny 16px cells, and vertical overflow",
+      "origin": "suspected_register",
+      "severity": "High",
+      "status": "CONFIRMED",
+      "affectedFiles": [
+        { "path": "src/app/features/game/ludo-board.component.css", "lines": "19,35,276-288" },
+        { "path": "src/app/features/game/player-panel.component.css", "lines": "86-87" }
+      ],
+      "sourceCommit": "efbc038009f891fa463a60f184ae7afaa676abb5",
+      "expectedBehavior": "All 10 target viewports fit without overlapping controls or clipping footer/pods.",
+      "actualBehavior": "At 844x390, board shrinks to 240x240 (16px cells), top dice pods overlap horizontally, labels overlap yard tokens, and page overflows vertically by 88px; at 1024x768 and 1366x768, page overflows vertically by 44px.",
+      "reproductionSteps": [
+        "Open active game screen at 844x390, 1024x768, and 1366x768 in Chrome."
+      ],
+      "testCase": "audit/scripts/run-browser-audit.mjs (viewportMatrix)",
+      "evidence": "audit/evidence/screenshots/11-vp-844x390-game-landscape.png",
+      "rootCause": "Pods remain stacked vertically in landscape with vw-scaled 84px dice boxes, and portrait calc(100svh - 235px) underestimates 279px vertical chrome by 44px.",
+      "recommendedCorrection": "Place player pods to the left/right of the board in landscape and adjust vertical calc budget to 285px.",
+      "assignedPhase": "Phase 05"
+    },
+    {
+      "id": "REC-022",
+      "title": "Bot timer lacks session-epoch binding and can be re-armed via REC-011",
+      "origin": "suspected_register",
+      "severity": "Medium",
+      "status": "PARTIALLY_CONFIRMED",
+      "affectedFiles": [
+        { "path": "src/app/core/services/turn-manager.service.ts", "lines": "26-40" },
+        { "path": "src/app/app.ts", "lines": "446,449-467" }
+      ],
+      "sourceCommit": "efbc038009f891fa463a60f184ae7afaa676abb5",
+      "expectedBehavior": "Bot timers cannot execute across session restarts.",
+      "actualBehavior": "Normal restart clears pendingBotTimer, but scheduleBotAction has no epoch validation and is re-armed if restart occurs during animateCaptures (REC-011).",
+      "reproductionSteps": [
+        "Trigger restart() during a capture animation preceding a computer player's turn."
+      ],
+      "testCase": "src/tests/regression/animation-recovery/animation-recovery.regression.spec.ts (REC-011)",
+      "evidence": "audit/08_COMPUTER_AI_AUDIT.md",
+      "rootCause": "TurnManagerService.scheduleBotAction does not capture or verify sessionEpoch.",
+      "recommendedCorrection": "Require matching sessionEpoch before firing scheduled bot actions.",
+      "assignedPhase": "Phase 01"
+    },
+    {
+      "id": "REC-023",
+      "title": "GameEngine.start and App.startGame lack player configuration validation",
+      "origin": "suspected_register",
+      "severity": "Medium",
+      "status": "CONFIRMED",
+      "affectedFiles": [
+        { "path": "src/app/core/engine/game-engine.ts", "lines": "25-33" },
+        { "path": "src/app/app.ts", "lines": "214-226" }
+      ],
+      "sourceCommit": "efbc038009f891fa463a60f184ae7afaa676abb5",
+      "expectedBehavior": "Engine rejects <2 or >4 players, duplicate IDs/colors, and blank/oversized names.",
+      "actualBehavior": "GameEngine.start([]) and duplicate IDs/colors do not throw; UI permits empty or unbounded player names.",
+      "reproductionSteps": [
+        "Call engine.start([]), engine.start([singlePlayer]), or start with duplicate colors."
+      ],
+      "testCase": "src/tests/regression/player-ranking/player-ranking.regression.spec.ts (REC-023)",
+      "evidence": "audit/evidence/tests/baseline-b-tests.txt",
+      "rootCause": "No input assertions in GameEngine.start() or name sanitization in App.startGame().",
+      "recommendedCorrection": "Validate player count, unique IDs/colors, and fallback trimmed names (maxlength 20).",
+      "assignedPhase": "Phase 01"
+    },
+    {
+      "id": "REC-024",
+      "title": "Mid-match consecutive-sixes rule changes bypass forfeiture and invalidate saves",
+      "origin": "suspected_register",
+      "severity": "Medium",
+      "status": "CONFIRMED",
+      "affectedFiles": [
+        { "path": "src/app/app.ts", "lines": "298,671-672" },
+        { "path": "src/app/app.html", "lines": "117,176" }
+      ],
+      "sourceCommit": "efbc038009f891fa463a60f184ae7afaa676abb5",
+      "expectedBehavior": "Rule changes enforce >= maxConsecutiveSixes - 1 and saves under No-Limit mode (>6 sixes) remain valid.",
+      "actualBehavior": "app.ts:298 checks === instead of >=, failing when toggled 0->3 after 3 sixes; isValidSave rejects consecutiveSixes > 6 even when maxConsecutiveSixes === 0.",
+      "reproductionSteps": [
+        "Set maxConsecutiveSixes = 0, reach consecutiveSixes = 7, call save(), and reload App."
+      ],
+      "testCase": "src/tests/regression/turn-management/turn-management.regression.spec.ts (REC-024a, REC-024b)",
+      "evidence": "audit/evidence/tests/baseline-b-tests.txt",
+      "rootCause": "Strict equality check at app.ts:298 and hardcoded <= 6 upper bound in isValidSave.",
+      "recommendedCorrection": "Use >= maxConsecutiveSixes - 1 and allow consecutiveSixes >= 0 when maxConsecutiveSixes === 0.",
+      "assignedPhase": "Phase 01"
+    },
+    {
+      "id": "REC-025",
+      "title": "PWA manifest uses SVG-only icon without raster PNGs or maskable icon",
+      "origin": "suspected_register",
+      "severity": "Medium",
+      "status": "CONFIRMED",
+      "affectedFiles": [
+        { "path": "public/manifest.webmanifest", "lines": "9-11" },
+        { "path": "src/index.html", "lines": "11" }
+      ],
+      "sourceCommit": "efbc038009f891fa463a60f184ae7afaa676abb5",
+      "expectedBehavior": "Manifest includes 192x192, 512x512, and maskable PNG icons plus PNG apple-touch-icon.",
+      "actualBehavior": "Only icons/ludo-arena.svg is declared.",
+      "reproductionSteps": [
+        "Inspect public/manifest.webmanifest and public/icons/."
+      ],
+      "testCase": "audit/scripts/run-browser-audit.mjs (manifestJson)",
+      "evidence": "audit/evidence/pwa/pwa-runtime-verification.json",
+      "rootCause": "Raster icon generation was omitted during initial PWA setup.",
+      "recommendedCorrection": "Generate and reference 180x180, 192x192, 512x512, and 512x512 maskable PNG icons.",
+      "assignedPhase": "Phase 05"
+    },
+    {
+      "id": "REC-026",
+      "title": "Unmemoized O(225 x 3 x 16) template evaluations in LudoBoardComponent per animation tick",
+      "origin": "new_phase_00",
+      "severity": "Medium",
+      "status": "CONFIRMED",
+      "affectedFiles": [
+        { "path": "src/app/features/game/ludo-board.component.ts", "lines": "98-117,180,446-468,490-517" }
+      ],
+      "sourceCommit": "efbc038009f891fa463a60f184ae7afaa676abb5",
+      "expectedBehavior": "Cell token lookups are memoized per logical revision and decoupled from per-frame hop interpolation.",
+      "actualBehavior": "tokensAt() is invoked 3x per cell across 153 cells on every activeHopMotion() frame signal update (~7,344 coordinate evaluations/frame).",
+      "reproductionSteps": [
+        "Inspect LudoBoardComponent template lines 98-106 and 180."
+      ],
+      "testCase": "Code & render architecture audit (audit/13_PERFORMANCE_AND_MEMORY_AUDIT.md)",
+      "evidence": "audit/13_PERFORMANCE_AND_MEMORY_AUDIT.md",
+      "rootCause": "Template binds unmemoized methods alongside a high-frequency animation signal.",
+      "recommendedCorrection": "Compute a single cell->tokens Map via computed() keyed on revision() and isolate the hopping overlay component.",
+      "assignedPhase": "Phase 04"
+    },
+    {
+      "id": "REC-027",
+      "title": "WCAG 2.2 AA light-mode muted text contrast (4.27:1) and <24px mobile/landscape cell targets",
+      "origin": "new_phase_00",
+      "severity": "Medium",
+      "status": "CONFIRMED",
+      "affectedFiles": [
+        { "path": "src/app/app.css", "lines": "2,11,20" },
+        { "path": "src/app/features/game/ludo-board.component.css", "lines": "35,281" }
+      ],
+      "sourceCommit": "efbc038009f891fa463a60f184ae7afaa676abb5",
+      "expectedBehavior": "Normal text contrast >= 4.5:1 and pointer targets >= 24x24 CSS px.",
+      "actualBehavior": "Home light .subtitle contrast is 4.27:1 (#64748b on #edf3fc); board cells are 21.33px at 320x568 and 16.0px at 844x390.",
+      "reproductionSteps": [
+        "Measure computed styles and cell bounding rects in Chrome at 320x568, 844x390, and 1920x1080."
+      ],
+      "testCase": "audit/scripts/run-browser-audit.mjs (contrastAudit, viewportMatrix)",
+      "evidence": "audit/evidence/accessibility/browser-accessibility-and-responsive.json",
+      "rootCause": "Slate-500 (#64748b) lacks sufficient contrast on #edf3fc/#e6eef9, and small boards divide width by 15.",
+      "recommendedCorrection": "Darken light --muted to #475569 (6.8:1) and always show >=40px .move-choices pills when board cells < 24px.",
+      "assignedPhase": "Phase 05"
+    },
+    {
+      "id": "REC-028",
+      "title": "Production index.html inline onload attribute breaks strict CSP and 16 moderate CLI dev advisories",
+      "origin": "new_phase_00",
+      "severity": "Medium",
+      "status": "CONFIRMED",
+      "affectedFiles": [
+        { "path": "angular.json", "lines": "33-48" },
+        { "path": "package-lock.json", "lines": "1-120" }
+      ],
+      "sourceCommit": "efbc038009f891fa463a60f184ae7afaa676abb5",
+      "expectedBehavior": "Production HTML works under strict Content-Security-Policy without unsafe-inline event handlers.",
+      "actualBehavior": "Critical CSS inlining emits onload=\"this.media='all'\" and inline <style>; npm audit reports 16 moderate advisories in @angular/cli transitive glob/minimatch.",
+      "reproductionSteps": [
+        "Inspect dist/ludo-arena/browser/index.html line 13 and run npm audit --json."
+      ],
+      "testCase": "audit/14_SECURITY_AND_DEPENDENCY_AUDIT.md (SEC-004)",
+      "evidence": "audit/evidence/security/npm-audit.json",
+      "rootCause": "Default beasties inlineCritical optimization without security.autoCsp enabled in angular.json.",
+      "recommendedCorrection": "Enable security.autoCsp or set inlineCritical: false in angular.json and upgrade @angular/cli patches.",
+      "assignedPhase": "Phase 08"
+    },
+    {
+      "id": "REC-029",
+      "title": "Player pods omit captured/home counts documented in README plus dead legacy helpers",
+      "origin": "new_phase_00",
+      "severity": "Low",
+      "status": "CONFIRMED",
+      "affectedFiles": [
+        { "path": "README.md", "lines": "37" },
+        { "path": "src/app/features/game/player-panel.component.ts", "lines": "12-67" },
+        { "path": "src/app/app.ts", "lines": "76,532-542" }
+      ],
+      "sourceCommit": "efbc038009f891fa463a60f184ae7afaa676abb5",
+      "expectedBehavior": "UI matches README feature claims and removes dead code/unused dependencies.",
+      "actualBehavior": "player.captured and player.finished are never displayed in PlayerPanelComponent; App.diceDots, App.movingToken, @angular/router, and Tailwind utilities are unused.",
+      "reproductionSteps": [
+        "Compare README.md line 37 with player-panel.component.ts template."
+      ],
+      "testCase": "UI & dependency audit (audit/02_DEPENDENCY_AND_CONFIGURATION_AUDIT.md, audit/11_UI_UX_RESPONSIVE_AUDIT.md)",
+      "evidence": "audit/evidence/screenshots/15-vp-1920x1080-game.png",
+      "rootCause": "Visual pod redesign dropped numeric stat counters without updating README or pruning legacy helpers.",
+      "recommendedCorrection": "Render compact captured/finished badges on PlayerPanelComponent and remove dead helpers/unused router.",
+      "assignedPhase": "Phase 05"
+    },
+    {
+      "id": "REC-030",
+      "title": "Home-entry path traverses 52 outer squares (pos 50 -> 51 -> 52) stepping one square past entry arrow",
+      "origin": "new_phase_00",
+      "severity": "Low",
+      "status": "DESIGN_DECISION_REQUIRED",
+      "affectedFiles": [
+        { "path": "src/app/core/engine/game-engine.ts", "lines": "3-9,37-51" },
+        { "path": "src/app/features/game/ludo-board.component.ts", "lines": "424-430" }
+      ],
+      "sourceCommit": "efbc038009f891fa463a60f184ae7afaa676abb5",
+      "expectedBehavior": "Visual home-entry arrow square aligns with the exact cell from which tokens step into their colored home lane.",
+      "actualBehavior": "Entry arrow is drawn at pos 50 ([7,0] for Red), but tokens step to pos 51 ([6,0]) before stepping diagonally into pos 52 ([7,1]).",
+      "reproductionSteps": [
+        "Call engine.getStepCoordinates('red', 50, 2) and observe [[6,0], [7,1]]."
+      ],
+      "testCase": "audit/scripts/run-phase00-simulations.ts (verifyBoardGeometry)",
+      "evidence": "audit/evidence/tests/board-geometry-verification.json",
+      "rootCause": "COMMON_PATH loop uses modulo 52 up to index 51 instead of turning inward at index 50.",
+      "recommendedCorrection": "Decide in Phase 01 whether to keep 57-step indexing (adjusting visual arrow) or adopt standard 56-step inward turn from pos 50.",
+      "assignedPhase": "Phase 01"
+    },
+    {
+      "id": "REC-031",
+      "title": "Missing CI/CD pipeline, release governance files, and PowerShell-compatible test script at baseline",
+      "origin": "new_phase_00",
+      "severity": "Medium",
+      "status": "CONFIRMED",
+      "affectedFiles": [
+        { "path": "package.json", "lines": "1-10" },
+        { "path": "README.md", "lines": "18" }
+      ],
+      "sourceCommit": "efbc038009f891fa463a60f184ae7afaa676abb5",
+      "expectedBehavior": "Repository contains automated CI, LICENSE, CHANGELOG.md, SECURITY.md, semantic version, and cross-shell test:ci script.",
+      "actualBehavior": "Absent at efbc038 (baseline ci.yml created in Phase 00; npm test -- --watch=false fails to pass --watch=false in Windows PowerShell 5.1).",
+      "reproductionSteps": [
+        "Run npm test -- --watch=false in Windows PowerShell 5.1 and inspect npm warning; check root for LICENSE/CHANGELOG/SECURITY."
+      ],
+      "testCase": "audit/17_CICD_AND_RELEASE_READINESS.md",
+      "evidence": "audit/evidence/tests/baseline-a-tests.txt",
+      "rootCause": "Initial repository commit contained only Angular CLI application files.",
+      "recommendedCorrection": "Add test:ci/typecheck scripts, LICENSE, CHANGELOG.md, SECURITY.md, and enforce ci.yml on main.",
+      "assignedPhase": "Phase 09"
+    },
+    {
+      "id": "REC-032",
+      "title": "Zero native Android / Capacitor scaffolding and mobile OS lifecycle bridges",
+      "origin": "new_phase_00",
+      "severity": "High",
+      "status": "CONFIRMED",
+      "affectedFiles": [
+        { "path": "package.json", "lines": "25-45" },
+        { "path": "src/app/app.config.ts", "lines": "10-13" }
+      ],
+      "sourceCommit": "efbc038009f891fa463a60f184ae7afaa676abb5",
+      "expectedBehavior": "Capacitor Android project (com.smvmsoftware.ludoarena) with hardware back button, safe-area insets, audio lifecycle, native storage, and signing config.",
+      "actualBehavior": "No Android or Capacitor files exist in the repository.",
+      "reproductionSteps": [
+        "Inspect repository tree for android/, capacitor.config.ts, AndroidManifest.xml, and gradlew."
+      ],
+      "testCase": "audit/16_ANDROID_READINESS_REPORT.md",
+      "evidence": "audit/00_REPOSITORY_INVENTORY.md",
+      "rootCause": "Native Android packaging has not yet been started.",
+      "recommendedCorrection": "Implement Capacitor Android integration in Phase 06 after Phases 01-05 harden the web core.",
+      "assignedPhase": "Phase 06"
+    }
+  ]
+}

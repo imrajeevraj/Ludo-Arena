@@ -72,8 +72,13 @@
               <label>Blue / Green six chance <input type="number" min="1" max="99" [(ngModel)]="customBlueSix" name="blueSix" (ngModelChange)="applyDicePreset()">%</label>
               <label>Red / Yellow six chance <input type="number" min="1" max="99" [(ngModel)]="customRedSix" name="redSix" (ngModelChange)="applyDicePreset()">%</label>
             </div>
+            @if (customProbabilityError) {
+              <p role="alert">{{ customProbabilityError }}</p>
+            } @else if (customProbabilityNotice) {
+              <p role="status">{{ customProbabilityNotice }}</p>
+            }
           }
-          <p>Blue and Green: {{ advantagePreset === 'mild' ? '25%' : advantagePreset === 'custom' ? customBlueSix + '%' : '35%' }} chance of rolling 6. Red and Yellow: {{ advantagePreset === 'mild' ? '10%' : advantagePreset === 'custom' ? customRedSix + '%' : '8%' }}. All moves remain legal.</p>
+          <p>Blue and Green: {{ activeBlueGreenSixPercent }}% chance of rolling 6. Red and Yellow: {{ activeRedYellowSixPercent }}%. All moves remain legal.</p>
         </div>
       }
 
@@ -97,7 +102,7 @@
           </div>
         }
       </div>
-      <button class="primary-button" type="button" (click)="startGame()">Start Game</button>
+      <button class="primary-button" type="button" [disabled]="!canStartGame()" (click)="startGame()">Start Game</button>
     </section>
   }
 
@@ -106,7 +111,7 @@
       <header class="game-topbar">
         <button type="button" class="game-icon-btn" [disabled]="rolling || animatingMove" (click)="backHome()" aria-label="Save and exit">←</button>
         <div class="topbar-center">
-          @if (gameMode === 'advantage') {
+          @if (diceService.config.advantage) {
             <span class="mode-tag advantage-tag">BLUE &amp; GREEN ADVANTAGE</span>
           }
         </div>
@@ -114,7 +119,7 @@
           <button type="button" class="game-icon-btn" (click)="showRules = true" aria-label="How to play">?</button>
           <button type="button" class="game-icon-btn" [disabled]="rolling || animatingMove" (click)="restart()" aria-label="New game">↻</button>
           <button type="button" class="game-icon-btn" (click)="toggleSound()" [attr.aria-label]="muted ? 'Turn sound on' : 'Turn sound off'">{{ muted ? '♪̸' : '♪' }}</button>
-          <button type="button" class="game-icon-btn" (click)="showSettings = true" aria-label="Game settings">⚙</button>
+          <button type="button" class="game-icon-btn" [disabled]="rolling || animatingMove" (click)="showSettings = true" aria-label="Game settings">⚙</button>
         </div>
       </header>
 
@@ -162,6 +167,7 @@
             <li>Move clockwise around the track; tap a highlighted token to move it.</li>
             <li>Land on an opponent to send their token home. Star squares are safe.</li>
             <li>Roll a 6 or capture a token to earn another turn.</li>
+            <li>Rolling three consecutive 6s ends your turn immediately (configurable in Game Settings).</li>
             <li>Reach the center with an exact roll. First to bring all four tokens home wins.</li>
           </ul>
         } @else {

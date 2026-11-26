@@ -181,104 +181,121 @@ export class TokenAnimationService {
     const runId = ++this.activeRunId;
     this.visitedDisplaySteps.set([]);
 
-    if (reducedMotion || this.timeScale <= 0) {
-      this.visitedDisplaySteps.set([...stepDisplayCoords]);
-      const finalCoord = stepDisplayCoords[stepDisplayCoords.length - 1];
-      if (isFinalHomeCell?.(finalCoord[0], finalCoord[1])) {
-        audio?.play('home');
-      } else {
-        audio?.play('token-land');
+    try {
+      if (reducedMotion || this.timeScale <= 0) {
+        this.visitedDisplaySteps.set([...stepDisplayCoords]);
+        const finalCoord = stepDisplayCoords[stepDisplayCoords.length - 1];
+        if (isFinalHomeCell?.(finalCoord[0], finalCoord[1])) {
+          audio?.play('home');
+        } else {
+          audio?.play('token-land');
+        }
+        this.activeMotion.set(null);
+        return;
       }
-      this.activeMotion.set(null);
-      return;
-    }
 
-    let currentFrom = startDisplayCoord;
-    const totalSteps = stepDisplayCoords.length;
+      let currentFrom = startDisplayCoord;
+      const totalSteps = stepDisplayCoords.length;
 
-    for (let stepIndex = 0; stepIndex < totalSteps; stepIndex++) {
+      for (let stepIndex = 0; stepIndex < totalSteps; stepIndex++) {
+        if (this.activeRunId !== runId) return;
+        const target = stepDisplayCoords[stepIndex];
+        const enteringHome = isHomeLaneCell?.(target[0], target[1]) ?? false;
+        const durationMs = Math.max(
+          16,
+          (isHomeRelease && stepIndex === 0 ? settings.releaseDurationMs : settings.stepDurationMs) * this.timeScale
+        );
+        const maxHop = isHomeRelease && stepIndex === 0 ? settings.releaseHopHeightCells : settings.hopHeightCells;
+        const peakScale = isHomeRelease && stepIndex === 0 ? settings.releaseMidairScale : settings.midairScale;
+
+        audio?.play('token-takeoff');
+        if (!isHomeRelease || stepIndex > 0) {
+          effects?.spawnTrail(Math.round(currentFrom[0]), Math.round(currentFrom[1]), color, 230);
+        }
+
+        await this.runSingleHop({
+          runId,
+          playerId,
+          tokenIndex,
+          color,
+          from: currentFrom,
+          to: target,
+          stepIndex,
+          totalSteps,
+          durationMs,
+          maxHop,
+          peakScale,
+          settings,
+          isHomeRelease: isHomeRelease && stepIndex === 0,
+          isEnteringHomeLane: enteringHome,
+          effects
+        });
+
+        if (this.activeRunId !== runId) return;
+
+        this.visitedDisplaySteps.update(visited => [...visited, target]);
+        currentFrom = target;
+
+        const isLastStep = stepIndex === totalSteps - 1;
+        const tr = Math.round(target[0]);
+        const tc = Math.round(target[1]);
+
+        if (isLastStep && isFinalHomeCell?.(tr, tc)) {
+          effects?.spawnLandingPulse(tr, tc, color, 'finish', 420);
+          audio?.play('home');
+          this.triggerFinishPop(`${playerId}-${tokenIndex}`);
+        } else if (isLastStep && isSafeStarCell?.(tr, tc)) {
+          effects?.spawnLandingPulse(tr, tc, color, 'safe-star', 320);
+          audio?.play('safe-star');
+        } else if (enteringHome) {
+          effects?.spawnLandingPulse(tr, tc, color, 'home-entry', 230);
+          audio?.play(isLastStep ? 'home-entry' : 'token-land');
+        } else {
+          effects?.spawnLandingPulse(
+            tr,
+            tc,
+            color,
+            isHomeRelease && stepIndex === 0 ? 'release' : isLastStep ? 'final' : 'step',
+            isLastStep ? 240 : 150
+          );
+          audio?.play('token-land');
+        }
+      }
+
       if (this.activeRunId !== runId) return;
-      const target = stepDisplayCoords[stepIndex];
-      const enteringHome = isHomeLaneCell?.(target[0], target[1]) ?? false;
-      const durationMs = Math.max(
-        16,
-        (isHomeRelease && stepIndex === 0 ? settings.releaseDurationMs : settings.stepDurationMs) * this.timeScale
-      );
-      const maxHop = isHomeRelease && stepIndex === 0 ? settings.releaseHopHeightCells : settings.hopHeightCells;
-      const peakScale = isHomeRelease && stepIndex === 0 ? settings.releaseMidairScale : settings.midairScale;
 
-      audio?.play('token-takeoff');
-      if (!isHomeRelease || stepIndex > 0) {
-        effects?.spawnTrail(Math.round(currentFrom[0]), Math.round(currentFrom[1]), color, 230);
-      }
-
-      await this.runSingleHop({
+      // Final settling phase on destination cell
+      const finalCell = stepDisplayCoords[stepDisplayCoords.length - 1];
+      await this.runFinalSettle({
         runId,
         playerId,
         tokenIndex,
         color,
-        from: currentFrom,
-        to: target,
-        stepIndex,
+        cell: finalCell,
         totalSteps,
-        durationMs,
-        maxHop,
-        peakScale,
-        settings,
-        isHomeRelease: isHomeRelease && stepIndex === 0,
-        isEnteringHomeLane: enteringHome,
-        effects
+        durationMs: Math.max(12, settings.settleDurationMs * this.timeScale),
+        settings
       });
 
-      if (this.activeRunId !== runId) return;
-
-      this.visitedDisplaySteps.update(visited => [...visited, target]);
-      currentFrom = target;
-
-      const isLastStep = stepIndex === totalSteps - 1;
-      const tr = Math.round(target[0]);
-      const tc = Math.round(target[1]);
-
-      if (isLastStep && isFinalHomeCell?.(tr, tc)) {
-        effects?.spawnLandingPulse(tr, tc, color, 'finish', 420);
-        audio?.play('home');
-        this.triggerFinishPop(`${playerId}-${tokenIndex}`);
-      } else if (isLastStep && isSafeStarCell?.(tr, tc)) {
-        effects?.spawnLandingPulse(tr, tc, color, 'safe-star', 320);
-        audio?.play('safe-star');
-      } else if (enteringHome) {
-        effects?.spawnLandingPulse(tr, tc, color, 'home-entry', 230);
-        audio?.play(isLastStep ? 'home-entry' : 'token-land');
-      } else {
-        effects?.spawnLandingPulse(
-          tr,
-          tc,
-          color,
-          isHomeRelease && stepIndex === 0 ? 'release' : isLastStep ? 'final' : 'step',
-          isLastStep ? 240 : 150
-        );
-        audio?.play('token-land');
+      if (this.activeRunId === runId) {
+        effects?.setUnderGlow(null);
+        this.activeMotion.set(null);
       }
-    }
-
-    if (this.activeRunId !== runId) return;
-
-    // Final settling phase on destination cell
-    const finalCell = stepDisplayCoords[stepDisplayCoords.length - 1];
-    await this.runFinalSettle({
-      runId,
-      playerId,
-      tokenIndex,
-      color,
-      cell: finalCell,
-      totalSteps,
-      durationMs: Math.max(12, settings.settleDurationMs * this.timeScale),
-      settings
-    });
-
-    if (this.activeRunId === runId) {
-      effects?.setUnderGlow(null);
-      this.activeMotion.set(null);
+    } catch (error) {
+      if (this.activeRunId === runId) {
+        if (this.activeTimer !== null) {
+          clearTimeout(this.activeTimer);
+          this.activeTimer = null;
+        }
+        this.pendingResolve = null;
+        this.activeMotion.set(null);
+        try {
+          effects?.setUnderGlow(null);
+        } catch {
+          // Ignore secondary cleanup error
+        }
+      }
+      throw error;
     }
   }
 
@@ -310,106 +327,118 @@ export class TokenAnimationService {
 
     if (!captures.length) return;
     const runId = ++this.activeRunId;
-    const impactCell = captures[0].fromDisplayCoord;
-    effects?.spawnCaptureBurst(
-      Math.round(impactCell[0]),
-      Math.round(impactCell[1]),
-      attackerColor,
-      captures[0].color,
-      440
-    );
-    audio?.play('capture');
+    try {
+      const impactCell = captures[0].fromDisplayCoord;
+      effects?.spawnCaptureBurst(
+        Math.round(impactCell[0]),
+        Math.round(impactCell[1]),
+        attackerColor,
+        captures[0].color,
+        440
+      );
+      audio?.play('capture');
 
-    if (reducedMotion || this.timeScale <= 0) {
-      this.capturedMotions.set([]);
-      return;
-    }
+      if (reducedMotion || this.timeScale <= 0) {
+        this.capturedMotions.set([]);
+        return;
+      }
 
-    const reactMs = Math.max(16, settings.captureReactMs * this.timeScale);
-    const returnMs = Math.max(20, settings.captureReturnMs * this.timeScale);
+      const reactMs = Math.max(16, settings.captureReactMs * this.timeScale);
+      const returnMs = Math.max(20, settings.captureReturnMs * this.timeScale);
 
-    // Phase 1: Impact reaction shake/pop
-    await new Promise<void>(resolve => {
-      this.pendingResolve = resolve;
-      const start = this.now();
-      const frameInterval = Math.max(4, Math.min(16, reactMs / 8));
-      const tick = () => {
-        if (this.activeRunId !== runId) {
-          if (this.pendingResolve === resolve) this.pendingResolve = null;
-          resolve();
-          return;
-        }
-        const t = Math.min(1, (this.now() - start) / reactMs);
-        const shake = Math.sin(t * Math.PI * 5) * 0.14 * (1 - t);
-        const popScale = 1 + 0.26 * Math.sin(t * Math.PI);
-        this.capturedMotions.set(
-          captures.map(c => ({
-            key: `${c.playerId}-${c.tokenIndex}`,
-            playerId: c.playerId,
-            tokenIndex: c.tokenIndex,
-            color: c.color,
-            displayRow: c.fromDisplayCoord[0],
-            displayCol: c.fromDisplayCoord[1] + shake,
-            liftCells: -0.25 * Math.sin(t * Math.PI),
-            scale: popScale,
-            rotationDeg: Math.sin(t * Math.PI * 4) * 16,
-            phase: 'REACTING'
-          }))
-        );
-        if (t < 1) {
-          this.activeTimer = setTimeout(tick, frameInterval);
-        } else {
+      // Phase 1: Impact reaction shake/pop
+      await new Promise<void>(resolve => {
+        this.pendingResolve = resolve;
+        const start = this.now();
+        const frameInterval = Math.max(4, Math.min(16, reactMs / 8));
+        const tick = () => {
+          if (this.activeRunId !== runId) {
+            if (this.pendingResolve === resolve) this.pendingResolve = null;
+            resolve();
+            return;
+          }
+          const t = Math.min(1, (this.now() - start) / reactMs);
+          const shake = Math.sin(t * Math.PI * 5) * 0.14 * (1 - t);
+          const popScale = 1 + 0.26 * Math.sin(t * Math.PI);
+          this.capturedMotions.set(
+            captures.map(c => ({
+              key: `${c.playerId}-${c.tokenIndex}`,
+              playerId: c.playerId,
+              tokenIndex: c.tokenIndex,
+              color: c.color,
+              displayRow: c.fromDisplayCoord[0],
+              displayCol: c.fromDisplayCoord[1] + shake,
+              liftCells: -0.25 * Math.sin(t * Math.PI),
+              scale: popScale,
+              rotationDeg: Math.sin(t * Math.PI * 4) * 16,
+              phase: 'REACTING'
+            }))
+          );
+          if (t < 1) {
+            this.activeTimer = setTimeout(tick, frameInterval);
+          } else {
+            this.activeTimer = null;
+            if (this.pendingResolve === resolve) this.pendingResolve = null;
+            resolve();
+          }
+        };
+        tick();
+      });
+
+      if (this.activeRunId !== runId) return;
+
+      // Phase 2: Smooth elevated arc back to home yard slot
+      await new Promise<void>(resolve => {
+        this.pendingResolve = resolve;
+        const start = this.now();
+        const frameInterval = Math.max(4, Math.min(16, returnMs / 16));
+        const tick = () => {
+          if (this.activeRunId !== runId) {
+            if (this.pendingResolve === resolve) this.pendingResolve = null;
+            resolve();
+            return;
+          }
+          const t = Math.min(1, (this.now() - start) / returnMs);
+          const ease = 1 - Math.pow(1 - t, 2.4);
+          const lift = -0.65 * Math.sin(Math.PI * t);
+          this.capturedMotions.set(
+            captures.map(c => ({
+              key: `${c.playerId}-${c.tokenIndex}`,
+              playerId: c.playerId,
+              tokenIndex: c.tokenIndex,
+              color: c.color,
+              displayRow: c.fromDisplayCoord[0] + (c.toYardDisplayCoord[0] - c.fromDisplayCoord[0]) * ease,
+              displayCol: c.fromDisplayCoord[1] + (c.toYardDisplayCoord[1] - c.fromDisplayCoord[1]) * ease,
+              liftCells: lift,
+              scale: 1.15 - 0.15 * ease,
+              rotationDeg: (1 - ease) * 12,
+              phase: 'RETURNING'
+            }))
+          );
+          if (t < 1) {
+            this.activeTimer = setTimeout(tick, frameInterval);
+          } else {
+            this.activeTimer = null;
+            if (this.pendingResolve === resolve) this.pendingResolve = null;
+            resolve();
+          }
+        };
+        tick();
+      });
+
+      if (this.activeRunId === runId) {
+        this.capturedMotions.set([]);
+      }
+    } catch (error) {
+      if (this.activeRunId === runId) {
+        if (this.activeTimer !== null) {
+          clearTimeout(this.activeTimer);
           this.activeTimer = null;
-          if (this.pendingResolve === resolve) this.pendingResolve = null;
-          resolve();
         }
-      };
-      tick();
-    });
-
-    if (this.activeRunId !== runId) return;
-
-    // Phase 2: Smooth elevated arc back to home yard slot
-    await new Promise<void>(resolve => {
-      this.pendingResolve = resolve;
-      const start = this.now();
-      const frameInterval = Math.max(4, Math.min(16, returnMs / 16));
-      const tick = () => {
-        if (this.activeRunId !== runId) {
-          if (this.pendingResolve === resolve) this.pendingResolve = null;
-          resolve();
-          return;
-        }
-        const t = Math.min(1, (this.now() - start) / returnMs);
-        const ease = 1 - Math.pow(1 - t, 2.4);
-        const lift = -0.65 * Math.sin(Math.PI * t);
-        this.capturedMotions.set(
-          captures.map(c => ({
-            key: `${c.playerId}-${c.tokenIndex}`,
-            playerId: c.playerId,
-            tokenIndex: c.tokenIndex,
-            color: c.color,
-            displayRow: c.fromDisplayCoord[0] + (c.toYardDisplayCoord[0] - c.fromDisplayCoord[0]) * ease,
-            displayCol: c.fromDisplayCoord[1] + (c.toYardDisplayCoord[1] - c.fromDisplayCoord[1]) * ease,
-            liftCells: lift,
-            scale: 1.15 - 0.15 * ease,
-            rotationDeg: (1 - ease) * 12,
-            phase: 'RETURNING'
-          }))
-        );
-        if (t < 1) {
-          this.activeTimer = setTimeout(tick, frameInterval);
-        } else {
-          this.activeTimer = null;
-          if (this.pendingResolve === resolve) this.pendingResolve = null;
-          resolve();
-        }
-      };
-      tick();
-    });
-
-    if (this.activeRunId === runId) {
-      this.capturedMotions.set([]);
+        this.pendingResolve = null;
+        this.capturedMotions.set([]);
+      }
+      throw error;
     }
   }
 

@@ -1,0 +1,130 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "Ludo Arena",
+  "phase": "Phase 01 — Core Engine Hardening",
+  "branch": "feature/phase-01-core-engine-hardening",
+  "baselineCommit": "efbc038009f891fa463a60f184ae7afaa676abb5",
+  "phase00Commit": "751e544f8a956725fbd13f0e3c9bb43747dc39b2",
+  "verifications": [
+    {
+      "verificationId": "VER-P01-000",
+      "workPackage": "P01.0",
+      "timestamp": "2026-11-26T07:19:00+05:30",
+      "commandOrMethod": "npm ci; npm run build; npx tsc --noEmit -p tsconfig.app.json; npx tsc --noEmit -p tsconfig.spec.json; npm test '--' --watch=false",
+      "environment": "Windows NT 10.0.26300.0 x64, Node v20.20.0, npm 11.12.1",
+      "expectedResult": "Reproduce exact Phase 00 baseline (33 passed, 25 failed, 396.82 kB prod bundle) prior to edits.",
+      "actualResult": "Exact baseline reproduced: npm ci/build/tsc exited 0 (396.82 kB raw / 99.20 kB transfer); 12 suites, 58 tests (33 passed, 25 failed).",
+      "exitCode": 0,
+      "evidenceFile": "audit/phase-01/evidence/before/test-baseline.txt",
+      "status": "PASS"
+    },
+    {
+      "verificationId": "VER-P01-001",
+      "workPackage": "P01.1 & P01.2",
+      "timestamp": "2026-11-26T07:31:18+05:30",
+      "commandOrMethod": "npx ng test --watch=false --include=game-engine.spec.ts,player-ranking.regression.spec.ts,turn-management.regression.spec.ts",
+      "environment": "Vitest 4.1.12, jsdom 27.4.0",
+      "expectedResult": "All engine input, ranking, bonus-turn, and consecutive-sixes tests pass.",
+      "actualResult": "3 suites, 24 tests: 24 passed, 0 failed.",
+      "exitCode": 0,
+      "evidenceFile": "audit/phase-01/evidence/tests/p01-1-and-p01-2.txt",
+      "status": "PASS"
+    },
+    {
+      "verificationId": "VER-P01-002",
+      "workPackage": "P01.3",
+      "timestamp": "2026-11-26T07:34:31+05:30",
+      "commandOrMethod": "npx ng test --watch=false --include=bot-authorization.regression.spec.ts,game-engine.spec.ts,animation-engine.spec.ts",
+      "environment": "Vitest 4.1.12, jsdom 27.4.0",
+      "expectedResult": "All bot authorization, stale bot timer isolation, and Hard AI safe-square capture tests pass.",
+      "actualResult": "3 suites, 29 tests: 29 passed, 0 failed.",
+      "exitCode": 0,
+      "evidenceFile": "audit/phase-01/evidence/tests/p01-3.txt",
+      "status": "PASS"
+    },
+    {
+      "verificationId": "VER-P01-003",
+      "workPackage": "P01.4",
+      "timestamp": "2026-11-26T07:40:50+05:30",
+      "commandOrMethod": "npx ng test --watch=false --include=animation-recovery.regression.spec.ts,animation-engine.spec.ts,bot-authorization.regression.spec.ts",
+      "environment": "Vitest 4.1.12, jsdom 27.4.0",
+      "expectedResult": "All dice/hop/capture/audio/effects fault-injection and session-epoch isolation tests pass.",
+      "actualResult": "3 suites, 22 tests: 22 passed, 0 failed.",
+      "exitCode": 0,
+      "evidenceFile": "audit/phase-01/evidence/tests/p01-4.txt",
+      "status": "PASS"
+    },
+    {
+      "verificationId": "VER-P01-004",
+      "workPackage": "P01.5",
+      "timestamp": "2026-11-26T07:43:43+05:30",
+      "commandOrMethod": "npx ng test --watch=false --include=dice-validation.regression.spec.ts,dice-distribution.simulation.spec.ts,game-engine.spec.ts",
+      "environment": "Vitest 4.1.12, jsdom 27.4.0",
+      "expectedResult": "Custom probability validation, preset deep-cloning, smartBoost=0, and Classic fairness isolation pass.",
+      "actualResult": "3 suites, 23 tests: 23 passed, 0 failed.",
+      "exitCode": 0,
+      "evidenceFile": "audit/phase-01/evidence/tests/p01-5.txt",
+      "status": "PASS"
+    },
+    {
+      "verificationId": "VER-P01-005",
+      "workPackage": "P01.6",
+      "timestamp": "2026-11-26T07:46:55+05:30",
+      "commandOrMethod": "npx ng test --watch=false --include=game-save-validator.spec.ts,persistence-integrity.regression.spec.ts",
+      "environment": "Vitest 4.1.12, jsdom 27.4.0",
+      "expectedResult": "REC-007a, REC-007b, REC-007c, REC-016, and game-save-validator pass; 5 deferred Phase 02 specs remain RED.",
+      "actualResult": "game-save-validator (4/4 PASS); persistence-integrity (4/9 PASS: REC-007a/b/c & REC-016 GREEN; 5 deferred Phase 02 specs RED).",
+      "exitCode": 0,
+      "evidenceFile": "audit/phase-01/evidence/tests/p01-6-persistence-full.txt",
+      "status": "PASS"
+    },
+    {
+      "verificationId": "VER-P01-006",
+      "workPackage": "Final Build & Typecheck",
+      "timestamp": "2026-11-26T07:57:35+05:30",
+      "commandOrMethod": "npx tsc --noEmit -p tsconfig.app.json; npx tsc --noEmit -p tsconfig.spec.json; npx ng build --configuration production",
+      "environment": "Angular CLI 21.2.30, TypeScript 5.9.3",
+      "expectedResult": "Zero errors, zero warnings, initial bundle < 500 kB.",
+      "actualResult": "0 errors, 0 warnings; initial bundle 410.95 kB raw / 101.89 kB estimated transfer.",
+      "exitCode": 0,
+      "evidenceFile": "audit/phase-01/evidence/build/npm-run-build-after.txt",
+      "status": "PASS"
+    },
+    {
+      "verificationId": "VER-P01-007",
+      "workPackage": "Final Acceptance & V8 Coverage Gate",
+      "timestamp": "2026-11-26T07:58:45+05:30",
+      "commandOrMethod": "npx ng test --watch=false --coverage --exclude=src/tests/regression/persistence/persistence-integrity.regression.spec.ts",
+      "environment": "Vitest 4.1.12, @vitest/coverage-v8 4.1.12",
+      "expectedResult": "100% pass on all non-deferred suites and meet all 8 V8 coverage targets.",
+      "actualResult": "13/13 suites, 70/70 tests passed; Stmts 88.41%, Branches 82.27%, Funcs 83.12%, Lines 90.63%, app.ts branches 77.66%, game-engine.ts lines 95.74% / branches 91.20%, dice.service.ts lines 95.71%.",
+      "exitCode": 0,
+      "evidenceFile": "audit/phase-01/evidence/coverage/v8-coverage-gate.txt",
+      "status": "PASS"
+    },
+    {
+      "verificationId": "VER-P01-008",
+      "workPackage": "Complete Unfiltered Test Suite",
+      "timestamp": "2026-11-26T07:58:51+05:30",
+      "commandOrMethod": "npx ng test --watch=false",
+      "environment": "Vitest 4.1.12, jsdom 27.4.0",
+      "expectedResult": "74 passed, 5 documented Phase 02 deferred persistence failures, 0 unexpected failures.",
+      "actualResult": "14 suites (13 passed, 1 failed), 79 tests (74 passed, 5 failed: REC-004, REC-009, REC-010, REC-014, REC-018).",
+      "exitCode": 1,
+      "evidenceFile": "audit/phase-01/evidence/after/full-test-suite.txt",
+      "status": "PARTIAL"
+    },
+    {
+      "verificationId": "VER-P01-009",
+      "workPackage": "1.8M Dice & 70k Full-Match Simulation Gate",
+      "timestamp": "2026-11-26T07:58:05+05:30",
+      "commandOrMethod": "node audit/scripts/execute-phase01-simulations.mjs",
+      "environment": "Node v20.20.0, Mulberry32 seeds 20261126 & 1001..1007",
+      "expectedResult": "16/16 Bonferroni dice pass, 70,000/70,000 matches complete, 0 phantom turns, 0 false safe-square AI choices, 0 invariant violations.",
+      "actualResult": "1,800,000 dice rolls (16/16 Bonferroni PASS, Classic strategic isolation ~0.165); 70,000/70,000 matches completed, 0 stalled, 0 illegal moves, 0 phantom turns (down from 10,761), 0 false safe-square AI choices (down from 5,154), 0 continuous invariant violations.",
+      "exitCode": 0,
+      "evidenceFile": "audit/phase-01/evidence/simulations/match-simulations-70k.json",
+      "status": "PASS"
+    }
+  ]
+}

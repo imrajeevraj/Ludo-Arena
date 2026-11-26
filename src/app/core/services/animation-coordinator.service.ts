@@ -22,6 +22,17 @@ export class AnimationCoordinatorService {
   readonly selectedTokenIndex = signal<number | null>(null);
   private sessionEpoch = 0;
 
+  currentEpoch(): number {
+    return this.sessionEpoch;
+  }
+
+  /**
+   * Side-effect-free epoch check confirming an async continuation still belongs to the active session (P01.4).
+   */
+  isEpochValid(epoch: number): boolean {
+    return Number.isInteger(epoch) && epoch === this.sessionEpoch;
+  }
+
   isBusy(): boolean {
     const current = this.phase();
     return (

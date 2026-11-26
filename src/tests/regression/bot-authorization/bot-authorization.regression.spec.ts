@@ -79,4 +79,45 @@ describe('Phase 00 Regression — Bot Authorization & Hard AI Scoring (REC-001, 
     // Token 1 advances to 43 (closer to home), whereas Token 0 lands on 8 ([2,6] safe star, 0 captures)
     expect(bot.chooseMove(engine, 'hard')).toBe(1);
   });
+
+  it('P01.3 / REC-022: Stale bot timers cannot act after restart, new session, or on a human turn', async () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const app = fixture.componentInstance;
+    app.diceAnimation.timeScale = 0;
+    app.tokenAnimation.timeScale = 0;
+    app.turnManager.botRollDelayMs = 40;
+    app.turnManager.botSelectDelayMs = 40;
+
+    // Start an all-computer match so Seat 0 (Computer) immediately schedules a roll timer
+    app.setup(0);
+    app.types = ['computer', 'computer', 'computer', 'computer'];
+    app.startGame();
+    expect(app.turnManager.hasPendingBotSchedule()).toBe(true);
+
+    // Immediately switch to a new all-human match BEFORE the 40ms bot timer fires
+    app.setup(0);
+    app.types = ['human', 'human', 'human', 'human'];
+    app.startGame();
+    expect(app.turnManager.hasPendingBotSchedule()).toBe(false);
+
+    await new Promise(resolve => setTimeout(resolve, 70));
+
+    // Human match must remain untouched in WAITING_FOR_ROLL at Player 1
+    expect(app.engine.currentPlayerIndex).toBe(0);
+    expect(app.engine.phase).toBe('WAITING_FOR_ROLL');
+    expect(app.engine.dice).toBeNull();
+
+    // Computer-origin actions on a human turn must also be rejected
+    await app.rollDice(1, 'computer');
+    expect(app.engine.phase).toBe('WAITING_FOR_ROLL');
+    app.engine.players[0].tokens[0] = 0;
+    app.engine.dice = 2;
+    app.engine.phase = 'SELECTING_TOKEN';
+    app.validTokens = [0];
+    app.coordinator.restoreWaitingForTokenSelection();
+    await app.selectToken(0, 'computer');
+    expect(app.engine.players[0].tokens[0]).toBe(0);
+    expect(app.engine.phase).toBe('SELECTING_TOKEN');
+  });
 });

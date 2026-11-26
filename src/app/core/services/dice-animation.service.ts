@@ -94,6 +94,23 @@ export class DiceAnimationService {
     this.rotationByPlayer.set(rotations);
   }
 
+  /**
+   * Deterministic visual recovery helper (P01.4 / REC-003a): settles a single player's die face
+   * to the authoritative result and releases any active animation lock without wiping other players.
+   */
+  settleFaceImmediately(playerId: number, finalResult: number): void {
+    this.activeRunId++;
+    this.rollingLock = false;
+    if (this.activeTimer !== null) {
+      clearTimeout(this.activeTimer);
+      this.activeTimer = null;
+    }
+    this.pendingResolve = null;
+    const clamped = Math.min(6, Math.max(1, Math.round(finalResult)));
+    const targetRot = DICE_FACE_ROTATIONS[clamped] ?? DICE_FACE_ROTATIONS[1];
+    this.commitSettledFace(playerId, clamped, targetRot);
+  }
+
   reset(): void {
     this.cancel();
     this.faceByPlayer.set({});
@@ -152,7 +169,11 @@ export class DiceAnimationService {
     const startRot = DICE_FACE_ROTATIONS[startFace] ?? DICE_FACE_ROTATIONS[1];
     const targetBaseRot = DICE_FACE_ROTATIONS[storedResult];
 
-    audio?.play('dice-activate');
+    try {
+      audio?.play('dice-activate');
+    } catch {
+      // Visual/audio side effects must never break dice settlement
+    }
 
     if (reducedMotion || this.timeScale <= 0) {
       this.commitSettledFace(playerId, storedResult, targetBaseRot);
@@ -229,7 +250,11 @@ export class DiceAnimationService {
           const tickBucket = Math.floor(localT * 3);
           if (tickBucket > lastTumbleTick) {
             lastTumbleTick = tickBucket;
-            audio?.play('dice-tumble');
+            try {
+              audio?.play('dice-tumble');
+            } catch {
+              // Ignore audio side-effect failures during tumble
+            }
           }
         } else if (p < tAlignEnd) {
           stage = 'ALIGNING';
@@ -278,7 +303,11 @@ export class DiceAnimationService {
           this.activeTimer = null;
           this.rollingLock = false;
           if (this.pendingResolve === resolve) this.pendingResolve = null;
-          audio?.play('dice-settle');
+          try {
+            audio?.play('dice-settle');
+          } catch {
+            // Ignore audio side-effect failures during settle
+          }
           this.commitSettledFace(playerId, storedResult, targetBaseRot);
           resolve(storedResult);
         }

@@ -63,4 +63,69 @@ describe('Phase 00 Regression — Player Ranking & Engine Initialization (REC-00
     dupColors[1].color = dupColors[0].color;
     expect(() => engine.start(dupColors)).toThrow();
   });
+
+  it('P01.1/P01.2: 3-player final-token six finish skips finished players and bounded nextTurn never loops infinitely', () => {
+    const engine = new GameEngine();
+    engine.start(createPlayers(3));
+    // Player 1 already finished; Player 2 finishes 4th token on a 6 -> match must immediately end with [1, 2, 3]
+    engine.players[0].tokens = [57, 57, 57, 57];
+    engine.players[0].finished = 4;
+    engine.ranking = [1];
+    engine.currentPlayerIndex = 1;
+    engine.players[1].tokens = [57, 57, 57, 51];
+    engine.players[1].finished = 3;
+    engine.dice = 6;
+    engine.phase = 'SELECTING_TOKEN';
+
+    const outcome = engine.move(3, 6);
+    engine.resolveTurn(6, outcome.captures, outcome.finished);
+    expect(engine.phase).toBe('GAME_OVER');
+    expect(engine.ranking).toEqual([1, 2, 3]);
+
+    // Bounded traversal safety when all players are marked finished
+    const corrupted = new GameEngine();
+    corrupted.start(createPlayers(3));
+    for (const p of corrupted.players) {
+      p.tokens = [57, 57, 57, 57];
+      p.finished = 4;
+    }
+    corrupted.nextTurn();
+    expect(corrupted.phase).toBe('GAME_OVER');
+    expect(corrupted.ranking).toEqual([1, 2, 3]);
+  });
+
+  it('P01.1: Rejected move and rejected start() leave engine snapshot completely unchanged', () => {
+    const engine = new GameEngine();
+    engine.start(createPlayers(2));
+    engine.players[0].tokens = [10, -1, -1, -1];
+    engine.dice = 4;
+    engine.phase = 'SELECTING_TOKEN';
+
+    const snapshotBefore = JSON.stringify({
+      players: engine.players,
+      currentPlayerIndex: engine.currentPlayerIndex,
+      dice: engine.dice,
+      phase: engine.phase,
+      history: engine.history,
+      ranking: engine.ranking,
+      consecutiveSixes: engine.consecutiveSixes
+    });
+
+    expect(() => engine.move(0, 2.5)).toThrow();
+    expect(() => engine.move(0, 6)).toThrow();
+    expect(() => engine.move(9, 4)).toThrow();
+    expect(() => engine.move(1, 4)).toThrow();
+    expect(() => engine.start([])).toThrow();
+
+    const snapshotAfter = JSON.stringify({
+      players: engine.players,
+      currentPlayerIndex: engine.currentPlayerIndex,
+      dice: engine.dice,
+      phase: engine.phase,
+      history: engine.history,
+      ranking: engine.ranking,
+      consecutiveSixes: engine.consecutiveSixes
+    });
+    expect(snapshotAfter).toBe(snapshotBefore);
+  });
 });

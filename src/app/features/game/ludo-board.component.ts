@@ -489,14 +489,23 @@ export class LudoBoardComponent implements AfterViewInit, OnDestroy {
 
   selectableTokens(row: number, col: number) {
     const currentPlayer = this.engine().currentPlayer;
-    return currentPlayer
-      ? this.tokensAt(row, col).filter(token =>
-          token.playerId === currentPlayer.id && this.validTokens().includes(token.token))
-      : [];
+    if (!currentPlayer || currentPlayer.type !== 'human' || this.engine().phase !== 'SELECTING_TOKEN') {
+      return [];
+    }
+    return this.tokensAt(row, col).filter(
+      token => token.playerId === currentPlayer.id && this.validTokens().includes(token.token)
+    );
   }
 
   isCurrentToken(playerId: number, token: number): boolean {
-    return playerId === this.engine().currentPlayer?.id && this.validTokens().includes(token);
+    const currentPlayer = this.engine().currentPlayer;
+    return (
+      !!currentPlayer &&
+      currentPlayer.type === 'human' &&
+      this.engine().phase === 'SELECTING_TOKEN' &&
+      playerId === currentPlayer.id &&
+      this.validTokens().includes(token)
+    );
   }
 
   yardSlotLabel(color: PlayerColor, slotIndex: number, token: RenderToken | null): string {

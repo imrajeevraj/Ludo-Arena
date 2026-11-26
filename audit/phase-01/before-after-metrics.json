@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "Ludo Arena",
+  "organization": "SMVM Software",
+  "baselineCommit": "efbc038009f891fa463a60f184ae7afaa676abb5",
+  "phase00Commit": "751e544f8a956725fbd13f0e3c9bb43747dc39b2",
+  "implementationBranch": "feature/phase-01-core-engine-hardening",
+  "comparison": {
+    "verifiedCompletionPct": { "before": 53.75, "after": 75.0, "delta": 21.25 },
+    "evidenceCoveragePct": { "before": 100.0, "after": 100.0, "delta": 0.0 },
+    "tests": {
+      "originalPassingTests": { "before": 29, "after": 29, "delta": 0 },
+      "expandedSuites": { "before": 12, "after": 14, "delta": 2 },
+      "expandedTestCount": { "before": 58, "after": 79, "delta": 21 },
+      "passingTests": { "before": 33, "after": 74, "delta": 41 },
+      "failingTests": { "before": 25, "after": 5, "delta": -20 },
+      "targetedPhase01RegressionFailures": { "before": 20, "after": 0, "delta": -20 },
+      "deferredPhase02RegressionFailures": { "before": 5, "after": 5, "delta": 0 },
+      "unexpectedFailures": { "before": 0, "after": 0, "delta": 0 }
+    },
+    "defects": {
+      "totalRegisterEntries": { "before": 32, "after": 32, "delta": 0 },
+      "activeDefects": { "before": 31, "after": 16, "delta": -15 },
+      "criticalDefects": { "before": 4, "after": 0, "delta": -4 },
+      "highDefects": { "before": 9, "after": 6, "delta": -3 },
+      "mediumDefects": { "before": 14, "after": 8, "delta": -6 },
+      "lowActiveDefects": { "before": 4, "after": 2, "delta": -2 },
+      "designDecisions": { "before": 1, "after": 1, "delta": 0 }
+    },
+    "coverageV8": {
+      "overallStatementsPct": { "before": 67.14, "after": 88.41, "target": 80.0, "meetsTarget": true },
+      "overallBranchesPct": { "before": 64.55, "after": 82.27, "target": 75.0, "meetsTarget": true },
+      "overallFunctionsPct": { "before": 64.96, "after": 83.12, "target": 80.0, "meetsTarget": true },
+      "overallLinesPct": { "before": 74.1, "after": 90.63, "target": 85.0, "meetsTarget": true },
+      "gameEngineLinesPct": { "before": 93.45, "after": 95.74, "target": 95.0, "meetsTarget": true },
+      "gameEngineBranchesPct": { "before": 77.27, "after": 91.2, "target": 90.0, "meetsTarget": true },
+      "diceServiceLinesPct": { "before": 82.5, "after": 95.71, "target": 95.0, "meetsTarget": true },
+      "appTsBranchesPct": { "before": 28.07, "after": 77.66, "target": 55.0, "meetsTarget": true }
+    },
+    "simulations": {
+      "diceRollsTotal": { "before": 1800000, "after": 1800000 },
+      "diceDistributionsPassingBonferroni": { "before": 16, "after": 16 },
+      "classicStrategicIsolationBlueSixRate": { "before": 0.26652, "after": 0.16532 },
+      "matchesAttempted": { "before": 70000, "after": 70000 },
+      "matchesCompleted": { "before": 70000, "after": 70000 },
+      "stalledMatches": { "before": 0, "after": 0 },
+      "illegalMoves": { "before": 0, "after": 0 },
+      "phantomTurnsRec005": { "before": 10761, "after": 0, "delta": -10761 },
+      "falseSafeSquareAiChoicesRec008": { "before": 5154, "after": 0, "delta": -5154 },
+      "duplicateRankings": { "before": 0, "after": 0 },
+      "invalidTokenPositions": { "before": 0, "after": 0 },
+      "invalidAcceptedDice": { "before": 0, "after": 0 },
+      "continuousInvariantViolations": { "before": 0, "after": 0 }
+    },
+    "bundle": {
+      "initialRawKb": { "before": 396.82, "after": 410.95, "deltaKb": 14.13, "budgetWarnKb": 500.0 },
+      "estimatedTransferKb": { "before": 99.2, "after": 101.89, "deltaKb": 2.69 }
+    },
+    "performance": {
+      "diceRoll10kP95Ms": { "before": 0.0002, "after": 0.0006, "targetMs": 1.0 },
+      "legalMoves10kP95Ms": { "before": 0.0029, "after": 0.01, "targetMs": 10.0 },
+      "lifecycle500CyclesP95Ms": { "before": 0.0341, "after": 0.0948 }
+    }
+  }
+}

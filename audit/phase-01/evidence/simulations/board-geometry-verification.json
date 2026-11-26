@@ -1,0 +1,110 @@
+{
+  "commonPathLength": 52,
+  "uniqueCommonCoordinates": 52,
+  "nonAdjacentSteps": 0,
+  "safeSquaresCount": 8,
+  "safeSquaresList": [
+    "6,1",
+    "2,6",
+    "1,8",
+    "6,12",
+    "8,13",
+    "12,8",
+    "13,6",
+    "8,2"
+  ],
+  "colorGeometry": {
+    "red": {
+      "startOffset": 0,
+      "startCoord": [
+        6,
+        1
+      ],
+      "preHomeCoordPos50": [
+        7,
+        0
+      ],
+      "lastCommonPos51": [
+        6,
+        0
+      ],
+      "firstHomeLanePos52": [
+        7,
+        1
+      ],
+      "finishedPos57": [
+        7,
+        6
+      ]
+    },
+    "green": {
+      "startOffset": 13,
+      "startCoord": [
+        1,
+        8
+      ],
+      "preHomeCoordPos50": [
+        0,
+        7
+      ],
+      "lastCommonPos51": [
+        0,
+        8
+      ],
+      "firstHomeLanePos52": [
+        1,
+        7
+      ],
+      "finishedPos57": [
+        6,
+        7
+      ]
+    },
+    "yellow": {
+      "startOffset": 26,
+      "startCoord": [
+        8,
+        13
+      ],
+      "preHomeCoordPos50": [
+        7,
+        14
+      ],
+      "lastCommonPos51": [
+        8,
+        14
+      ],
+      "firstHomeLanePos52": [
+        7,
+        13
+      ],
+      "finishedPos57": [
+        7,
+        8
+      ]
+    },
+    "blue": {
+      "startOffset": 39,
+      "startCoord": [
+        13,
+        6
+      ],
+      "preHomeCoordPos50": [
+        14,
+        7
+      ],
+      "lastCommonPos51": [
+        14,
+        6
+      ],
+      "firstHomeLanePos52": [
+        13,
+        7
+      ],
+      "finishedPos57": [
+        8,
+        7
+      ]
+    }
+  }
+}

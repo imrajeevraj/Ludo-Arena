@@ -1,0 +1,16 @@
+
+> ludo-arena@0.0.0 build
+> ng build
+
+> Building...
+√ Building...
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main-6OY5ANYO.js    | main          | 441.48 kB |               107.14 kB
+styles-RF2LNZKS.css | styles        |  21.68 kB |                 4.74 kB
+
+                    | Initial total | 463.15 kB |               111.88 kB
+
+Application bundle generation complete. [20.079 seconds] - 2026-11-27T07:27:55.407Z
+
+Output location: D:\Ludo\dist\ludo-arena
+

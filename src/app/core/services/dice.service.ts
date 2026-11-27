@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { BoundedRingBuffer, MAX_DICE_HISTORY } from '../engine/ring-buffer';
 import { DiceConfiguration, PlayerColor, VALID_PLAYER_COLORS } from '../models/game.models';
 
 const VALID_COLORS = new Set<PlayerColor>(VALID_PLAYER_COLORS);
@@ -37,7 +38,21 @@ export class DiceProbabilityService {
     }
   };
   config: DiceConfiguration = this.cloneConfig(this.presets.strong);
-  history: number[] = [];
+  private readonly historyBuffer = new BoundedRingBuffer<number>(MAX_DICE_HISTORY);
+  totalRolls = 0;
+
+  get history(): number[] {
+    return this.historyBuffer.toArray();
+  }
+
+  set history(entries: number[]) {
+    this.historyBuffer.replaceAll(Array.isArray(entries) ? entries : []);
+  }
+
+  resetHistory(): void {
+    this.historyBuffer.clear();
+    this.totalRolls = 0;
+  }
 
   setPreset(name: 'fair' | 'mild' | 'strong'): void {
     if (!Object.prototype.hasOwnProperty.call(this.presets, name)) {
@@ -96,22 +111,23 @@ export class DiceProbabilityService {
       // P01.5 / REC-012: Classic / non-advantage mode unconditionally uses exact 1/6 fair probabilities
       // and ignores color advantage, smartBoost, and optional strategicBonus inputs.
       if (!this.config.advantage || this.config.name === 'fair') {
-        probabilities = { ...this.presets.fair.blueGreen };
+        probabilities = this.presets.fair.blueGreen;
       } else {
         const advantages = color === 'blue' || color === 'green';
-        probabilities = advantages ? { ...this.config.blueGreen } : { ...this.config.redYellow };
+        probabilities = advantages ? this.config.blueGreen : this.config.redYellow;
         if (strategicBonus?.length) {
           if (strategicBonus.some(value => !Number.isInteger(value) || value < 1 || value > 6)) {
             throw new RangeError('Strategic dice outcomes must be between 1 and 6');
           }
           if (this.config.smartBoost > 0) {
+            const boosted = { ...probabilities };
             for (const value of strategicBonus) {
-              probabilities[value] = Math.max(
+              boosted[value] = Math.max(
                 Number.EPSILON,
-                (probabilities[value] ?? 0) + (advantages ? this.config.smartBoost : -this.config.smartBoost * 0.25)
+                (boosted[value] ?? 0) + (advantages ? this.config.smartBoost : -this.config.smartBoost * 0.25)
               );
             }
-            probabilities = this.normalize(probabilities);
+            probabilities = this.normalize(boosted);
           }
         }
       }
@@ -133,7 +149,8 @@ export class DiceProbabilityService {
           break;
         }
       }
-      this.history.push(result);
+      this.historyBuffer.push(result);
+      this.totalRolls = Math.min(Number.MAX_SAFE_INTEGER, this.totalRolls + 1);
       return result;
     } finally {
       this.locked = false;

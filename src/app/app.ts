@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  OnDestroy,
+  OnInit,
+  inject,
+  signal
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { LudoBoardComponent } from './features/game/ludo-board.component';
 import { WinnerCelebrationComponent } from './features/game/winner-celebration.component';
@@ -9,12 +16,30 @@ import { GameAudioService } from './core/services/game-audio.service';
 import { BotPlayerService } from './core/services/bot-player.service';
 import { GameEngineService } from './core/services/game-engine.service';
 import { GamePersistenceService } from './core/services/game-persistence.service';
+import { PreferencesService } from './core/services/preferences.service';
 import { TokenAnimationService } from './core/services/token-animation.service';
 import { BotScheduleContext, TurnManagerService } from './core/services/turn-manager.service';
 import { VisualEffectsService } from './core/services/visual-effects.service';
+import { GameSessionFacade } from './core/state/game-session.facade';
+import { GameSessionStore } from './core/state/game-session.store';
 import { isValidDiceValue, isValidTokenIndex } from './core/engine/game-engine';
-import { PersistedGame, validatePersistedGame } from './core/engine/game-save-validator';
-import { ActionOrigin, Difficulty, Player, PlayerColor, PlayerType, GameMode } from './core/models/game.models';
+import {
+  ActionOrigin,
+  Difficulty,
+  GameMode,
+  PlayerColor,
+  PlayerType,
+  ValidDiceValue
+} from './core/models/game.models';
+import { PersistedGameV2 } from './core/models/persistence.models';
+import {
+  AdvantagePreset,
+  MatchConfiguration,
+  MultiTabConflict,
+  PlayerDescriptor,
+  ResumableMatchSummary
+} from './core/models/session.models';
+import { STORAGE_UNAVAILABLE_WARNING, StorageHealth } from './core/models/storage.models';
 
 const CLOCKWISE_COLORS: PlayerColor[] = ['red', 'green', 'yellow', 'blue'];
 
@@ -35,22 +60,25 @@ export class App implements OnInit, OnDestroy {
   readonly audio = inject(GameAudioService);
   readonly botPlayer = inject(BotPlayerService);
   readonly persistence = inject(GamePersistenceService);
+  readonly preferences = inject(PreferencesService);
+  readonly sessionStore = inject(GameSessionStore);
+  readonly sessionFacade = inject(GameSessionFacade);
   readonly engine = inject(GameEngineService);
   readonly revision = signal(0);
 
   screen: 'home' | 'setup' | 'game' = 'home';
   playerCount = 4;
   gameMode: GameMode = 'classic';
-  advantagePreset: 'mild' | 'strong' | 'custom' = 'strong';
-  difficulty: Difficulty = 'medium';
-  maxConsecutiveSixes = 3;
+  advantagePreset: AdvantagePreset = 'strong';
+  difficulty: Difficulty = this.preferences.defaultDifficulty();
+  maxConsecutiveSixes = this.preferences.defaultMaxConsecutiveSixes();
   customBlueSix = 35;
   customRedSix = 8;
   customProbabilityError: string | null = null;
   customProbabilityNotice: string | null = null;
   showRules = false;
   showSettings = false;
-  darkTheme = false;
+  showReplaceSaveConfirm = false;
   isFullscreen = false;
   playerNames: string[] = ['Red Player', 'Green Player', 'Yellow Player', 'Blue Player'];
   selectedColors: PlayerColor[] = ['red', 'green', 'yellow', 'blue'];
@@ -61,107 +89,155 @@ export class App implements OnInit, OnDestroy {
   animatingMove = false;
   movingToken: { playerId: number; token: number; color: PlayerColor; row: number; col: number } | null = null;
   displayDice = 1;
-  muted = false;
   announcement = 'Welcome to Ludo Arena';
   readonly diceDisplayByPlayer = new Map<number, number>();
+
   private turnSequence = 0;
   private sessionInitiated = false;
+  private visibilityListener: (() => void) | null = null;
+  private pageHideListener: (() => void) | null = null;
+  private pageShowListener: (() => void) | null = null;
 
-  ngOnInit() {
-    this.darkTheme = localStorage.getItem('ludo-arena-theme') === 'dark';
-    this.muted = localStorage.getItem('ludo-arena-muted') === 'true';
-    this.audio.muted = this.muted;
+  get darkTheme(): boolean {
+    return this.preferences.isDarkTheme();
+  }
+
+  set darkTheme(value: boolean) {
+    this.preferences.updateTheme(value ? 'dark' : 'light');
+  }
+
+  get muted(): boolean {
+    return this.preferences.muted();
+  }
+
+  set muted(value: boolean) {
+    this.preferences.updateMuted(value);
+    this.audio.muted = Boolean(value);
+  }
+
+  storageHealth(): StorageHealth {
+    return this.persistence.storageHealth();
+  }
+
+  storageWarningMessage(): string | null {
+    return this.persistence.storageHealth().durable ? null : STORAGE_UNAVAILABLE_WARNING;
+  }
+
+  hasResumableMatch(): boolean {
+    return this.sessionStore.hasResumableMatch();
+  }
+
+  resumableSummary(): ResumableMatchSummary | null {
+    return this.sessionStore.resumableSummary();
+  }
+
+  hasCompletedMatch(): boolean {
+    return this.sessionStore.hasCompletedMatch();
+  }
+
+  unsupportedSaveVersion(): number | null {
+    return this.sessionStore.unsupportedSaveVersion();
+  }
+
+  multiTabConflict(): MultiTabConflict | null {
+    return this.sessionStore.multiTabConflict();
+  }
+
+  ngOnInit(): void {
+    // Re-load preferences through resilient storage in case test environment configured mocks after construction
+    const prefs = this.preferences.loadAndMigrate();
+    this.audio.muted = prefs.muted;
+    this.registerLifecycleListeners();
+
     // Never clobber a match or setup flow that was already initiated on this App instance before ngOnInit ran
     if (this.sessionInitiated || this.screen !== 'home') {
       return;
     }
-    let saved: unknown | null;
-    try {
-      saved = this.persistence.load();
-    } catch (error) {
-      console.warn('Saved Ludo game could not be loaded.', error);
-      this.persistence.clear();
+
+    this.difficulty = prefs.defaultDifficulty;
+    this.maxConsecutiveSixes = prefs.defaultMaxConsecutiveSixes;
+
+    const loadRes = this.sessionFacade.restoreSessionFromStorage();
+    if (loadRes.status === 'CORRUPT_DISCARDED') {
+      console.warn(`Saved Ludo game rejected (${loadRes.reason}); discarding corrupt snapshot.`);
+      this.announcement = 'Previous saved game was invalid and could not be restored.';
+      this.screen = 'home';
+      this.refresh();
       return;
     }
-    if (saved) {
-      try {
-        const validation = validatePersistedGame(saved);
-        if (!validation.valid) {
-          console.warn(`Saved Ludo game rejected (${validation.reason}); discarding corrupt snapshot.`);
-          this.persistence.clear();
-          this.announcement = 'Previous saved game was invalid and could not be restored.';
-          return;
-        }
-        const state = validation.state;
-        // Hydrate engine atomically only after full cross-field validation succeeds (P01.6)
-        const hydratedPlayers = state.players.map(player => ({
-          ...player,
-          name: player.name.trim(),
-          tokens: [...player.tokens],
-          captured: player.captured ?? 0
-        }));
-        const hydratedHistory = state.history ? state.history.map(entry => ({ ...entry })) : [];
-        const hydratedRanking = state.ranking ? [...state.ranking] : [];
-        const hydratedDice = state.phase === 'SELECTING_TOKEN' ? state.dice ?? null : null;
-
-        this.engine.players = hydratedPlayers;
-        this.engine.currentPlayerIndex = state.currentPlayerIndex;
-        this.engine.history = hydratedHistory;
-        this.engine.ranking = hydratedRanking;
-        this.engine.phase = state.phase;
-        this.engine.dice = hydratedDice;
-        this.engine.consecutiveSixes = state.consecutiveSixes ?? 0;
-        this.maxConsecutiveSixes = state.maxConsecutiveSixes ?? 3;
-        this.engine.maxConsecutiveSixes = this.maxConsecutiveSixes;
-        this.validTokens = hydratedDice !== null ? this.engine.legalMoves(hydratedDice) : [];
-        this.screen = 'game';
-        this.gameMode = state.gameMode ?? 'classic';
-        this.advantagePreset = state.advantagePreset ?? 'strong';
-        this.difficulty = state.difficulty ?? 'medium';
-        this.customBlueSix = state.customBlueSix ?? 35;
-        this.customRedSix = state.customRedSix ?? 8;
-        this.applyDicePreset();
-        if (state.diceDisplayByPlayer) {
-          this.diceDisplayByPlayer.clear();
-          for (const [id, value] of state.diceDisplayByPlayer) {
-            this.diceDisplayByPlayer.set(id, value);
-          }
-          this.diceAnimation.setInitialFaces(state.diceDisplayByPlayer);
-        }
-        if (this.engine.phase === 'SELECTING_TOKEN') {
-          this.coordinator.restoreWaitingForTokenSelection();
-        } else {
-          this.coordinator.cancelAll();
-        }
-        this.turnSequence++;
-        this.turnManager.syncActivePlayer(
-          this.engine.currentPlayer.id,
-          this.engine.currentPlayer.color
-        );
-        this.refresh();
-        this.scheduleComputerTurn();
-      } catch (error) {
-        console.warn('Saved Ludo game could not be restored.', error);
-        this.persistence.clear();
-        this.screen = 'home';
-      }
+    if (loadRes.status === 'UNSUPPORTED_VERSION') {
+      this.announcement = `Saved match uses a newer format (v${loadRes.version}) and requires an updated app version.`;
+      this.screen = 'home';
+      this.refresh();
+      return;
+    }
+    if (loadRes.status === 'SUCCESS') {
+      this.enterHydratedSession(loadRes.snapshot);
     }
   }
 
   ngOnDestroy(): void {
+    this.unregisterLifecycleListeners();
     this.cancelAllAnimations();
   }
 
-  setup(opponents: number) {
+  /**
+   * Resumes a valid saved match from the Home screen without reloading (`REC-004` / `P02.3`).
+   */
+  resumeSavedMatch(): boolean {
     this.sessionInitiated = true;
     this.cancelAllAnimations();
+    const loadRes = this.sessionFacade.restoreSessionFromStorage();
+    if (loadRes.status !== 'SUCCESS') {
+      if (loadRes.status === 'CORRUPT_DISCARDED') {
+        this.announcement = 'Saved match was invalid and could not be resumed.';
+      } else if (loadRes.status === 'UNSUPPORTED_VERSION') {
+        this.announcement = `Saved match uses unsupported schema version v${loadRes.version}.`;
+      }
+      this.screen = 'home';
+      this.refresh();
+      return false;
+    }
+    this.enterHydratedSession(loadRes.snapshot);
+    return true;
+  }
+
+  continueGame(): boolean {
+    return this.resumeSavedMatch();
+  }
+
+  /**
+   * Opens Setup screen without destroying any existing saved match (`P02.3 §6`).
+   */
+  setup(opponents: number): void {
+    this.sessionInitiated = true;
+    this.showReplaceSaveConfirm = false;
+    this.cancelAllAnimations();
+    this.sessionFacade.enterConfiguring();
     this.screen = 'setup';
+    this.difficulty = this.preferences.defaultDifficulty();
+    this.maxConsecutiveSixes = this.preferences.defaultMaxConsecutiveSixes();
     this.types = ['human', 'human', 'human', 'human'];
     if (opponents > 0) {
       this.playerCount = Math.min(4, opponents + 1);
       this.types = ['human', 'computer', 'computer', 'computer'];
     }
     this.resetDefaultColors();
+    this.refresh();
+  }
+
+  openSetupPreservingActiveMatch(): void {
+    if (this.rolling || this.animatingMove) return;
+    this.cancelAllAnimations();
+    if (this.screen === 'game' && this.engine.phase !== 'GAME_OVER') {
+      this.sessionFacade.pauseSession(this.diceDisplayByPlayer, {
+        difficulty: this.difficulty,
+        maxConsecutiveSixes: this.maxConsecutiveSixes
+      });
+    }
+    this.sessionFacade.enterConfiguring();
+    this.screen = 'setup';
+    this.showReplaceSaveConfirm = false;
     this.refresh();
   }
 
@@ -173,25 +249,25 @@ export class App implements OnInit, OnDestroy {
     this.refresh();
   }
 
-  setPlayerCount(count: number) {
+  setPlayerCount(count: number): void {
     this.playerCount = count;
     this.resetDefaultColors();
     this.refresh();
   }
 
-  setMode(mode: GameMode) {
+  setMode(mode: GameMode): void {
     this.gameMode = mode;
     this.applyDicePreset();
     this.refresh();
   }
 
-  setAdvantagePreset(preset: 'mild' | 'strong' | 'custom') {
+  setAdvantagePreset(preset: AdvantagePreset): void {
     this.advantagePreset = preset;
     this.applyDicePreset();
     this.refresh();
   }
 
-  applyDicePreset() {
+  applyDicePreset(): void {
     this.customProbabilityError = null;
     this.customProbabilityNotice = null;
     if (this.gameMode === 'classic') {
@@ -253,18 +329,59 @@ export class App implements OnInit, OnDestroy {
     return this.setupColors.some((selected, index) => index !== playerIndex && selected === color);
   }
 
-  private resetDefaultColors() {
-    this.selectedColors = this.playerCount === 2
-      ? ['red', 'yellow', 'green', 'blue']
-      : ['red', 'green', 'yellow', 'blue'];
-    this.playerNames = this.selectedColors.map(color => `${color.charAt(0).toUpperCase()}${color.slice(1)} Player`);
+  private resetDefaultColors(): void {
+    this.selectedColors =
+      this.playerCount === 2
+        ? ['red', 'yellow', 'green', 'blue']
+        : ['red', 'green', 'yellow', 'blue'];
+    this.playerNames = this.selectedColors.map(
+      color => `${color.charAt(0).toUpperCase()}${color.slice(1)} Player`
+    );
   }
 
-  startGame() {
+  /**
+   * UI entry point for Setup "Start Game" button (`P02.3 §6`).
+   * Prompts explicit confirmation if a resumable match or unsupported future save exists.
+   */
+  requestStartGame(): void {
+    if (!this.canStartGame()) {
+      this.refresh();
+      return;
+    }
+    this.sessionFacade.refreshStoredSummaries();
+    if (this.hasResumableMatch() || this.unsupportedSaveVersion() !== null) {
+      this.showReplaceSaveConfirm = true;
+      this.refresh();
+      return;
+    }
+    this.startGame();
+  }
+
+  confirmReplaceAndStartGame(): void {
+    this.showReplaceSaveConfirm = false;
+    this.startGame({ allowOverwriteUnsupported: true });
+  }
+
+  cancelReplaceSaveConfirm(): void {
+    this.showReplaceSaveConfirm = false;
+    this.refresh();
+  }
+
+  discardSavedMatch(): void {
+    this.cancelAllAnimations();
+    this.sessionFacade.discardSession();
+    this.showReplaceSaveConfirm = false;
+    this.announcement = 'Saved match discarded.';
+    this.refresh();
+  }
+
+  startGame(options?: { allowOverwriteUnsupported?: boolean }): void {
     this.sessionInitiated = true;
+    this.showReplaceSaveConfirm = false;
     if (this.gameMode === 'advantage' && this.advantagePreset === 'custom') {
       if (!isValidCustomSixPercent(this.customBlueSix) || !isValidCustomSixPercent(this.customRedSix)) {
-        this.customProbabilityError = 'Custom six probabilities must be valid numbers between 1% and 99%.';
+        this.customProbabilityError =
+          'Custom six probabilities must be valid numbers between 1% and 99%.';
         this.refresh();
         return;
       }
@@ -273,35 +390,49 @@ export class App implements OnInit, OnDestroy {
       this.refresh();
       return;
     }
+
     this.cancelAllAnimations();
-    const players: Player[] = this.setupColors.map((color, i) => {
-      const rawName = typeof this.playerNames[i] === 'string' ? this.playerNames[i].trim().slice(0, 40) : '';
+    this.applyDicePreset();
+
+    const descriptors: PlayerDescriptor[] = this.setupColors.map((color, i) => {
+      const rawName =
+        typeof this.playerNames[i] === 'string' ? this.playerNames[i].trim().slice(0, 40) : '';
       const fallbackName = `${color.charAt(0).toUpperCase()}${color.slice(1)} Player`;
       return {
         id: i + 1,
         name: rawName || fallbackName,
         color,
-        type: this.types[i],
-        tokens: [-1, -1, -1, -1],
-        finished: 0,
-        captured: 0
+        type: this.types[i]
       };
     });
-    this.applyDicePreset();
-    this.engine.maxConsecutiveSixes = this.maxConsecutiveSixes;
-    this.engine.start(players);
-    this.engine.maxConsecutiveSixes = this.maxConsecutiveSixes;
+
+    const matchConfig: MatchConfiguration = {
+      players: descriptors,
+      gameMode: this.gameMode,
+      advantagePreset: this.advantagePreset,
+      difficulty: this.difficulty,
+      maxConsecutiveSixes: this.maxConsecutiveSixes,
+      extraTurnOnCapture: true,
+      customProbabilities: {
+        blueGreenSixPercent: this.customBlueSix,
+        redYellowSixPercent: this.customRedSix
+      }
+    };
+
+    const saveRes = this.sessionFacade.createAndStartSession(matchConfig, options);
+    if (!saveRes.ok && saveRes.detail === 'UNSUPPORTED_FUTURE_VERSION_PRESENT') {
+      this.showReplaceSaveConfirm = true;
+      this.refresh();
+      return;
+    }
+
     this.screen = 'game';
     this.validTokens = [];
     this.diceDisplayByPlayer.clear();
     this.diceAnimation.reset();
     this.turnSequence++;
-    this.turnManager.syncActivePlayer(
-      this.engine.currentPlayer.id,
-      this.engine.currentPlayer.color
-    );
+    this.turnManager.syncActivePlayer(this.engine.currentPlayer.id, this.engine.currentPlayer.color);
     this.announcement = `${this.engine.currentPlayer.name}'s turn`;
-    this.save();
     this.scheduleComputerTurn();
     this.refresh();
   }
@@ -342,8 +473,15 @@ export class App implements OnInit, OnDestroy {
     this.announcement = `${activePlayer.name} is rolling...`;
 
     // Generate the authoritative dice result ONCE from DiceProbabilityService
-    const result = this.diceService.roll(activePlayer.color);
+    const result = this.diceService.roll(activePlayer.color) as ValidDiceValue;
     this.engine.dice = result;
+
+    // Immediately checkpoint pendingRoll so reloading/closing mid-animation resolves this exact roll (P02.8 §3)
+    this.sessionFacade.recordPendingRoll(
+      { playerId: activePlayer.id, dice: result },
+      this.diceDisplayByPlayer
+    );
+
     this.coordinator.markDiceRolling(epoch);
     this.refresh();
 
@@ -389,7 +527,8 @@ export class App implements OnInit, OnDestroy {
     this.refresh();
   }
 
-  resolveRoll(result: number, epoch?: number) {
+  resolveRoll(result: number, epoch?: number): void {
+    this.sessionFacade.clearPendingRoll();
     this.engine.maxConsecutiveSixes = this.maxConsecutiveSixes;
     const rollingPlayer = this.engine.currentPlayer;
     const evaluation = this.engine.evaluateRoll(result);
@@ -402,7 +541,10 @@ export class App implements OnInit, OnDestroy {
       if ((this.engine.phase as string) === 'GAME_OVER') {
         this.turnManager.cancelBotSchedule();
       } else if (this.engine.currentPlayer) {
-        this.turnManager.syncActivePlayer(this.engine.currentPlayer.id, this.engine.currentPlayer.color);
+        this.turnManager.syncActivePlayer(
+          this.engine.currentPlayer.id,
+          this.engine.currentPlayer.color
+        );
       }
       this.save();
       this.refresh();
@@ -417,11 +559,17 @@ export class App implements OnInit, OnDestroy {
         this.turnManager.cancelBotSchedule();
         this.announcement = `${this.playerNameFor(this.engine.ranking[0])} wins the match!`;
       } else if (rollingPlayer && this.engine.currentPlayer?.id === rollingPlayer.id) {
-        this.turnManager.syncActivePlayer(this.engine.currentPlayer.id, this.engine.currentPlayer.color);
+        this.turnManager.syncActivePlayer(
+          this.engine.currentPlayer.id,
+          this.engine.currentPlayer.color
+        );
         this.announcement = `${rollingPlayer.name} rolled ${result} — no legal move, bonus roll`;
       } else {
         if (this.engine.currentPlayer) {
-          this.turnManager.syncActivePlayer(this.engine.currentPlayer.id, this.engine.currentPlayer.color);
+          this.turnManager.syncActivePlayer(
+            this.engine.currentPlayer.id,
+            this.engine.currentPlayer.color
+          );
         }
         this.announcement = `${rollingPlayer?.name ?? 'Player'} rolled ${result} — no legal move`;
       }
@@ -527,7 +675,10 @@ export class App implements OnInit, OnDestroy {
       ) {
         return;
       }
-      console.warn('Token hop animation failed; completing selected legal move deterministically.', error);
+      console.warn(
+        'Token hop animation failed; completing selected legal move deterministically.',
+        error
+      );
       this.tokenAnimation.cancel();
       this.visualEffects.clearAll();
     }
@@ -574,7 +725,10 @@ export class App implements OnInit, OnDestroy {
         ) {
           return;
         }
-        console.warn('Capture animation failed; preserving committed capture and snapping visuals.', error);
+        console.warn(
+          'Capture animation failed; preserving committed capture and snapping visuals.',
+          error
+        );
         this.tokenAnimation.cancel();
         this.visualEffects.clearAll();
       }
@@ -626,7 +780,7 @@ export class App implements OnInit, OnDestroy {
     this.scheduleComputerTurn();
   }
 
-  scheduleComputerTurn() {
+  scheduleComputerTurn(): void {
     if (this.screen !== 'game' || this.engine.phase === 'GAME_OVER') {
       this.turnManager.cancelBotSchedule();
       return;
@@ -692,66 +846,144 @@ export class App implements OnInit, OnDestroy {
     );
   }
 
-  save() {
-    try {
-      this.persistence.save({
-        version: 1,
-        players: this.engine.players,
-        currentPlayerIndex: this.engine.currentPlayerIndex,
-        history: this.engine.history,
-        ranking: this.engine.ranking,
-        phase: this.engine.phase === 'SELECTING_TOKEN' || this.engine.phase === 'GAME_OVER'
-          ? this.engine.phase
-          : 'WAITING_FOR_ROLL',
-        dice: this.engine.phase === 'SELECTING_TOKEN' ? this.engine.dice : null,
-        consecutiveSixes: this.engine.consecutiveSixes,
-        maxConsecutiveSixes: this.maxConsecutiveSixes,
-        gameMode: this.gameMode,
-        advantagePreset: this.advantagePreset,
+  /**
+   * Delegates checkpoint saving through `GameSessionFacade` with strict Valid Session Write Guard (`REC-014`).
+   * Never writes `ludo-arena-save` when on Home or Setup without an initialized match!
+   */
+  save(): void {
+    const res = this.sessionFacade.saveCheckpoint(this.diceDisplayByPlayer, {
+      syncRuleOverrides: {
         difficulty: this.difficulty,
-        customBlueSix: this.customBlueSix,
-        customRedSix: this.customRedSix,
-        diceDisplayByPlayer: [...this.diceDisplayByPlayer]
-      });
-    } catch (error) {
-      console.error('Unable to save the current Ludo game.', error);
-      this.announcement = 'The game could not be saved on this device.';
+        maxConsecutiveSixes: this.maxConsecutiveSixes
+      }
+    });
+    if (!res.ok && res.reason === 'STORAGE_FAILED') {
+      this.announcement = STORAGE_UNAVAILABLE_WARNING;
       this.refresh();
     }
   }
 
-  restart() {
+  restart(): void {
     this.cancelAllAnimations();
-    this.persistence.clear();
+    this.sessionFacade.discardSession();
+    this.sessionFacade.enterConfiguring();
     this.screen = 'setup';
     this.refresh();
   }
 
-  replayMatch() {
+  /**
+   * Replays the current or completed match using its preserved `MatchConfiguration` (`REC-009` / `P02.5`).
+   */
+  replayMatch(): void {
+    this.sessionInitiated = true;
     this.cancelAllAnimations();
-    this.persistence.clear();
-    this.startGame();
+    const replayed = this.sessionFacade.replaySession();
+    if (!replayed.started || !replayed.configuration) {
+      this.startGame();
+      return;
+    }
+
+    this.syncComponentFieldsFromConfiguration(replayed.configuration);
+    this.screen = 'game';
+    this.validTokens = [];
+    this.diceDisplayByPlayer.clear();
+    this.diceAnimation.reset();
+    this.turnSequence++;
+    this.turnManager.syncActivePlayer(this.engine.currentPlayer.id, this.engine.currentPlayer.color);
+    this.announcement = `${this.engine.currentPlayer.name}'s turn`;
+    this.scheduleComputerTurn();
+    this.refresh();
   }
 
-  backHome() {
+  /**
+   * Save & Exit from active game (`P02.3 §3`) or non-destructive Back from Setup (`P02.3 §6`).
+   */
+  backHome(): void {
+    const wasInGame = this.screen === 'game';
     this.cancelAllAnimations();
-    this.save();
+    this.showReplaceSaveConfirm = false;
+
+    if (wasInGame) {
+      const pauseRes = this.sessionFacade.pauseSession(this.diceDisplayByPlayer, {
+        difficulty: this.difficulty,
+        maxConsecutiveSixes: this.maxConsecutiveSixes
+      });
+      if (!pauseRes.ok) {
+        if (pauseRes.reason === 'CONFLICT_DETECTED') {
+          this.announcement =
+            'Match was modified in another tab; local exit paused without overwriting newer save.';
+        } else {
+          this.announcement = STORAGE_UNAVAILABLE_WARNING;
+        }
+      } else if (!pauseRes.durable) {
+        // P02.1 §5: Never claim durable "Game saved" when in temporary memory-only mode!
+        this.announcement = STORAGE_UNAVAILABLE_WARNING;
+      } else {
+        this.announcement = 'Game saved.';
+      }
+    } else {
+      // Navigating back from Setup never overwrites or clears a previously saved match!
+      this.sessionFacade.refreshStoredSummaries();
+    }
+
     this.screen = 'home';
+    this.refresh();
+  }
+
+  onMaxConsecutiveSixesSettingChange(limit: number): void {
+    this.maxConsecutiveSixes = limit;
+    this.preferences.updateDefaultMaxConsecutiveSixes(limit);
+    // P02.2 §3: Only mutate active match rules when currently inside an active game!
+    if (this.screen === 'game' && this.sessionStore.lifecycle() === 'ACTIVE') {
+      this.sessionFacade.updateActiveMatchConsecutiveSixes(limit, this.diceDisplayByPlayer);
+    }
+    this.refresh();
+  }
+
+  onDifficultySettingChange(difficulty: Difficulty): void {
+    this.difficulty = difficulty;
+    this.preferences.updateDefaultDifficulty(difficulty);
+    if (this.screen === 'game' && this.sessionStore.lifecycle() === 'ACTIVE') {
+      this.sessionFacade.updateActiveMatchDifficulty(difficulty, this.diceDisplayByPlayer);
+    }
+    this.refresh();
+  }
+
+  resolveMultiTabSync(): void {
+    this.cancelAllAnimations();
+    const res = this.sessionFacade.restoreSessionFromStorage();
+    if (res.status === 'SUCCESS') {
+      this.enterHydratedSession(res.snapshot);
+    } else {
+      this.sessionStore.setMultiTabConflict(null);
+      this.screen = 'home';
+      this.refresh();
+    }
+  }
+
+  resolveMultiTabTakeover(): void {
+    this.sessionFacade.takeOverSession(this.diceDisplayByPlayer);
     this.refresh();
   }
 
   toggleFullscreen(): void {
     if (typeof document === 'undefined') return;
     if (!document.fullscreenElement) {
-      document.documentElement.requestFullscreen?.().then(() => {
-        this.isFullscreen = true;
-        this.refresh();
-      }).catch(() => {});
+      document.documentElement
+        .requestFullscreen?.()
+        .then(() => {
+          this.isFullscreen = true;
+          this.refresh();
+        })
+        .catch(() => {});
     } else {
-      document.exitFullscreen?.().then(() => {
-        this.isFullscreen = false;
-        this.refresh();
-      }).catch(() => {});
+      document
+        .exitFullscreen?.()
+        .then(() => {
+          this.isFullscreen = false;
+          this.refresh();
+        })
+        .catch(() => {});
     }
   }
 
@@ -767,7 +999,7 @@ export class App implements OnInit, OnDestroy {
     return patterns[value] ?? [5];
   }
 
-  playerNameFor(id: number) {
+  playerNameFor(id: number): string {
     return this.engine.players.find(player => player.id === id)?.name ?? 'Player';
   }
 
@@ -775,16 +1007,153 @@ export class App implements OnInit, OnDestroy {
     return Object.fromEntries(this.diceDisplayByPlayer);
   }
 
-  toggleTheme() {
-    this.darkTheme = !this.darkTheme;
-    localStorage.setItem('ludo-arena-theme', this.darkTheme ? 'dark' : 'light');
+  toggleTheme(): void {
+    this.preferences.toggleTheme();
     this.refresh();
   }
 
-  toggleSound() {
-    this.muted = !this.muted;
-    this.audio.muted = this.muted;
-    localStorage.setItem('ludo-arena-muted', String(this.muted));
+  toggleSound(): void {
+    const nextMuted = this.preferences.toggleMuted();
+    this.audio.muted = nextMuted;
+    this.refresh();
+  }
+
+  private enterHydratedSession(snapshot: PersistedGameV2): void {
+    this.syncComponentFieldsFromConfiguration(snapshot.configuration);
+    this.validTokens =
+      snapshot.engine.phase === 'SELECTING_TOKEN' && snapshot.engine.dice !== null
+        ? this.engine.legalMoves(snapshot.engine.dice)
+        : [];
+    this.screen = 'game';
+
+    this.diceDisplayByPlayer.clear();
+    for (const [id, value] of snapshot.presentation.diceDisplayByPlayer) {
+      this.diceDisplayByPlayer.set(id, value);
+    }
+    this.diceAnimation.setInitialFaces(snapshot.presentation.diceDisplayByPlayer);
+
+    // P02.3 §5 & P02.8 §3: Deterministically resolve interrupted pendingRoll without regenerating dice!
+    const pendingRoll = snapshot.engine.pendingRoll;
+    if (pendingRoll) {
+      this.displayDice = pendingRoll.dice;
+      this.diceDisplayByPlayer.set(pendingRoll.playerId, pendingRoll.dice);
+      this.diceAnimation.settleFaceImmediately(pendingRoll.playerId, pendingRoll.dice);
+      this.resolveRoll(pendingRoll.dice);
+      return;
+    }
+
+    if (this.engine.phase === 'SELECTING_TOKEN') {
+      this.displayDice = this.engine.dice ?? 1;
+      this.coordinator.restoreWaitingForTokenSelection();
+      this.announcement = `Rolled ${this.engine.dice}. Choose a highlighted token`;
+    } else if (this.engine.phase === 'GAME_OVER') {
+      this.coordinator.cancelAll();
+      this.announcement = `${this.playerNameFor(this.engine.ranking[0])} wins the match!`;
+    } else {
+      this.coordinator.cancelAll();
+      this.announcement = `${this.engine.currentPlayer.name}'s turn`;
+    }
+
+    this.turnSequence++;
+    this.turnManager.syncActivePlayer(this.engine.currentPlayer.id, this.engine.currentPlayer.color);
+    this.refresh();
+    this.scheduleComputerTurn();
+  }
+
+  private syncComponentFieldsFromConfiguration(cfg: MatchConfiguration): void {
+    this.playerCount = cfg.players.length;
+    this.gameMode = cfg.gameMode;
+    this.advantagePreset = cfg.advantagePreset;
+    this.difficulty = cfg.difficulty;
+    this.maxConsecutiveSixes = cfg.maxConsecutiveSixes;
+    if (cfg.customProbabilities) {
+      this.customBlueSix = cfg.customProbabilities.blueGreenSixPercent;
+      this.customRedSix = cfg.customProbabilities.redYellowSixPercent;
+    }
+
+    // Keep setup arrays synchronized for clean inspection without sharing mutable references
+    const usedColors = cfg.players.map(p => p.color);
+    const remainingColors = CLOCKWISE_COLORS.filter(c => !usedColors.includes(c));
+    this.selectedColors = [...usedColors, ...remainingColors];
+    this.playerNames = this.selectedColors.map((c, idx) =>
+      idx < cfg.players.length
+        ? cfg.players[idx].name
+        : `${c.charAt(0).toUpperCase()}${c.slice(1)} Player`
+    );
+    this.types = this.selectedColors.map((_, idx) =>
+      idx < cfg.players.length ? cfg.players[idx].type : 'human'
+    );
+  }
+
+  private registerLifecycleListeners(): void {
+    if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+      this.visibilityListener = () => {
+        if (document.visibilityState === 'hidden') {
+          this.handleBackgroundCheckpoint();
+        } else if (document.visibilityState === 'visible') {
+          this.handleForegroundResume();
+        }
+      };
+      document.addEventListener('visibilitychange', this.visibilityListener);
+    }
+
+    if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+      this.pageHideListener = () => {
+        this.handleBackgroundCheckpoint();
+      };
+      this.pageShowListener = () => {
+        this.handleForegroundResume();
+      };
+      window.addEventListener('pagehide', this.pageHideListener);
+      window.addEventListener('pageshow', this.pageShowListener);
+    }
+  }
+
+  private unregisterLifecycleListeners(): void {
+    if (this.visibilityListener && typeof document !== 'undefined') {
+      document.removeEventListener('visibilitychange', this.visibilityListener);
+      this.visibilityListener = null;
+    }
+    if (typeof window !== 'undefined') {
+      if (this.pageHideListener) {
+        window.removeEventListener('pagehide', this.pageHideListener);
+        this.pageHideListener = null;
+      }
+      if (this.pageShowListener) {
+        window.removeEventListener('pageshow', this.pageShowListener);
+        this.pageShowListener = null;
+      }
+    }
+  }
+
+  private handleBackgroundCheckpoint(): void {
+    if (this.screen !== 'game') return;
+    // Pause pending bot timers while hidden so bots do not fire unobserved background actions
+    this.turnManager.cancelBotSchedule();
+    // Save safe logical checkpoint when in a stable non-animating state (interrupted rolls already saved pendingRoll)
+    if (!this.rolling && !this.animatingMove && this.sessionStore.multiTabConflict() === null) {
+      this.save();
+    }
+  }
+
+  private handleForegroundResume(): void {
+    this.sessionFacade.handleExternalStorageCheck();
+    if (
+      this.screen === 'game' &&
+      !this.rolling &&
+      !this.animatingMove &&
+      this.engine.phase !== 'GAME_OVER' &&
+      this.sessionStore.multiTabConflict() === null
+    ) {
+      this.diceAnimation.setInitialFaces([...this.diceDisplayByPlayer.entries()]);
+      if (this.engine.currentPlayer) {
+        this.turnManager.syncActivePlayer(
+          this.engine.currentPlayer.id,
+          this.engine.currentPlayer.color
+        );
+      }
+      this.scheduleComputerTurn();
+    }
     this.refresh();
   }
 
@@ -807,9 +1176,11 @@ export class App implements OnInit, OnDestroy {
   }
 
   private isReducedMotion(): boolean {
-    return typeof window !== 'undefined' &&
+    return (
+      typeof window !== 'undefined' &&
       typeof window.matchMedia === 'function' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    );
   }
 
   private toDisplayCoord([engineRow, engineCol]: [number, number]): [number, number] {
@@ -841,11 +1212,7 @@ export class App implements OnInit, OnDestroy {
     return this.tokenAnimation.getYardSlotDisplayCoord(quadrantSlot, slotIndex);
   }
 
-  private refresh() {
+  private refresh(): void {
     this.revision.update(value => value + 1);
-  }
-
-  private isValidSave(value: unknown): value is PersistedGame {
-    return validatePersistedGame(value).valid;
   }
 }

@@ -1,6 +1,24 @@
 <main class="app-shell" [class.dark-theme]="darkTheme">
   <span class="sr-only" aria-live="off">{{ revision() }}</span>
 
+  @if (storageWarningMessage(); as storageWarn) {
+    <div class="status-banner storage-warning-banner" role="status" aria-live="polite">
+      <span>⚠ {{ storageWarn }}</span>
+    </div>
+  }
+
+  @if (multiTabConflict(); as conflict) {
+    <div class="status-banner conflict-banner" role="alert">
+      <span>{{ conflict.message }}</span>
+      <div class="banner-actions">
+        @if (conflict.kind !== 'EXTERNAL_DISCARD') {
+          <button type="button" class="banner-btn" (click)="resolveMultiTabSync()">Sync Latest</button>
+        }
+        <button type="button" class="banner-btn" (click)="resolveMultiTabTakeover()">Save Here</button>
+      </div>
+    </div>
+  }
+
   @if (screen === 'home') {
     <section class="home-screen">
       <header class="home-topbar">
@@ -15,8 +33,40 @@
       <p class="eyebrow">ROLL • RACE • REUNITE</p>
       <h1>Ludo <strong>Arena</strong></h1>
       <p class="subtitle">Your table is waiting. Bring everyone together.</p>
+
+      @if (unsupportedSaveVersion(); as badVersion) {
+        <div class="resume-card incompatible-card" role="alert">
+          <p class="resume-meta">Saved match uses newer schema version v{{ badVersion }} and requires an updated app version.</p>
+          <button type="button" class="secondary-button" (click)="discardSavedMatch()">Discard Incompatible Save</button>
+        </div>
+      }
+
+      @if (resumableSummary(); as summary) {
+        <div class="resume-card" aria-label="Saved match">
+          <button class="primary-button continue-button" type="button" (click)="resumeSavedMatch()">
+            <span>▶</span> Continue Game
+          </button>
+          <p class="resume-meta">
+            {{ summary.playerCount }} Players · {{ summary.modeLabel }} · Current turn: <b>{{ summary.currentPlayerName }}</b>
+            @if (!summary.durable) {
+              <em>(Session memory only)</em>
+            }
+          </p>
+        </div>
+      } @else if (hasCompletedMatch()) {
+        <div class="resume-card" aria-label="Completed match">
+          <button class="secondary-button replay-home-btn" type="button" (click)="replayMatch()">
+            <span>↻</span> Replay Last Match
+          </button>
+        </div>
+      }
+
       <div class="home-actions">
-        <button class="primary-button" type="button" (click)="setup(0)"><span>♟</span> Play Offline</button>
+        @if (hasResumableMatch()) {
+          <button class="secondary-button" type="button" (click)="setup(0)"><span>♟</span> New Game <small>Play offline</small></button>
+        } @else {
+          <button class="primary-button" type="button" (click)="setup(0)"><span>♟</span> Play Offline</button>
+        }
         <button class="secondary-button" type="button" (click)="setup(0)"><span>♧</span> Play With Friends <small>Local multiplayer</small></button>
         <button class="secondary-button" type="button" (click)="setup(1)"><span>✦</span> Play vs Computer</button>
       </div>
@@ -102,7 +152,7 @@
           </div>
         }
       </div>
-      <button class="primary-button" type="button" [disabled]="!canStartGame()" (click)="startGame()">Start Game</button>
+      <button class="primary-button" type="button" [disabled]="!canStartGame()" (click)="requestStartGame()">Start Game</button>
     </section>
   }
 
@@ -117,7 +167,7 @@
         </div>
         <div class="topbar-actions">
           <button type="button" class="game-icon-btn" (click)="showRules = true" aria-label="How to play">?</button>
-          <button type="button" class="game-icon-btn" [disabled]="rolling || animatingMove" (click)="restart()" aria-label="New game">↻</button>
+          <button type="button" class="game-icon-btn" [disabled]="rolling || animatingMove" (click)="openSetupPreservingActiveMatch()" aria-label="New game">↻</button>
           <button type="button" class="game-icon-btn" (click)="toggleSound()" [attr.aria-label]="muted ? 'Turn sound on' : 'Turn sound off'">{{ muted ? '♪̸' : '♪' }}</button>
           <button type="button" class="game-icon-btn" [disabled]="rolling || animatingMove" (click)="showSettings = true" aria-label="Game settings">⚙</button>
         </div>
@@ -156,6 +206,22 @@
     </section>
   }
 
+  @if (showReplaceSaveConfirm) {
+    <div class="modal-backdrop" (click)="cancelReplaceSaveConfirm()">
+      <section class="settings-modal confirm-modal" role="dialog" aria-modal="true" aria-label="Replace saved match" (click)="$event.stopPropagation()">
+        <p class="eyebrow">SAVED MATCH FOUND</p>
+        <h2>Replace saved match?</h2>
+        <p class="confirm-copy">
+          Starting a new game will replace your existing saved match. You can also return Home to continue your saved game.
+        </p>
+        <div class="confirm-actions">
+          <button type="button" class="primary-button" (click)="confirmReplaceAndStartGame()">Replace &amp; Start</button>
+          <button type="button" class="secondary-button" (click)="cancelReplaceSaveConfirm()">Keep Saved Match</button>
+        </div>
+      </section>
+    </div>
+  }
+
   @if (showRules || showSettings) {
     <div class="modal-backdrop" (click)="showRules = false; showSettings = false">
       <section class="settings-modal" role="dialog" aria-modal="true" [attr.aria-label]="showRules ? 'How to play' : 'Game settings'" (click)="$event.stopPropagation()">
@@ -179,13 +245,13 @@
             <button type="button" class="setting-choice" (click)="toggleSound()">{{ muted ? 'Muted' : 'On' }} · Change</button>
           </label>
           <label class="setting-row">Consecutive sixes
-            <select [(ngModel)]="maxConsecutiveSixes" (ngModelChange)="engine.maxConsecutiveSixes = $event; save()">
+            <select [ngModel]="maxConsecutiveSixes" name="maxConsecutiveSixes" (ngModelChange)="onMaxConsecutiveSixesSettingChange($event)">
               <option [ngValue]="3">Three sixes ends turn</option>
               <option [ngValue]="0">No three-sixes rule</option>
             </select>
           </label>
           <label class="setting-row">Computer difficulty
-            <select [(ngModel)]="difficulty" (ngModelChange)="save()">
+            <select [ngModel]="difficulty" name="difficulty" (ngModelChange)="onDifficultySettingChange($event)">
               <option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option>
             </select>
           </label>

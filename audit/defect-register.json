@@ -180,6 +180,25 @@
       "phase01Remediation": {
         "status": "DEFERRED",
         "assignedPhase": "Phase 02"
+      },
+      "phase02Remediation": {
+        "status": "RESOLVED",
+        "workPackage": "P02.3",
+        "afterResult": "PASS",
+        "filesModified": [
+          "src/app/core/models/session.models.ts",
+          "src/app/core/services/game-persistence.service.ts",
+          "src/app/core/state/game-session.store.ts",
+          "src/app/core/state/game-session.facade.ts",
+          "src/app/app.ts",
+          "src/app/app.html",
+          "src/app/app.css"
+        ],
+        "evidence": [
+          "src/tests/regression/persistence/persistence-integrity.regression.spec.ts (REC-004)",
+          "src/tests/regression/persistence/session-lifecycle.regression.spec.ts",
+          "audit/phase-02/evidence/tests/browser-e2e-verification.json"
+        ]
       }
     },
     {
@@ -371,6 +390,22 @@
       "phase01Remediation": {
         "status": "DEFERRED",
         "assignedPhase": "Phase 02"
+      },
+      "phase02Remediation": {
+        "status": "RESOLVED",
+        "workPackage": "P02.4 & P02.5",
+        "afterResult": "PASS",
+        "filesModified": [
+          "src/app/core/models/session.models.ts",
+          "src/app/core/state/game-session.store.ts",
+          "src/app/core/state/game-session.facade.ts",
+          "src/app/app.ts"
+        ],
+        "evidence": [
+          "src/tests/regression/persistence/persistence-integrity.regression.spec.ts (REC-009)",
+          "src/tests/regression/persistence/session-lifecycle.regression.spec.ts",
+          "audit/phase-02/evidence/tests/browser-e2e-verification.json"
+        ]
       }
     },
     {
@@ -408,6 +443,23 @@
       "phase01Remediation": {
         "status": "DEFERRED",
         "assignedPhase": "Phase 02"
+      },
+      "phase02Remediation": {
+        "status": "RESOLVED",
+        "workPackage": "P02.6",
+        "afterResult": "PASS (MAX_DICE_HISTORY=250, MAX_TURN_HISTORY=250)",
+        "filesModified": [
+          "src/app/core/engine/ring-buffer.ts",
+          "src/app/core/engine/game-engine.ts",
+          "src/app/core/services/dice.service.ts",
+          "src/app/core/state/game-session.facade.ts"
+        ],
+        "evidence": [
+          "src/tests/regression/persistence/persistence-integrity.regression.spec.ts (REC-010)",
+          "src/app/core/persistence/storage-adapter.spec.ts",
+          "src/app/core/state/game-session.facade.spec.ts",
+          "audit/phase-02/persistence-benchmark.json"
+        ]
       }
     },
     {
@@ -558,6 +610,23 @@
       "phase01Remediation": {
         "status": "DEFERRED",
         "assignedPhase": "Phase 02"
+      },
+      "phase02Remediation": {
+        "status": "RESOLVED",
+        "workPackage": "P02.2",
+        "afterResult": "PASS",
+        "filesModified": [
+          "src/app/core/models/preferences.models.ts",
+          "src/app/core/services/preferences.service.ts",
+          "src/app/core/state/game-session.facade.ts",
+          "src/app/app.ts",
+          "src/app/app.html"
+        ],
+        "evidence": [
+          "src/tests/regression/persistence/persistence-integrity.regression.spec.ts (REC-014)",
+          "src/app/core/services/preferences.service.spec.ts",
+          "src/app/core/state/game-session.facade.spec.ts"
+        ]
       }
     },
     {
@@ -708,6 +777,29 @@
       "phase01Remediation": {
         "status": "DEFERRED",
         "assignedPhase": "Phase 02"
+      },
+      "phase02Remediation": {
+        "status": "RESOLVED",
+        "workPackage": "P02.1",
+        "afterResult": "PASS",
+        "filesModified": [
+          "src/app/core/models/storage.models.ts",
+          "src/app/core/persistence/storage-adapter.ts",
+          "src/app/core/persistence/browser-storage.adapter.ts",
+          "src/app/core/persistence/memory-storage.adapter.ts",
+          "src/app/core/persistence/resilient-storage.adapter.ts",
+          "src/app/core/services/game-persistence.service.ts",
+          "src/app/core/services/preferences.service.ts",
+          "src/app/app.ts",
+          "src/app/app.html",
+          "src/app/app.css"
+        ],
+        "evidence": [
+          "src/tests/regression/persistence/persistence-integrity.regression.spec.ts (REC-018)",
+          "src/app/core/persistence/storage-adapter.spec.ts",
+          "src/app/core/persistence/resilient-storage.adapter.spec.ts",
+          "src/tests/regression/persistence/session-lifecycle.regression.spec.ts"
+        ]
       }
     },
     {
@@ -1201,6 +1293,23 @@
     "byPhase01Status": {
       "RESOLVED": 15,
       "DEFERRED": 16,
+      "DESIGN_DECISION_REQUIRED": 1,
+      "PARTIALLY_RESOLVED": 0,
+      "UNRESOLVED": 0,
+      "BLOCKED": 0
+    }
+  },
+  "phase02Summary": {
+    "totalRegisterEntries": 32,
+    "activeDefectsBefore": 16,
+    "activeDefectsAfter": 11,
+    "criticalBefore": 0,
+    "criticalAfter": 0,
+    "phase02TargetedDefects": 5,
+    "phase02ResolvedDefects": 5,
+    "byCumulativeStatus": {
+      "RESOLVED": 20,
+      "DEFERRED": 11,
       "DESIGN_DECISION_REQUIRED": 1,
       "PARTIALLY_RESOLVED": 0,
       "UNRESOLVED": 0,

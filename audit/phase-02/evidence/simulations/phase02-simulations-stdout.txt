@@ -1,0 +1,43 @@
+1/4 Running Phase 02 Dice Probability Audit (1,800,000 rolls + bounded ring verification)...
+2/4 Running Phase 02 Full-Match Simulation Suite (70,000 matches, seeds 1001..1007)...
+3/4 Running Phase 02 Persistence-Aware Checkpoint Round-Trip Simulation (10,000 matches / 100,000+ checkpoints)...
+4/4 Running Phase 02 Schema Migration Matrix, Storage Growth, Stress & Latency Benchmarks...
+PHASE 02 HEADLESS SIMULATIONS & BENCHMARKS COMPLETE:
+{
+  "diceTotalRolls": 1800000,
+  "diceAll16BonferroniPass": true,
+  "maxDiceHistoryObserved": 250,
+  "matches70k": {
+    "attempted": 70000,
+    "completed": 70000,
+    "stalled": 0,
+    "phantomTurns": 0,
+    "falseSafeSquareAiChoices": 0,
+    "invariantViolations": 0,
+    "maxTurnHistoryObserved": 250
+  },
+  "persistenceCheckpoints": {
+    "matchesAttempted": 10000,
+    "matchesCompleted": 10000,
+    "roundTripsAttempted": 164462,
+    "roundTripsPassed": 164462,
+    "roundTripsFailed": 0
+  },
+  "migration": {
+    "validPassed": "4/4",
+    "invalidRejected": "7/7",
+    "p95Ms": 0.6172
+  },
+  "benchmarks": {
+    "boundedPayloadVerified": true,
+    "sizeAt250TurnsBytes": 17001,
+    "sizeAt10000TurnsBytes": 17013,
+    "serializeP95Ms": 0.8232,
+    "validateP95Ms": 0.2622,
+    "saveP95Ms": 1.0352,
+    "hydrateP95Ms": 1.1404,
+    "staleWritesAccepted": 0,
+    "resurrectedSaves": 0
+  }
+}
+

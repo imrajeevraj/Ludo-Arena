@@ -1,4 +1,6 @@
 import { EnginePhase, Player, PlayerColor, TurnHistoryEntry, VALID_PLAYER_COLORS, ValidDiceValue } from '../models/game.models';
+import { AggregateMatchStats } from '../models/session.models';
+import { BoundedRingBuffer, MAX_TURN_HISTORY } from './ring-buffer';
 
 export const COMMON_PATH: [number, number][] = [
   [6, 1], [6, 2], [6, 3], [6, 4], [6, 5], [5, 6], [4, 6], [3, 6], [2, 6], [1, 6], [0, 6], [0, 7], [0, 8],
@@ -39,12 +41,30 @@ export class GameEngine {
   players: Player[] = [];
   currentPlayerIndex = 0;
   dice: number | null = null;
-  history: TurnHistoryEntry[] = [];
+  private readonly historyBuffer = new BoundedRingBuffer<TurnHistoryEntry>(MAX_TURN_HISTORY);
   phase: EnginePhase = 'WAITING_FOR_ROLL';
   consecutiveSixes = 0;
   ranking: number[] = [];
+  stats: AggregateMatchStats = {
+    totalRolls: 0,
+    totalMoves: 0,
+    totalCaptures: 0,
+    totalSixes: 0
+  };
 
   constructor(public maxConsecutiveSixes = 3, public extraTurnOnCapture = true) {}
+
+  get history(): TurnHistoryEntry[] {
+    return this.historyBuffer.toArray();
+  }
+
+  set history(entries: TurnHistoryEntry[]) {
+    this.historyBuffer.replaceAll(Array.isArray(entries) ? entries : []);
+  }
+
+  resetHistory(): void {
+    this.historyBuffer.clear();
+  }
 
   /**
    * Atomically validates player configuration before mutating any session state (P01.1 / REC-023).
@@ -96,9 +116,15 @@ export class GameEngine {
     this.players = validatedPlayers;
     this.currentPlayerIndex = 0;
     this.dice = null;
-    this.history = [];
+    this.historyBuffer.clear();
     this.ranking = [];
     this.consecutiveSixes = 0;
+    this.stats = {
+      totalRolls: 0,
+      totalMoves: 0,
+      totalCaptures: 0,
+      totalSixes: 0
+    };
     this.phase = 'WAITING_FOR_ROLL';
   }
 
@@ -301,7 +327,9 @@ export class GameEngine {
       }
     }
 
-    this.history.push({ playerId: player.id, dice, captures, timestamp: Date.now() });
+    this.historyBuffer.push({ playerId: player.id, dice, captures, timestamp: Date.now() });
+    this.stats.totalMoves = Math.min(Number.MAX_SAFE_INTEGER, this.stats.totalMoves + 1);
+    this.stats.totalCaptures = Math.min(Number.MAX_SAFE_INTEGER, this.stats.totalCaptures + captures);
     if (player.finished === 4 && !this.ranking.includes(player.id)) {
       this.ranking.push(player.id);
     }
@@ -331,6 +359,11 @@ export class GameEngine {
       throw new RangeError('Captures count must be a non-negative integer');
     }
 
+    this.stats.totalRolls = Math.min(Number.MAX_SAFE_INTEGER, this.stats.totalRolls + 1);
+    if (dice === 6) {
+      this.stats.totalSixes = Math.min(Number.MAX_SAFE_INTEGER, this.stats.totalSixes + 1);
+    }
+
     const player = this.currentPlayer;
     if (player) {
       player.finished = player.tokens.filter(pos => pos === 57).length;
@@ -347,7 +380,7 @@ export class GameEngine {
     }
 
     if (dice === 6) {
-      this.consecutiveSixes++;
+      this.consecutiveSixes = Math.min(Number.MAX_SAFE_INTEGER, this.consecutiveSixes + 1);
     } else {
       this.consecutiveSixes = 0;
     }

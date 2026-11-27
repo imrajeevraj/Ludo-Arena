@@ -1,0 +1,13 @@
+{
+  "newGameReplayResetCycles": 100,
+  "sequentialHistoryUpdates": 10000,
+  "postResetDiceHistoryLength": 0,
+  "postResetTurnHistoryLength": 0,
+  "heapBeforeCyclesBytes": 19729336,
+  "heapAfterCyclesBytes": 13169056,
+  "heapDeltaKiB": -6406.52,
+  "storageFaultRecoveryCycles": 200,
+  "resurrectedDeletedSaves": 0,
+  "multiTabStaleRaceAttempts": 200,
+  "staleSessionWritesAccepted": 0
+}

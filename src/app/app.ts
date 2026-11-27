@@ -144,6 +144,8 @@ export class App implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    // Preload the lazily split lookahead chunk well before any computer decision (bot delay >= 420ms)
+    void this.botPlayer.aiDecisionService.loadAdvancedSearch().catch(() => undefined);
     // Re-load preferences through resilient storage in case test environment configured mocks after construction
     const prefs = this.preferences.loadAndMigrate();
     this.audio.muted = prefs.muted;
@@ -800,7 +802,9 @@ export class App implements OnInit, OnDestroy {
         sessionEpoch: this.coordinator.currentEpoch(),
         turnId: this.turnSequence,
         expectedPlayerId: activePlayer.id,
-        expectedPhase: 'WAITING_FOR_ROLL'
+        expectedPhase: 'WAITING_FOR_ROLL',
+        sessionId: this.sessionStore.sessionId(),
+        expectedRevision: this.sessionStore.revision()
       };
       this.turnManager.scheduleBotAction(
         () => {
@@ -815,12 +819,43 @@ export class App implements OnInit, OnDestroy {
         sessionEpoch: this.coordinator.currentEpoch(),
         turnId: this.turnSequence,
         expectedPlayerId: activePlayer.id,
-        expectedPhase: 'SELECTING_TOKEN'
+        expectedPhase: 'SELECTING_TOKEN',
+        sessionId: this.sessionStore.sessionId(),
+        expectedRevision: this.sessionStore.revision()
       };
       this.turnManager.scheduleBotAction(
         () => {
-          const move = this.botPlayer.chooseMove(this.engine, this.difficulty);
-          if (move >= 0) void this.selectToken(move, 'computer');
+          const decisionContext = this.botPlayer.aiDecisionService.createDecisionContext(
+            this.engine,
+            this.difficulty,
+            {
+              diceConfig: this.diceService.config,
+              sessionId: context.sessionId ?? 'local-session',
+              turnId: context.turnId,
+              expectedRevision: context.expectedRevision ?? 0,
+              sessionEpoch: context.sessionEpoch
+            }
+          );
+          if (!decisionContext || !this.isBotContextValid(context)) {
+            return;
+          }
+          const decision = this.botPlayer.aiDecisionService.decideSync(decisionContext);
+          if (
+            this.isBotContextValid(context) &&
+            this.botPlayer.aiDecisionService.validateDecisionForLiveSession(
+              decision,
+              decisionContext,
+              {
+                engine: this.engine,
+                sessionId: this.sessionStore.sessionId(),
+                revision: this.sessionStore.revision(),
+                turnId: this.turnSequence,
+                sessionEpoch: this.coordinator.currentEpoch()
+              }
+            )
+          ) {
+            void this.selectToken(decision.tokenIndex, 'computer');
+          }
         },
         'select',
         context,
@@ -831,10 +866,17 @@ export class App implements OnInit, OnDestroy {
 
   private isBotContextValid(ctx: BotScheduleContext): boolean {
     const activePlayer = this.engine.currentPlayer;
+    const sessionMatches =
+      ctx.sessionId === undefined || this.sessionStore.sessionId() === ctx.sessionId;
+    const revisionMatches =
+      ctx.expectedRevision === undefined ||
+      this.sessionStore.revision() === ctx.expectedRevision;
     return (
       this.screen === 'game' &&
       !this.rolling &&
       !this.animatingMove &&
+      sessionMatches &&
+      revisionMatches &&
       this.coordinator.isEpochValid(ctx.sessionEpoch) &&
       this.turnSequence === ctx.turnId &&
       !!activePlayer &&
@@ -1160,6 +1202,7 @@ export class App implements OnInit, OnDestroy {
   private cancelAllAnimations(): void {
     this.turnSequence++;
     this.turnManager.cancelBotSchedule();
+    this.botPlayer.aiDecisionService.cancelActiveSearch('ANIMATIONS_CANCELLED');
     this.coordinator.cancelAll();
     this.rolling = false;
     this.animatingMove = false;

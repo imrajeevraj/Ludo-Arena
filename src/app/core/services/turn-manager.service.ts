@@ -6,6 +6,8 @@ export interface BotScheduleContext {
   turnId: number;
   expectedPlayerId: number;
   expectedPhase: 'WAITING_FOR_ROLL' | 'SELECTING_TOKEN';
+  sessionId?: string | null;
+  expectedRevision?: number;
 }
 
 /**

@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "1.0.0",
+  "environment": {
+    "nodeVersion": "v20.20.0",
+    "platform": "win32",
+    "arch": "x64",
+    "cpuModel": "13th Gen Intel(R) Core(TM) i5-13420H",
+    "logicalCores": 12
+  },
+  "workloads": {
+    "legalMoveEvaluationsCompleted": 113976,
+    "legalMoveEvaluationDurationMs": 3131.6,
+    "advancedDecisionsCompleted": 10000,
+    "initializationCancellationCycles": 200,
+    "cancelledCleanlyCount": 200,
+    "lowBudgetFallbackTestsPassed": 200
+  },
+  "latencyByDifficulty": {
+    "easy": {
+      "samples": 5000,
+      "p50Ms": 0.011,
+      "p95Ms": 0.0342,
+      "p99Ms": 0.1311,
+      "maxMs": 1.4839,
+      "targetP95Ms": 2,
+      "meetsTarget": true,
+      "maxSimulatedNodesObserved": 4,
+      "fallbackRatePct": 0
+    },
+    "medium": {
+      "samples": 5000,
+      "p50Ms": 0.0948,
+      "p95Ms": 0.3323,
+      "p99Ms": 0.7672,
+      "maxMs": 3.4156,
+      "targetP95Ms": 10,
+      "meetsTarget": true,
+      "maxSimulatedNodesObserved": 4,
+      "fallbackRatePct": 0
+    },
+    "hard": {
+      "samples": 7500,
+      "p50Ms": 0.1157,
+      "p95Ms": 0.398,
+      "p99Ms": 0.7846,
+      "maxMs": 4.556,
+      "targetP95Ms": 50,
+      "meetsTarget": true,
+      "maxSimulatedNodesObserved": 8,
+      "fallbackRatePct": 0
+    },
+    "expert": {
+      "samples": 2500,
+      "p50Ms": 0.8205,
+      "p95Ms": 2.4428,
+      "p99Ms": 4.2296,
+      "maxMs": 17.9744,
+      "targetP95Ms": 250,
+      "meetsTarget": true,
+      "maxSimulatedNodesObserved": 132,
+      "fallbackRatePct": 0
+    }
+  },
+  "integrityAndMemory": {
+    "invalidAIDecisions": 0,
+    "unboundedSearchGrowth": 0,
+    "staleAIDecisionsAccepted": 0,
+    "mainThreadBlockingAbove50MsCount": 0,
+    "heapBeforeBytes": 6900200,
+    "heapAfterBytes": 9247696,
+    "heapDeltaKiB": 2292.48
+  },
+  "totalExecutionDurationMs": 8073.8
+}

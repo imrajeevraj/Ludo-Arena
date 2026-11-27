@@ -1,0 +1,10 @@
+﻿git status --short: 
+git branch --show-current: feature/phase-02-game-state-persistence
+git rev-parse HEAD: 05d63bb63090411b81225ce9782077940213462e
+git log -5 --oneline:
+05d63bb feat(phase-02): fault-tolerant persistence, reactive session store, v2 schema migration, and audit package
+234a860 feat(phase-01): core engine hardening, game integrity, and regression remediation
+751e544 chore(audit): establish Phase 00 baseline, regression suite, and evidence
+efbc038 Initial commit: Ludo Arena Angular app
+node --version: v20.20.0
+npm --version: 11.12.1

@@ -1,0 +1,298 @@
+{
+  "seed": 20261126,
+  "totalPrimaryRolls": 1600000,
+  "totalRollsIncludingStrategicAudit": 1800000,
+  "maxDiceHistoryLengthObserved": 250,
+  "configuredMaxDiceHistory": 250,
+  "bonferroniAlphaPerTest": 0.000625,
+  "distributions": [
+    {
+      "mode": "classic",
+      "color": "red",
+      "sampleSize": 100000,
+      "chiSquareDf5": 9.6904,
+      "pValue": 0.084497,
+      "passesBonferroniAlpha0_000625": true,
+      "observedMean": 3.49988,
+      "observedCounts": {
+        "1": 16894,
+        "2": 16515,
+        "3": 16622,
+        "4": 16419,
+        "5": 16778,
+        "6": 16772
+      },
+      "sumSq": 1518498
+    },
+    {
+      "mode": "classic",
+      "color": "green",
+      "sampleSize": 100000,
+      "chiSquareDf5": 5.8051,
+      "pValue": 0.32565,
+      "passesBonferroniAlpha0_000625": true,
+      "observedMean": 3.50471,
+      "observedCounts": {
+        "1": 16531,
+        "2": 16802,
+        "3": 16594,
+        "4": 16673,
+        "5": 16538,
+        "6": 16862
+      },
+      "sumSq": 1520335
+    },
+    {
+      "mode": "classic",
+      "color": "yellow",
+      "sampleSize": 100000,
+      "chiSquareDf5": 6.81,
+      "pValue": 0.235162,
+      "passesBonferroniAlpha0_000625": true,
+      "observedMean": 3.49614,
+      "observedCounts": {
+        "1": 16612,
+        "2": 16726,
+        "3": 16756,
+        "4": 16655,
+        "5": 16844,
+        "6": 16407
+      },
+      "sumSq": 1512552
+    },
+    {
+      "mode": "classic",
+      "color": "blue",
+      "sampleSize": 100000,
+      "chiSquareDf5": 0.7868,
+      "pValue": 0.977868,
+      "passesBonferroniAlpha0_000625": true,
+      "observedMean": 3.50016,
+      "observedCounts": {
+        "1": 16639,
+        "2": 16685,
+        "3": 16648,
+        "4": 16677,
+        "5": 16751,
+        "6": 16600
+      },
+      "sumSq": 1516418
+    },
+    {
+      "mode": "mild",
+      "color": "red",
+      "sampleSize": 100000,
+      "chiSquareDf5": 1.5835,
+      "pValue": 0.903239,
+      "passesBonferroniAlpha0_000625": true,
+      "observedMean": 3.29637,
+      "observedCounts": {
+        "1": 17983,
+        "2": 18081,
+        "3": 18073,
+        "4": 18013,
+        "5": 17879,
+        "6": 9971
+      },
+      "sumSq": 1347103
+    },
+    {
+      "mode": "mild",
+      "color": "green",
+      "sampleSize": 100000,
+      "chiSquareDf5": 10.168,
+      "pValue": 0.070612,
+      "passesBonferroniAlpha0_000625": true,
+      "observedMean": 3.74369,
+      "observedCounts": {
+        "1": 15125,
+        "2": 15171,
+        "3": 14890,
+        "4": 14971,
+        "5": 14710,
+        "6": 25133
+      },
+      "sumSq": 1721893
+    },
+    {
+      "mode": "mild",
+      "color": "yellow",
+      "sampleSize": 100000,
+      "chiSquareDf5": 0.9168,
+      "pValue": 0.96899,
+      "passesBonferroniAlpha0_000625": true,
+      "observedMean": 3.29772,
+      "observedCounts": {
+        "1": 18053,
+        "2": 17967,
+        "3": 17991,
+        "4": 18076,
+        "5": 17970,
+        "6": 9943
+      },
+      "sumSq": 1348254
+    },
+    {
+      "mode": "mild",
+      "color": "blue",
+      "sampleSize": 100000,
+      "chiSquareDf5": 2.748,
+      "pValue": 0.738764,
+      "passesBonferroniAlpha0_000625": true,
+      "observedMean": 3.75724,
+      "observedCounts": {
+        "1": 14843,
+        "2": 15032,
+        "3": 14998,
+        "4": 14949,
+        "5": 15041,
+        "6": 25137
+      },
+      "sumSq": 1730094
+    },
+    {
+      "mode": "strong",
+      "color": "red",
+      "sampleSize": 100000,
+      "chiSquareDf5": 6.8759,
+      "pValue": 0.230035,
+      "passesBonferroniAlpha0_000625": true,
+      "observedMean": 3.24066,
+      "observedCounts": {
+        "1": 18316,
+        "2": 18322,
+        "3": 18653,
+        "4": 18453,
+        "5": 18201,
+        "6": 8055
+      },
+      "sumSq": 1299734
+    },
+    {
+      "mode": "strong",
+      "color": "green",
+      "sampleSize": 100000,
+      "chiSquareDf5": 3.1913,
+      "pValue": 0.670524,
+      "passesBonferroniAlpha0_000625": true,
+      "observedMean": 4.05707,
+      "observedCounts": {
+        "1": 12988,
+        "2": 12926,
+        "3": 12930,
+        "4": 12963,
+        "5": 12933,
+        "6": 35260
+      },
+      "sumSq": 1981155
+    },
+    {
+      "mode": "strong",
+      "color": "yellow",
+      "sampleSize": 100000,
+      "chiSquareDf5": 4.6045,
+      "pValue": 0.466024,
+      "passesBonferroniAlpha0_000625": true,
+      "observedMean": 3.24581,
+      "observedCounts": {
+        "1": 18244,
+        "2": 18348,
+        "3": 18373,
+        "4": 18637,
+        "5": 18414,
+        "6": 7984
+      },
+      "sumSq": 1302959
+    },
+    {
+      "mode": "strong",
+      "color": "blue",
+      "sampleSize": 100000,
+      "chiSquareDf5": 5.4537,
+      "pValue": 0.363048,
+      "passesBonferroniAlpha0_000625": true,
+      "observedMean": 4.04331,
+      "observedCounts": {
+        "1": 12926,
+        "2": 13142,
+        "3": 13083,
+        "4": 13098,
+        "5": 13026,
+        "6": 34725
+      },
+      "sumSq": 1968559
+    },
+    {
+      "mode": "custom_40_05",
+      "color": "red",
+      "sampleSize": 100000,
+      "chiSquareDf5": 1.1764,
+      "pValue": 0.947125,
+      "passesBonferroniAlpha0_000625": true,
+      "observedMean": 3.15128,
+      "observedCounts": {
+        "1": 19040,
+        "2": 18972,
+        "3": 18957,
+        "4": 18943,
+        "5": 19027,
+        "6": 5061
+      },
+      "sumSq": 1226500
+    },
+    {
+      "mode": "custom_40_05",
+      "color": "green",
+      "sampleSize": 100000,
+      "chiSquareDf5": 2.9373,
+      "pValue": 0.709651,
+      "passesBonferroniAlpha0_000625": true,
+      "observedMean": 4.20567,
+      "observedCounts": {
+        "1": 11887,
+        "2": 11996,
+        "3": 11916,
+        "4": 12092,
+        "5": 12082,
+        "6": 40027
+      },
+      "sumSq": 2103609
+    },
+    {
+      "mode": "custom_40_05",
+      "color": "yellow",
+      "sampleSize": 100000,
+      "chiSquareDf5": 1.5771,
+      "pValue": 0.904003,
+      "passesBonferroniAlpha0_000625": true,
+      "observedMean": 3.15406,
+      "observedCounts": {
+        "1": 18917,
+        "2": 18964,
+        "3": 19060,
+        "4": 18931,
+        "5": 19111,
+        "6": 5017
+      },
+      "sumSq": 1227596
+    },
+    {
+      "mode": "custom_40_05",
+      "color": "blue",
+      "sampleSize": 100000,
+      "chiSquareDf5": 1.1488,
+      "pValue": 0.949691,
+      "passesBonferroniAlpha0_000625": true,
+      "observedMean": 4.20199,
+      "observedCounts": {
+        "1": 11926,
+        "2": 12055,
+        "3": 11978,
+        "4": 11976,
+        "5": 12065,
+        "6": 40000
+      },
+      "sumSq": 2101189
+    }
+  ]
+}

@@ -361,6 +361,23 @@
         "evidence": [
           "src/tests/regression/bot-authorization/bot-authorization.regression.spec.ts (REC-008)"
         ]
+      },
+      "phase03Remediation": {
+        "status": "UPGRADED_AND_VERIFIED",
+        "workPackage": "P03.1-P03.12 (Computer AI 2.0)",
+        "afterResult": "PASS (New Hard beats Original Hard 82.99% over 10,000 matches; 0 false safe-square choices across 70,000 regression matches; 0 mismatches across 52,079 differential states)",
+        "filesModified": [
+          "src/app/core/ai/**",
+          "src/app/core/services/bot-player.service.ts",
+          "src/app/core/services/turn-manager.service.ts",
+          "src/app/app.ts"
+        ],
+        "evidence": [
+          "audit/phase-03/ai-tournament-results.json",
+          "audit/phase-03/ai-differential-verification.json",
+          "audit/phase-03/ai-performance-benchmark.json",
+          "audit/phase-03/evidence/simulations/match-simulations-70k.json"
+        ]
       }
     },
     {
@@ -1307,6 +1324,24 @@
     "criticalAfter": 0,
     "phase02TargetedDefects": 5,
     "phase02ResolvedDefects": 5,
+    "byCumulativeStatus": {
+      "RESOLVED": 20,
+      "DEFERRED": 11,
+      "DESIGN_DECISION_REQUIRED": 1,
+      "PARTIALLY_RESOLVED": 0,
+      "UNRESOLVED": 0,
+      "BLOCKED": 0
+    }
+  },
+  "phase03Summary": {
+    "totalRegisterEntries": 32,
+    "activeDefectsBefore": 11,
+    "activeDefectsAfter": 11,
+    "criticalBefore": 0,
+    "criticalAfter": 0,
+    "aiCapabilityLimitationsResolved": 6,
+    "masterEntriesUpgradedInPhase03": ["REC-008"],
+    "optionalExpertTierDisposition": "DEFERRED_NOT_SHIPPED",
     "byCumulativeStatus": {
       "RESOLVED": 20,
       "DEFERRED": 11,

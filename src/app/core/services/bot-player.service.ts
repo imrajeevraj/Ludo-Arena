@@ -1,33 +1,46 @@
-import { Injectable } from '@angular/core';
+import { Injectable, Optional } from '@angular/core';
+import { AIDecision, AIDifficulty } from '../ai/models/ai.models';
+import { AIDecisionService } from '../ai/services/ai-decision.service';
 import { GameEngine, isValidDiceValue } from '../engine/game-engine';
-import { Difficulty } from '../models/game.models';
+import { DiceConfiguration } from '../models/game.models';
+
+export interface ChooseMoveOptions {
+  readonly diceConfig?: Readonly<DiceConfiguration>;
+  readonly simulationSeed?: number;
+  readonly sessionId?: string;
+  readonly turnId?: number;
+  readonly expectedRevision?: number;
+  readonly sessionEpoch?: number;
+}
 
 @Injectable({ providedIn: 'root' })
 export class BotPlayerService {
-  chooseMove(engine: GameEngine, difficulty: Difficulty): number {
-    const dice = engine.dice;
-    if (!isValidDiceValue(dice) || !engine.currentPlayer) return -1;
-    const moves = engine.legalMoves(dice, engine.currentPlayer);
-    if (!moves.length) return -1;
-    if (difficulty === 'easy') return moves[Math.floor(Math.random() * moves.length)];
+  readonly aiDecisionService: AIDecisionService;
 
-    let bestMove = moves[0];
-    let bestScore = -Infinity;
-    for (const tokenIndex of moves) {
-      const position = engine.currentPlayer.tokens[tokenIndex];
-      const next = position < 0 ? 0 : position + dice;
-      let score = next + (next === 57 ? 100 : 0);
-      if (difficulty === 'hard') {
-        const legalCaptures = engine.previewCaptures(tokenIndex, dice, engine.currentPlayer);
-        if (legalCaptures.length > 0) {
-          score += legalCaptures.length * 60;
-        }
-      }
-      if (score > bestScore) {
-        bestScore = score;
-        bestMove = tokenIndex;
-      }
-    }
-    return bestMove;
+  constructor(@Optional() aiDecisionService?: AIDecisionService) {
+    this.aiDecisionService = aiDecisionService ?? new AIDecisionService();
+  }
+
+  chooseMove(
+    engine: GameEngine,
+    difficulty: AIDifficulty,
+    options?: ChooseMoveOptions
+  ): number {
+    const decision = this.decideMove(engine, difficulty, options);
+    return decision ? decision.tokenIndex : -1;
+  }
+
+  decideMove(
+    engine: GameEngine,
+    difficulty: AIDifficulty,
+    options?: ChooseMoveOptions
+  ): AIDecision | null {
+    if (!engine) return null;
+    const dice = engine.dice;
+    if (!isValidDiceValue(dice) || !engine.currentPlayer) return null;
+    if (!engine.legalMoves(dice, engine.currentPlayer).length) return null;
+
+    const context = this.aiDecisionService.createDecisionContext(engine, difficulty, options);
+    return context ? this.aiDecisionService.decideSync(context) : null;
   }
 }

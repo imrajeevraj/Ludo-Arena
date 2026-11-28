@@ -1,4 +1,5 @@
 import { Injectable, Optional, computed, signal } from '@angular/core';
+import { VisualQualityMode } from '../animation/animation-quality.service';
 import { Difficulty } from '../models/game.models';
 import {
   DEFAULT_USER_PREFERENCES,
@@ -11,34 +12,56 @@ import {
 import { hasDangerousPrototypeKeys } from '../persistence/game-save-validator';
 import { ResilientStorageAdapter } from '../persistence/resilient-storage.adapter';
 
+const VALID_QUALITY_MODES = new Set<VisualQualityMode>([
+  'AUTO',
+  'HIGH',
+  'BALANCED',
+  'LOW',
+  'REDUCED_MOTION'
+]);
+
 function isValidPreferencesObject(value: unknown): value is UserPreferences {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
   if (hasDangerousPrototypeKeys(value)) return false;
   const p = value as Partial<UserPreferences>;
+  const validOptionalQuality =
+    p.visualQuality === undefined || VALID_QUALITY_MODES.has(p.visualQuality);
+  const validOptionalVolume =
+    p.volume === undefined ||
+    (typeof p.volume === 'number' && Number.isFinite(p.volume) && p.volume >= 0 && p.volume <= 1);
   return (
     p.version === 1 &&
     (p.theme === 'light' || p.theme === 'dark') &&
     typeof p.muted === 'boolean' &&
-    (p.defaultDifficulty === 'easy' || p.defaultDifficulty === 'medium' || p.defaultDifficulty === 'hard') &&
+    (p.defaultDifficulty === 'easy' ||
+      p.defaultDifficulty === 'medium' ||
+      p.defaultDifficulty === 'hard') &&
     typeof p.defaultMaxConsecutiveSixes === 'number' &&
     Number.isInteger(p.defaultMaxConsecutiveSixes) &&
     p.defaultMaxConsecutiveSixes >= 0 &&
-    p.defaultMaxConsecutiveSixes <= 6
+    p.defaultMaxConsecutiveSixes <= 6 &&
+    validOptionalQuality &&
+    validOptionalVolume
   );
 }
 
-/**
- * Dedicated user-preferences service (`ludo-arena-prefs`) cleanly isolated from match storage (`ludo-arena-save`)
- * per P02.2 / REC-014.
- *
- * Legacy Compatibility Policy (P02.2 §5):
- * - `ludo-arena-prefs` (`version: 1`) is the primary authoritative preference store.
- * - When `ludo-arena-prefs` is absent, valid legacy `ludo-arena-theme` and `ludo-arena-muted` entries are
- *   idempotently migrated into `ludo-arena-prefs` first.
- * - Legacy keys (`ludo-arena-theme`, `ludo-arena-muted`) are safely retained as synchronized compatibility
- *   mirrors after writing `ludo-arena-prefs`, preserving backward compatibility with Phase 01 UI verification
- *   without ever touching `ludo-arena-save`.
- */
+function sanitizeCleanPrefs(parsed: UserPreferences): UserPreferences {
+  const clean: UserPreferences = {
+    version: 1,
+    theme: parsed.theme,
+    muted: parsed.muted,
+    defaultDifficulty: parsed.defaultDifficulty,
+    defaultMaxConsecutiveSixes: parsed.defaultMaxConsecutiveSixes
+  };
+  if (parsed.visualQuality !== undefined && VALID_QUALITY_MODES.has(parsed.visualQuality)) {
+    clean.visualQuality = parsed.visualQuality;
+  }
+  if (typeof parsed.volume === 'number' && Number.isFinite(parsed.volume)) {
+    clean.volume = Math.min(1, Math.max(0, Number(parsed.volume.toFixed(2))));
+  }
+  return clean;
+}
+
 @Injectable({ providedIn: 'root' })
 export class PreferencesService {
   private readonly storage: ResilientStorageAdapter;
@@ -49,7 +72,13 @@ export class PreferencesService {
   readonly isDarkTheme = computed<boolean>(() => this.prefsState().theme === 'dark');
   readonly muted = computed<boolean>(() => this.prefsState().muted);
   readonly defaultDifficulty = computed<Difficulty>(() => this.prefsState().defaultDifficulty);
-  readonly defaultMaxConsecutiveSixes = computed<number>(() => this.prefsState().defaultMaxConsecutiveSixes);
+  readonly defaultMaxConsecutiveSixes = computed<number>(
+    () => this.prefsState().defaultMaxConsecutiveSixes
+  );
+  readonly visualQuality = computed<VisualQualityMode>(
+    () => this.prefsState().visualQuality ?? 'AUTO'
+  );
+  readonly volume = computed<number>(() => this.prefsState().volume ?? 0.8);
 
   constructor(@Optional() storage?: ResilientStorageAdapter) {
     this.storage = storage ?? new ResilientStorageAdapter();
@@ -62,13 +91,7 @@ export class PreferencesService {
       try {
         const parsed = JSON.parse(existingRaw.value) as unknown;
         if (isValidPreferencesObject(parsed)) {
-          const clean: UserPreferences = {
-            version: 1,
-            theme: parsed.theme,
-            muted: parsed.muted,
-            defaultDifficulty: parsed.defaultDifficulty,
-            defaultMaxConsecutiveSixes: parsed.defaultMaxConsecutiveSixes
-          };
+          const clean = sanitizeCleanPrefs(parsed);
           this.prefsState.set(clean);
           return clean;
         }
@@ -77,7 +100,6 @@ export class PreferencesService {
       }
     }
 
-    // Legacy key migration (`ludo-arena-theme` & `ludo-arena-muted`)
     const legacyThemeRes = this.storage.getItem(LEGACY_THEME_KEY);
     const legacyMutedRes = this.storage.getItem(LEGACY_MUTED_KEY);
     const hasLegacyTheme =
@@ -87,7 +109,9 @@ export class PreferencesService {
 
     const migrated: UserPreferences = {
       version: 1,
-      theme: hasLegacyTheme ? (legacyThemeRes.value as ThemePreference) : DEFAULT_USER_PREFERENCES.theme,
+      theme: hasLegacyTheme
+        ? (legacyThemeRes.value as ThemePreference)
+        : DEFAULT_USER_PREFERENCES.theme,
       muted: hasLegacyMuted ? legacyMutedRes.value === 'true' : DEFAULT_USER_PREFERENCES.muted,
       defaultDifficulty: DEFAULT_USER_PREFERENCES.defaultDifficulty,
       defaultMaxConsecutiveSixes: DEFAULT_USER_PREFERENCES.defaultMaxConsecutiveSixes
@@ -96,7 +120,6 @@ export class PreferencesService {
     this.prefsState.set(migrated);
 
     if (hasLegacyTheme || hasLegacyMuted) {
-      // Write new `ludo-arena-prefs` first (P02.2 §5)
       this.persistCurrent(migrated);
     }
 
@@ -142,6 +165,21 @@ export class PreferencesService {
     this.persistCurrent(next);
   }
 
+  updateVisualQuality(mode: VisualQualityMode): void {
+    if (!VALID_QUALITY_MODES.has(mode)) return;
+    const next: UserPreferences = { ...this.prefsState(), visualQuality: mode };
+    this.prefsState.set(next);
+    this.persistCurrent(next);
+  }
+
+  updateVolume(volume: number): void {
+    if (typeof volume !== 'number' || !Number.isFinite(volume)) return;
+    const clamped = Math.min(1, Math.max(0, Number(volume.toFixed(2))));
+    const next: UserPreferences = { ...this.prefsState(), volume: clamped };
+    this.prefsState.set(next);
+    this.persistCurrent(next);
+  }
+
   resetPreferences(): UserPreferences {
     const reset: UserPreferences = { ...DEFAULT_USER_PREFERENCES };
     this.prefsState.set(reset);
@@ -149,16 +187,13 @@ export class PreferencesService {
     return reset;
   }
 
-  /**
-   * Refreshes reactive preferences when another browser tab updates `ludo-arena-prefs` (P02.8 §5).
-   */
   syncFromExternalStorage(): void {
     const raw = this.storage.getItem(PREFS_STORAGE_KEY);
     if (!raw.ok || raw.value === null) return;
     try {
       const parsed = JSON.parse(raw.value) as unknown;
       if (isValidPreferencesObject(parsed)) {
-        this.prefsState.set({ ...parsed });
+        this.prefsState.set(sanitizeCleanPrefs(parsed));
       }
     } catch {
       // Ignore malformed external write
@@ -168,9 +203,7 @@ export class PreferencesService {
   private persistCurrent(prefs: UserPreferences): boolean {
     try {
       const serialized = JSON.stringify(prefs);
-      // 1. Write primary versioned preferences object first
       const res = this.storage.setItem(PREFS_STORAGE_KEY, serialized);
-      // 2. Retain legacy keys safely as synchronized read-only compatibility mirrors (P02.2 §5)
       this.storage.setItem(LEGACY_THEME_KEY, prefs.theme);
       this.storage.setItem(LEGACY_MUTED_KEY, String(prefs.muted));
       return res.ok && res.durable;

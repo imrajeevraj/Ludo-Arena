@@ -43,6 +43,22 @@ export class GameAudioService {
     return this.activeVoices;
   }
 
+  /**
+   * Pre-warms Web Audio `AudioContext` on non-animating user gestures (e.g., entering Setup or starting a match)
+   * so the first dice roll or token hop never incurs a synchronous 30–45ms OS audio-graph init spike (`P05.12`).
+   */
+  warmUp(): void {
+    if (this.muted || this.volume <= 0 || typeof AudioContext === 'undefined') return;
+    try {
+      this.context ??= new AudioContext();
+      if (this.context.state === 'suspended') {
+        void this.context.resume().catch(() => undefined);
+      }
+    } catch {
+      // Ignore audio init restrictions until supported gesture
+    }
+  }
+
   suspendForBackground(): void {
     this.cancelActiveSounds();
     if (this.context && this.context.state === 'running') {

@@ -7,8 +7,12 @@ import {
   signal
 } from '@angular/core';
 import { LudoBoardComponent } from './features/game/ludo-board.component';
+import { PIP_PATTERNS } from './features/game/dice-3d.component';
 import { WinnerCelebrationComponent } from './features/game/winner-celebration.component';
-import { AnimationQualityService } from './core/animation/animation-quality.service';
+import {
+  AnimationQualityService,
+  VisualQualityMode
+} from './core/animation/animation-quality.service';
 import {
   CLOCKWISE_COLORS,
   getPlayerYardSlotDisplayCoord,
@@ -25,6 +29,7 @@ import { BotPlayerService } from './core/services/bot-player.service';
 import { GameEngineService } from './core/services/game-engine.service';
 import { GamePersistenceService } from './core/services/game-persistence.service';
 import { PreferencesService } from './core/services/preferences.service';
+import { PwaInstallService } from './core/services/pwa-install.service';
 import { TokenAnimationService } from './core/services/token-animation.service';
 import { BotScheduleContext, TurnManagerService } from './core/services/turn-manager.service';
 import { VisualEffectsService } from './core/services/visual-effects.service';
@@ -48,11 +53,12 @@ import {
   ResumableMatchSummary
 } from './core/models/session.models';
 import { STORAGE_UNAVAILABLE_WARNING, StorageHealth } from './core/models/storage.models';
+import { AccessibleDialogDirective } from './shared/directives/accessible-dialog.directive';
 
 @Component({
   selector: 'app-root',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [LudoBoardComponent, WinnerCelebrationComponent],
+  imports: [LudoBoardComponent, WinnerCelebrationComponent, AccessibleDialogDirective],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
@@ -68,11 +74,13 @@ export class App implements OnInit, OnDestroy {
   readonly botPlayer = inject(BotPlayerService);
   readonly persistence = inject(GamePersistenceService);
   readonly preferences = inject(PreferencesService);
+  readonly pwaInstall = inject(PwaInstallService);
   readonly sessionStore = inject(GameSessionStore);
   readonly sessionFacade = inject(GameSessionFacade);
   readonly engine = inject(GameEngineService);
   readonly revision = signal(0);
 
+  readonly appVersion = '1.5.0-beta';
   screen: 'home' | 'setup' | 'game' = 'home';
   playerCount = 4;
   gameMode: GameMode = 'classic';
@@ -86,6 +94,8 @@ export class App implements OnInit, OnDestroy {
   showRules = false;
   showSettings = false;
   showReplaceSaveConfirm = false;
+  pendingConfirmAction: 'discard-save' | 'restart-match' | null = null;
+  winnerOverlayDismissed = false;
   isFullscreen = false;
   playerNames: string[] = ['Red Player', 'Green Player', 'Yellow Player', 'Blue Player'];
   selectedColors: PlayerColor[] = ['red', 'green', 'yellow', 'blue'];
@@ -122,6 +132,22 @@ export class App implements OnInit, OnDestroy {
     this.audio.muted = Boolean(value);
   }
 
+  get visualQuality(): VisualQualityMode {
+    return this.preferences.visualQuality();
+  }
+
+  get audioVolumePercent(): number {
+    return Math.round(this.preferences.volume() * 100);
+  }
+
+  get humanSeatCount(): number {
+    return this.types.slice(0, this.playerCount).filter(t => t === 'human').length;
+  }
+
+  get computerSeatCount(): number {
+    return this.types.slice(0, this.playerCount).filter(t => t === 'computer').length;
+  }
+
   storageHealth(): StorageHealth {
     return this.persistence.storageHealth();
   }
@@ -151,14 +177,15 @@ export class App implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    // Preload the lazily split lookahead chunk well before any computer decision (bot delay >= 420ms)
     void this.botPlayer.aiDecisionService.loadAdvancedSearch().catch(() => undefined);
-    // Re-load preferences through resilient storage in case test environment configured mocks after construction
     const prefs = this.preferences.loadAndMigrate();
     this.audio.muted = prefs.muted;
+    this.audio.volume = prefs.volume ?? 0.8;
+    if (prefs.visualQuality) {
+      this.animationQuality.setMode(prefs.visualQuality);
+    }
     this.registerLifecycleListeners();
 
-    // Never clobber a match or setup flow that was already initiated on this App instance before ngOnInit ran
     if (this.sessionInitiated || this.screen !== 'home') {
       return;
     }
@@ -190,11 +217,37 @@ export class App implements OnInit, OnDestroy {
     this.cancelAllAnimations();
   }
 
-  /**
-   * Resumes a valid saved match from the Home screen without reloading (`REC-004` / `P02.3`).
-   */
+  openRules(): void {
+    this.showSettings = false;
+    this.showRules = true;
+    this.refresh();
+  }
+
+  openSettings(): void {
+    this.showRules = false;
+    this.showSettings = true;
+    this.refresh();
+  }
+
+  closeModal(): void {
+    this.showRules = false;
+    this.showSettings = false;
+    this.refresh();
+  }
+
+  async installPwa(): Promise<void> {
+    const outcome = await this.pwaInstall.triggerInstall();
+    if (outcome === 'accepted') {
+      this.announcement = 'Ludo Arena installation accepted.';
+    } else if (outcome === 'manual-guidance') {
+      this.announcement = 'Use browser Share -> Add to Home Screen to install Ludo Arena.';
+    }
+    this.refresh();
+  }
+
   resumeSavedMatch(): boolean {
     this.sessionInitiated = true;
+    this.audio.warmUp();
     this.cancelAllAnimations();
     const loadRes = this.sessionFacade.restoreSessionFromStorage();
     if (loadRes.status !== 'SUCCESS') {
@@ -215,12 +268,11 @@ export class App implements OnInit, OnDestroy {
     return this.resumeSavedMatch();
   }
 
-  /**
-   * Opens Setup screen without destroying any existing saved match (`P02.3 §6`).
-   */
   setup(opponents: number): void {
     this.sessionInitiated = true;
+    this.audio.warmUp();
     this.showReplaceSaveConfirm = false;
+    this.pendingConfirmAction = null;
     this.cancelAllAnimations();
     this.sessionFacade.enterConfiguring();
     this.screen = 'setup';
@@ -231,6 +283,14 @@ export class App implements OnInit, OnDestroy {
       this.playerCount = Math.min(4, opponents + 1);
       this.types = ['human', 'computer', 'computer', 'computer'];
     }
+    this.resetDefaultColors();
+    this.refresh();
+  }
+
+  setupFriendsPassAndPlay(): void {
+    this.setup(0);
+    this.playerCount = 4;
+    this.types = ['human', 'human', 'human', 'human'];
     this.resetDefaultColors();
     this.refresh();
   }
@@ -247,6 +307,7 @@ export class App implements OnInit, OnDestroy {
     this.sessionFacade.enterConfiguring();
     this.screen = 'setup';
     this.showReplaceSaveConfirm = false;
+    this.pendingConfirmAction = null;
     this.refresh();
   }
 
@@ -255,6 +316,13 @@ export class App implements OnInit, OnDestroy {
     this.selectedColors = ['yellow', 'red', 'green', 'blue'];
     this.playerNames = ['You', 'Bot', 'Green Player', 'Blue Player'];
     this.types = ['human', 'computer', 'computer', 'computer'];
+    this.refresh();
+  }
+
+  resetCustomProbabilities(): void {
+    this.customBlueSix = 35;
+    this.customRedSix = 8;
+    this.applyDicePreset();
     this.refresh();
   }
 
@@ -315,6 +383,14 @@ export class App implements OnInit, OnDestroy {
     return Math.round(this.diceService.config.redYellow[6] * 1000) / 10;
   }
 
+  get activeBlueGreenOtherFacePercent(): number {
+    return Math.round(this.diceService.config.blueGreen[1] * 1000) / 10;
+  }
+
+  get activeRedYellowOtherFacePercent(): number {
+    return Math.round(this.diceService.config.redYellow[1] * 1000) / 10;
+  }
+
   canStartGame(): boolean {
     if (this.playerCount < 2 || this.playerCount > 4) return false;
     if (new Set(this.setupColors).size !== this.playerCount) return false;
@@ -348,10 +424,6 @@ export class App implements OnInit, OnDestroy {
     );
   }
 
-  /**
-   * UI entry point for Setup "Start Game" button (`P02.3 §6`).
-   * Prompts explicit confirmation if a resumable match or unsupported future save exists.
-   */
   requestStartGame(): void {
     if (!this.canStartGame()) {
       this.refresh();
@@ -376,17 +448,50 @@ export class App implements OnInit, OnDestroy {
     this.refresh();
   }
 
+  requestDiscardSavedMatch(): void {
+    this.showSettings = false;
+    this.pendingConfirmAction = 'discard-save';
+    this.refresh();
+  }
+
+  requestRestartMatch(): void {
+    this.showSettings = false;
+    this.pendingConfirmAction = 'restart-match';
+    this.refresh();
+  }
+
+  confirmPendingSessionAction(): void {
+    const action = this.pendingConfirmAction;
+    this.pendingConfirmAction = null;
+    if (action === 'discard-save') {
+      this.discardSavedMatch();
+    } else if (action === 'restart-match') {
+      this.restart();
+    } else {
+      this.refresh();
+    }
+  }
+
+  cancelPendingSessionAction(): void {
+    this.pendingConfirmAction = null;
+    this.refresh();
+  }
+
   discardSavedMatch(): void {
     this.cancelAllAnimations();
     this.sessionFacade.discardSession();
     this.showReplaceSaveConfirm = false;
+    this.pendingConfirmAction = null;
     this.announcement = 'Saved match discarded.';
     this.refresh();
   }
 
   startGame(options?: { allowOverwriteUnsupported?: boolean }): void {
     this.sessionInitiated = true;
+    this.audio.warmUp();
     this.showReplaceSaveConfirm = false;
+    this.pendingConfirmAction = null;
+    this.winnerOverlayDismissed = false;
     if (this.gameMode === 'advantage' && this.advantagePreset === 'custom') {
       if (!isValidCustomSixPercent(this.customBlueSix) || !isValidCustomSixPercent(this.customRedSix)) {
         this.customProbabilityError =
@@ -481,11 +586,9 @@ export class App implements OnInit, OnDestroy {
     this.engine.phase = 'ROLLING';
     this.announcement = `${activePlayer.name} is rolling...`;
 
-    // Generate the authoritative dice result ONCE from DiceProbabilityService
     const result = this.diceService.roll(activePlayer.color) as ValidDiceValue;
     this.engine.dice = result;
 
-    // Immediately checkpoint pendingRoll so reloading/closing mid-animation resolves this exact roll (P02.8 §3)
     this.sessionFacade.recordPendingRoll(
       { playerId: activePlayer.id, dice: result },
       this.diceDisplayByPlayer
@@ -502,7 +605,6 @@ export class App implements OnInit, OnDestroy {
         this.isReducedMotion()
       );
     } catch (error) {
-      // Session cancelled while rolling: abandon stale continuation without touching new session state
       if (
         !this.coordinator.isEpochValid(epoch) ||
         this.turnSequence !== turnAtStart ||
@@ -514,7 +616,6 @@ export class App implements OnInit, OnDestroy {
       this.diceAnimation.settleFaceImmediately(playerIdAtStart, result);
     }
 
-    // Side-effect-free session validation before any post-await mutation (P01.4)
     if (
       !this.coordinator.isEpochValid(epoch) ||
       this.turnSequence !== turnAtStart ||
@@ -566,6 +667,7 @@ export class App implements OnInit, OnDestroy {
       this.coordinator.completeTurn(epoch);
       if ((this.engine.phase as string) === 'GAME_OVER') {
         this.turnManager.cancelBotSchedule();
+        this.winnerOverlayDismissed = false;
         this.announcement = `${this.playerNameFor(this.engine.ranking[0])} wins the match!`;
       } else if (rollingPlayer && this.engine.currentPlayer?.id === rollingPlayer.id) {
         this.turnManager.syncActivePlayer(
@@ -594,7 +696,12 @@ export class App implements OnInit, OnDestroy {
     } else {
       this.coordinator.restoreWaitingForTokenSelection();
     }
-    this.announcement = `Rolled ${result}. Choose a highlighted token`;
+    if (this.engine.currentPlayer.type === 'computer') {
+      this.announcement = `${this.engine.currentPlayer.name} rolled ${result} — Computer is thinking...`;
+    } else {
+      const count = this.validTokens.length;
+      this.announcement = `Rolled ${result}. ${count} legal token${count > 1 ? 's' : ''} available — choose a highlighted token`;
+    }
     this.save();
     this.refresh();
     this.scheduleComputerTurn();
@@ -637,7 +744,6 @@ export class App implements OnInit, OnDestroy {
     const initialPosition = player.tokens[token];
     const isHomeRelease = initialPosition < 0;
 
-    // Preview any captures before engine.move mutates opponent positions
     const previewedCaptures = this.engine.previewCaptures(token, dice, player);
 
     const startDisplayCoord: [number, number] = isHomeRelease
@@ -650,6 +756,7 @@ export class App implements OnInit, OnDestroy {
     this.engine.phase = 'MOVING';
     this.animatingMove = true;
     this.validTokens = [];
+    this.announcement = `${player.name} moving token ${token + 1}...`;
     this.coordinator.markTokenMoving(epoch);
     this.refresh();
 
@@ -684,7 +791,6 @@ export class App implements OnInit, OnDestroy {
       this.visualEffects.clearAll();
     }
 
-    // Side-effect-free session check before logical move commit (P01.4)
     if (
       !this.coordinator.isEpochValid(epoch) ||
       this.turnSequence !== turnAtStart ||
@@ -698,11 +804,9 @@ export class App implements OnInit, OnDestroy {
       return;
     }
 
-    // Apply authoritative logical move in GameEngine ONCE
     this.engine.phase = 'SELECTING_TOKEN';
     const outcome = this.engine.move(token, dice);
 
-    // If a capture occurred, animate captured token(s) reacting and returning to their home yard slot
     if (outcome.captures > 0 && previewedCaptures.length > 0) {
       try {
         await this.tokenAnimation.animateCaptures({
@@ -735,7 +839,6 @@ export class App implements OnInit, OnDestroy {
       }
     }
 
-    // Side-effect-free session check after capture animation before resolving turn or saving (REC-011)
     if (
       !this.coordinator.isEpochValid(epoch) ||
       this.turnSequence !== turnAtStart ||
@@ -753,6 +856,7 @@ export class App implements OnInit, OnDestroy {
 
     if (phaseAfterTurn === 'GAME_OVER') {
       this.turnManager.cancelBotSchedule();
+      this.winnerOverlayDismissed = false;
       this.safePlaySound('victory');
       this.announcement = `${this.playerNameFor(this.engine.ranking[0])} wins the match!`;
     } else if (this.engine.currentPlayer.id === previousPlayerId) {
@@ -887,10 +991,6 @@ export class App implements OnInit, OnDestroy {
     );
   }
 
-  /**
-   * Delegates checkpoint saving through `GameSessionFacade` with strict Valid Session Write Guard (`REC-014`).
-   * Never writes `ludo-arena-save` when on Home or Setup without an initialized match!
-   */
   save(): void {
     const res = this.sessionFacade.saveCheckpoint(this.diceDisplayByPlayer, {
       syncRuleOverrides: {
@@ -908,15 +1008,16 @@ export class App implements OnInit, OnDestroy {
     this.cancelAllAnimations();
     this.sessionFacade.discardSession();
     this.sessionFacade.enterConfiguring();
+    this.winnerOverlayDismissed = false;
+    this.pendingConfirmAction = null;
     this.screen = 'setup';
     this.refresh();
   }
 
-  /**
-   * Replays the current or completed match using its preserved `MatchConfiguration` (`REC-009` / `P02.5`).
-   */
   replayMatch(): void {
     this.sessionInitiated = true;
+    this.audio.warmUp();
+    this.winnerOverlayDismissed = false;
     this.cancelAllAnimations();
     const replayed = this.sessionFacade.replaySession();
     if (!replayed.started || !replayed.configuration) {
@@ -936,13 +1037,14 @@ export class App implements OnInit, OnDestroy {
     this.refresh();
   }
 
-  /**
-   * Save & Exit from active game (`P02.3 §3`) or non-destructive Back from Setup (`P02.3 §6`).
-   */
   backHome(): void {
     const wasInGame = this.screen === 'game';
     this.cancelAllAnimations();
     this.showReplaceSaveConfirm = false;
+    this.pendingConfirmAction = null;
+    this.showSettings = false;
+    this.showRules = false;
+    this.winnerOverlayDismissed = false;
 
     if (wasInGame) {
       const pauseRes = this.sessionFacade.pauseSession(this.diceDisplayByPlayer, {
@@ -957,13 +1059,11 @@ export class App implements OnInit, OnDestroy {
           this.announcement = STORAGE_UNAVAILABLE_WARNING;
         }
       } else if (!pauseRes.durable) {
-        // P02.1 §5: Never claim durable "Game saved" when in temporary memory-only mode!
         this.announcement = STORAGE_UNAVAILABLE_WARNING;
       } else {
         this.announcement = 'Game saved.';
       }
     } else {
-      // Navigating back from Setup never overwrites or clears a previously saved match!
       this.sessionFacade.refreshStoredSummaries();
     }
 
@@ -974,7 +1074,6 @@ export class App implements OnInit, OnDestroy {
   onMaxConsecutiveSixesSettingChange(limit: number): void {
     this.maxConsecutiveSixes = limit;
     this.preferences.updateDefaultMaxConsecutiveSixes(limit);
-    // P02.2 §3: Only mutate active match rules when currently inside an active game!
     if (this.screen === 'game' && this.sessionStore.lifecycle() === 'ACTIVE') {
       this.sessionFacade.updateActiveMatchConsecutiveSixes(limit, this.diceDisplayByPlayer);
     }
@@ -987,6 +1086,21 @@ export class App implements OnInit, OnDestroy {
     if (this.screen === 'game' && this.sessionStore.lifecycle() === 'ACTIVE') {
       this.sessionFacade.updateActiveMatchDifficulty(difficulty, this.diceDisplayByPlayer);
     }
+    this.refresh();
+  }
+
+  onVisualQualityChange(mode: VisualQualityMode): void {
+    this.preferences.updateVisualQuality(mode);
+    this.animationQuality.setMode(mode);
+    this.refresh();
+  }
+
+  onAudioVolumeChange(percentRaw: string): void {
+    const pct = Number(percentRaw);
+    if (!Number.isFinite(pct)) return;
+    const vol = Math.min(1, Math.max(0, pct / 100));
+    this.preferences.updateVolume(vol);
+    this.audio.volume = vol;
     this.refresh();
   }
 
@@ -1029,15 +1143,7 @@ export class App implements OnInit, OnDestroy {
   }
 
   diceDots(value: number): number[] {
-    const patterns: Record<number, number[]> = {
-      1: [5],
-      2: [1, 9],
-      3: [1, 5, 9],
-      4: [1, 3, 7, 9],
-      5: [1, 3, 5, 7, 9],
-      6: [1, 3, 4, 6, 7, 9]
-    };
-    return patterns[value] ?? [5];
+    return [...(PIP_PATTERNS[value] ?? PIP_PATTERNS[1])];
   }
 
   playerNameFor(id: number): string {
@@ -1056,6 +1162,9 @@ export class App implements OnInit, OnDestroy {
   toggleSound(): void {
     const nextMuted = this.preferences.toggleMuted();
     this.audio.muted = nextMuted;
+    if (!nextMuted) {
+      this.audio.warmUp();
+    }
     this.refresh();
   }
 
@@ -1066,11 +1175,13 @@ export class App implements OnInit, OnDestroy {
   onCustomBlueInput(raw: string): void {
     this.customBlueSix = Number(raw);
     this.applyDicePreset();
+    this.refresh();
   }
 
   onCustomRedInput(raw: string): void {
     this.customRedSix = Number(raw);
     this.applyDicePreset();
+    this.refresh();
   }
 
   onPlayerNameInput(index: number, value: string): void {
@@ -1079,14 +1190,17 @@ export class App implements OnInit, OnDestroy {
 
   onPlayerColorChange(index: number, value: string): void {
     this.selectedColors[index] = value as PlayerColor;
+    this.refresh();
   }
 
   onPlayerTypeChange(index: number, value: string): void {
     this.types[index] = value as PlayerType;
+    this.refresh();
   }
 
   private enterHydratedSession(snapshot: PersistedGameV2): void {
     this.syncComponentFieldsFromConfiguration(snapshot.configuration);
+    this.winnerOverlayDismissed = false;
     this.validTokens =
       snapshot.engine.phase === 'SELECTING_TOKEN' && snapshot.engine.dice !== null
         ? this.engine.legalMoves(snapshot.engine.dice)
@@ -1099,7 +1213,6 @@ export class App implements OnInit, OnDestroy {
     }
     this.diceAnimation.setInitialFaces(snapshot.presentation.diceDisplayByPlayer);
 
-    // P02.3 §5 & P02.8 §3: Deterministically resolve interrupted pendingRoll without regenerating dice!
     const pendingRoll = snapshot.engine.pendingRoll;
     if (pendingRoll) {
       this.displayDice = pendingRoll.dice;
@@ -1138,7 +1251,6 @@ export class App implements OnInit, OnDestroy {
       this.customRedSix = cfg.customProbabilities.redYellowSixPercent;
     }
 
-    // Keep setup arrays synchronized for clean inspection without sharing mutable references
     const usedColors = cfg.players.map(p => p.color);
     const remainingColors = CLOCKWISE_COLORS.filter(c => !usedColors.includes(c));
     this.selectedColors = [...usedColors, ...remainingColors];
@@ -1195,12 +1307,9 @@ export class App implements OnInit, OnDestroy {
 
   private handleBackgroundCheckpoint(): void {
     if (this.screen !== 'game') return;
-    // Pause pending bot timers and cancel any pending async AI search while tab is hidden (`P04.9` / `REC-020`)
     this.turnManager.cancelBotSchedule();
     this.botPlayer.aiDecisionService.cancelActiveSearch('TAB_HIDDEN');
-    // Fast-forward active visual tracks & clear decorative effects so backgrounded tabs never stall for 7+s
     this.coordinator.handleVisibilityHidden();
-    // Save safe logical checkpoint when in a stable non-animating state (interrupted rolls already saved pendingRoll)
     if (!this.rolling && !this.animatingMove && this.sessionStore.multiTabConflict() === null) {
       this.save();
     }

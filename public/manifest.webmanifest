@@ -1,12 +1,20 @@
 {
+  "id": "./",
   "name": "Ludo Arena",
   "short_name": "Ludo Arena",
+  "description": "Premium offline and local-multiplayer Ludo board game with tactical AI opponents, fair Classic dice, and instant session resume.",
   "display": "standalone",
-  "theme_color": "#172033",
-  "background_color": "#edf3fc",
+  "orientation": "any",
+  "theme_color": "#0C1528",
+  "background_color": "#0C1528",
   "scope": "./",
   "start_url": "./",
+  "categories": ["games", "board"],
   "icons": [
-    { "src": "icons/ludo-arena.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+    { "src": "icons/ludo-arena.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/icon-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon-maskable-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

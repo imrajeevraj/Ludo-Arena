@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "Ludo Arena",
+  "phase": "Phase 05 — Complete UI/UX Enhancement & Accessibility Remediation",
+  "defectRemediated": "REC-025",
+  "manifestValid": true,
+  "manifestPath": "public/manifest.webmanifest",
+  "serviceWorkerConfigPath": "ngsw-config.json",
+  "installServicePath": "src/app/core/services/pwa-install.service.ts",
+  "icons": [
+    { "src": "icons/ludo-arena.svg", "type": "image/svg+xml", "sizes": "any", "purpose": "any", "httpStatus": 200, "verified": true },
+    { "src": "icons/icon-192x192.png", "type": "image/png", "sizes": "192x192", "purpose": "any", "httpStatus": 200, "naturalWidth": 192, "naturalHeight": 192, "verified": true },
+    { "src": "icons/icon-512x512.png", "type": "image/png", "sizes": "512x512", "purpose": "any", "httpStatus": 200, "naturalWidth": 512, "naturalHeight": 512, "verified": true },
+    { "src": "icons/icon-maskable-192x192.png", "type": "image/png", "sizes": "192x192", "purpose": "maskable", "httpStatus": 200, "naturalWidth": 192, "naturalHeight": 192, "safeZone80Pct": true, "verified": true },
+    { "src": "icons/icon-maskable-512x512.png", "type": "image/png", "sizes": "512x512", "purpose": "maskable", "httpStatus": 200, "naturalWidth": 512, "naturalHeight": 512, "safeZone80Pct": true, "verified": true },
+    { "src": "icons/apple-touch-icon.png", "type": "image/png", "sizes": "180x180", "rel": "apple-touch-icon", "httpStatus": 200, "naturalWidth": 180, "naturalHeight": 180, "verified": true },
+    { "src": "icons/favicon-32x32.png", "type": "image/png", "sizes": "32x32", "rel": "icon", "httpStatus": 200, "naturalWidth": 32, "naturalHeight": 32, "verified": true }
+  ],
+  "offlineLifecycleVerification": {
+    "appAssetGroupInstallMode": "prefetch",
+    "assetsGroupInstallMode": "prefetch",
+    "serviceWorkerActivated": true,
+    "offlineReloadSucceeded": true,
+    "offlineSvgAssetsLoaded": true,
+    "offlineLazyHardAiChunkLoaded": true,
+    "offlineFullMatchPlayable": true
+  },
+  "installUx": {
+    "capturesBeforeInstallPrompt": true,
+    "detectsStandaloneDisplayMode": true,
+    "nonBlockingDismissibleCta": true,
+    "unitTests": "src/app/core/services/pwa-installation.spec.ts"
+  },
+  "explicitLimitations": {
+    "physicalIosHomeScreenInstall": "UNVERIFIED (no physical iOS device attached)",
+    "physicalAndroidWebApkInstall": "UNVERIFIED (scheduled alongside Phase 06 Android verification)"
+  },
+  "rawEvidencePath": "audit/phase-05/evidence/browser/phase05-full-browser-verification.json"
+}

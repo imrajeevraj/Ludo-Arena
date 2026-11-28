@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "Ludo Arena",
+  "phase": "Phase 05 — Complete UI/UX Enhancement & Accessibility Remediation",
+  "masterRegisterTotalEntries": 32,
+  "criticalDefectsRemaining": 0,
+  "activeDefectsBeforePhase05": 9,
+  "activeDefectsAfterPhase05": 3,
+  "remediatedItems": [
+    {
+      "id": "REC-021",
+      "severity": "High",
+      "finalStatus": "RESOLVED",
+      "rootCause": "Stacked portrait player pods in landscape viewports with vw-scaled 84px dice boxes and 235px portrait vertical budget underestimating 279px+ chrome.",
+      "implementationChanges": "Implemented 3-column side-flanking CSS Grid landscape/desktop layout and exact dvh/svh portrait chrome budgets; removed global overflow-x:hidden hack.",
+      "sourceFiles": ["src/app/features/game/ludo-board.component.css", "src/app/features/game/player-panel.component.css", "src/app/app.css", "src/styles.css"],
+      "beforeEvidence": "audit/phase-05/evidence/before/before-baseline-14vp-and-p99.json (844x390: 88px/130px overflow + dice overlap; 1024x768 & 1366x768: 44px/97px overflow)",
+      "afterEvidence": "audit/phase-05/responsive-verification.json (0px horiz & 0px vert overflow, 0 overlaps across all 14 mandatory + 6 intermediate viewports in Chrome & Edge)",
+      "remainingLimitations": "Physical Android/iOS device viewport testing deferred to Phase 06."
+    },
+    {
+      "id": "REC-019",
+      "severity": "Medium",
+      "finalStatus": "RESOLVED",
+      "rootCause": "Plain div modal markup lacked initial focus entry, Tab/Shift+Tab containment, Escape dismissal, and focus restoration.",
+      "implementationChanges": "Created AccessibleDialogDirective and wired to Rules, Settings, Replace-Save Confirmation, Discard/Restart Confirmation, and Winner Celebration dialogs.",
+      "sourceFiles": ["src/app/shared/directives/accessible-dialog.directive.ts", "src/app/app.html", "src/app/features/game/winner-celebration.component.ts"],
+      "regressionTests": ["src/app/shared/directives/dialog-focus.regression.spec.ts"],
+      "beforeEvidence": "audit/12_ACCESSIBILITY_AUDIT.md (rulesModalClosesOnEscape = false, focusTrappedInsideModal = false)",
+      "afterEvidence": "audit/phase-05/accessibility-results.json (initialFocusInsideModal = true, focusTrappedAfterTabs = true, rulesModalClosesOnEscape = true, focusRestoredToTrigger = true)",
+      "remainingLimitations": "Physical screen-reader audio output (NVDA/VoiceOver/TalkBack) remains unverified."
+    },
+    {
+      "id": "REC-025",
+      "severity": "Medium",
+      "finalStatus": "RESOLVED",
+      "rootCause": "Manifest declared only icons/ludo-arena.svg without 192x192, 512x512, maskable PNGs, or 180x180 PNG apple-touch-icon.",
+      "implementationChanges": "Generated 192x192, 512x512, maskable 192/512, 180x180 apple-touch-icon, and 32x32 favicon PNGs; updated manifest.webmanifest, index.html, ngsw-config.json (prefetch), and added PwaInstallService.",
+      "sourceFiles": ["public/manifest.webmanifest", "src/index.html", "ngsw-config.json", "src/app/core/services/pwa-install.service.ts", "public/icons/*"],
+      "regressionTests": ["src/app/core/services/pwa-installation.spec.ts"],
+      "beforeEvidence": "audit/15_PWA_AND_OFFLINE_AUDIT.md",
+      "afterEvidence": "audit/phase-05/pwa-verification.json (all icons HTTP 200 with verified dimensions; offline SW reload + SVGs + Hard AI verified)",
+      "remainingLimitations": "Physical iOS Safari Home Screen & Android WebAPK installation remain unverified until device QA."
+    },
+    {
+      "id": "REC-027",
+      "severity": "Medium",
+      "finalStatus": "RESOLVED",
+      "rootCause": "Light-mode --muted (#64748b) measured 4.27:1 (<4.5:1) and small-board cells (<24px) lacked single-token .move-choices controls.",
+      "implementationChanges": "Updated Light --color-text-secondary to #435269 (6.91:1) and Dark muted to #B6C5DA (>=9.15:1); rendered >=28-40px .move-choice buttons for all >=1 human legal moves; set primary controls to 44x44px.",
+      "sourceFiles": ["src/styles.css", "src/app/app.css", "src/app/features/game/ludo-board.component.ts", "src/app/features/game/ludo-board.component.css"],
+      "regressionTests": ["src/tests/regression/ui-compatibility/keyboard-gameplay.regression.spec.ts"],
+      "beforeEvidence": "audit/12_ACCESSIBILITY_AUDIT.md (4.27:1 contrast; 16px/21.33px cells without single-move pill)",
+      "afterEvidence": "audit/phase-05/accessibility-results.json (10/10 contrast probes PASS >= 6.70:1; Workflow 20 keyboard match PASS)",
+      "remainingLimitations": "None on verified web viewports."
+    },
+    {
+      "id": "REC-017",
+      "severity": "Low",
+      "finalStatus": "RESOLVED",
+      "rootCause": "UI safe markers and Rules only disclosed the 4 mid-arm star cells while omitting the 4 protected colored start cells in SAFE_SQUARES.",
+      "implementationChanges": "Added isDisplayStartSafeCell, .cell-safe-start shield-star SVG emblems, 'Safe <color> start square' ARIA labels, and explicit Rules guide disclosure.",
+      "sourceFiles": ["src/app/core/engine/board-geometry.ts", "src/app/features/game/board-cell.component.ts", "src/app/features/game/ludo-board.component.ts", "src/app/app.html"],
+      "regressionTests": ["src/app/features/game/game-board-geometry.spec.ts"],
+      "beforeEvidence": "audit/defect-register.json (REC-017)",
+      "afterEvidence": "src/app/features/game/game-board-geometry.spec.ts (all 8 safe squares verified across all 4 orientations)",
+      "remainingLimitations": "None."
+    },
+    {
+      "id": "REC-029",
+      "severity": "Low",
+      "finalStatus": "RESOLVED",
+      "rootCause": "PlayerPanelComponent omitted finished/captured counters promised in README, duplicated PIP_PATTERNS, and eagerly bundled unused @angular/router.",
+      "implementationChanges": "Rendered factual 'X / 4 Home' & capture counters (with primitive OnPush inputs), avatars, and role badges in PlayerPanelComponent; shared PIP_PATTERNS; removed unused provideRouter/app.routes.ts.",
+      "sourceFiles": ["src/app/features/game/player-panel.component.ts", "src/app/features/game/ludo-board.component.ts", "src/app/features/game/dice-3d.component.ts", "src/app/app.ts", "src/app/app.config.ts"],
+      "regressionTests": ["src/app/features/game/player-panel.spec.ts"],
+      "beforeEvidence": "audit/11_UI_UX_RESPONSIVE_AUDIT.md",
+      "afterEvidence": "src/app/features/game/player-panel.spec.ts & audit/phase-05/bundle-comparison.json (-36.81 kB initial bundle)",
+      "remainingLimitations": "None."
+    },
+    {
+      "id": "REC-030",
+      "severity": "Low (Design Decision)",
+      "finalStatus": "RESOLVED",
+      "note": "Counted as reconciled design decision rather than prior active confirmed defect.",
+      "rootCause": "Visual entry arrows were placed at pos 50 ((7,0),(0,7),(7,14),(14,7)) whereas GameEngine steps pos 50 -> 51 -> 52.",
+      "implementationChanges": "Preserved canonical 57-step GameEngine scale (keeping 100% V1/V2 save & AI parity) and aligned getHomeEntryDisplayCells visual arrows to canonical pos 51 ((6,0),(0,8),(8,14),(14,6)) pointing into pos 52.",
+      "sourceFiles": ["src/app/core/engine/board-geometry.ts", "src/app/features/game/ludo-board.component.ts", "src/app/features/game/board-cell.component.ts"],
+      "regressionTests": ["src/app/features/game/game-board-geometry.spec.ts"],
+      "beforeEvidence": "audit/defect-register.json (REC-030)",
+      "afterEvidence": "src/app/features/game/game-board-geometry.spec.ts & 50,000 animation paths (0 mismatches)",
+      "remainingLimitations": "None."
+    }
+  ],
+  "deferredLaterPhaseDefects": [
+    { "id": "REC-032", "severity": "High", "assignedPhase": "Phase 06", "status": "DEFERRED" },
+    { "id": "REC-028", "severity": "Medium", "assignedPhase": "Phase 08", "status": "DEFERRED" },
+    { "id": "REC-031", "severity": "Medium", "assignedPhase": "Phase 09", "status": "DEFERRED" }
+  ]
+}

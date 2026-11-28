@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="cupGold" x1="30" y1="20" x2="90" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="48%" stop-color="#FACC15"/>
+      <stop offset="100%" stop-color="#CA8A04"/>
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="52" fill="#FACC15" fill-opacity="0.14" stroke="#F3C56C" stroke-width="2" stroke-dasharray="6 4"/>
+  <!-- Cup handles -->
+  <path d="M38 36 H26 C24 36 22 38 22 41 C22 50 29 56 39 58" stroke="url(#cupGold)" stroke-width="5" stroke-linecap="round"/>
+  <path d="M82 36 H94 C96 36 98 38 98 41 C98 50 91 56 81 58" stroke="url(#cupGold)" stroke-width="5" stroke-linecap="round"/>
+  <!-- Chalice body -->
+  <path d="M36 28 H84 V48 C84 62.5 73.2 73 60 73 C46.8 73 36 62.5 36 48 V28 Z" fill="url(#cupGold)" stroke="#78350F" stroke-width="2.4"/>
+  <!-- Stem & pedestal -->
+  <rect x="55" y="73" width="10" height="14" rx="2" fill="url(#cupGold)" stroke="#78350F" stroke-width="2"/>
+  <rect x="41" y="87" width="38" height="9" rx="4" fill="url(#cupGold)" stroke="#78350F" stroke-width="2.2"/>
+  <!-- Star crest -->
+  <polygon points="60,36 63,42.5 70,43.3 64.8,48.1 66.2,55 60,51.5 53.8,55 55.2,48.1 50,43.3 57,42.5" fill="#FFFBEB" stroke="#92400E" stroke-width="1.2"/>
+</svg>

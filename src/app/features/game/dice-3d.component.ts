@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, input, output } from '@an
 import { Dice3DRotation } from '../../core/models/animation.models';
 import { DICE_FACE_ROTATIONS } from '../../core/services/dice-animation.service';
 
-const PIP_PATTERNS: Record<number, number[]> = {
+export const PIP_PATTERNS: Readonly<Record<number, readonly number[]>> = {
   1: [5],
   2: [1, 9],
   3: [1, 5, 9],
@@ -53,7 +53,7 @@ const PIP_PATTERNS: Record<number, number[]> = {
       display: inline-flex;
       width: 100%;
       height: 100%;
-      --cube-size: clamp(42px, 11.2vw, 56px);
+      --cube-size: var(--pod-cube-size, 44px);
       --half-cube: calc(var(--cube-size) / 2);
     }
 
@@ -65,6 +65,7 @@ const PIP_PATTERNS: Record<number, number[]> = {
       place-items: center;
       padding: 0;
       border: 0;
+      border-radius: 8px;
       background: transparent;
       perspective: 360px;
       cursor: pointer;
@@ -77,8 +78,13 @@ const PIP_PATTERNS: Record<number, number[]> = {
       opacity: 1;
     }
 
+    .dice-3d-stage:focus-visible {
+      outline: 3px solid #FDE047;
+      outline-offset: 2px;
+    }
+
     .dice-3d-stage.can-roll:hover .dice-lift-wrapper {
-      filter: brightness(1.04);
+      filter: brightness(1.05);
     }
 
     .dice-ground-shadow {
@@ -124,12 +130,12 @@ const PIP_PATTERNS: Record<number, number[]> = {
       place-items: center;
       gap: 2px;
       padding: 13.5%;
-      border: 1.5px solid #4b5563;
-      border-radius: 9px;
-      background: linear-gradient(155deg, #ffffff 0%, #eceef2 42%, #c3c7cf 82%, #a2a7b0 100%);
+      border: 1.4px solid #475569;
+      border-radius: 8px;
+      background: linear-gradient(155deg, #ffffff 0%, #f1f5f9 45%, #cbd5e1 85%, #94a3b8 100%);
       box-shadow:
         inset 0 2px 2px rgba(255, 255, 255, 0.96),
-        inset 0 -2px 3px rgba(30, 41, 59, 0.28);
+        inset 0 -2px 3px rgba(30, 41, 59, 0.25);
       backface-visibility: hidden;
     }
 
@@ -148,10 +154,8 @@ const PIP_PATTERNS: Record<number, number[]> = {
     }
 
     .cube-face i.visible {
-      background: radial-gradient(circle at 36% 34%, #2f2f35 0%, #09090b 65%, #000000 100%);
-      box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.22),
-        0 0.5px 0.5px rgba(255, 255, 255, 0.6);
+      background: radial-gradient(circle at 36% 34%, #334155 0%, #0f172a 68%, #020617 100%);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.22);
     }
   `]
 })
@@ -184,7 +188,7 @@ export class Dice3DComponent {
     return `rotateX(${rot.x.toFixed(1)}deg) rotateY(${rot.y.toFixed(1)}deg) rotateZ(${rot.z.toFixed(1)}deg)`;
   });
 
-  pipsForFace(faceNumber: number): number[] {
+  pipsForFace(faceNumber: number): readonly number[] {
     return PIP_PATTERNS[faceNumber] ?? PIP_PATTERNS[1];
   }
 }

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="pwaBg" x1="32" y1="24" x2="480" y2="488" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E3152"/>
+      <stop offset="100%" stop-color="#0C1528"/>
+    </linearGradient>
+    <linearGradient id="pwaGold" x1="48" y1="40" x2="464" y2="472" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="52%" stop-color="#F3C56C"/>
+      <stop offset="100%" stop-color="#C88D2A"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#pwaBg)" stroke="url(#pwaGold)" stroke-width="18"/>
+  <!-- Four Ludo Arena Quadrant Shields -->
+  <rect x="84" y="84" width="144" height="144" rx="36" fill="#38AE76" stroke="#0C1528" stroke-width="10"/>
+  <circle cx="156" cy="156" r="38" fill="#EDF2FA" stroke="#0C1528" stroke-width="8"/>
+  <rect x="284" y="84" width="144" height="144" rx="36" fill="#E2B949" stroke="#0C1528" stroke-width="10"/>
+  <circle cx="356" cy="156" r="38" fill="#EDF2FA" stroke="#0C1528" stroke-width="8"/>
+  <rect x="84" y="284" width="144" height="144" rx="36" fill="#E15555" stroke="#0C1528" stroke-width="10"/>
+  <circle cx="156" cy="356" r="38" fill="#EDF2FA" stroke="#0C1528" stroke-width="8"/>
+  <rect x="284" y="284" width="144" height="144" rx="36" fill="#408BE5" stroke="#0C1528" stroke-width="10"/>
+  <circle cx="356" cy="356" r="38" fill="#EDF2FA" stroke="#0C1528" stroke-width="8"/>
+  <!-- Central Medallion -->
+  <circle cx="256" cy="256" r="68" fill="#0C1528" stroke="url(#pwaGold)" stroke-width="12"/>
+  <polygon points="256,204 270,237 306,240 279,264 287,299 256,280 225,299 233,264 206,240 242,237" fill="url(#pwaGold)"/>
+</svg>

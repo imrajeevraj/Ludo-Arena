@@ -179,6 +179,60 @@ export function isDisplayStarCell(row: number, col: number): boolean {
   );
 }
 
+/**
+ * Colored player start squares in display coordinates (`REC-017`).
+ * Across all 4 board orientations, these 4 coordinates map 1:1 to `COMMON_PATH[0, 13, 26, 39]`
+ * which are protected safe squares in `SAFE_SQUARES`.
+ */
+export function isDisplayStartSafeCell(row: number, col: number): boolean {
+  return (
+    (row === 6 && col === 1) ||
+    (row === 1 && col === 8) ||
+    (row === 8 && col === 13) ||
+    (row === 13 && col === 6)
+  );
+}
+
+/**
+ * Returns true for all 8 canonical `SAFE_SQUARES` in display space (4 white stars + 4 colored start squares).
+ */
+export function isDisplaySafeCell(row: number, col: number): boolean {
+  return isDisplayStarCell(row, col) || isDisplayStartSafeCell(row, col);
+}
+
+export interface HomeEntryDisplayDescriptor {
+  readonly color: PlayerColor;
+  readonly row: number;
+  readonly col: number;
+  readonly targetLaneRow: number;
+  readonly targetLaneCol: number;
+  readonly directionClass:
+    | 'arrow-dir-down-right'
+    | 'arrow-dir-down-left'
+    | 'arrow-dir-up-left'
+    | 'arrow-dir-up-right';
+}
+
+/**
+ * Canonical home-lane entry cells (`pos = 51` -> `pos = 52`) in display coordinates (`REC-030`).
+ * Aligns visual board entry arrows 1:1 with the exact outer-perimeter cell (`pos = 51`) from which
+ * tokens step inward into their colored home lane (`pos = 52`), preserving `57` as finishing position.
+ */
+export function getHomeEntryDisplayCells(
+  bottomLeftColor: PlayerColor
+): readonly HomeEntryDisplayDescriptor[] {
+  const tl = getColorAtClockwiseOffset(bottomLeftColor, 1);
+  const tr = getColorAtClockwiseOffset(bottomLeftColor, 2);
+  const br = getColorAtClockwiseOffset(bottomLeftColor, 3);
+  const bl = bottomLeftColor;
+  return [
+    { color: tl, row: 6, col: 0, targetLaneRow: 7, targetLaneCol: 1, directionClass: 'arrow-dir-down-right' },
+    { color: tr, row: 0, col: 8, targetLaneRow: 1, targetLaneCol: 7, directionClass: 'arrow-dir-down-left' },
+    { color: br, row: 8, col: 14, targetLaneRow: 7, targetLaneCol: 13, directionClass: 'arrow-dir-up-left' },
+    { color: bl, row: 14, col: 6, targetLaneRow: 13, targetLaneCol: 7, directionClass: 'arrow-dir-up-right' }
+  ];
+}
+
 export function isDisplayHomeLaneCell(row: number, col: number): boolean {
   return (
     (row === 7 && col >= 1 && col <= 5) ||

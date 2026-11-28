@@ -45,16 +45,16 @@ import { TokenHighlightComponent } from './token-highlight.component';
 
         <path
           d="M18 39 C18 39 5 25.5 5 14.5 A13 13 0 1 1 31 14.5 C31 25.5 18 39 18 39 Z"
-          fill="#f1f5f9"
+          fill="#f8fafc"
           [attr.stroke]="state() === 'SELECTABLE' || state() === 'SELECTED' || state() === 'JUMPING' ? '#ffffff' : '#1e293b'"
-          [attr.stroke-width]="state() === 'SELECTABLE' || state() === 'SELECTED' || state() === 'JUMPING' ? '2.1' : '1.7'"/>
+          [attr.stroke-width]="state() === 'SELECTABLE' || state() === 'SELECTED' || state() === 'JUMPING' ? '2.2' : '1.7'"/>
 
         @if (state() === 'SELECTABLE' || state() === 'SELECTED' || state() === 'JUMPING') {
           <path
             d="M18 39.8 C18 39.8 4.2 25.8 4.2 14.5 A13.8 13.8 0 1 1 31.8 14.5 C31.8 25.8 18 39.8 18 39.8 Z"
             fill="none"
             stroke="#0f172a"
-            stroke-width="1"/>
+            stroke-width="1.1"/>
         }
 
         <path
@@ -65,12 +65,25 @@ import { TokenHighlightComponent } from './token-highlight.component';
         <circle
           cx="18"
           cy="14.5"
-          r="8.1"
+          r="8.4"
           [attr.fill]="palette().mid"
-          stroke="#1e293b"
-          stroke-width="1.15"/>
-        <circle cx="16.2" cy="12.2" r="4.6" [attr.fill]="palette().light" opacity="0.62"/>
-        <ellipse cx="14.6" cy="10.8" rx="2.4" ry="1.6" fill="#ffffff" opacity="0.6" transform="rotate(-25 14.6 10.8)"/>
+          stroke="#0f172a"
+          stroke-width="1.2"/>
+        <circle cx="16.2" cy="12" r="4.4" [attr.fill]="palette().light" opacity="0.5"/>
+        <ellipse cx="14.5" cy="10.6" rx="2.2" ry="1.4" fill="#ffffff" opacity="0.55" transform="rotate(-25 14.5 10.6)"/>
+
+        @if (tokenNumber(); as num) {
+          <text
+            x="18"
+            y="18.1"
+            text-anchor="middle"
+            font-size="10.5"
+            font-weight="900"
+            [attr.fill]="color() === 'yellow' ? '#172033' : '#ffffff'"
+            [attr.stroke]="color() === 'yellow' ? 'none' : '#0f172a'"
+            stroke-width="0.6"
+            paint-order="stroke fill">{{ num }}</text>
+        }
       </svg>
     </span>
   `,
@@ -120,11 +133,6 @@ import { TokenHighlightComponent } from './token-highlight.component';
       height: 100%;
       overflow: visible;
       display: block;
-    }
-
-    .token-marker.state-home,
-    .token-marker.state-idle {
-      opacity: 1;
     }
 
     .token-marker.state-selectable {
@@ -201,6 +209,7 @@ export class TokenComponent {
   color = input.required<PlayerColor>();
   state = input<TokenVisualState>('IDLE');
   inYard = input(false);
+  tokenNumber = input<number | null>(null);
   stackIndex = input(0);
   stackCount = input(1);
   liftCells = input(0);

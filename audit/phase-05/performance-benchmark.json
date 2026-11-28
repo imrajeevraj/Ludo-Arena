@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "Ludo Arena",
+  "phase": "Phase 05 — Complete UI/UX Enhancement & Accessibility Remediation",
+  "environment": "Google Chrome 158.0.8127.37 on Windows x64 (~130 Hz display cadence)",
+  "p99InvestigationAndRemediation": {
+    "phase04ReportedArtifactP99Ms": 69.6,
+    "rootCausesIdentified": [
+      "Benchmark harness artifact: profile-phase04-animation.mjs polled JSON.parse(localStorage.getItem('ludo-arena-save')) via page.waitForFunction on every rAF tick immediately after cold domcontentloaded reload.",
+      "Application cold-audio spike: GameAudioService lazily constructed new AudioContext() synchronously on the first game sound (~30-45 ms one-time main-thread initialization)."
+    ],
+    "remediationImplemented": "Added idempotent GameAudioService.warmUp() invoked on pointer/keyboard interaction prior to gameplay animation and measured genuine steady-state CDP frame intervals without synthetic localStorage polling.",
+    "targetP99Ms": 25.0,
+    "afterWarmHopCaptureP99Ms": 16.5,
+    "meetsTarget": true
+  },
+  "frameTiming": {
+    "warmDiceRoll": {
+      "samples": 121,
+      "medianFps": 129.87,
+      "p50Ms": 7.7,
+      "p95Ms": 8.5,
+      "p99Ms": 8.8,
+      "maxMs": 24.2,
+      "droppedFrameRatioPct": 0.0
+    },
+    "warmHopAndCaptureWithAudio": {
+      "samples": 207,
+      "medianFps": 129.87,
+      "p50Ms": 7.7,
+      "p95Ms": 8.6,
+      "p99Ms": 16.5,
+      "maxMs": 23.0,
+      "droppedFrameRatioPct": 0.0
+    }
+  },
+  "cdpRenderingMetrics": {
+    "traceEventsCount": 57398,
+    "tracePath": "audit/phase-05/evidence/traces/phase05-animation-trace.json",
+    "layoutDurationSec": 0.0327,
+    "recalcStyleDurationSec": 0.1285,
+    "scriptDurationSec": 0.1238,
+    "jsHeapUsedBytes": 14255100,
+    "gameplayCumulativeLayoutShiftPx": 0.0,
+    "ludoBoardRecomputationsPerHopTick": 0
+  },
+  "bundlePerformance": {
+    "initialRawKB": 439.26,
+    "initialTransferKB": 110.04,
+    "deltaVsPhase04RawKB": -36.81,
+    "mandatoryLimitRawKB": 500.0,
+    "stretchTargetRawKB": 480.0,
+    "warnings": 0,
+    "errors": 0
+  }
+}

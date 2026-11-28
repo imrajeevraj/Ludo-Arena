@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <circle cx="32" cy="32" r="29" fill="#2D230B" stroke="#F3C56C" stroke-width="2.5"/>
+  <circle cx="32" cy="32" r="24" fill="#E2B949"/>
+  <!-- Sunburst Crown (color-independent shape: Crown for Yellow) -->
+  <circle cx="32" cy="32" r="16" fill="#FEFCE8" stroke="#1E293B" stroke-width="2"/>
+  <path d="M21 39 L23 25 L29 31 L32 22 L35 31 L41 25 L43 39 Z" fill="#B45309" stroke="#78350F" stroke-width="1.5" stroke-linejoin="round"/>
+</svg>

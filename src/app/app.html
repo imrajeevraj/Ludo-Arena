@@ -7,6 +7,13 @@
     </div>
   }
 
+  @if (pwaInstall.updateAvailable()) {
+    <div class="status-banner update-banner" role="status" aria-live="polite">
+      <span>✦ A newer version of Ludo Arena is ready.</span>
+      <button type="button" class="banner-btn" (click)="pwaInstall.activateUpdate()">Reload Update</button>
+    </div>
+  }
+
   @if (multiTabConflict(); as conflict) {
     <div class="status-banner conflict-banner" role="alert">
       <span>{{ conflict.message }}</span>
@@ -22,39 +29,90 @@
   @if (screen === 'home') {
     <section class="home-screen">
       <header class="home-topbar">
-        <button type="button" class="round-control" (click)="toggleSound()" [attr.aria-label]="muted ? 'Turn sound on' : 'Turn sound off'">
-          {{ muted ? '♪̸' : '♪' }}
-        </button>
-        <button type="button" class="round-control" (click)="showSettings = true" aria-label="Game settings">⚙</button>
+        <div class="home-brand-pill" aria-hidden="true">
+          <img src="assets/branding/ludo-arena-logo.svg" alt="" width="28" height="28" />
+          <span>LUDO ARENA</span>
+        </div>
+        <div class="home-topbar-controls">
+          <button
+            type="button"
+            class="round-control"
+            (click)="toggleSound()"
+            [attr.aria-label]="muted ? 'Turn sound on' : 'Turn sound off'">
+            {{ muted ? '♪̸' : '♪' }}
+          </button>
+          <button
+            type="button"
+            class="round-control"
+            (click)="toggleTheme()"
+            [attr.aria-label]="darkTheme ? 'Switch to light theme' : 'Switch to dark theme'">
+            {{ darkTheme ? '☀' : '☾' }}
+          </button>
+          <button
+            type="button"
+            class="round-control"
+            (click)="openRules()"
+            aria-label="How to play">?</button>
+          <button
+            type="button"
+            class="round-control"
+            (click)="openSettings()"
+            aria-label="Game settings">⚙</button>
+        </div>
       </header>
-      <div class="brand-mark" aria-hidden="true">
-        <span></span><span></span><span></span><span></span>
+
+      <div class="hero-stage">
+        <img
+          src="assets/branding/ludo-arena-logo.svg"
+          alt=""
+          aria-hidden="true"
+          class="brand-crest" />
+        <p class="eyebrow">PLAY • PLAN • CONQUER</p>
+        <h1>Ludo <strong>Arena</strong></h1>
+        <p class="subtitle">Tactical board gameplay for pass-and-play friends and offline AI rivals.</p>
       </div>
-      <p class="eyebrow">ROLL • RACE • REUNITE</p>
-      <h1>Ludo <strong>Arena</strong></h1>
-      <p class="subtitle">Your table is waiting. Bring everyone together.</p>
 
       @if (unsupportedSaveVersion(); as badVersion) {
         <div class="resume-card incompatible-card" role="alert">
-          <p class="resume-meta">Saved match uses newer schema version v{{ badVersion }} and requires an updated app version.</p>
-          <button type="button" class="secondary-button" (click)="discardSavedMatch()">Discard Incompatible Save</button>
+          <p class="resume-meta">
+            Saved match uses newer schema version v{{ badVersion }} and requires an updated app version.
+          </p>
+          <button type="button" class="secondary-button" (click)="discardSavedMatch()">
+            Discard Incompatible Save
+          </button>
         </div>
       }
 
       @if (resumableSummary(); as summary) {
-        <div class="resume-card" aria-label="Saved match">
-          <button class="primary-button continue-button" type="button" (click)="resumeSavedMatch()">
-            <span>▶</span> Continue Game
-          </button>
+        <div class="resume-card" role="region" aria-label="Saved match">
+          <div class="resume-header">
+            <span class="resume-kicker">SAVED MATCH READY</span>
+            <span class="durability-tag" [class.tag-warn]="!summary.durable">
+              {{ summary.durable ? 'Saved on Device' : 'Session Memory Only' }}
+            </span>
+          </div>
           <p class="resume-meta">
-            {{ summary.playerCount }} Players · {{ summary.modeLabel }} · Current turn: <b>{{ summary.currentPlayerName }}</b>
+            {{ summary.playerCount }} Players · {{ summary.modeLabel }} · Current turn:
+            <b>{{ summary.currentPlayerName }}</b>
             @if (!summary.durable) {
               <em>(Session memory only)</em>
             }
           </p>
+          <div class="resume-actions">
+            <button class="primary-button continue-button" type="button" (click)="resumeSavedMatch()">
+              <span>▶</span> Continue Game
+            </button>
+            <button
+              class="discard-inline-btn"
+              type="button"
+              (click)="requestDiscardSavedMatch()"
+              aria-label="Discard saved match">
+              Discard
+            </button>
+          </div>
         </div>
       } @else if (hasCompletedMatch()) {
-        <div class="resume-card" aria-label="Completed match">
+        <div class="resume-card" role="region" aria-label="Completed match">
           <button class="secondary-button replay-home-btn" type="button" (click)="replayMatch()">
             <span>↻</span> Replay Last Match
           </button>
@@ -63,113 +121,326 @@
 
       <div class="home-actions">
         @if (hasResumableMatch()) {
-          <button class="secondary-button" type="button" (click)="setup(0)"><span>♟</span> New Game <small>Play offline</small></button>
+          <button class="secondary-button" type="button" (click)="setup(0)">
+            <span>♟</span>
+            <span class="btn-label">New Custom Match</span>
+            <small>2–4 Players · Offline</small>
+          </button>
         } @else {
-          <button class="primary-button" type="button" (click)="setup(0)"><span>♟</span> Play Offline</button>
+          <button class="primary-button" type="button" (click)="setup(0)">
+            <span>♟</span>
+            <span class="btn-label">Play Offline</span>
+            <small>Custom 2–4P Match</small>
+          </button>
         }
-        <button class="secondary-button" type="button" (click)="setup(0)"><span>♧</span> Play With Friends <small>Local multiplayer</small></button>
-        <button class="secondary-button" type="button" (click)="setup(1)"><span>✦</span> Play vs Computer</button>
+        <div class="home-mode-pair">
+          <button class="secondary-button" type="button" (click)="setupFriendsPassAndPlay()">
+            <span>♧</span>
+            <span class="btn-label">Play with Friends</span>
+            <small>Local Pass &amp; Play</small>
+          </button>
+          <button class="secondary-button" type="button" (click)="setup(1)">
+            <span>✦</span>
+            <span class="btn-label">Play vs Computer</span>
+            <small>Solo vs Tactical AI</small>
+          </button>
+        </div>
       </div>
+
+      @if (pwaInstall.showManualInstallGuidance()) {
+        <div class="install-hint-card" role="status">
+          <span>To install Ludo Arena on iOS/iPadOS, tap <b>Share</b> then <b>Add to Home Screen</b>.</span>
+          <button type="button" class="banner-btn" (click)="pwaInstall.dismissManualGuidance()">Got it</button>
+        </div>
+      }
+
       <nav class="home-links" aria-label="More options">
-        <button type="button" (click)="showRules = true">How to Play</button>
-        <button type="button" (click)="showSettings = true">Game Settings</button>
+        <button type="button" (click)="openRules()">How to Play</button>
+        <button type="button" (click)="openSettings()">Game Settings</button>
+        @if (pwaInstall.showInstallAction()) {
+          <button type="button" class="install-link-btn" (click)="installPwa()">Install App</button>
+        }
       </nav>
+
+      <footer class="home-status-strip" aria-label="Application readiness">
+        <span class="status-dot" [class.offline-dot]="!pwaInstall.isOnline()"></span>
+        <span>{{ pwaInstall.isOnline() ? 'Offline-Ready PWA' : 'Offline Mode Active' }}</span>
+        <span aria-hidden="true">·</span>
+        <span>{{ storageHealth().durable ? 'Local Save Enabled' : 'Memory-Only Session' }}</span>
+        @if (pwaInstall.isStandalone()) {
+          <span aria-hidden="true">·</span>
+          <span>Installed App</span>
+        }
+      </footer>
     </section>
   }
 
   @if (screen === 'setup') {
     <section class="setup-screen">
-      <button class="back-button" type="button" (click)="backHome()" aria-label="Back to home">←</button>
-      <div class="setup-title">
-        <p class="eyebrow">MAKE IT YOUR GAME</p>
-        <h2>Game Setup</h2>
-      </div>
-
-      <label class="field-label">Number of players
-        <select [value]="playerCount" name="playerCount" (change)="setPlayerCount(+onSelectValue($event))">
-          <option value="2" [selected]="playerCount === 2">2 Players</option>
-          <option value="3" [selected]="playerCount === 3">3 Players</option>
-          <option value="4" [selected]="playerCount === 4">4 Players</option>
-        </select>
-      </label>
+      <header class="setup-header">
+        <button class="back-button" type="button" (click)="backHome()" aria-label="Back to home">←</button>
+        <div class="setup-title">
+          <p class="eyebrow">CONFIGURE YOUR TABLE</p>
+          <h2>Match Setup</h2>
+        </div>
+        <button
+          type="button"
+          class="round-control setup-rules-btn"
+          (click)="openRules()"
+          aria-label="How to play">?</button>
+      </header>
 
       <div class="preset-row">
         <button type="button" class="secondary-button preset-btn" (click)="applyYellowVsRedPreset()">
-          <span>⚡</span> Quick Preset: Yellow (You) vs Red (Bot)
+          <span>⚡</span> Quick Duel: Yellow (You) vs Red (AI)
         </button>
       </div>
 
+      <div class="setup-grid-row">
+        <label class="field-label">Players at table
+          <select [value]="playerCount" name="playerCount" (change)="setPlayerCount(+onSelectValue($event))">
+            <option value="2" [selected]="playerCount === 2">2 Players</option>
+            <option value="3" [selected]="playerCount === 3">3 Players</option>
+            <option value="4" [selected]="playerCount === 4">4 Players</option>
+          </select>
+        </label>
+
+        <label class="field-label">AI Difficulty
+          <select
+            [value]="difficulty"
+            name="setupDifficulty"
+            (change)="onDifficultySettingChange($any(onSelectValue($event)))">
+            <option value="easy" [selected]="difficulty === 'easy'">Easy — Casual</option>
+            <option value="medium" [selected]="difficulty === 'medium'">Medium — Tactical</option>
+            <option value="hard" [selected]="difficulty === 'hard'">Hard — Lookahead</option>
+          </select>
+        </label>
+
+        <label class="field-label">Sixes Rule
+          <select
+            [value]="maxConsecutiveSixes"
+            name="setupMaxSixes"
+            (change)="onMaxConsecutiveSixesSettingChange(+onSelectValue($event))">
+            <option value="3" [selected]="maxConsecutiveSixes === 3">3 Sixes Ends Turn</option>
+            <option value="0" [selected]="maxConsecutiveSixes === 0">No 3-Sixes Limit</option>
+          </select>
+        </label>
+      </div>
+
       <div class="mode-grid" role="group" aria-label="Dice mode">
-        <button type="button" [class.selected]="gameMode === 'classic'" (click)="setMode('classic')">
-          <span>⚖</span><b>Classic</b><small>Equal, fair dice</small>
+        <button
+          type="button"
+          [class.selected]="gameMode === 'classic'"
+          [attr.aria-pressed]="gameMode === 'classic'"
+          (click)="setMode('classic')">
+          <img src="assets/game-modes/mode-classic.svg" alt="" aria-hidden="true" class="mode-illust" />
+          <b>Classic</b>
+          <small>All players receive the same dice probabilities (16.67%).</small>
         </button>
-        <button type="button" [class.selected]="gameMode === 'advantage'" (click)="setMode('advantage')">
-          <span>✦</span><b>Blue & Green Advantage</b><small>Clearly labeled asymmetric mode</small>
+        <button
+          type="button"
+          [class.selected]="gameMode === 'advantage'"
+          [attr.aria-pressed]="gameMode === 'advantage'"
+          (click)="setMode('advantage')">
+          <img src="assets/game-modes/mode-advantage.svg" alt="" aria-hidden="true" class="mode-illust" />
+          <b>Blue &amp; Green Advantage</b>
+          <small>Blue &amp; Green receive higher six-roll odds under selected preset.</small>
         </button>
       </div>
 
       @if (gameMode === 'advantage') {
         <div class="advantage-settings">
-          <label class="field-label">Advantage strength
-            <select [value]="advantagePreset" name="advantagePreset" (change)="setAdvantagePreset($any(onSelectValue($event)))">
-              <option value="mild" [selected]="advantagePreset === 'mild'">Mild</option>
-              <option value="strong" [selected]="advantagePreset === 'strong'">Strong</option>
-              <option value="custom" [selected]="advantagePreset === 'custom'">Custom</option>
-            </select>
-          </label>
+          <div class="advantage-top-row">
+            <label class="field-label">Advantage preset
+              <select
+                [value]="advantagePreset"
+                name="advantagePreset"
+                (change)="setAdvantagePreset($any(onSelectValue($event)))">
+                <option value="mild" [selected]="advantagePreset === 'mild'">Mild (25% vs 12%)</option>
+                <option value="strong" [selected]="advantagePreset === 'strong'">Strong (35% vs 8%)</option>
+                <option value="custom" [selected]="advantagePreset === 'custom'">Custom Percentages</option>
+              </select>
+            </label>
+            @if (advantagePreset === 'custom') {
+              <button type="button" class="reset-prob-btn" (click)="resetCustomProbabilities()">
+                Reset (35% / 8%)
+              </button>
+            }
+          </div>
+
           @if (advantagePreset === 'custom') {
             <div class="custom-probabilities">
-              <label>Blue / Green six chance <input type="number" min="1" max="99" [value]="customBlueSix" name="blueSix" (input)="onCustomBlueInput(onSelectValue($event))">%</label>
-              <label>Red / Yellow six chance <input type="number" min="1" max="99" [value]="customRedSix" name="redSix" (input)="onCustomRedInput(onSelectValue($event))">%</label>
+              <div class="prob-control-row">
+                <label for="custom-blue-six-input">Blue / Green six chance (%)</label>
+                <input
+                  type="range"
+                  min="1"
+                  max="99"
+                  aria-label="Blue and Green six chance slider"
+                  [value]="customBlueSix"
+                  (input)="onCustomBlueInput(onSelectValue($event))" />
+                <input
+                  id="custom-blue-six-input"
+                  type="number"
+                  min="1"
+                  max="99"
+                  [value]="customBlueSix"
+                  name="blueSix"
+                  (input)="onCustomBlueInput(onSelectValue($event))" />
+              </div>
+
+              <div class="prob-control-row">
+                <label for="custom-red-six-input">Red / Yellow six chance (%)</label>
+                <input
+                  type="range"
+                  min="1"
+                  max="99"
+                  aria-label="Red and Yellow six chance slider"
+                  [value]="customRedSix"
+                  (input)="onCustomRedInput(onSelectValue($event))" />
+                <input
+                  id="custom-red-six-input"
+                  type="number"
+                  min="1"
+                  max="99"
+                  [value]="customRedSix"
+                  name="redSix"
+                  (input)="onCustomRedInput(onSelectValue($event))" />
+              </div>
             </div>
             @if (customProbabilityError) {
-              <p role="alert">{{ customProbabilityError }}</p>
+              <p class="prob-error" role="alert">{{ customProbabilityError }}</p>
             } @else if (customProbabilityNotice) {
-              <p role="status">{{ customProbabilityNotice }}</p>
+              <p class="prob-notice" role="status">{{ customProbabilityNotice }}</p>
             }
           }
-          <p>Blue and Green: {{ activeBlueGreenSixPercent }}% chance of rolling 6. Red and Yellow: {{ activeRedYellowSixPercent }}%. All moves remain legal.</p>
+
+          <p class="prob-summary">
+            <b>Disclosed Normalized Odds:</b> Blue &amp; Green roll <b>6</b> at
+            <b>{{ activeBlueGreenSixPercent }}%</b> (faces 1–5: {{ activeBlueGreenOtherFacePercent }}% each).
+            Red &amp; Yellow roll <b>6</b> at <b>{{ activeRedYellowSixPercent }}%</b> (faces 1–5:
+            {{ activeRedYellowOtherFacePercent }}% each). All board rules remain identical.
+          </p>
         </div>
       }
 
-      <div class="player-list">
-        @for (color of setupColors; track color; let i = $index) {
-          <div class="player-row">
-            <span class="color-dot" [class]="'dot-' + color"></span>
-            <label class="sr-only" [for]="'player-name-' + i">{{ color }} player name</label>
-            <input [id]="'player-name-' + i" [value]="playerNames[i]" [name]="'name' + i" (input)="onPlayerNameInput(i, onSelectValue($event))" />
-            <label class="sr-only" [for]="'player-color-' + i">{{ color }} player color</label>
-            <select [id]="'player-color-' + i" [value]="selectedColors[i]" [name]="'color' + i" (change)="onPlayerColorChange(i, onSelectValue($event))">
+      <div class="player-list" role="group" aria-label="Player seats">
+        @for (color of setupColors; track $index; let i = $index) {
+          <div class="player-row" [class]="'seat-card-' + selectedColors[i]">
+            <div class="seat-avatar-wrap" aria-hidden="true">
+              <img [src]="'assets/avatars/avatar-' + selectedColors[i] + '.svg'" alt="" class="seat-avatar" />
+              <span class="color-dot" [class]="'dot-' + selectedColors[i]"></span>
+            </div>
+
+            <label class="sr-only" [for]="'player-name-' + i">Player {{ i + 1 }} name</label>
+            <input
+              [id]="'player-name-' + i"
+              [value]="playerNames[i]"
+              [name]="'name' + i"
+              maxlength="40"
+              placeholder="Player name"
+              (input)="onPlayerNameInput(i, onSelectValue($event))" />
+
+            <label class="sr-only" [for]="'player-color-' + i">Player {{ i + 1 }} color</label>
+            <select
+              [id]="'player-color-' + i"
+              [value]="selectedColors[i]"
+              [name]="'color' + i"
+              (change)="onPlayerColorChange(i, onSelectValue($event))">
               @for (option of colors; track option) {
-                <option [value]="option" [selected]="selectedColors[i] === option" [disabled]="isPlayerColorUsed(option, i)">{{ option }}</option>
+                <option
+                  [value]="option"
+                  [selected]="selectedColors[i] === option"
+                  [disabled]="isPlayerColorUsed(option, i)">
+                  {{ option }}
+                </option>
               }
             </select>
-            <label class="sr-only" [for]="'player-type-' + i">{{ color }} player type</label>
-            <select [id]="'player-type-' + i" [value]="types[i]" [name]="'type' + i" (change)="onPlayerTypeChange(i, onSelectValue($event))">
+
+            <label class="sr-only" [for]="'player-type-' + i">Player {{ i + 1 }} controller</label>
+            <select
+              [id]="'player-type-' + i"
+              [value]="types[i]"
+              [name]="'type' + i"
+              (change)="onPlayerTypeChange(i, onSelectValue($event))">
               <option value="human" [selected]="types[i] === 'human'">Human</option>
               <option value="computer" [selected]="types[i] === 'computer'">Computer</option>
             </select>
           </div>
         }
       </div>
-      <button class="primary-button" type="button" [disabled]="!canStartGame()" (click)="requestStartGame()">Start Game</button>
+
+      <div class="setup-review-card" aria-label="Match summary">
+        <div class="review-chips">
+          <span>{{ playerCount }} Players ({{ humanSeatCount }} Human, {{ computerSeatCount }} AI)</span>
+          <span>·</span>
+          <span>{{ gameMode === 'classic' ? 'Classic Fair Dice' : 'Advantage (' + advantagePreset + ')' }}</span>
+          @if (computerSeatCount > 0) {
+            <span>·</span>
+            <span>AI: {{ difficulty.toUpperCase() }}</span>
+          }
+          <span>·</span>
+          <span>{{ maxConsecutiveSixes === 3 ? '3-Six Limit' : 'Unlimited Sixes' }}</span>
+        </div>
+        @if (hasResumableMatch()) {
+          <p class="replace-hint">Starting will confirm before replacing your saved match.</p>
+        }
+      </div>
+
+      <button
+        class="primary-button start-game-btn"
+        type="button"
+        [disabled]="!canStartGame()"
+        (click)="requestStartGame()">
+        Start Game
+      </button>
     </section>
   }
 
   @if (screen === 'game') {
     <section class="game-screen">
       <header class="game-topbar">
-        <button type="button" class="game-icon-btn" [disabled]="rolling || animatingMove" (click)="backHome()" aria-label="Save and exit">←</button>
+        <button
+          type="button"
+          class="game-icon-btn"
+          [disabled]="rolling || animatingMove"
+          (click)="backHome()"
+          aria-label="Save and exit">←</button>
+
         <div class="topbar-center">
+          <span class="topbar-wordmark">LUDO ARENA</span>
           @if (diceService.config.advantage) {
             <span class="mode-tag advantage-tag">BLUE &amp; GREEN ADVANTAGE</span>
+          } @else {
+            <span class="mode-tag classic-tag">CLASSIC FAIR</span>
           }
         </div>
+
         <div class="topbar-actions">
-          <button type="button" class="game-icon-btn" (click)="showRules = true" aria-label="How to play">?</button>
-          <button type="button" class="game-icon-btn" [disabled]="rolling || animatingMove" (click)="openSetupPreservingActiveMatch()" aria-label="New game">↻</button>
-          <button type="button" class="game-icon-btn" (click)="toggleSound()" [attr.aria-label]="muted ? 'Turn sound on' : 'Turn sound off'">{{ muted ? '♪̸' : '♪' }}</button>
-          <button type="button" class="game-icon-btn" [disabled]="rolling || animatingMove" (click)="showSettings = true" aria-label="Game settings">⚙</button>
+          <button
+            type="button"
+            class="game-icon-btn"
+            (click)="openRules()"
+            aria-label="How to play">?</button>
+          <button
+            type="button"
+            class="game-icon-btn"
+            [disabled]="rolling || animatingMove"
+            (click)="openSetupPreservingActiveMatch()"
+            aria-label="New game">↻</button>
+          <button
+            type="button"
+            class="game-icon-btn"
+            (click)="toggleSound()"
+            [attr.aria-label]="muted ? 'Turn sound on' : 'Turn sound off'">
+            {{ muted ? '♪̸' : '♪' }}
+          </button>
+          <button
+            type="button"
+            class="game-icon-btn"
+            [disabled]="rolling || animatingMove"
+            (click)="openSettings()"
+            aria-label="Game settings">⚙</button>
         </div>
       </header>
 
@@ -179,6 +450,8 @@
           [validTokens]="validTokens"
           [revision]="revision()"
           [rolling]="rolling"
+          [animatingMove]="animatingMove"
+          [difficulty]="difficulty"
           [movingToken]="movingToken"
           [diceResults]="diceResults"
           (rollRequest)="rollDice($event)"
@@ -187,6 +460,14 @@
 
       <footer class="game-footer">
         <p class="announcement" aria-live="polite">{{ announcement }}</p>
+        @if (engine.phase === 'GAME_OVER' && winnerOverlayDismissed) {
+          <button
+            type="button"
+            class="reopen-results-btn"
+            (click)="winnerOverlayDismissed = false">
+            Results &amp; Replay
+          </button>
+        }
         <button
           type="button"
           class="fullscreen-btn"
@@ -196,65 +477,230 @@
         </button>
       </footer>
 
-      @if (engine.phase === 'GAME_OVER') {
+      @if (engine.phase === 'GAME_OVER' && !winnerOverlayDismissed) {
         <app-winner-celebration
           [ranking]="engine.ranking"
           [players]="engine.players"
+          [stats]="engine.stats"
           (playAgain)="replayMatch()"
-          (newSetup)="restart()" />
+          (newSetup)="restart()"
+          (returnHome)="backHome()"
+          (dismissOverlay)="winnerOverlayDismissed = true" />
       }
     </section>
   }
 
   @if (showReplaceSaveConfirm) {
     <div class="modal-backdrop" (click)="cancelReplaceSaveConfirm()">
-      <section class="settings-modal confirm-modal" role="dialog" aria-modal="true" aria-label="Replace saved match" (click)="$event.stopPropagation()">
+      <section
+        class="settings-modal confirm-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="replace-save-title"
+        appAccessibleDialog
+        (requestClose)="cancelReplaceSaveConfirm()"
+        (click)="$event.stopPropagation()">
         <p class="eyebrow">SAVED MATCH FOUND</p>
-        <h2>Replace saved match?</h2>
+        <h2 id="replace-save-title">Replace saved match?</h2>
         <p class="confirm-copy">
-          Starting a new game will replace your existing saved match. You can also return Home to continue your saved game.
+          Starting a new game will replace your existing saved match. You can also keep your saved match and return Home to continue playing it.
         </p>
         <div class="confirm-actions">
-          <button type="button" class="primary-button" (click)="confirmReplaceAndStartGame()">Replace &amp; Start</button>
-          <button type="button" class="secondary-button" (click)="cancelReplaceSaveConfirm()">Keep Saved Match</button>
+          <button
+            type="button"
+            class="primary-button"
+            data-dialog-autofocus
+            (click)="confirmReplaceAndStartGame()">
+            Replace &amp; Start
+          </button>
+          <button type="button" class="secondary-button" (click)="cancelReplaceSaveConfirm()">
+            Keep Saved Match
+          </button>
+        </div>
+      </section>
+    </div>
+  }
+
+  @if (pendingConfirmAction !== null) {
+    <div class="modal-backdrop" (click)="cancelPendingSessionAction()">
+      <section
+        class="settings-modal confirm-modal discard-confirm-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="session-confirm-title"
+        appAccessibleDialog
+        (requestClose)="cancelPendingSessionAction()"
+        (click)="$event.stopPropagation()">
+        <p class="eyebrow">CONFIRM SESSION ACTION</p>
+        <h2 id="session-confirm-title">
+          {{ pendingConfirmAction === 'discard-save' ? 'Discard saved match?' : 'Abandon match &amp; setup new?' }}
+        </h2>
+        <p class="confirm-copy">
+          {{
+            pendingConfirmAction === 'discard-save'
+              ? 'This permanently removes your saved match progress from local storage.'
+              : 'Current active board progress will be cleared and you will return to Match Setup.'
+          }}
+        </p>
+        <div class="confirm-actions">
+          <button
+            type="button"
+            class="primary-button"
+            data-dialog-autofocus
+            (click)="confirmPendingSessionAction()">
+            {{ pendingConfirmAction === 'discard-save' ? 'Discard Saved Match' : 'Clear &amp; Open Setup' }}
+          </button>
+          <button type="button" class="secondary-button" (click)="cancelPendingSessionAction()">
+            Cancel
+          </button>
         </div>
       </section>
     </div>
   }
 
   @if (showRules || showSettings) {
-    <div class="modal-backdrop" (click)="showRules = false; showSettings = false">
-      <section class="settings-modal" role="dialog" aria-modal="true" [attr.aria-label]="showRules ? 'How to play' : 'Game settings'" (click)="$event.stopPropagation()">
-        <button type="button" class="modal-close" aria-label="Close dialog" (click)="showRules = false; showSettings = false">×</button>
+    <div class="modal-backdrop" (click)="closeModal()">
+      <section
+        class="settings-modal"
+        role="dialog"
+        aria-modal="true"
+        [attr.aria-label]="showRules ? 'How to play' : 'Game settings'"
+        appAccessibleDialog
+        (requestClose)="closeModal()"
+        (click)="$event.stopPropagation()">
+        <button
+          type="button"
+          class="modal-close"
+          data-dialog-autofocus
+          aria-label="Close dialog"
+          (click)="closeModal()">×</button>
+
         @if (showRules) {
-          <p class="eyebrow">QUICK GUIDE</p><h2>How to play</h2>
+          <p class="eyebrow">OFFICIAL ARENA GUIDE</p>
+          <h2>How to play</h2>
+
+          <div class="rules-visual-legend" aria-hidden="true">
+            <div class="legend-chip">
+              <img src="assets/board/safe-shield-star.svg" alt="" width="24" height="24" />
+              <span>8 Safe Squares (4 Stars + 4 Colored Starts)</span>
+            </div>
+            <div class="legend-chip">
+              <img src="assets/game-modes/mode-classic.svg" alt="" width="24" height="24" />
+              <span>Exact Roll to Finish (Step 57)</span>
+            </div>
+          </div>
+
           <ul class="rules-list">
-            <li>Roll a 6 to bring a token onto the board.</li>
-            <li>Move clockwise around the track; tap a highlighted token to move it.</li>
-            <li>Land on an opponent to send their token home. Star squares are safe.</li>
-            <li>Roll a 6 or capture a token to earn another turn.</li>
-            <li>Rolling three consecutive 6s ends your turn immediately (configurable in Game Settings).</li>
-            <li>Reach the center with an exact roll. First to bring all four tokens home wins.</li>
+            <li><b>Release from Yard:</b> Roll a <b>6</b> to move a token from your yard onto your colored safe start square.</li>
+            <li><b>Clockwise Track &amp; Home Entry:</b> Advance clockwise around the 52-square outer track, then step inward from your colored entry-arrow square into your protected 6-step home lane.</li>
+            <li><b>Protected Safe Squares:</b> Both the <b>4 white star squares</b> and all <b>4 colored start squares</b> (marked with shield stars) are safe — tokens on safe squares cannot be captured and may stack together.</li>
+            <li><b>Captures &amp; Bonus Rolls:</b> Land on an opponent on any non-safe square to send their token back to their yard. Rolling a 6, capturing an opponent, or finishing a token grants a bonus roll.</li>
+            <li><b>Consecutive Sixes:</b> Rolling three consecutive 6s ends your turn immediately (configurable in Game Settings).</li>
+            <li><b>Exact Finish &amp; Fair Modes:</b> Reach the central Home triangle (step 57) by exact roll; first to bring all 4 tokens home wins. Classic mode uses equal 16.67% dice faces, while Blue &amp; Green Advantage mode is always explicitly badged.</li>
           </ul>
         } @else {
-          <p class="eyebrow">PREFERENCES</p><h2>Game settings</h2>
-          <label class="setting-row">Appearance
-            <button type="button" class="setting-choice" (click)="toggleTheme()">{{ darkTheme ? 'Dark' : 'Light' }} theme · Change</button>
-          </label>
-          <label class="setting-row">Sound
-            <button type="button" class="setting-choice" (click)="toggleSound()">{{ muted ? 'Muted' : 'On' }} · Change</button>
-          </label>
-          <label class="setting-row">Consecutive sixes
-            <select [value]="maxConsecutiveSixes" name="maxConsecutiveSixes" (change)="onMaxConsecutiveSixesSettingChange(+onSelectValue($event))">
-              <option value="3" [selected]="maxConsecutiveSixes === 3">Three sixes ends turn</option>
-              <option value="0" [selected]="maxConsecutiveSixes === 0">No three-sixes rule</option>
-            </select>
-          </label>
-          <label class="setting-row">Computer difficulty
-            <select [value]="difficulty" name="difficulty" (change)="onDifficultySettingChange($any(onSelectValue($event)))">
-              <option value="easy" [selected]="difficulty === 'easy'">Easy</option><option value="medium" [selected]="difficulty === 'medium'">Medium</option><option value="hard" [selected]="difficulty === 'hard'">Hard</option>
-            </select>
-          </label>
+          <p class="eyebrow">PREFERENCES &amp; SESSION</p>
+          <h2>Game settings</h2>
+
+          <div class="settings-section">
+            <h3 class="settings-heading">Appearance</h3>
+            <label class="setting-row">Theme
+              <button type="button" class="setting-choice" (click)="toggleTheme()">
+                {{ darkTheme ? 'Dark' : 'Light' }} theme · Change
+              </button>
+            </label>
+            <label class="setting-row">Animation quality
+              <select
+                [value]="visualQuality"
+                name="visualQuality"
+                (change)="onVisualQualityChange($any(onSelectValue($event)))">
+                <option value="AUTO" [selected]="visualQuality === 'AUTO'">Auto (Adaptive)</option>
+                <option value="HIGH" [selected]="visualQuality === 'HIGH'">High</option>
+                <option value="BALANCED" [selected]="visualQuality === 'BALANCED'">Balanced</option>
+                <option value="LOW" [selected]="visualQuality === 'LOW'">Low</option>
+                <option value="REDUCED_MOTION" [selected]="visualQuality === 'REDUCED_MOTION'">Reduced Motion</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="settings-section">
+            <h3 class="settings-heading">Audio</h3>
+            <label class="setting-row">Sound effects
+              <button type="button" class="setting-choice" (click)="toggleSound()">
+                {{ muted ? 'Muted' : 'On' }} · Change
+              </button>
+            </label>
+            <label class="setting-row">Sound volume
+              <select
+                [value]="audioVolumePercent"
+                name="audioVolume"
+                (change)="onAudioVolumeChange(onSelectValue($event))">
+                <option value="100" [selected]="audioVolumePercent === 100">100%</option>
+                <option value="80" [selected]="audioVolumePercent === 80">80%</option>
+                <option value="50" [selected]="audioVolumePercent === 50">50%</option>
+                <option value="25" [selected]="audioVolumePercent === 25">25%</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="settings-section">
+            <h3 class="settings-heading">Gameplay</h3>
+            <label class="setting-row">Consecutive sixes
+              <select
+                [value]="maxConsecutiveSixes"
+                name="maxConsecutiveSixes"
+                (change)="onMaxConsecutiveSixesSettingChange(+onSelectValue($event))">
+                <option value="3" [selected]="maxConsecutiveSixes === 3">Three sixes ends turn</option>
+                <option value="0" [selected]="maxConsecutiveSixes === 0">No three-sixes rule</option>
+              </select>
+            </label>
+            <label class="setting-row">Computer difficulty
+              <select
+                [value]="difficulty"
+                name="difficulty"
+                (change)="onDifficultySettingChange($any(onSelectValue($event)))">
+                <option value="easy" [selected]="difficulty === 'easy'">Easy</option>
+                <option value="medium" [selected]="difficulty === 'medium'">Medium</option>
+                <option value="hard" [selected]="difficulty === 'hard'">Hard</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="settings-section">
+            <h3 class="settings-heading">Session</h3>
+            <div class="session-actions-grid">
+              @if (screen === 'game') {
+                <button type="button" class="secondary-button session-btn" (click)="backHome()">
+                  Save &amp; Exit
+                </button>
+                <button type="button" class="secondary-button session-btn" (click)="requestRestartMatch()">
+                  Restart Match
+                </button>
+              } @else if (hasResumableMatch()) {
+                <button
+                  type="button"
+                  class="primary-button session-btn"
+                  (click)="closeModal(); resumeSavedMatch()">
+                  Continue Saved Match
+                </button>
+                <button type="button" class="secondary-button session-btn" (click)="requestDiscardSavedMatch()">
+                  Discard Saved Match
+                </button>
+              } @else {
+                <p class="session-empty-note">No active saved match in storage.</p>
+              }
+            </div>
+          </div>
+
+          <div class="settings-section about-section">
+            <h3 class="settings-heading">About</h3>
+            <p class="about-line">
+              <b>Ludo Arena</b> v{{ appVersion }} · SMVM Software ·
+              {{ pwaInstall.isOnline() ? 'Offline-Ready PWA' : 'Offline Active' }} ·
+              {{ storageHealth().durable ? 'Durable Storage' : 'Memory Fallback' }}
+            </p>
+            <button type="button" class="text-control" (click)="openRules()">View Rules Guide →</button>
+          </div>
         }
       </section>
     </div>

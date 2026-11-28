@@ -1,0 +1,27 @@
+1/4 [Phase 04 Integrity] Re-verifying >=50,000 AI Differential States...
+2/4 [Phase 04 Integrity] Re-verifying 1,800,000 Dice Probability Rolls...
+3/4 [Phase 04 Integrity] Re-verifying 70,000 Authoritative Regression Matches...
+4/4 [Phase 04 Integrity] Re-verifying 10,000 Persistence Matches (100,000+ Checkpoints)...
+{
+  "differential": {
+    "reachableStates": 52079,
+    "hypotheticalDiceChecks": 312474,
+    "mismatches": 0
+  },
+  "dice1_8M": {
+    "totalRolls": 1800000,
+    "all16Pass": true
+  },
+  "regression70k": {
+    "completed": 70000,
+    "illegalMoves": 0,
+    "phantomTurns": 0,
+    "falseSafeSquareChoices": 0,
+    "invariantViolations": 0
+  },
+  "persistence10k": {
+    "completed": 10000,
+    "roundTripsPassed": 187762,
+    "roundTripsFailed": 0
+  }
+}

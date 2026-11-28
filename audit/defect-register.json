@@ -762,6 +762,21 @@
       "phase01Remediation": {
         "status": "DEFERRED",
         "assignedPhase": "Phase 05"
+      },
+      "phase05Remediation": {
+        "status": "RESOLVED",
+        "workPackage": "P05.5 & P05.8",
+        "afterResult": "PASS (All 8 SAFE_SQUARES—4 mid-arm star cells and 4 colored start cells—disclosed via board shield/star SVG emblems, ARIA cell labels across all 4 orientations, and How to Play rules copy)",
+        "filesModified": [
+          "src/app/core/engine/board-geometry.ts",
+          "src/app/features/game/board-cell.component.ts",
+          "src/app/features/game/ludo-board.component.ts",
+          "src/app/app.html"
+        ],
+        "evidence": [
+          "src/app/features/game/game-board-geometry.spec.ts",
+          "audit/phase-05/responsive-verification.json"
+        ]
       }
     },
     {
@@ -849,6 +864,20 @@
       "phase01Remediation": {
         "status": "DEFERRED",
         "assignedPhase": "Phase 05"
+      },
+      "phase05Remediation": {
+        "status": "RESOLVED",
+        "workPackage": "P05.8 & P05.10",
+        "afterResult": "PASS (AccessibleDialogDirective enforces initial [data-dialog-autofocus] entry, cyclic Tab/Shift+Tab containment, background aria-hidden='true', Escape dismissal, and trigger focus restoration across Rules, Settings, Confirmations, and Winner Celebration)",
+        "filesModified": [
+          "src/app/shared/directives/accessible-dialog.directive.ts",
+          "src/app/app.html",
+          "src/app/features/game/winner-celebration.component.ts"
+        ],
+        "evidence": [
+          "src/app/shared/directives/dialog-focus.regression.spec.ts",
+          "audit/phase-05/accessibility-results.json"
+        ]
       }
     },
     {
@@ -938,6 +967,22 @@
       "phase01Remediation": {
         "status": "DEFERRED",
         "assignedPhase": "Phase 05"
+      },
+      "phase05Remediation": {
+        "status": "RESOLVED",
+        "workPackage": "P05.9",
+        "afterResult": "PASS (0px horizontal & 0px vertical overflow, 1:1 board aspect ratio, 0 pod/dice overlaps, and unclipped modals across all 14 mandatory viewports 320x568..2560x1440 and 6 intermediate breakpoints in Chrome & Edge; global overflow-x:hidden removed)",
+        "filesModified": [
+          "src/styles.css",
+          "src/app/app.css",
+          "src/app/features/game/ludo-board.component.css",
+          "src/app/features/game/player-panel.component.css"
+        ],
+        "evidence": [
+          "src/tests/regression/ui-compatibility/design-system-and-responsive.spec.ts",
+          "audit/phase-05/responsive-verification.json",
+          "audit/phase-05/evidence/browser/phase05-full-browser-verification.json"
+        ]
       }
     },
     {
@@ -1094,6 +1139,27 @@
       "phase01Remediation": {
         "status": "DEFERRED",
         "assignedPhase": "Phase 05"
+      },
+      "phase05Remediation": {
+        "status": "RESOLVED",
+        "workPackage": "P05.11",
+        "afterResult": "PASS (192x192, 512x512, maskable 192x192, maskable 512x512, 180x180 apple-touch-icon, and 32x32 favicon PNGs generated and verified HTTP 200; ngsw-config.json prefetch enabled; PwaInstallService added; offline reload + SVGs + Hard AI verified)",
+        "filesModified": [
+          "public/manifest.webmanifest",
+          "src/index.html",
+          "ngsw-config.json",
+          "src/app/core/services/pwa-install.service.ts",
+          "public/icons/icon-192x192.png",
+          "public/icons/icon-512x512.png",
+          "public/icons/icon-maskable-192x192.png",
+          "public/icons/icon-maskable-512x512.png",
+          "public/icons/apple-touch-icon.png",
+          "public/icons/favicon-32x32.png"
+        ],
+        "evidence": [
+          "src/app/core/services/pwa-installation.spec.ts",
+          "audit/phase-05/pwa-verification.json"
+        ]
       }
     },
     {
@@ -1178,6 +1244,21 @@
       "phase01Remediation": {
         "status": "DEFERRED",
         "assignedPhase": "Phase 05"
+      },
+      "phase05Remediation": {
+        "status": "RESOLVED",
+        "workPackage": "P05.1 & P05.10",
+        "afterResult": "PASS (Light --color-text-secondary darkened to #435269 yielding 7.05:1 measured subtitle contrast; 10/10 Light & Dark contrast probes >= 6.70:1; .move-choice accessible action pills rendered for all >=1 human legal moves; primary buttons >=44x44px)",
+        "filesModified": [
+          "src/styles.css",
+          "src/app/app.css",
+          "src/app/features/game/ludo-board.component.ts",
+          "src/app/features/game/ludo-board.component.css"
+        ],
+        "evidence": [
+          "src/tests/regression/ui-compatibility/keyboard-gameplay.regression.spec.ts",
+          "audit/phase-05/accessibility-results.json"
+        ]
       }
     },
     {
@@ -1246,6 +1327,23 @@
       "phase01Remediation": {
         "status": "DEFERRED",
         "assignedPhase": "Phase 05"
+      },
+      "phase05Remediation": {
+        "status": "RESOLVED",
+        "workPackage": "P05.6 & P05.12",
+        "afterResult": "PASS (PlayerPanelComponent displays factual X/4 Home & Captured counters with primitive OnPush inputs, original avatars, and Human/AI difficulty badges; shared PIP_PATTERNS consolidated; unused @angular/router removed reducing initial bundle by -36.81 kB to 439.26 kB)",
+        "filesModified": [
+          "src/app/features/game/player-panel.component.ts",
+          "src/app/features/game/player-panel.component.css",
+          "src/app/features/game/ludo-board.component.ts",
+          "src/app/features/game/dice-3d.component.ts",
+          "src/app/app.ts",
+          "src/app/app.config.ts"
+        ],
+        "evidence": [
+          "src/app/features/game/player-panel.spec.ts",
+          "audit/phase-05/bundle-comparison.json"
+        ]
       }
     },
     {
@@ -1282,6 +1380,20 @@
         "filesModified": [],
         "evidence": [
           "src/app/core/engine/game-engine.spec.ts"
+        ]
+      },
+      "phase05Remediation": {
+        "status": "RESOLVED",
+        "workPackage": "P05.5",
+        "afterResult": "PASS (Preserved canonical 57-step GameEngine finishing position for 100% V1/V2 save & AI parity, and aligned getHomeEntryDisplayCells visual entry arrows to canonical pos 51 [(6,0),(0,8),(8,14),(14,6)] pointing directly into pos 52 across all 4 orientations)",
+        "filesModified": [
+          "src/app/core/engine/board-geometry.ts",
+          "src/app/features/game/board-cell.component.ts",
+          "src/app/features/game/ludo-board.component.ts"
+        ],
+        "evidence": [
+          "src/app/features/game/game-board-geometry.spec.ts",
+          "audit/phase-05/08_BOARD_GEOMETRY_RECONCILIATION.md"
         ]
       }
     },
@@ -1413,6 +1525,26 @@
       "RESOLVED": 22,
       "DEFERRED": 9,
       "DESIGN_DECISION_REQUIRED": 1,
+      "PARTIALLY_RESOLVED": 0,
+      "UNRESOLVED": 0,
+      "BLOCKED": 0
+    }
+  },
+  "phase05Summary": {
+    "totalRegisterEntries": 32,
+    "activeDefectsBefore": 9,
+    "activeDefectsAfter": 3,
+    "criticalBefore": 0,
+    "criticalAfter": 0,
+    "phase05TargetedDefects": 6,
+    "phase05ResolvedDefects": 6,
+    "resolvedDefectIds": ["REC-017", "REC-019", "REC-021", "REC-025", "REC-027", "REC-029"],
+    "reconciledDesignDecisionIds": ["REC-030"],
+    "deferredLaterPhaseDefectIds": ["REC-032", "REC-028", "REC-031"],
+    "byCumulativeStatus": {
+      "RESOLVED": 29,
+      "DEFERRED": 3,
+      "DESIGN_DECISION_REQUIRED": 0,
       "PARTIALLY_RESOLVED": 0,
       "UNRESOLVED": 0,
       "BLOCKED": 0

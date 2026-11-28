@@ -14,18 +14,21 @@ import {
 import {
   COLOR_HEX,
   getColorAtClockwiseOffset,
+  getHomeEntryDisplayCells,
   isDisplayCenterCell,
   isDisplayQuadrantCell,
+  isDisplaySafeCell,
   isDisplayStarCell,
+  isDisplayStartSafeCell,
   toDisplayCoord
 } from '../../core/engine/board-geometry';
-import { GameEngine } from '../../core/engine/game-engine';
+import { GameEngine, SAFE_SQUARES } from '../../core/engine/game-engine';
 import {
   BoardBounds,
   CellCenter,
   TokenVisualState
 } from '../../core/models/animation.models';
-import { Player, PlayerColor } from '../../core/models/game.models';
+import { Difficulty, Player, PlayerColor } from '../../core/models/game.models';
 import { AnimationCoordinatorService } from '../../core/services/animation-coordinator.service';
 import { TokenAnimationService } from '../../core/services/token-animation.service';
 import { ActiveMotionOverlayComponent, LegacyMovingToken } from './active-motion-overlay.component';
@@ -48,6 +51,7 @@ interface StaticBoardCellDescriptor {
   readonly col: number;
   readonly cellClasses: string;
   readonly isStar: boolean;
+  readonly isSafeStart: boolean;
   readonly entryArrowColor: string | null;
   readonly defaultAriaLabel: string;
 }
@@ -56,6 +60,12 @@ interface MemoizedCellRenderState {
   readonly tokens: readonly RenderToken[];
   readonly selectableTokens: readonly RenderToken[];
   readonly canSelect: boolean;
+  readonly ariaLabel: string;
+}
+
+export interface LegalMoveOption {
+  readonly tokenIndex: number;
+  readonly shortLabel: string;
   readonly ariaLabel: string;
 }
 
@@ -84,13 +94,18 @@ const EMPTY_CELL_STATE: MemoizedCellRenderState = {
             side="left"
             [class.active]="engine().currentPlayer.id === topLeftPlayer.id"
             [player]="topLeftPlayer"
+            [finishedCount]="topLeftPlayer.finished"
+            [capturedCount]="topLeftPlayer.captured"
             [active]="engine().currentPlayer.id === topLeftPlayer.id"
             [diceValue]="diceValueForPlayer(topLeftPlayer.id)"
             [canRoll]="canRoll(topLeftPlayer)"
             [rolling]="isRolling() && engine().currentPlayer.id === topLeftPlayer.id"
+            [difficulty]="difficulty()"
+            [enginePhase]="engine().phase"
+            [animatingMove]="animatingMove()"
             (roll)="rollRequest.emit($event)" />
         } @else {
-          <span class="pod-spacer" aria-hidden="true"></span>
+          <span class="pod-spacer slot-top-left" aria-hidden="true"></span>
         }
 
         @if (getPlayer(topRightColor()); as topRightPlayer) {
@@ -99,20 +114,25 @@ const EMPTY_CELL_STATE: MemoizedCellRenderState = {
             side="right"
             [class.active]="engine().currentPlayer.id === topRightPlayer.id"
             [player]="topRightPlayer"
+            [finishedCount]="topRightPlayer.finished"
+            [capturedCount]="topRightPlayer.captured"
             [active]="engine().currentPlayer.id === topRightPlayer.id"
             [diceValue]="diceValueForPlayer(topRightPlayer.id)"
             [canRoll]="canRoll(topRightPlayer)"
             [rolling]="isRolling() && engine().currentPlayer.id === topRightPlayer.id"
+            [difficulty]="difficulty()"
+            [enginePhase]="engine().phase"
+            [animatingMove]="animatingMove()"
             (roll)="rollRequest.emit($event)" />
         } @else {
-          <span class="pod-spacer" aria-hidden="true"></span>
+          <span class="pod-spacer slot-top-right" aria-hidden="true"></span>
         }
       </div>
 
       <div
         #boardEl
         class="board"
-        role="grid"
+        role="group"
         aria-label="Traditional 15 by 15 Ludo board">
         @let cellMap = cellRenderMap();
         @for (cell of staticCells(); track cell.key) {
@@ -120,6 +140,7 @@ const EMPTY_CELL_STATE: MemoizedCellRenderState = {
           <app-board-cell
             [cellClasses]="cell.cellClasses"
             [isStar]="cell.isStar"
+            [isSafeStart]="cell.isSafeStart"
             [entryArrowColor]="cell.entryArrowColor"
             [canSelect]="cellState ? cellState.canSelect : false"
             [ariaLabel]="cellState ? cellState.ariaLabel : cell.defaultAriaLabel"
@@ -128,6 +149,7 @@ const EMPTY_CELL_STATE: MemoizedCellRenderState = {
               @for (token of cellState.tokens; track token.key; let index = $index) {
                 <app-token
                   [color]="token.color"
+                  [tokenNumber]="token.token + 1"
                   [state]="tokenStateFor(token, cellState.tokens.length)"
                   [inYard]="false"
                   [stackIndex]="index"
@@ -162,6 +184,7 @@ const EMPTY_CELL_STATE: MemoizedCellRenderState = {
                   @if (yardToken) {
                     <app-token
                       [color]="yardToken.color"
+                      [tokenNumber]="yardToken.token + 1"
                       [state]="tokenStateFor(yardToken, 1)"
                       [inYard]="true"
                       [zIndex]="isCurrentToken(yardToken.playerId, yardToken.token) ? 7 : 5" />
@@ -180,13 +203,15 @@ const EMPTY_CELL_STATE: MemoizedCellRenderState = {
           </div>
         }
 
-        <div class="center-home" aria-label="Home">
+        <div class="center-home" aria-label="Home finish zone">
           <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-            <polygon points="0,0 50,50 0,100" [attr.fill]="colorHex(topLeftColor())" stroke="#111111" stroke-width="1.4"/>
-            <polygon points="0,0 100,0 50,50" [attr.fill]="colorHex(topRightColor())" stroke="#111111" stroke-width="1.4"/>
-            <polygon points="100,0 100,100 50,50" [attr.fill]="colorHex(bottomRightColor())" stroke="#111111" stroke-width="1.4"/>
-            <polygon points="0,100 100,100 50,50" [attr.fill]="colorHex(bottomLeftColor())" stroke="#111111" stroke-width="1.4"/>
-            <rect x="0.7" y="0.7" width="98.6" height="98.6" fill="none" stroke="#111111" stroke-width="1.4"/>
+            <polygon points="0,0 50,50 0,100" [attr.fill]="colorHex(topLeftColor())" stroke="#0F172A" stroke-width="1.6"/>
+            <polygon points="0,0 100,0 50,50" [attr.fill]="colorHex(topRightColor())" stroke="#0F172A" stroke-width="1.6"/>
+            <polygon points="100,0 100,100 50,50" [attr.fill]="colorHex(bottomRightColor())" stroke="#0F172A" stroke-width="1.6"/>
+            <polygon points="0,100 100,100 50,50" [attr.fill]="colorHex(bottomLeftColor())" stroke="#0F172A" stroke-width="1.6"/>
+            <circle cx="50" cy="50" r="14" fill="#0C1528" stroke="#F3C56C" stroke-width="2.2"/>
+            <polygon points="50,40 52.8,46.4 59.8,47 54.4,51.6 56,58.4 50,54.8 44,58.4 45.6,51.6 40.2,47 47.2,46.4" fill="#F3C56C"/>
+            <rect x="0.8" y="0.8" width="98.4" height="98.4" fill="none" stroke="#0F172A" stroke-width="1.6"/>
           </svg>
         </div>
 
@@ -203,13 +228,18 @@ const EMPTY_CELL_STATE: MemoizedCellRenderState = {
             side="left"
             [class.active]="engine().currentPlayer.id === bottomLeftPlayer.id"
             [player]="bottomLeftPlayer"
+            [finishedCount]="bottomLeftPlayer.finished"
+            [capturedCount]="bottomLeftPlayer.captured"
             [active]="engine().currentPlayer.id === bottomLeftPlayer.id"
             [diceValue]="diceValueForPlayer(bottomLeftPlayer.id)"
             [canRoll]="canRoll(bottomLeftPlayer)"
             [rolling]="isRolling() && engine().currentPlayer.id === bottomLeftPlayer.id"
+            [difficulty]="difficulty()"
+            [enginePhase]="engine().phase"
+            [animatingMove]="animatingMove()"
             (roll)="rollRequest.emit($event)" />
         } @else {
-          <span class="pod-spacer" aria-hidden="true"></span>
+          <span class="pod-spacer slot-bottom-left" aria-hidden="true"></span>
         }
 
         @if (getPlayer(bottomRightColor()); as bottomRightPlayer) {
@@ -218,26 +248,37 @@ const EMPTY_CELL_STATE: MemoizedCellRenderState = {
             side="right"
             [class.active]="engine().currentPlayer.id === bottomRightPlayer.id"
             [player]="bottomRightPlayer"
+            [finishedCount]="bottomRightPlayer.finished"
+            [capturedCount]="bottomRightPlayer.captured"
             [active]="engine().currentPlayer.id === bottomRightPlayer.id"
             [diceValue]="diceValueForPlayer(bottomRightPlayer.id)"
             [canRoll]="canRoll(bottomRightPlayer)"
             [rolling]="isRolling() && engine().currentPlayer.id === bottomRightPlayer.id"
+            [difficulty]="difficulty()"
+            [enginePhase]="engine().phase"
+            [animatingMove]="animatingMove()"
             (roll)="rollRequest.emit($event)" />
         } @else {
-          <span class="pod-spacer" aria-hidden="true"></span>
+          <span class="pod-spacer slot-bottom-right" aria-hidden="true"></span>
         }
       </div>
 
-      @if (engine().phase === 'SELECTING_TOKEN' && engine().currentPlayer.type === 'human' && validTokens().length > 1) {
-        <div class="move-choices" aria-label="Choose a token to move">
-          @for (token of validTokens(); track token) {
-            <button type="button" class="move-choice" (click)="tokenSelect.emit(token)">
-              <span [class]="'choice-dot dot-' + engine().currentPlayer.color"></span>
-              Token {{ token + 1 }}
-            </button>
-          }
-        </div>
-      }
+      <div class="move-choices-slot" aria-live="polite">
+        @if (legalMoveOptions().length >= 1) {
+          <div class="move-choices" role="group" aria-label="Choose a legal token to move">
+            @for (option of legalMoveOptions(); track option.tokenIndex) {
+              <button
+                type="button"
+                class="move-choice"
+                [attr.aria-label]="option.ariaLabel"
+                (click)="tokenSelect.emit(option.tokenIndex)">
+                <span [class]="'choice-dot dot-' + engine().currentPlayer.color"></span>
+                {{ option.shortLabel }}
+              </button>
+            }
+          </div>
+        }
+      </div>
     </div>
   `,
   styleUrl: './ludo-board.component.css'
@@ -252,6 +293,8 @@ export class LudoBoardComponent implements AfterViewInit, OnDestroy {
   validTokens = input<number[]>([]);
   revision = input(0);
   rolling = input(false);
+  animatingMove = input(false);
+  difficulty = input<Difficulty>('medium');
   diceResults = input<Record<number, number>>({});
   movingToken = input<LegacyMovingToken | null>(null);
   rollRequest = output<number>();
@@ -283,7 +326,7 @@ export class LudoBoardComponent implements AfterViewInit, OnDestroy {
   ]);
 
   /**
-   * Memoized 225-cell static board geometry (`P04.6` / `REC-026`).
+   * Memoized 225-cell static board geometry (`P04.6` / `REC-026`, reconciled for `REC-017` & `REC-030`).
    * Recomputed ONLY when board orientation (`bottomLeftColor`) changes — 0 work per turn or per frame.
    */
   readonly staticCells = computed<readonly StaticBoardCellDescriptor[]>(() => {
@@ -291,12 +334,15 @@ export class LudoBoardComponent implements AfterViewInit, OnDestroy {
     const tr = this.topRightColor();
     const br = this.bottomRightColor();
     const bl = this.bottomLeftColor();
+    const homeEntries = getHomeEntryDisplayCells(bl);
 
     return Array.from({ length: 225 }, (_, key) => {
       const row = Math.floor(key / 15);
       const col = key % 15;
       const isStar = isDisplayStarCell(row, col);
+      const isSafeStart = isDisplayStartSafeCell(row, col);
 
+      let startColor: PlayerColor | null = null;
       let cellClasses: string;
       if (isDisplayQuadrantCell(row, col)) {
         cellClasses = 'cell-hidden';
@@ -304,10 +350,22 @@ export class LudoBoardComponent implements AfterViewInit, OnDestroy {
         cellClasses = 'cell-center';
       } else {
         const classes = ['route'];
-        if (row === 6 && col === 1) classes.push(`start-${tl}`);
-        if (row === 1 && col === 8) classes.push(`start-${tr}`);
-        if (row === 8 && col === 13) classes.push(`start-${br}`);
-        if (row === 13 && col === 6) classes.push(`start-${bl}`);
+        if (row === 6 && col === 1) {
+          classes.push(`start-${tl}`);
+          startColor = tl;
+        }
+        if (row === 1 && col === 8) {
+          classes.push(`start-${tr}`);
+          startColor = tr;
+        }
+        if (row === 8 && col === 13) {
+          classes.push(`start-${br}`);
+          startColor = br;
+        }
+        if (row === 13 && col === 6) {
+          classes.push(`start-${bl}`);
+          startColor = bl;
+        }
         if (row === 7 && col >= 1 && col <= 5) classes.push(`lane-${tl}`);
         if (col === 7 && row >= 1 && row <= 5) classes.push(`lane-${tr}`);
         if (row === 7 && col >= 9 && col <= 13) classes.push(`lane-${br}`);
@@ -315,11 +373,17 @@ export class LudoBoardComponent implements AfterViewInit, OnDestroy {
         cellClasses = classes.join(' ');
       }
 
-      let entryArrowColor: string | null = null;
-      if (row === 7 && col === 0) entryArrowColor = `${tl} arrow-dir-right`;
-      else if (row === 0 && col === 7) entryArrowColor = `${tr} arrow-dir-down`;
-      else if (row === 7 && col === 14) entryArrowColor = `${br} arrow-dir-left`;
-      else if (row === 14 && col === 7) entryArrowColor = `${bl} arrow-dir-up`;
+      const entryMatch = homeEntries.find(e => e.row === row && e.col === col) ?? null;
+      const entryArrowColor = entryMatch ? `${entryMatch.color} ${entryMatch.directionClass}` : null;
+
+      let defaultAriaLabel = `Board square ${row + 1}, ${col + 1}`;
+      if (isStar) {
+        defaultAriaLabel = 'Safe star square';
+      } else if (isSafeStart && startColor) {
+        defaultAriaLabel = `Safe ${startColor} start square`;
+      } else if (entryMatch) {
+        defaultAriaLabel = `Home-lane entry square for ${entryMatch.color}`;
+      }
 
       return {
         key,
@@ -328,17 +392,13 @@ export class LudoBoardComponent implements AfterViewInit, OnDestroy {
         col,
         cellClasses,
         isStar,
+        isSafeStart,
         entryArrowColor,
-        defaultAriaLabel: isStar ? 'Safe star square' : `Board square ${row + 1}, ${col + 1}`
+        defaultAriaLabel
       };
     });
   });
 
-  /**
-   * Single O(<=16) memoized lookup dictionary mapping occupied `row,col` -> tokens, selectability, and label (`REC-026`).
-   * Depends strictly on logical `revision()`, `validTokens()`, and low-frequency transient start/end token keys —
-   * NEVER on 60/144Hz `tokenAnimation.activeMotion()` interpolation frames!
-   */
   readonly cellRenderMap = computed<ReadonlyMap<string, MemoizedCellRenderState>>(() => {
     this.revision();
     this.cellMapComputations++;
@@ -386,19 +446,22 @@ export class LudoBoardComponent implements AfterViewInit, OnDestroy {
 
     const result = new Map<string, MemoizedCellRenderState>();
     for (const [coordKey, tokens] of grouped.entries()) {
-      // Deterministic stack order: sort by playerId then token index so stacks never jump across frames (`P04.7`)
       if (tokens.length > 1) {
         tokens.sort((a, b) => a.playerId - b.playerId || a.token - b.token);
       }
+      const [drStr, dcStr] = coordKey.split(',');
+      const safePrefix = isDisplaySafeCell(Number(drStr), Number(dcStr)) ? 'Safe square: ' : '';
       const selectable = isHumanSelecting
         ? tokens.filter(t => t.playerId === currentPlayer.id && valid.includes(t.token))
         : [];
-      const ariaLabel = tokens
-        .map(t => {
-          const legal = isHumanSelecting && t.playerId === currentPlayer.id && valid.includes(t.token);
-          return `${t.color} token ${t.token + 1}${legal ? ', legal move' : ''}`;
-        })
-        .join(', ');
+      const ariaLabel =
+        safePrefix +
+        tokens
+          .map(t => {
+            const legal = isHumanSelecting && t.playerId === currentPlayer.id && valid.includes(t.token);
+            return `${t.color} token ${t.token + 1}${legal ? ', legal move' : ''}`;
+          })
+          .join(', ');
       result.set(coordKey, {
         tokens,
         selectableTokens: selectable,
@@ -410,6 +473,56 @@ export class LudoBoardComponent implements AfterViewInit, OnDestroy {
     return result;
   });
 
+  /**
+   * Dedicated keyboard- and touch-accessible legal-token action descriptors (`P05.10 §2` & `REC-027`).
+   * Rendered for ALL human `SELECTING_TOKEN` states (`validTokens().length >= 1`) so small-cell viewports
+   * (`<24px`) and keyboard/screen-reader users always have descriptive `>=40px` action buttons.
+   */
+  readonly legalMoveOptions = computed<readonly LegalMoveOption[]>(() => {
+    this.revision();
+    const eng = this.engine();
+    const player = eng.currentPlayer;
+    const valid = this.validTokens();
+    const dice = eng.dice;
+    if (!player || player.type !== 'human' || eng.phase !== 'SELECTING_TOKEN' || !dice || valid.length === 0) {
+      return [];
+    }
+
+    return valid.map(tokenIndex => {
+      const fromPos = player.tokens[tokenIndex];
+      const nextPos = fromPos < 0 ? 0 : fromPos + dice;
+      const captures = eng.previewCaptures(tokenIndex, dice, player);
+      const nextCoord = eng.getCoordinate(player.color, nextPos);
+      const landsSafe =
+        nextPos < 52 && nextCoord !== null && SAFE_SQUARES.has(`${nextCoord[0]},${nextCoord[1]}`);
+
+      let shortTag = `Step +${dice}`;
+      let detailDesc = `advance ${dice} step${dice > 1 ? 's' : ''} to square ${nextPos}`;
+      if (fromPos < 0) {
+        shortTag = 'Exit Yard ★';
+        detailDesc = 'release from yard onto protected start square';
+      } else if (nextPos === 57) {
+        shortTag = 'Finish Home!';
+        detailDesc = 'enter final Home triangle and finish token';
+      } else if (captures.length > 0) {
+        shortTag = 'Capture!';
+        detailDesc = `capture ${captures.length} opponent token${captures.length > 1 ? 's' : ''} and earn bonus roll`;
+      } else if (nextPos >= 52) {
+        shortTag = 'Home Lane';
+        detailDesc = `advance into protected ${player.color} home lane`;
+      } else if (landsSafe) {
+        shortTag = 'Safe ★';
+        detailDesc = 'land on a protected safe square';
+      }
+
+      return {
+        tokenIndex,
+        shortLabel: `Token ${tokenIndex + 1} · ${shortTag}`,
+        ariaLabel: `Move ${player.name} Token ${tokenIndex + 1}: ${detailDesc}`
+      };
+    });
+  });
+
   ngAfterViewInit(): void {
     this.measureBoard();
     if (typeof ResizeObserver !== 'undefined' && this.boardElementRef?.nativeElement) {
@@ -419,7 +532,6 @@ export class LudoBoardComponent implements AfterViewInit, OnDestroy {
         const { width, height } = last.contentRect;
         if (width <= 0 || height <= 0) return;
 
-        // Coalesce repeated resize notifications onto at most one frame update (`P04.6`)
         if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
           if (this.pendingResizeRaf !== null) {
             window.cancelAnimationFrame(this.pendingResizeRaf);
@@ -498,7 +610,8 @@ export class LudoBoardComponent implements AfterViewInit, OnDestroy {
   cellLabel(row: number, col: number): string {
     const state = this.cellRenderMap().get(`${row},${col}`);
     if (state) return state.ariaLabel;
-    return isDisplayStarCell(row, col) ? 'Safe star square' : `Board square ${row + 1}, ${col + 1}`;
+    const descriptor = this.staticCells()[row * 15 + col];
+    return descriptor ? descriptor.defaultAriaLabel : `Board square ${row + 1}, ${col + 1}`;
   }
 
   tokenStateFor(token: RenderToken, stackCount: number): TokenVisualState {
@@ -531,7 +644,9 @@ export class LudoBoardComponent implements AfterViewInit, OnDestroy {
 
   yardSlotLabel(color: PlayerColor, slotIndex: number, token: RenderToken | null): string {
     if (!token) return `${color} yard slot ${slotIndex + 1}, empty`;
-    const legal = this.isCurrentToken(token.playerId, token.token) ? ', legal move' : '';
+    const legal = this.isCurrentToken(token.playerId, token.token)
+      ? ', legal move — release onto safe start square'
+      : '';
     return `${color} token ${slotIndex + 1} in yard${legal}`;
   }
 

@@ -1,3 +1,4 @@
+import { VisualQualityMode } from '../animation/animation-quality.service';
 import { Difficulty } from './game.models';
 
 export const PREFS_STORAGE_KEY = 'ludo-arena-prefs';
@@ -12,6 +13,8 @@ export interface UserPreferences {
   muted: boolean;
   defaultDifficulty: Difficulty;
   defaultMaxConsecutiveSixes: number;
+  visualQuality?: VisualQualityMode;
+  volume?: number;
 }
 
 export const DEFAULT_USER_PREFERENCES: Readonly<UserPreferences> = Object.freeze({

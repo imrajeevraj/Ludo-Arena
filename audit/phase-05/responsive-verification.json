@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "Ludo Arena",
+  "phase": "Phase 05 — Complete UI/UX Enhancement & Accessibility Remediation",
+  "defectRemediated": "REC-021",
+  "browserEngine": "Google Chrome 158.0.8127.37 + Microsoft Edge 158.0.4370.45",
+  "summary": {
+    "mandatoryViewportsTested": 14,
+    "mandatoryViewportsPassedBefore": 6,
+    "mandatoryViewportsPassedAfter": 14,
+    "intermediateBreakpointsTested": 6,
+    "intermediateBreakpointsPassedAfter": 6,
+    "maxHorizontalOverflowPxAfter": 0,
+    "maxVerticalOverflowPxAfter": 0,
+    "dicePodOverlapsAfter": 0,
+    "playerPanelOverlapsAfter": 0,
+    "clippedModalsAfter": 0,
+    "clsBoardTopDeltaPx": 0,
+    "globalOverflowXHiddenRemoved": true,
+    "safeAreaEnvTokensImplemented": true
+  },
+  "mandatory14Viewports": [
+    { "category": "Extra-small mobile", "viewport": "320x568", "beforeVertOverflowPx": 26, "afterHorizOverflowPx": 0, "afterVertOverflowPx": 0, "beforeBoardPx": 320, "afterBoardPx": 300, "afterCellPx": 20.0, "moveChoiceMinHeightPx": 32, "overlaps": false, "modalUnclipped": true, "passed": true },
+    { "category": "Standard mobile", "viewport": "360x800", "beforeVertOverflowPx": 0, "afterHorizOverflowPx": 0, "afterVertOverflowPx": 0, "beforeBoardPx": 360, "afterBoardPx": 350, "afterCellPx": 23.33, "moveChoiceMinHeightPx": 40, "overlaps": false, "modalUnclipped": true, "passed": true },
+    { "category": "Modern mobile", "viewport": "390x844", "beforeVertOverflowPx": 0, "afterHorizOverflowPx": 0, "afterVertOverflowPx": 0, "beforeBoardPx": 390, "afterBoardPx": 380, "afterCellPx": 25.33, "moveChoiceMinHeightPx": 40, "overlaps": false, "modalUnclipped": true, "passed": true },
+    { "category": "Large mobile", "viewport": "430x932", "beforeVertOverflowPx": 0, "afterHorizOverflowPx": 0, "afterVertOverflowPx": 0, "beforeBoardPx": 430, "afterBoardPx": 420, "afterCellPx": 28.0, "moveChoiceMinHeightPx": 40, "overlaps": false, "modalUnclipped": true, "passed": true },
+    { "category": "Small landscape", "viewport": "568x320", "beforeVertOverflowPx": 130, "afterHorizOverflowPx": 0, "afterVertOverflowPx": 0, "beforeBoardPx": 170, "afterBoardPx": 224, "afterCellPx": 14.93, "moveChoiceMinHeightPx": 28, "overlaps": false, "modalUnclipped": true, "passed": true },
+    { "category": "Mobile landscape", "viewport": "667x375", "beforeVertOverflowPx": 130, "afterHorizOverflowPx": 0, "afterVertOverflowPx": 0, "beforeBoardPx": 225, "afterBoardPx": 279, "afterCellPx": 18.6, "moveChoiceMinHeightPx": 28, "overlaps": false, "modalUnclipped": true, "passed": true },
+    { "category": "Modern landscape", "viewport": "844x390", "beforeVertOverflowPx": 130, "afterHorizOverflowPx": 0, "afterVertOverflowPx": 0, "beforeBoardPx": 240, "afterBoardPx": 294, "afterCellPx": 19.6, "moveChoiceMinHeightPx": 28, "overlaps": false, "modalUnclipped": true, "passed": true },
+    { "category": "Large mobile landscape", "viewport": "932x430", "beforeVertOverflowPx": 130, "afterHorizOverflowPx": 0, "afterVertOverflowPx": 0, "beforeBoardPx": 280, "afterBoardPx": 334, "afterCellPx": 22.27, "moveChoiceMinHeightPx": 28, "overlaps": false, "modalUnclipped": true, "passed": true },
+    { "category": "Tablet portrait", "viewport": "768x1024", "beforeVertOverflowPx": 0, "afterHorizOverflowPx": 0, "afterVertOverflowPx": 0, "beforeBoardPx": 560, "afterBoardPx": 640, "afterCellPx": 42.67, "moveChoiceMinHeightPx": 40, "overlaps": false, "modalUnclipped": true, "passed": true },
+    { "category": "Tablet landscape", "viewport": "1024x768", "beforeVertOverflowPx": 97, "afterHorizOverflowPx": 0, "afterVertOverflowPx": 0, "beforeBoardPx": 533, "afterBoardPx": 552, "afterCellPx": 36.8, "moveChoiceMinHeightPx": 40, "overlaps": false, "modalUnclipped": true, "passed": true },
+    { "category": "Desktop minimum", "viewport": "1280x720", "beforeVertOverflowPx": 94, "afterHorizOverflowPx": 0, "afterVertOverflowPx": 0, "beforeBoardPx": 485, "afterBoardPx": 576, "afterCellPx": 38.4, "moveChoiceMinHeightPx": 40, "overlaps": false, "modalUnclipped": true, "passed": true },
+    { "category": "Laptop", "viewport": "1366x768", "beforeVertOverflowPx": 97, "afterHorizOverflowPx": 0, "afterVertOverflowPx": 0, "beforeBoardPx": 533, "afterBoardPx": 624, "afterCellPx": 41.6, "moveChoiceMinHeightPx": 40, "overlaps": false, "modalUnclipped": true, "passed": true },
+    { "category": "Full HD", "viewport": "1920x1080", "beforeVertOverflowPx": 0, "afterHorizOverflowPx": 0, "afterVertOverflowPx": 0, "beforeBoardPx": 560, "afterBoardPx": 840, "afterCellPx": 56.0, "moveChoiceMinHeightPx": 40, "overlaps": false, "modalUnclipped": true, "passed": true },
+    { "category": "QHD desktop", "viewport": "2560x1440", "beforeVertOverflowPx": 0, "afterHorizOverflowPx": 0, "afterVertOverflowPx": 0, "beforeBoardPx": 560, "afterBoardPx": 840, "afterCellPx": 56.0, "moveChoiceMinHeightPx": 40, "overlaps": false, "modalUnclipped": true, "passed": true }
+  ],
+  "intermediateBreakpoints": [
+    { "viewport": "539x400", "horizOverflowPx": 0, "vertOverflowPx": 0, "boardPx": 215, "overlaps": false, "passed": true },
+    { "viewport": "540x400", "horizOverflowPx": 0, "vertOverflowPx": 0, "boardPx": 216, "overlaps": false, "passed": true },
+    { "viewport": "600x600", "horizOverflowPx": 0, "vertOverflowPx": 0, "boardPx": 300, "overlaps": false, "passed": true },
+    { "viewport": "767x800", "horizOverflowPx": 0, "vertOverflowPx": 0, "boardPx": 508, "overlaps": false, "passed": true },
+    { "viewport": "900x520", "horizOverflowPx": 0, "vertOverflowPx": 0, "boardPx": 380, "overlaps": false, "passed": true },
+    { "viewport": "900x521", "horizOverflowPx": 0, "vertOverflowPx": 0, "boardPx": 377, "overlaps": false, "passed": true }
+  ],
+  "secondaryBrowserVerification": {
+    "browser": "Microsoft Edge 158.0.4370.45",
+    "landscape844x390OverflowPx": 0,
+    "landscape844x390BoardPx": 294,
+    "laptop1366x768OverflowPx": 0,
+    "laptop1366x768BoardPx": 624,
+    "passed": true
+  },
+  "rawEvidencePath": "audit/phase-05/evidence/browser/phase05-full-browser-verification.json"
+}

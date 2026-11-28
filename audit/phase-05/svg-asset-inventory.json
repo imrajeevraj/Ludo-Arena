@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "Ludo Arena",
+  "phase": "Phase 05 — Complete UI/UX Enhancement & Accessibility Remediation",
+  "originalityAttestation": "100% original geometric SVG artwork authored specifically for Ludo Arena; zero third-party or proprietary commercial assets copied.",
+  "svgAssets": [
+    { "path": "public/assets/branding/ludo-arena-logo.svg", "category": "branding", "viewBox": "0 0 128 128", "usedIn": ["src/app/app.html"] },
+    { "path": "public/assets/branding/ludo-arena-wordmark.svg", "category": "branding", "viewBox": "0 0 260 44", "usedIn": ["public/assets/branding/"] },
+    { "path": "public/assets/avatars/avatar-red.svg", "category": "avatars", "viewBox": "0 0 64 64", "shapeDistinction": "Shield diamond", "usedIn": ["src/app/app.html", "src/app/features/game/player-panel.component.ts", "src/app/features/game/winner-celebration.component.ts"] },
+    { "path": "public/assets/avatars/avatar-green.svg", "category": "avatars", "viewBox": "0 0 64 64", "shapeDistinction": "Twin chevron", "usedIn": ["src/app/app.html", "src/app/features/game/player-panel.component.ts", "src/app/features/game/winner-celebration.component.ts"] },
+    { "path": "public/assets/avatars/avatar-yellow.svg", "category": "avatars", "viewBox": "0 0 64 64", "shapeDistinction": "Sunburst crown", "usedIn": ["src/app/app.html", "src/app/features/game/player-panel.component.ts", "src/app/features/game/winner-celebration.component.ts"] },
+    { "path": "public/assets/avatars/avatar-blue.svg", "category": "avatars", "viewBox": "0 0 64 64", "shapeDistinction": "4-point compass", "usedIn": ["src/app/app.html", "src/app/features/game/player-panel.component.ts", "src/app/features/game/winner-celebration.component.ts"] },
+    { "path": "public/assets/avatars/avatar-bot.svg", "category": "avatars", "viewBox": "0 0 64 64", "usedIn": ["public/assets/avatars/"] },
+    { "path": "public/assets/game-modes/mode-classic.svg", "category": "game-modes", "viewBox": "0 0 64 64", "usedIn": ["src/app/app.html"] },
+    { "path": "public/assets/game-modes/mode-advantage.svg", "category": "game-modes", "viewBox": "0 0 64 64", "usedIn": ["src/app/app.html"] },
+    { "path": "public/assets/board/safe-shield-star.svg", "category": "board", "viewBox": "0 0 32 32", "usedIn": ["src/app/app.html", "src/app/features/game/board-cell.component.ts"] },
+    { "path": "public/assets/effects/victory-trophy.svg", "category": "effects", "viewBox": "0 0 120 120", "usedIn": ["src/app/features/game/winner-celebration.component.ts"] },
+    { "path": "public/assets/pwa/icon-master.svg", "category": "pwa", "viewBox": "0 0 512 512", "usedIn": ["public/icons/ludo-arena.svg", "public/manifest.webmanifest"] },
+    { "path": "public/assets/pwa/icon-maskable.svg", "category": "pwa", "viewBox": "0 0 512 512", "safeAreaPct": 80, "usedIn": ["public/icons/icon-maskable-512x512.png", "public/icons/apple-touch-icon.png"] }
+  ],
+  "rasterPwaExports": [
+    { "path": "public/icons/icon-192x192.png", "dimensions": "192x192", "bytes": 23367, "purpose": "any" },
+    { "path": "public/icons/icon-512x512.png", "dimensions": "512x512", "bytes": 99639, "purpose": "any" },
+    { "path": "public/icons/icon-maskable-192x192.png", "dimensions": "192x192", "bytes": 14889, "purpose": "maskable" },
+    { "path": "public/icons/icon-maskable-512x512.png", "dimensions": "512x512", "bytes": 64752, "purpose": "maskable" },
+    { "path": "public/icons/apple-touch-icon.png", "dimensions": "180x180", "bytes": 13794, "purpose": "apple-touch-icon" },
+    { "path": "public/icons/favicon-32x32.png", "dimensions": "32x32", "bytes": 2110, "purpose": "favicon" }
+  ]
+}

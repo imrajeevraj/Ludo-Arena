@@ -204,16 +204,6 @@
   display: block;
 }
 
-/* Active hopping token stage */
-.hopping-token-stage {
-  position: absolute;
-  z-index: 12;
-  width: 6.6667%;
-  height: 6.6667%;
-  pointer-events: none;
-  will-change: left, top;
-}
-
 .move-choices {
   display: flex;
   flex-wrap: wrap;

@@ -1,4 +1,5 @@
-import { Injectable } from '@angular/core';
+import { Injectable, Optional } from '@angular/core';
+import { AnimationQualityService, HapticEvent } from '../animation/animation-quality.service';
 
 export type GameSound =
   | 'roll'
@@ -15,18 +16,81 @@ export type GameSound =
   | 'extra-turn'
   | 'victory';
 
+const SOUND_TO_HAPTIC: Partial<Record<GameSound, HapticEvent>> = {
+  roll: 'DICE_ROLL',
+  'dice-activate': 'DICE_ROLL',
+  'dice-settle': 'DICE_LANDING',
+  'token-land': 'TOKEN_LANDING',
+  capture: 'CAPTURE',
+  home: 'TOKEN_FINISH',
+  victory: 'VICTORY'
+};
+
+const MAX_CONCURRENT_VOICES = 8;
+
 @Injectable({ providedIn: 'root' })
 export class GameAudioService {
   private context: AudioContext | null = null;
+  private activeVoices = 0;
+  private readonly activeOscillators = new Set<OscillatorNode>();
   muted = false;
   volume = 0.8;
   hapticsEnabled = true;
 
+  constructor(@Optional() private readonly quality?: AnimationQualityService) {}
+
+  activeVoiceCount(): number {
+    return this.activeVoices;
+  }
+
+  suspendForBackground(): void {
+    this.cancelActiveSounds();
+    if (this.context && this.context.state === 'running') {
+      try {
+        void this.context.suspend();
+      } catch {
+        // Ignore suspend errors on restricted browsers
+      }
+    }
+  }
+
+  resumeFromForeground(): void {
+    if (this.context && this.context.state === 'suspended' && !this.muted) {
+      try {
+        void this.context.resume();
+      } catch {
+        // Ignore autoplay resume restriction until user gesture
+      }
+    }
+  }
+
+  cancelActiveSounds(): void {
+    for (const osc of [...this.activeOscillators]) {
+      try {
+        osc.stop();
+        osc.disconnect();
+      } catch {
+        // Already stopped
+      }
+    }
+    this.activeOscillators.clear();
+    this.activeVoices = 0;
+  }
+
   play(sound: GameSound): void {
     if (this.hapticsEnabled && !this.muted) {
-      this.triggerHaptic(sound);
+      const hapticEvent = SOUND_TO_HAPTIC[sound];
+      if (hapticEvent) {
+        if (this.quality) {
+          this.quality.triggerHaptic(hapticEvent, true);
+        } else {
+          this.triggerFallbackHaptic(sound);
+        }
+      }
     }
     if (this.muted || this.volume <= 0 || typeof AudioContext === 'undefined') return;
+    if (this.activeVoices >= MAX_CONCURRENT_VOICES) return;
+
     try {
       this.context ??= new AudioContext();
       const ctx = this.context;
@@ -91,6 +155,7 @@ export class GameAudioService {
     type: OscillatorType,
     peakGain: number
   ): void {
+    if (this.activeVoices >= MAX_CONCURRENT_VOICES) return;
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     const scaledPeak = Math.max(0.001, peakGain * this.volume);
@@ -104,11 +169,26 @@ export class GameAudioService {
     gain.gain.exponentialRampToValueAtTime(0.0001, startTime + durationSec);
     osc.connect(gain);
     gain.connect(ctx.destination);
+
+    this.activeVoices++;
+    this.activeOscillators.add(osc);
+    osc.onended = () => {
+      if (this.activeOscillators.delete(osc)) {
+        this.activeVoices = Math.max(0, this.activeVoices - 1);
+      }
+      try {
+        osc.disconnect();
+        gain.disconnect();
+      } catch {
+        // Ignore disconnect errors
+      }
+    };
+
     osc.start(startTime);
     osc.stop(startTime + durationSec + 0.01);
   }
 
-  private triggerHaptic(sound: GameSound): void {
+  private triggerFallbackHaptic(sound: GameSound): void {
     if (typeof navigator === 'undefined' || typeof navigator.vibrate !== 'function') return;
     try {
       if (sound === 'capture') navigator.vibrate([18, 25, 28]);

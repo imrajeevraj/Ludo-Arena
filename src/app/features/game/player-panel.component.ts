@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
+import { PIN_PALETTE } from '../../core/engine/board-geometry';
 import { Dice3DRotation } from '../../core/models/animation.models';
 import { Player } from '../../core/models/game.models';
 import { DiceAnimationService } from '../../core/services/dice-animation.service';
@@ -128,13 +129,5 @@ export class PlayerPanelComponent {
     return snap.playerId === this.player().id && snap.stage !== 'IDLE' ? snap.shadowOpacity : 0.35;
   });
 
-  readonly orbColors = computed(() => {
-    const palette = {
-      green: { light: '#4ade80', mid: '#0f8c08', dark: '#064e03' },
-      yellow: { light: '#fef08a', mid: '#facc15', dark: '#a16207' },
-      red: { light: '#ff6b6b', mid: '#e60a0a', dark: '#7f0000' },
-      blue: { light: '#7dd3fc', mid: '#1598eb', dark: '#075985' }
-    };
-    return palette[this.player().color];
-  });
+  readonly orbColors = computed(() => PIN_PALETTE[this.player().color]);
 }

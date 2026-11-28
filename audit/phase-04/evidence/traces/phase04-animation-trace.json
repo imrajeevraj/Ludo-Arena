@@ -1,0 +1,2979 @@
+{
+  "traceEventsCount": 24609,
+  "sampleEvents": [
+    {
+      "args": {
+        "name": "swapper"
+      },
+      "cat": "__metadata",
+      "name": "thread_name",
+      "ph": "M",
+      "pid": 0,
+      "tid": 0,
+      "ts": 0
+    },
+    {
+      "args": {
+        "name": "Compositor"
+      },
+      "cat": "__metadata",
+      "name": "thread_name",
+      "ph": "M",
+      "pid": 32296,
+      "tid": 31580,
+      "ts": 0
+    },
+    {
+      "args": {
+        "name": "CrBrowserMain"
+      },
+      "cat": "__metadata",
+      "name": "thread_name",
+      "ph": "M",
+      "pid": 32952,
+      "tid": 33000,
+      "ts": 0
+    },
+    {
+      "args": {
+        "name": "CrRendererMain"
+      },
+      "cat": "__metadata",
+      "name": "thread_name",
+      "ph": "M",
+      "pid": 32296,
+      "tid": 21416,
+      "ts": 0
+    },
+    {
+      "args": {
+        "name": "ThreadPoolForegroundWorker"
+      },
+      "cat": "__metadata",
+      "name": "thread_name",
+      "ph": "M",
+      "pid": 32296,
+      "tid": 29408,
+      "ts": 0
+    },
+    {
+      "args": {
+        "name": "ThreadPoolForegroundWorker"
+      },
+      "cat": "__metadata",
+      "name": "thread_name",
+      "ph": "M",
+      "pid": 32296,
+      "tid": 20180,
+      "ts": 0
+    },
+    {
+      "args": {
+        "name": "ThreadPoolForegroundWorker"
+      },
+      "cat": "__metadata",
+      "name": "thread_name",
+      "ph": "M",
+      "pid": 32296,
+      "tid": 15228,
+      "ts": 0
+    },
+    {
+      "args": {
+        "name": "ServiceWorker thread"
+      },
+      "cat": "__metadata",
+      "name": "thread_name",
+      "ph": "M",
+      "pid": 32296,
+      "tid": 14908,
+      "ts": 0
+    },
+    {
+      "args": {
+        "name": "ThreadPoolForegroundWorker"
+      },
+      "cat": "__metadata",
+      "name": "thread_name",
+      "ph": "M",
+      "pid": 32296,
+      "tid": 20044,
+      "ts": 0
+    },
+    {
+      "args": {
+        "name": "ThreadPoolForegroundWorker"
+      },
+      "cat": "__metadata",
+      "name": "thread_name",
+      "ph": "M",
+      "pid": 32296,
+      "tid": 33448,
+      "ts": 0
+    },
+    {
+      "args": {
+        "name": "ThreadPoolForegroundWorker"
+      },
+      "cat": "__metadata",
+      "name": "thread_name",
+      "ph": "M",
+      "pid": 32296,
+      "tid": 33992,
+      "ts": 0
+    },
+    {
+      "args": {
+        "name": "Renderer"
+      },
+      "cat": "__metadata",
+      "name": "process_name",
+      "ph": "M",
+      "pid": 32296,
+      "tid": 0,
+      "ts": 0
+    },
+    {
+      "args": {
+        "name": "Browser"
+      },
+      "cat": "__metadata",
+      "name": "process_name",
+      "ph": "M",
+      "pid": 32952,
+      "tid": 0,
+      "ts": 0
+    },
+    {
+      "args": {
+        "uptime": "4"
+      },
+      "cat": "__metadata",
+      "name": "process_uptime_seconds",
+      "ph": "M",
+      "pid": 32296,
+      "tid": 0,
+      "ts": 0
+    },
+    {
+      "args": {
+        "uptime": "5"
+      },
+      "cat": "__metadata",
+      "name": "process_uptime_seconds",
+      "ph": "M",
+      "pid": 32952,
+      "tid": 0,
+      "ts": 0
+    },
+    {
+      "args": {
+        "frameSeqId": 185,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "BeginFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848632137,
+      "tts": 20069
+    },
+    {
+      "args": {
+        "frameSeqId": 185,
+        "hasPartialUpdate": false,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "DroppedFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848632137,
+      "tts": 20081
+    },
+    {
+      "args": {
+        "frameSeqId": 186,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "BeginFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848639081,
+      "tts": 20103
+    },
+    {
+      "args": {
+        "frameSeqId": 186,
+        "hasPartialUpdate": false,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "DroppedFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848639081,
+      "tts": 20104
+    },
+    {
+      "args": {
+        "frameSeqId": 187,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "BeginFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848646025,
+      "tts": 20106
+    },
+    {
+      "args": {
+        "frameSeqId": 187,
+        "hasPartialUpdate": false,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "DroppedFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848646025,
+      "tts": 20106
+    },
+    {
+      "args": {
+        "frameSeqId": 188,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "BeginFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848652969,
+      "tts": 20107
+    },
+    {
+      "args": {
+        "frameSeqId": 188,
+        "hasPartialUpdate": false,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "DroppedFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848652969,
+      "tts": 20108
+    },
+    {
+      "args": {
+        "frameSeqId": 189,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "BeginFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848659913,
+      "tts": 20109
+    },
+    {
+      "args": {
+        "frameSeqId": 189,
+        "hasPartialUpdate": false,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "DroppedFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848659913,
+      "tts": 20110
+    },
+    {
+      "args": {
+        "frameSeqId": 190,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "BeginFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848666857,
+      "tts": 20111
+    },
+    {
+      "args": {
+        "frameSeqId": 190,
+        "hasPartialUpdate": false,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "DroppedFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848666857,
+      "tts": 20111
+    },
+    {
+      "args": {
+        "frameSeqId": 191,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "BeginFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848673801,
+      "tts": 20112
+    },
+    {
+      "args": {
+        "frameSeqId": 191,
+        "hasPartialUpdate": false,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "DroppedFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848673801,
+      "tts": 20112
+    },
+    {
+      "args": {
+        "frameSeqId": 192,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "BeginFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848680745,
+      "tts": 20114
+    },
+    {
+      "args": {
+        "frameSeqId": 192,
+        "hasPartialUpdate": false,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "DroppedFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848680745,
+      "tts": 20114
+    },
+    {
+      "args": {
+        "frameSeqId": 193,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "BeginFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848687689,
+      "tts": 20115
+    },
+    {
+      "args": {
+        "frameSeqId": 193,
+        "hasPartialUpdate": false,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "DroppedFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848687689,
+      "tts": 20116
+    },
+    {
+      "args": {
+        "frameSeqId": 194,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "BeginFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848694633,
+      "tts": 20117
+    },
+    {
+      "args": {
+        "frameSeqId": 194,
+        "hasPartialUpdate": false,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "DroppedFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848694633,
+      "tts": 20117
+    },
+    {
+      "args": {
+        "frameSeqId": 195,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "BeginFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848701577,
+      "tts": 20118
+    },
+    {
+      "args": {
+        "frameSeqId": 195,
+        "hasPartialUpdate": false,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "DroppedFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848701577,
+      "tts": 20118
+    },
+    {
+      "args": {
+        "frameSeqId": 196,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "BeginFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848708521,
+      "tts": 20127
+    },
+    {
+      "args": {
+        "frameSeqId": 196,
+        "hasPartialUpdate": false,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "DroppedFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848708521,
+      "tts": 20127
+    },
+    {
+      "args": {
+        "frameSeqId": 197,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "BeginFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848715465,
+      "tts": 20128
+    },
+    {
+      "args": {
+        "frameSeqId": 197,
+        "hasPartialUpdate": false,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "DroppedFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848715465,
+      "tts": 20128
+    },
+    {
+      "args": {
+        "frameSeqId": 198,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "BeginFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848722409,
+      "tts": 20129
+    },
+    {
+      "args": {
+        "frameSeqId": 198,
+        "hasPartialUpdate": false,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "DroppedFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848722409,
+      "tts": 20130
+    },
+    {
+      "args": {
+        "frameSeqId": 199,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "BeginFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848729353,
+      "tts": 20132
+    },
+    {
+      "args": {
+        "frameSeqId": 199,
+        "hasPartialUpdate": false,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "DroppedFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848729353,
+      "tts": 20132
+    },
+    {
+      "args": {
+        "frameSeqId": 200,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "BeginFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848736297,
+      "tts": 20133
+    },
+    {
+      "args": {
+        "frameSeqId": 200,
+        "hasPartialUpdate": false,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "DroppedFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848736297,
+      "tts": 20133
+    },
+    {
+      "args": {
+        "frameSeqId": 201,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "BeginFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848743241,
+      "tts": 20134
+    },
+    {
+      "args": {
+        "frameSeqId": 201,
+        "hasPartialUpdate": false,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "DroppedFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848743241,
+      "tts": 20134
+    },
+    {
+      "args": {
+        "frameSeqId": 202,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "BeginFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848750185,
+      "tts": 20135
+    },
+    {
+      "args": {
+        "frameSeqId": 202,
+        "hasPartialUpdate": false,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "DroppedFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848750185,
+      "tts": 20135
+    },
+    {
+      "args": {
+        "frameSeqId": 203,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "BeginFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848757129,
+      "tts": 20136
+    },
+    {
+      "args": {
+        "frameSeqId": 203,
+        "hasPartialUpdate": false,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "DroppedFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848757129,
+      "tts": 20136
+    },
+    {
+      "args": {
+        "frameSeqId": 204,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "BeginFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848764073,
+      "tts": 20137
+    },
+    {
+      "args": {
+        "frameSeqId": 204,
+        "hasPartialUpdate": false,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "DroppedFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848764073,
+      "tts": 20138
+    },
+    {
+      "args": {
+        "frameSeqId": 205,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "BeginFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848771017,
+      "tts": 20139
+    },
+    {
+      "args": {
+        "frameSeqId": 205,
+        "hasPartialUpdate": false,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "DroppedFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848771017,
+      "tts": 20139
+    },
+    {
+      "args": {
+        "frameSeqId": 206,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "BeginFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848777961,
+      "tts": 20140
+    },
+    {
+      "args": {
+        "frameSeqId": 206,
+        "hasPartialUpdate": false,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "DroppedFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848777961,
+      "tts": 20140
+    },
+    {
+      "args": {
+        "data": {
+          "type": "__playwright_reset_targets__"
+        }
+      },
+      "cat": "devtools.timeline",
+      "dur": 44,
+      "name": "EventDispatch",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 22,
+      "tid": 21416,
+      "ts": 419848779619,
+      "tts": 391614
+    },
+    {
+      "args": {
+        "data": {
+          "type": "__playwright_mark_target__"
+        }
+      },
+      "cat": "devtools.timeline",
+      "dur": 2,
+      "name": "EventDispatch",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 1,
+      "tid": 21416,
+      "ts": 419848779670,
+      "tts": 391642
+    },
+    {
+      "args": {
+        "beginData": {
+          "frame": "E1D3CA39A73F070D9062DE2BD91CFAA9"
+        },
+        "elementCount": 2
+      },
+      "cat": "blink,devtools.timeline",
+      "dur": 88,
+      "name": "UpdateLayoutTree",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 87,
+      "tid": 21416,
+      "ts": 419848779729,
+      "tts": 391700
+    },
+    {
+      "args": {
+        "data": {
+          "frame": "E1D3CA39A73F070D9062DE2BD91CFAA9",
+          "id": 11
+        }
+      },
+      "cat": "devtools.timeline",
+      "name": "RequestAnimationFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 21416,
+      "ts": 419848783184,
+      "tts": 392442
+    },
+    {
+      "args": {
+        "frameSeqId": 207,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "BeginFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848784905,
+      "tts": 20141
+    },
+    {
+      "args": {
+        "frameSeqId": 207,
+        "hasPartialUpdate": false,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "DroppedFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848784905,
+      "tts": 20141
+    },
+    {
+      "args": {
+        "frameSeqId": 208,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "BeginFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848791849,
+      "tts": 20142
+    },
+    {
+      "args": {
+        "frameSeqId": 208,
+        "hasPartialUpdate": false,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "DroppedFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848791849,
+      "tts": 20142
+    },
+    {
+      "args": {
+        "frameSeqId": 209,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "BeginFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848798793,
+      "tts": 20145
+    },
+    {
+      "args": {
+        "frameSeqId": 209,
+        "hasPartialUpdate": false,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "DroppedFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848798793,
+      "tts": 20145
+    },
+    {
+      "args": {
+        "frameSeqId": 210,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "BeginFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848805737,
+      "tts": 20146
+    },
+    {
+      "args": {
+        "frameSeqId": 210,
+        "hasPartialUpdate": false,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "DroppedFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848805737,
+      "tts": 20146
+    },
+    {
+      "args": {
+        "frameSeqId": 211,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "BeginFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848812681,
+      "tts": 20147
+    },
+    {
+      "args": {
+        "frameSeqId": 211,
+        "hasPartialUpdate": false,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "DroppedFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848812681,
+      "tts": 20147
+    },
+    {
+      "args": {
+        "frameSeqId": 212,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "BeginFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848819625,
+      "tts": 20148
+    },
+    {
+      "args": {
+        "frameSeqId": 212,
+        "hasPartialUpdate": false,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "DroppedFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848819625,
+      "tts": 20149
+    },
+    {
+      "args": {
+        "frameSeqId": 213,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "BeginFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848826569,
+      "tts": 20150
+    },
+    {
+      "args": {
+        "frameSeqId": 213,
+        "hasPartialUpdate": false,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "DroppedFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848826569,
+      "tts": 20150
+    },
+    {
+      "args": {
+        "frameSeqId": 214,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "BeginFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848833513,
+      "tts": 20151
+    },
+    {
+      "args": {
+        "frameSeqId": 214,
+        "hasPartialUpdate": false,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "DroppedFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848833513,
+      "tts": 20151
+    },
+    {
+      "args": {
+        "frameSeqId": 215,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "BeginFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848840457,
+      "tts": 20152
+    },
+    {
+      "args": {
+        "frameSeqId": 215,
+        "hasPartialUpdate": false,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "DroppedFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848840457,
+      "tts": 20152
+    },
+    {
+      "args": {
+        "frameSeqId": 216,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "BeginFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848847401,
+      "tts": 20153
+    },
+    {
+      "args": {
+        "frameSeqId": 216,
+        "hasPartialUpdate": false,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "DroppedFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848847401,
+      "tts": 20153
+    },
+    {
+      "args": {
+        "frameSeqId": 217,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "BeginFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848854345,
+      "tts": 20154
+    },
+    {
+      "args": {
+        "frameSeqId": 217,
+        "hasPartialUpdate": false,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "DroppedFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848854345,
+      "tts": 20154
+    },
+    {
+      "args": {
+        "frameSeqId": 218,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "BeginFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848861289,
+      "tts": 20155
+    },
+    {
+      "args": {
+        "frameSeqId": 218,
+        "hasPartialUpdate": false,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "DroppedFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848861289,
+      "tts": 20155
+    },
+    {
+      "args": {
+        "frameSeqId": 219,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "BeginFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848868233,
+      "tts": 20156
+    },
+    {
+      "args": {
+        "frameSeqId": 219,
+        "hasPartialUpdate": false,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "DroppedFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848868233,
+      "tts": 20156
+    },
+    {
+      "args": {
+        "frameSeqId": 220,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "BeginFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848875177,
+      "tts": 20157
+    },
+    {
+      "args": {
+        "frameSeqId": 220,
+        "hasPartialUpdate": false,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "DroppedFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848875177,
+      "tts": 20157
+    },
+    {
+      "args": {
+        "frameSeqId": 221,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "BeginFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848882121,
+      "tts": 20158
+    },
+    {
+      "args": {
+        "frameSeqId": 221,
+        "hasPartialUpdate": false,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "DroppedFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848882121,
+      "tts": 20158
+    },
+    {
+      "args": {
+        "frameSeqId": 222,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "BeginFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848889065,
+      "tts": 20161
+    },
+    {
+      "args": {
+        "frameSeqId": 222,
+        "hasPartialUpdate": false,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "DroppedFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848889065,
+      "tts": 20162
+    },
+    {
+      "args": {
+        "frameSeqId": 223,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "BeginFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848896009,
+      "tts": 20163
+    },
+    {
+      "args": {
+        "frameSeqId": 223,
+        "hasPartialUpdate": false,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "DroppedFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848896009,
+      "tts": 20163
+    },
+    {
+      "args": {
+        "frameSeqId": 224,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "BeginFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848902953,
+      "tts": 20164
+    },
+    {
+      "args": {
+        "frameSeqId": 224,
+        "hasPartialUpdate": false,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "DroppedFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848902953,
+      "tts": 20164
+    },
+    {
+      "args": {
+        "frameSeqId": 225,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "BeginFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848909897,
+      "tts": 20165
+    },
+    {
+      "args": {
+        "frameSeqId": 225,
+        "hasPartialUpdate": false,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "DroppedFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848909897,
+      "tts": 20165
+    },
+    {
+      "args": {
+        "frameSeqId": 226,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "BeginFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848916841,
+      "tts": 20166
+    },
+    {
+      "args": {
+        "frameSeqId": 226,
+        "hasPartialUpdate": false,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "DroppedFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848916841,
+      "tts": 20166
+    },
+    {
+      "args": {
+        "frameSeqId": 227,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "BeginFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848923785,
+      "tts": 20167
+    },
+    {
+      "args": {
+        "frameSeqId": 227,
+        "hasPartialUpdate": false,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "DroppedFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848923785,
+      "tts": 20167
+    },
+    {
+      "args": {
+        "frameSeqId": 228,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "BeginFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848930729,
+      "tts": 20168
+    },
+    {
+      "args": {
+        "frameSeqId": 228,
+        "hasPartialUpdate": false,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "DroppedFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848930729,
+      "tts": 20168
+    },
+    {
+      "args": {
+        "frameSeqId": 229,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "BeginFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848937673,
+      "tts": 20169
+    },
+    {
+      "args": {
+        "frameSeqId": 229,
+        "hasPartialUpdate": false,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "DroppedFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848937673,
+      "tts": 20169
+    },
+    {
+      "args": {
+        "frameSeqId": 230,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "BeginFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848944478,
+      "tts": 20172
+    },
+    {
+      "args": {
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "RequestMainThreadFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848947969,
+      "tts": 20215
+    },
+    {
+      "args": {
+        "data": {
+          "frameId": 15
+        },
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "BeginMainThreadFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 21416,
+      "ts": 419848948039,
+      "tts": 392571
+    },
+    {
+      "args": {
+        "data": {
+          "frame": "E1D3CA39A73F070D9062DE2BD91CFAA9",
+          "id": 11
+        }
+      },
+      "cat": "devtools.timeline",
+      "dur": 435,
+      "name": "FireAnimationFrame",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 430,
+      "tid": 21416,
+      "ts": 419848948100,
+      "tts": 392630
+    },
+    {
+      "args": {
+        "data": {
+          "columnNumber": 17,
+          "frame": "E1D3CA39A73F070D9062DE2BD91CFAA9",
+          "functionName": "raf",
+          "isolate": "10174067141323696879",
+          "lineNumber": 7572,
+          "sampleTraceId": 6419057896447632,
+          "scriptId": "25",
+          "url": ""
+        }
+      },
+      "cat": "devtools.timeline",
+      "dur": 422,
+      "name": "FunctionCall",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 419,
+      "tid": 21416,
+      "ts": 419848948111,
+      "tts": 392640
+    },
+    {
+      "args": {
+        "frameSeqId": 230,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "DrawFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848948296,
+      "tts": 20481
+    },
+    {
+      "args": {
+        "beginData": {
+          "frame": "E1D3CA39A73F070D9062DE2BD91CFAA9"
+        },
+        "elementCount": 2
+      },
+      "cat": "blink,devtools.timeline",
+      "dur": 79,
+      "name": "UpdateLayoutTree",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 78,
+      "tid": 21416,
+      "ts": 419848948409,
+      "tts": 392937
+    },
+    {
+      "args": {
+        "frameId": 14,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "ActivateLayerTree",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848948483,
+      "tts": 20662
+    },
+    {
+      "args": {
+        "data": {
+          "frame": "E1D3CA39A73F070D9062DE2BD91CFAA9",
+          "id": 12
+        }
+      },
+      "cat": "devtools.timeline",
+      "name": "RequestAnimationFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 21416,
+      "ts": 419848948511,
+      "tts": 393037
+    },
+    {
+      "args": {
+        "data": {
+          "frame": "E1D3CA39A73F070D9062DE2BD91CFAA9",
+          "isMainFrame": true,
+          "isOutermostMainFrame": true,
+          "page": "E1D3CA39A73F070D9062DE2BD91CFAA9"
+        }
+      },
+      "cat": "devtools.timeline",
+      "dur": 77,
+      "name": "PrePaint",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 76,
+      "tid": 21416,
+      "ts": 419848948551,
+      "tts": 393076
+    },
+    {
+      "args": {
+        "data": {
+          "clip": [
+            0,
+            0,
+            1366,
+            0,
+            1366,
+            812,
+            0,
+            812
+          ],
+          "frame": "E1D3CA39A73F070D9062DE2BD91CFAA9",
+          "layerId": 0,
+          "nodeId": 5,
+          "nodeName": "#document"
+        }
+      },
+      "cat": "devtools.timeline",
+      "dur": 163,
+      "name": "Paint",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 160,
+      "tid": 21416,
+      "ts": 419848948657,
+      "tts": 393180
+    },
+    {
+      "args": {
+        "data": {
+          "clip": [
+            -8389103,
+            -8389300,
+            8388112,
+            -8389300,
+            8388112,
+            8387915,
+            -8389103,
+            8387915
+          ],
+          "frame": "E1D3CA39A73F070D9062DE2BD91CFAA9",
+          "layerId": 0,
+          "nodeId": 33,
+          "nodeName": "DIV class='dice-box dice-ready'"
+        }
+      },
+      "cat": "devtools.timeline",
+      "dur": 24,
+      "name": "Paint",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 24,
+      "tid": 21416,
+      "ts": 419848948777,
+      "tts": 393299
+    },
+    {
+      "args": {
+        "data": {
+          "frame": "E1D3CA39A73F070D9062DE2BD91CFAA9",
+          "isMainFrame": true,
+          "isOutermostMainFrame": true,
+          "page": "E1D3CA39A73F070D9062DE2BD91CFAA9"
+        }
+      },
+      "cat": "devtools.timeline",
+      "dur": 205,
+      "name": "Layerize",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 205,
+      "tid": 21416,
+      "ts": 419848948859,
+      "tts": 393379
+    },
+    {
+      "args": {
+        "data": {
+          "navigationId": "9F6C9B97CF597E40E0DF480068DD3BA2"
+        },
+        "frame": "E1D3CA39A73F070D9062DE2BD91CFAA9"
+      },
+      "cat": "loading,rail,devtools.timeline",
+      "name": "firstMeaningfulPaintCandidate",
+      "ph": "R",
+      "pid": 32296,
+      "s": "t",
+      "tid": 21416,
+      "ts": 419848951435
+    },
+    {
+      "args": {
+        "data": {
+          "candidateIndex": 1,
+          "isMainFrame": true,
+          "isOutermostMainFrame": true,
+          "nodeId": 34,
+          "nodeName": "SPAN",
+          "performanceTimelineNavigationId": 3542,
+          "size": 5425,
+          "type": "text"
+        },
+        "frame": "E1D3CA39A73F070D9062DE2BD91CFAA9"
+      },
+      "cat": "loading,rail,devtools.timeline",
+      "name": "largestContentfulPaint::CandidateForSoftNavigation",
+      "ph": "R",
+      "pid": 32296,
+      "s": "t",
+      "tid": 21416,
+      "ts": 419848951435
+    },
+    {
+      "args": {
+        "data": {
+          "navigationId": "9F6C9B97CF597E40E0DF480068DD3BA2"
+        },
+        "frame": "E1D3CA39A73F070D9062DE2BD91CFAA9"
+      },
+      "cat": "loading,rail,devtools.timeline",
+      "name": "firstMeaningfulPaint",
+      "ph": "R",
+      "pid": 32296,
+      "s": "t",
+      "tid": 21416,
+      "ts": 419848951435
+    },
+    {
+      "args": {
+        "afterUserInput": 1,
+        "frame": "E1D3CA39A73F070D9062DE2BD91CFAA9"
+      },
+      "cat": "loading,rail,devtools.timeline",
+      "name": "firstMeaningfulPaint",
+      "ph": "R",
+      "pid": 32296,
+      "s": "t",
+      "tid": 21416,
+      "ts": 419848951435
+    },
+    {
+      "args": {
+        "frameSeqId": 231,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "BeginFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848951435,
+      "tts": 20864
+    },
+    {
+      "args": {
+        "frameSeqId": 231,
+        "hasPartialUpdate": true,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "DroppedFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848951435,
+      "tts": 23899
+    },
+    {
+      "args": {
+        "frameSeqId": 232,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "BeginFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848958380,
+      "tts": 20993
+    },
+    {
+      "args": {
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "RequestMainThreadFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848959289,
+      "tts": 21035
+    },
+    {
+      "args": {
+        "data": {
+          "frameId": 16
+        },
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "BeginMainThreadFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 21416,
+      "ts": 419848959315,
+      "tts": 393727
+    },
+    {
+      "args": {
+        "data": {
+          "frame": "E1D3CA39A73F070D9062DE2BD91CFAA9",
+          "id": 12
+        }
+      },
+      "cat": "devtools.timeline",
+      "dur": 232,
+      "name": "FireAnimationFrame",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 230,
+      "tid": 21416,
+      "ts": 419848959357,
+      "tts": 393767
+    },
+    {
+      "args": {
+        "data": {
+          "columnNumber": 17,
+          "frame": "E1D3CA39A73F070D9062DE2BD91CFAA9",
+          "functionName": "raf",
+          "isolate": "10174067141323696879",
+          "lineNumber": 7572,
+          "sampleTraceId": 6419057896447623,
+          "scriptId": "25",
+          "url": ""
+        }
+      },
+      "cat": "devtools.timeline",
+      "dur": 111,
+      "name": "FunctionCall",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 109,
+      "tid": 21416,
+      "ts": 419848959364,
+      "tts": 393774
+    },
+    {
+      "args": {
+        "beginData": {
+          "frame": "E1D3CA39A73F070D9062DE2BD91CFAA9"
+        },
+        "elementCount": 2
+      },
+      "cat": "blink,devtools.timeline",
+      "dur": 58,
+      "name": "UpdateLayoutTree",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 58,
+      "tid": 21416,
+      "ts": 419848959394,
+      "tts": 393803
+    },
+    {
+      "args": {
+        "data": {
+          "frame": "E1D3CA39A73F070D9062DE2BD91CFAA9",
+          "isMainFrame": true,
+          "isOutermostMainFrame": true,
+          "page": "E1D3CA39A73F070D9062DE2BD91CFAA9"
+        }
+      },
+      "cat": "devtools.timeline",
+      "dur": 60,
+      "name": "PrePaint",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 60,
+      "tid": 21416,
+      "ts": 419848959604,
+      "tts": 394011
+    },
+    {
+      "args": {
+        "data": {
+          "clip": [
+            0,
+            0,
+            1366,
+            0,
+            1366,
+            812,
+            0,
+            812
+          ],
+          "frame": "E1D3CA39A73F070D9062DE2BD91CFAA9",
+          "layerId": 0,
+          "nodeId": 5,
+          "nodeName": "#document"
+        }
+      },
+      "cat": "devtools.timeline",
+      "dur": 277,
+      "name": "Paint",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 266,
+      "tid": 21416,
+      "ts": 419848959683,
+      "tts": 394089
+    },
+    {
+      "args": {
+        "frameSeqId": 232,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "DrawFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848959802,
+      "tts": 21345
+    },
+    {
+      "args": {
+        "data": {
+          "clip": [
+            -8389103,
+            -8389300,
+            8388112,
+            -8389300,
+            8388112,
+            8387915,
+            -8389103,
+            8387915
+          ],
+          "frame": "E1D3CA39A73F070D9062DE2BD91CFAA9",
+          "layerId": 0,
+          "nodeId": 33,
+          "nodeName": "DIV class='dice-box dice-ready'"
+        }
+      },
+      "cat": "devtools.timeline",
+      "dur": 37,
+      "name": "Paint",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 36,
+      "tid": 21416,
+      "ts": 419848959892,
+      "tts": 394288
+    },
+    {
+      "args": {
+        "frameId": 15,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "ActivateLayerTree",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848959952,
+      "tts": 21493
+    },
+    {
+      "args": {
+        "data": {
+          "frame": "E1D3CA39A73F070D9062DE2BD91CFAA9",
+          "isMainFrame": true,
+          "isOutermostMainFrame": true,
+          "page": "E1D3CA39A73F070D9062DE2BD91CFAA9"
+        }
+      },
+      "cat": "devtools.timeline",
+      "dur": 84,
+      "name": "Layerize",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 84,
+      "tid": 21416,
+      "ts": 419848959979,
+      "tts": 394373
+    },
+    {
+      "args": {
+        "data": {
+          "interactionType": "tapOrClick",
+          "maxDuration": 418
+        },
+        "frame": "E1D3CA39A73F070D9062DE2BD91CFAA9"
+      },
+      "cat": "devtools.timeline",
+      "dur": 3,
+      "name": "Responsiveness.Renderer.UserInteraction",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 1,
+      "tid": 21416,
+      "ts": 419848960214,
+      "tts": 394607
+    },
+    {
+      "args": {},
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "dur": 2,
+      "name": "V8.GC_HEAP_EXTERNAL_PROLOGUE",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 2,
+      "tid": 21416,
+      "ts": 419848960348,
+      "tts": 394723
+    },
+    {
+      "args": {
+        "type": "allocation failure",
+        "usedHeapSizeAfter": 7821884,
+        "usedHeapSizeBefore": 8560244
+      },
+      "cat": "devtools.timeline,v8",
+      "dur": 1416,
+      "name": "MinorGC",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 559,
+      "tid": 21416,
+      "ts": 419848960358,
+      "tts": 394733
+    },
+    {
+      "args": {},
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "dur": 1,
+      "name": "V8.GC_HEAP_PROLOGUE",
+      "ph": "X",
+      "pid": 32296,
+      "tid": 21416,
+      "ts": 419848960361
+    },
+    {
+      "args": {
+        "epoch": 147
+      },
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "dur": 8,
+      "name": "V8.GC_SCAVENGER_COMPLETE_SWEEP_ARRAY_BUFFERS",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 7,
+      "tid": 21416,
+      "ts": 419848960363,
+      "tts": 394736
+    },
+    {
+      "args": {},
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "dur": 1,
+      "name": "V8.GC_TIME_TO_SAFEPOINT",
+      "ph": "X",
+      "pid": 32296,
+      "tid": 21416,
+      "ts": 419848960372
+    },
+    {
+      "args": {
+        "epoch": 149
+      },
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "dur": 1345,
+      "name": "V8.GC_SCAVENGER",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 499,
+      "tid": 21416,
+      "ts": 419848960377,
+      "tts": 394746
+    },
+    {
+      "args": {},
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "dur": 1,
+      "name": "V8.GC_HEAP_PROLOGUE_SAFEPOINT",
+      "ph": "X",
+      "pid": 32296,
+      "tid": 21416,
+      "ts": 419848960382
+    },
+    {
+      "args": {},
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "dur": 1332,
+      "name": "V8.GC_SCAVENGER_SCAVENGE",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 488,
+      "tid": 21416,
+      "ts": 419848960383,
+      "tts": 394751
+    },
+    {
+      "args": {},
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "dur": 80,
+      "name": "V8.GC_SCAVENGER_SCAVENGE_WEAK_GLOBAL_HANDLES_IDENTIFY",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 69,
+      "tid": 21416,
+      "ts": 419848960398,
+      "tts": 394765
+    },
+    {
+      "args": {},
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "dur": 1,
+      "name": "ComputeWeaknessProcessor start",
+      "ph": "X",
+      "pid": 32296,
+      "tid": 21416,
+      "ts": 419848960400
+    },
+    {
+      "args": {},
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "dur": 52,
+      "name": "V8.GC_SCAVENGER_TRACED_HANDLES_COMPUTE_WEAKNESS_PARALLEL",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 51,
+      "tid": 21416,
+      "ts": 419848960410,
+      "tts": 394775
+    },
+    {
+      "args": {
+        "epoch": 149
+      },
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "dur": 16,
+      "name": "V8.GC_SCAVENGER_BACKGROUND_TRACED_HANDLES_COMPUTE_WEAKNESS_PARALLEL",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 4,
+      "tid": 29408,
+      "ts": 419848960452,
+      "tts": 78329
+    },
+    {
+      "args": {},
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "dur": 6,
+      "name": "V8.GC_SCAVENGER_SCAVENGE_COLLECT_OLD_TO_NEW_PAGES",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 6,
+      "tid": 21416,
+      "ts": 419848960478,
+      "tts": 394834
+    },
+    {
+      "args": {
+        "UseBackgroundThreads": true
+      },
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "dur": 954,
+      "name": "V8.GC_SCAVENGER_SCAVENGE_PARALLEL_PHASE",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 133,
+      "tid": 21416,
+      "ts": 419848960488,
+      "tts": 394843
+    },
+    {
+      "args": {},
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "dur": 1,
+      "name": "Parallel scavenge started",
+      "ph": "X",
+      "pid": 32296,
+      "tid": 21416,
+      "ts": 419848960491
+    },
+    {
+      "args": {
+        "epoch": 149
+      },
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "dur": 775,
+      "name": "V8.GC_SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 775,
+      "tid": 29408,
+      "ts": 419848960498,
+      "tts": 78351
+    },
+    {
+      "args": {},
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "dur": 76,
+      "name": "V8.GC_SCAVENGER_SCAVENGE_ROOTS",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 75,
+      "tid": 21416,
+      "ts": 419848960502,
+      "tts": 394850
+    },
+    {
+      "args": {
+        "epoch": 149
+      },
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "dur": 733,
+      "name": "V8.GC_SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 695,
+      "tid": 20180,
+      "ts": 419848960525,
+      "tts": 52469
+    },
+    {
+      "args": {
+        "epoch": 149
+      },
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "dur": 870,
+      "name": "V8.GC_SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 822,
+      "tid": 15228,
+      "ts": 419848960540,
+      "tts": 10502
+    },
+    {
+      "args": {},
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "dur": 6,
+      "name": "V8.GC_SCAVENGER_SCAVENGE_PARALLEL",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 4,
+      "tid": 21416,
+      "ts": 419848961389,
+      "tts": 394962
+    },
+    {
+      "args": {},
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "dur": 120,
+      "name": "V8.GC_SCAVENGER_SCAVENGE_WEAK_GLOBAL_HANDLES_PROCESS",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 117,
+      "tid": 21416,
+      "ts": 419848961443,
+      "tts": 394976
+    },
+    {
+      "args": {},
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "dur": 2,
+      "name": "ClearWeaknessProcessor start",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 1,
+      "tid": 21416,
+      "ts": 419848961446,
+      "tts": 394979
+    },
+    {
+      "args": {},
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "dur": 59,
+      "name": "V8.GC_SCAVENGER_TRACED_HANDLES_RESET_PARALLEL",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 58,
+      "tid": 21416,
+      "ts": 419848961460,
+      "tts": 394992
+    },
+    {
+      "args": {
+        "epoch": 149
+      },
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "dur": 42,
+      "name": "V8.GC_SCAVENGER_BACKGROUND_TRACED_HANDLES_RESET_PARALLEL",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 41,
+      "tid": 29408,
+      "ts": 419848961470,
+      "tts": 79173
+    },
+    {
+      "args": {},
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "dur": 78,
+      "name": "V8.GC_SCAVENGER_SCAVENGE_FINALIZE",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 77,
+      "tid": 21416,
+      "ts": 419848961563,
+      "tts": 395093
+    },
+    {
+      "args": {},
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "dur": 3,
+      "name": "V8.GC_SCAVENGER_SCAVENGE_RESTORE_AND_QUARANTINE_PINNED",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 2,
+      "tid": 21416,
+      "ts": 419848961650,
+      "tts": 395178
+    },
+    {
+      "args": {},
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "dur": 32,
+      "name": "V8.GC_SCAVENGER_FREE_REMEMBERED_SET",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 32,
+      "tid": 21416,
+      "ts": 419848961655,
+      "tts": 395182
+    },
+    {
+      "args": {},
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "dur": 9,
+      "name": "V8.GC_SCAVENGER_SWEEP_ARRAY_BUFFERS",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 9,
+      "tid": 21416,
+      "ts": 419848961689,
+      "tts": 395215
+    },
+    {
+      "args": {},
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "dur": 2,
+      "name": "V8.GC_SCAVENGER_RESIZE_NEW_SPACE",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 2,
+      "tid": 21416,
+      "ts": 419848961709,
+      "tts": 395234
+    },
+    {
+      "args": {
+        "epoch": 149
+      },
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "dur": 7,
+      "name": "V8.GC_MINOR_MS_BACKGROUND_SWEEPING",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 6,
+      "tid": 29408,
+      "ts": 419848961713,
+      "tts": 79230
+    },
+    {
+      "args": {},
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "dur": 4,
+      "name": "V8.GC_HEAP_EPILOGUE_SAFEPOINT",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 3,
+      "tid": 21416,
+      "ts": 419848961717,
+      "tts": 395241
+    },
+    {
+      "args": {
+        "epoch": 149
+      },
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "dur": 4,
+      "name": "V8.GC_BACKGROUND_YOUNG_ARRAY_BUFFER_SWEEP",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 2,
+      "tid": 29408,
+      "ts": 419848961721,
+      "tts": 79236
+    },
+    {
+      "args": {},
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "dur": 2,
+      "name": "ArrayBufferSweeper Finished",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 1,
+      "tid": 29408,
+      "ts": 419848961723,
+      "tts": 79237
+    },
+    {
+      "args": {},
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "dur": 4,
+      "name": "V8.GC_HEAP_EPILOGUE",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 3,
+      "tid": 21416,
+      "ts": 419848961724,
+      "tts": 395246
+    },
+    {
+      "args": {},
+      "cat": "devtools.timeline,disabled-by-default-v8.gc",
+      "dur": 3,
+      "name": "V8.GC_HEAP_EXTERNAL_EPILOGUE",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 2,
+      "tid": 21416,
+      "ts": 419848961778,
+      "tts": 395296
+    },
+    {
+      "args": {
+        "data": {
+          "frame": "E1D3CA39A73F070D9062DE2BD91CFAA9",
+          "isMainFrame": true,
+          "isOutermostMainFrame": true,
+          "page": "E1D3CA39A73F070D9062DE2BD91CFAA9"
+        }
+      },
+      "cat": "devtools.timeline",
+      "dur": 15,
+      "name": "PrePaint",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 12,
+      "tid": 21416,
+      "ts": 419848964661,
+      "tts": 396140
+    },
+    {
+      "args": {
+        "endData": {
+          "listBased": true,
+          "rectilinear": true,
+          "x": 537,
+          "y": 734
+        }
+      },
+      "cat": "blink,devtools.timeline",
+      "dur": 314,
+      "name": "HitTest",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 283,
+      "tid": 21416,
+      "ts": 419848964678,
+      "tts": 396153
+    },
+    {
+      "args": {
+        "data": {
+          "frame": "E1D3CA39A73F070D9062DE2BD91CFAA9",
+          "isMainFrame": true,
+          "isOutermostMainFrame": true,
+          "page": "E1D3CA39A73F070D9062DE2BD91CFAA9"
+        }
+      },
+      "cat": "devtools.timeline",
+      "dur": 5,
+      "name": "PrePaint",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 4,
+      "tid": 21416,
+      "ts": 419848965054,
+      "tts": 396462
+    },
+    {
+      "args": {
+        "endData": {
+          "nodeId": 35,
+          "nodeName": "I class='visible'",
+          "rectilinear": true,
+          "x": 537,
+          "y": 734
+        }
+      },
+      "cat": "blink,devtools.timeline",
+      "dur": 71,
+      "name": "HitTest",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 58,
+      "tid": 21416,
+      "ts": 419848965059,
+      "tts": 396466
+    },
+    {
+      "args": {
+        "data": {
+          "navigationId": "9F6C9B97CF597E40E0DF480068DD3BA2"
+        },
+        "frame": "E1D3CA39A73F070D9062DE2BD91CFAA9"
+      },
+      "cat": "loading,rail,devtools.timeline",
+      "name": "firstImagePaint",
+      "ph": "R",
+      "pid": 32296,
+      "s": "t",
+      "tid": 21416,
+      "ts": 419848965298
+    },
+    {
+      "args": {
+        "frameSeqId": 233,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "BeginFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848965298,
+      "tts": 21727
+    },
+    {
+      "args": {
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "RequestMainThreadFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848965486,
+      "tts": 21763
+    },
+    {
+      "args": {
+        "data": {
+          "frameId": 17
+        },
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "BeginMainThreadFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 21416,
+      "ts": 419848965571,
+      "tts": 396693
+    },
+    {
+      "args": {
+        "beginData": {
+          "frame": "E1D3CA39A73F070D9062DE2BD91CFAA9"
+        },
+        "elementCount": 2
+      },
+      "cat": "blink,devtools.timeline",
+      "dur": 92,
+      "name": "UpdateLayoutTree",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 91,
+      "tid": 21416,
+      "ts": 419848965647,
+      "tts": 396769
+    },
+    {
+      "args": {
+        "data": {
+          "frame": "E1D3CA39A73F070D9062DE2BD91CFAA9",
+          "isMainFrame": true,
+          "isOutermostMainFrame": true,
+          "page": "E1D3CA39A73F070D9062DE2BD91CFAA9"
+        }
+      },
+      "cat": "devtools.timeline",
+      "dur": 90,
+      "name": "PrePaint",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 90,
+      "tid": 21416,
+      "ts": 419848965747,
+      "tts": 396867
+    },
+    {
+      "args": {
+        "frameSeqId": 233,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "DrawFrame",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848965770,
+      "tts": 21997
+    },
+    {
+      "args": {
+        "data": {
+          "clip": [
+            0,
+            0,
+            1366,
+            0,
+            1366,
+            812,
+            0,
+            812
+          ],
+          "frame": "E1D3CA39A73F070D9062DE2BD91CFAA9",
+          "layerId": 0,
+          "nodeId": 5,
+          "nodeName": "#document"
+        }
+      },
+      "cat": "devtools.timeline",
+      "dur": 240,
+      "name": "Paint",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 237,
+      "tid": 21416,
+      "ts": 419848965856,
+      "tts": 396975
+    },
+    {
+      "args": {
+        "frameId": 16,
+        "layerTreeId": 3
+      },
+      "cat": "disabled-by-default-devtools.timeline.frame",
+      "name": "ActivateLayerTree",
+      "ph": "I",
+      "pid": 32296,
+      "s": "t",
+      "tid": 31580,
+      "ts": 419848965859,
+      "tts": 22086
+    },
+    {
+      "args": {
+        "data": {
+          "clip": [
+            -8389103,
+            -8389300,
+            8388112,
+            -8389300,
+            8388112,
+            8387915,
+            -8389103,
+            8387915
+          ],
+          "frame": "E1D3CA39A73F070D9062DE2BD91CFAA9",
+          "layerId": 0,
+          "nodeId": 33,
+          "nodeName": "DIV class='dice-box dice-ready'"
+        }
+      },
+      "cat": "devtools.timeline",
+      "dur": 29,
+      "name": "Paint",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 28,
+      "tid": 21416,
+      "ts": 419848966051,
+      "tts": 397169
+    },
+    {
+      "args": {
+        "data": {
+          "frame": "E1D3CA39A73F070D9062DE2BD91CFAA9",
+          "isMainFrame": true,
+          "isOutermostMainFrame": true,
+          "page": "E1D3CA39A73F070D9062DE2BD91CFAA9"
+        }
+      },
+      "cat": "devtools.timeline",
+      "dur": 200,
+      "name": "Layerize",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 200,
+      "tid": 21416,
+      "ts": 419848966109,
+      "tts": 397224
+    },
+    {
+      "args": {
+        "data": {
+          "frame": "E1D3CA39A73F070D9062DE2BD91CFAA9",
+          "isMainFrame": true,
+          "isOutermostMainFrame": true,
+          "page": "E1D3CA39A73F070D9062DE2BD91CFAA9"
+        }
+      },
+      "cat": "devtools.timeline",
+      "dur": 9,
+      "name": "PrePaint",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 7,
+      "tid": 21416,
+      "ts": 419848966906,
+      "tts": 397593
+    },
+    {
+      "args": {
+        "endData": {
+          "move": true,
+          "nodeId": 35,
+          "nodeName": "I class='visible'",
+          "rectilinear": true,
+          "x": 537,
+          "y": 734
+        }
+      },
+      "cat": "blink,devtools.timeline",
+      "dur": 61,
+      "name": "HitTest",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 61,
+      "tid": 21416,
+      "ts": 419848966916,
+      "tts": 397600
+    },
+    {
+      "args": {
+        "beginData": {
+          "frame": "E1D3CA39A73F070D9062DE2BD91CFAA9"
+        },
+        "elementCount": 2
+      },
+      "cat": "blink,devtools.timeline",
+      "dur": 146,
+      "name": "UpdateLayoutTree",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 137,
+      "tid": 21416,
+      "ts": 419848967024,
+      "tts": 397684
+    },
+    {
+      "args": {
+        "data": {
+          "type": "pointerout"
+        }
+      },
+      "cat": "devtools.timeline",
+      "dur": 5,
+      "name": "EventDispatch",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 4,
+      "tid": 21416,
+      "ts": 419848967199,
+      "tts": 397849
+    },
+    {
+      "args": {
+        "data": {
+          "type": "pointerover"
+        }
+      },
+      "cat": "devtools.timeline",
+      "dur": 2,
+      "name": "EventDispatch",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 1,
+      "tid": 21416,
+      "ts": 419848967209,
+      "tts": 397858
+    },
+    {
+      "args": {
+        "data": {
+          "type": "mouseout"
+        }
+      },
+      "cat": "devtools.timeline",
+      "dur": 1,
+      "name": "EventDispatch",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 1,
+      "tid": 21416,
+      "ts": 419848967229,
+      "tts": 397876
+    },
+    {
+      "args": {
+        "data": {
+          "type": "mouseover"
+        }
+      },
+      "cat": "devtools.timeline",
+      "dur": 1,
+      "name": "EventDispatch",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 1,
+      "tid": 21416,
+      "ts": 419848967232,
+      "tts": 397878
+    },
+    {
+      "args": {
+        "data": {
+          "type": "pointermove"
+        }
+      },
+      "cat": "devtools.timeline",
+      "dur": 2,
+      "name": "EventDispatch",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 1,
+      "tid": 21416,
+      "ts": 419848967235,
+      "tts": 397881
+    },
+    {
+      "args": {
+        "data": {
+          "type": "mousemove"
+        }
+      },
+      "cat": "devtools.timeline",
+      "dur": 289,
+      "name": "EventDispatch",
+      "ph": "X",
+      "pid": 32296,
+      "tdur": 287,
+      "tid": 21416,
+      "ts": 419848967238,
+      "tts": 397883
+    }
+  ]
+}

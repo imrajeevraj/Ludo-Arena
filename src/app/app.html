@@ -86,10 +86,10 @@
       </div>
 
       <label class="field-label">Number of players
-        <select [ngModel]="playerCount" name="playerCount" (ngModelChange)="setPlayerCount($event)">
-          <option [ngValue]="2">2 Players</option>
-          <option [ngValue]="3">3 Players</option>
-          <option [ngValue]="4">4 Players</option>
+        <select [value]="playerCount" name="playerCount" (change)="setPlayerCount(+onSelectValue($event))">
+          <option value="2" [selected]="playerCount === 2">2 Players</option>
+          <option value="3" [selected]="playerCount === 3">3 Players</option>
+          <option value="4" [selected]="playerCount === 4">4 Players</option>
         </select>
       </label>
 
@@ -111,16 +111,16 @@
       @if (gameMode === 'advantage') {
         <div class="advantage-settings">
           <label class="field-label">Advantage strength
-            <select [ngModel]="advantagePreset" name="advantagePreset" (ngModelChange)="setAdvantagePreset($event)">
-              <option value="mild">Mild</option>
-              <option value="strong">Strong</option>
-              <option value="custom">Custom</option>
+            <select [value]="advantagePreset" name="advantagePreset" (change)="setAdvantagePreset($any(onSelectValue($event)))">
+              <option value="mild" [selected]="advantagePreset === 'mild'">Mild</option>
+              <option value="strong" [selected]="advantagePreset === 'strong'">Strong</option>
+              <option value="custom" [selected]="advantagePreset === 'custom'">Custom</option>
             </select>
           </label>
           @if (advantagePreset === 'custom') {
             <div class="custom-probabilities">
-              <label>Blue / Green six chance <input type="number" min="1" max="99" [(ngModel)]="customBlueSix" name="blueSix" (ngModelChange)="applyDicePreset()">%</label>
-              <label>Red / Yellow six chance <input type="number" min="1" max="99" [(ngModel)]="customRedSix" name="redSix" (ngModelChange)="applyDicePreset()">%</label>
+              <label>Blue / Green six chance <input type="number" min="1" max="99" [value]="customBlueSix" name="blueSix" (input)="onCustomBlueInput(onSelectValue($event))">%</label>
+              <label>Red / Yellow six chance <input type="number" min="1" max="99" [value]="customRedSix" name="redSix" (input)="onCustomRedInput(onSelectValue($event))">%</label>
             </div>
             @if (customProbabilityError) {
               <p role="alert">{{ customProbabilityError }}</p>
@@ -137,17 +137,17 @@
           <div class="player-row">
             <span class="color-dot" [class]="'dot-' + color"></span>
             <label class="sr-only" [for]="'player-name-' + i">{{ color }} player name</label>
-            <input [id]="'player-name-' + i" [(ngModel)]="playerNames[i]" [name]="'name' + i" />
+            <input [id]="'player-name-' + i" [value]="playerNames[i]" [name]="'name' + i" (input)="onPlayerNameInput(i, onSelectValue($event))" />
             <label class="sr-only" [for]="'player-color-' + i">{{ color }} player color</label>
-            <select [id]="'player-color-' + i" [(ngModel)]="selectedColors[i]" [name]="'color' + i">
+            <select [id]="'player-color-' + i" [value]="selectedColors[i]" [name]="'color' + i" (change)="onPlayerColorChange(i, onSelectValue($event))">
               @for (option of colors; track option) {
-                <option [value]="option" [disabled]="isPlayerColorUsed(option, i)">{{ option }}</option>
+                <option [value]="option" [selected]="selectedColors[i] === option" [disabled]="isPlayerColorUsed(option, i)">{{ option }}</option>
               }
             </select>
             <label class="sr-only" [for]="'player-type-' + i">{{ color }} player type</label>
-            <select [id]="'player-type-' + i" [(ngModel)]="types[i]" [name]="'type' + i">
-              <option value="human">Human</option>
-              <option value="computer">Computer</option>
+            <select [id]="'player-type-' + i" [value]="types[i]" [name]="'type' + i" (change)="onPlayerTypeChange(i, onSelectValue($event))">
+              <option value="human" [selected]="types[i] === 'human'">Human</option>
+              <option value="computer" [selected]="types[i] === 'computer'">Computer</option>
             </select>
           </div>
         }
@@ -245,14 +245,14 @@
             <button type="button" class="setting-choice" (click)="toggleSound()">{{ muted ? 'Muted' : 'On' }} · Change</button>
           </label>
           <label class="setting-row">Consecutive sixes
-            <select [ngModel]="maxConsecutiveSixes" name="maxConsecutiveSixes" (ngModelChange)="onMaxConsecutiveSixesSettingChange($event)">
-              <option [ngValue]="3">Three sixes ends turn</option>
-              <option [ngValue]="0">No three-sixes rule</option>
+            <select [value]="maxConsecutiveSixes" name="maxConsecutiveSixes" (change)="onMaxConsecutiveSixesSettingChange(+onSelectValue($event))">
+              <option value="3" [selected]="maxConsecutiveSixes === 3">Three sixes ends turn</option>
+              <option value="0" [selected]="maxConsecutiveSixes === 0">No three-sixes rule</option>
             </select>
           </label>
           <label class="setting-row">Computer difficulty
-            <select [ngModel]="difficulty" name="difficulty" (ngModelChange)="onDifficultySettingChange($event)">
-              <option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option>
+            <select [value]="difficulty" name="difficulty" (change)="onDifficultySettingChange($any(onSelectValue($event)))">
+              <option value="easy" [selected]="difficulty === 'easy'">Easy</option><option value="medium" [selected]="difficulty === 'medium'">Medium</option><option value="hard" [selected]="difficulty === 'hard'">Hard</option>
             </select>
           </label>
         }

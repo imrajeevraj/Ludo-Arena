@@ -1,0 +1,9 @@
+﻿feature/phase-04-advanced-animation-engine
+babd132a63beee698b4ec6a76d8de7e1194aec48
+babd132 feat(phase-03): implement Computer AI 2.0, tournament & differential verification, and audit deliverables
+05d63bb feat(phase-02): fault-tolerant persistence, reactive session store, v2 schema migration, and audit package
+234a860 feat(phase-01): core engine hardening, game integrity, and regression remediation
+751e544 chore(audit): establish Phase 00 baseline, regression suite, and evidence
+efbc038 Initial commit: Ludo Arena Angular app
+v20.20.0
+11.12.1

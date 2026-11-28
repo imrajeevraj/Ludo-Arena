@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { Dice3DRotation } from '../../core/models/animation.models';
+import { DICE_FACE_ROTATIONS } from '../../core/services/dice-animation.service';
 
 const PIP_PATTERNS: Record<number, number[]> = {
   1: [5],
@@ -8,15 +9,6 @@ const PIP_PATTERNS: Record<number, number[]> = {
   4: [1, 3, 7, 9],
   5: [1, 3, 5, 7, 9],
   6: [1, 3, 4, 6, 7, 9]
-};
-
-const DEFAULT_ROTATIONS: Record<number, Dice3DRotation> = {
-  1: { x: 0, y: 0, z: 0 },
-  2: { x: 0, y: 180, z: 0 },
-  3: { x: 0, y: -90, z: 0 },
-  4: { x: 0, y: 90, z: 0 },
-  5: { x: -90, y: 0, z: 0 },
-  6: { x: 90, y: 0, z: 0 }
 };
 
 @Component({
@@ -98,7 +90,6 @@ const DEFAULT_ROTATIONS: Record<number, Dice3DRotation> = {
       border-radius: 50%;
       background: radial-gradient(ellipse at center, rgba(9, 13, 28, 0.72) 0%, rgba(9, 13, 28, 0) 75%);
       pointer-events: none;
-      will-change: transform, opacity;
     }
 
     .dice-lift-wrapper {
@@ -107,7 +98,6 @@ const DEFAULT_ROTATIONS: Record<number, Dice3DRotation> = {
       display: grid;
       place-items: center;
       transform-style: preserve-3d;
-      will-change: transform;
     }
 
     .dice-cube {
@@ -115,6 +105,14 @@ const DEFAULT_ROTATIONS: Record<number, Dice3DRotation> = {
       width: var(--cube-size);
       height: var(--cube-size);
       transform-style: preserve-3d;
+    }
+
+    .dice-3d-stage.is-rolling .dice-ground-shadow {
+      will-change: transform, opacity;
+    }
+
+    .dice-3d-stage.is-rolling .dice-lift-wrapper,
+    .dice-3d-stage.is-rolling .dice-cube {
       will-change: transform;
     }
 
@@ -182,7 +180,7 @@ export class Dice3DComponent {
 
   readonly cubeTransform = computed(() => {
     const customRot = this.rotation();
-    const rot = customRot ?? DEFAULT_ROTATIONS[this.value()] ?? DEFAULT_ROTATIONS[1];
+    const rot = customRot ?? DICE_FACE_ROTATIONS[this.value()] ?? DICE_FACE_ROTATIONS[1];
     return `rotateX(${rot.x.toFixed(1)}deg) rotateY(${rot.y.toFixed(1)}deg) rotateZ(${rot.z.toFixed(1)}deg)`;
   });
 

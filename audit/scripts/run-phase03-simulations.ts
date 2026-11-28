@@ -1430,8 +1430,62 @@ function runPersistenceCheckpointSimulations() {
 // ============================================================================
 const rootDir = process.cwd();
 const onlyPerf = process.argv.includes('--only=perf');
+const phase04Integrity = process.argv.includes('--phase04-integrity');
 for (const sub of ['simulations', 'tournaments', 'performance']) {
   fs.mkdirSync(path.join(rootDir, `audit/phase-03/evidence/${sub}`), { recursive: true });
+}
+
+if (phase04Integrity) {
+  const p4SimDir = path.join(rootDir, 'audit/phase-04/evidence/simulations');
+  fs.mkdirSync(p4SimDir, { recursive: true });
+  console.log('1/4 [Phase 04 Integrity] Re-verifying >=50,000 AI Differential States...');
+  const diffReport = runDifferentialVerification();
+  fs.writeFileSync(path.join(p4SimDir, 'ai-differential-50k-states.json'), JSON.stringify(diffReport, null, 2));
+
+  console.log('2/4 [Phase 04 Integrity] Re-verifying 1,800,000 Dice Probability Rolls...');
+  const diceReport = runDiceProbabilityAudit();
+  fs.writeFileSync(path.join(p4SimDir, 'dice-probability-1.8M.json'), JSON.stringify(diceReport, null, 2));
+
+  console.log('3/4 [Phase 04 Integrity] Re-verifying 70,000 Authoritative Regression Matches...');
+  const match70kReport = runOriginal70kMatchSimulations();
+  fs.writeFileSync(path.join(p4SimDir, 'match-simulations-70k.json'), JSON.stringify(match70kReport, null, 2));
+
+  console.log('4/4 [Phase 04 Integrity] Re-verifying 10,000 Persistence Matches (100,000+ Checkpoints)...');
+  const persistenceReport = runPersistenceCheckpointSimulations();
+  fs.writeFileSync(path.join(p4SimDir, 'persistence-roundtrip-10k-matches.json'), JSON.stringify(persistenceReport, null, 2));
+
+  console.log(
+    JSON.stringify(
+      {
+        differential: {
+          reachableStates: diffReport.totalReachableStatesEvaluated,
+          hypotheticalDiceChecks: diffReport.totalHypotheticalDiceEvaluations,
+          mismatches: diffReport.authoritativeSimulationRuleMismatches
+        },
+        dice1_8M: {
+          totalRolls: diceReport.totalRollsIncludingStrategicAudit,
+          all16Pass: (diceReport.distributions as { passesBonferroniAlpha0_000625: boolean }[]).every(
+            d => d.passesBonferroniAlpha0_000625
+          )
+        },
+        regression70k: {
+          completed: match70kReport.totalCompletedMatches,
+          illegalMoves: match70kReport.totalIllegalMoves,
+          phantomTurns: match70kReport.totalPhantomTurns,
+          falseSafeSquareChoices: match70kReport.totalFalseSafeSquareAiChoices,
+          invariantViolations: match70kReport.totalInvariantViolations
+        },
+        persistence10k: {
+          completed: persistenceReport.matchesCompleted,
+          roundTripsPassed: persistenceReport.roundTripsPassed,
+          roundTripsFailed: persistenceReport.roundTripsFailed
+        }
+      },
+      null,
+      2
+    )
+  );
+  process.exit(0);
 }
 
 if (onlyPerf) {

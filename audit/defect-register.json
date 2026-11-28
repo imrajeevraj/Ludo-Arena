@@ -881,6 +881,31 @@
       "phase01Remediation": {
         "status": "DEFERRED",
         "assignedPhase": "Phase 04"
+      },
+      "phase04Remediation": {
+        "status": "RESOLVED",
+        "workPackage": "P04.1-P04.5, P04.8-P04.9",
+        "afterResult": "PASS (0 visual setTimeout loops, 0 leaked finish-pop timers, 95ms Chrome background recovery vs 7+s before, 0 retained handles across 3,800+ stress cycles)",
+        "filesModified": [
+          "src/app/core/animation/animation-clock.ts",
+          "src/app/core/animation/animation-scheduler.ts",
+          "src/app/core/animation/easing.ts",
+          "src/app/core/animation/animation-quality.service.ts",
+          "src/app/core/services/dice-animation.service.ts",
+          "src/app/core/services/token-animation.service.ts",
+          "src/app/core/services/visual-effects.service.ts",
+          "src/app/core/services/game-audio.service.ts",
+          "src/app/core/services/animation-coordinator.service.ts",
+          "src/app/app.ts"
+        ],
+        "evidence": [
+          "src/app/core/animation/animation-clock.spec.ts",
+          "src/app/core/animation/animation-scheduler.spec.ts",
+          "src/app/core/animation/dice-orientation.spec.ts",
+          "src/tests/regression/animation-recovery/rec020-background-lifecycle.regression.spec.ts",
+          "audit/phase-04/browser-verification.json",
+          "audit/phase-04/memory-benchmark.json"
+        ]
       }
     },
     {
@@ -1097,6 +1122,30 @@
       "phase01Remediation": {
         "status": "DEFERRED",
         "assignedPhase": "Phase 04"
+      },
+      "phase04Remediation": {
+        "status": "RESOLVED",
+        "workPackage": "P04.6, P04.7, P04.12",
+        "afterResult": "PASS (0 LudoBoardComponent cellRenderMap recomputations per hop frame vs 7,344 before; -40.6% CDP layout duration; GPU translate3d overlays; 476.07 kB initial bundle)",
+        "filesModified": [
+          "src/app/core/engine/board-geometry.ts",
+          "src/app/features/game/active-motion-overlay.component.ts",
+          "src/app/features/game/ludo-board.component.ts",
+          "src/app/features/game/capture-effects.component.ts",
+          "src/app/features/game/movement-effects.component.ts",
+          "src/app/features/game/token.component.ts",
+          "src/app/features/game/dice-3d.component.ts",
+          "src/app/features/game/player-panel.component.ts",
+          "src/app/app.ts",
+          "src/app/app.html"
+        ],
+        "evidence": [
+          "src/app/core/engine/board-geometry.spec.ts",
+          "src/tests/regression/animation-recovery/rec026-board-optimization.regression.spec.ts",
+          "audit/phase-04/path-verification.json",
+          "audit/phase-04/frame-timing-results.json",
+          "audit/phase-04/bundle-comparison.json"
+        ]
       }
     },
     {
@@ -1345,6 +1394,24 @@
     "byCumulativeStatus": {
       "RESOLVED": 20,
       "DEFERRED": 11,
+      "DESIGN_DECISION_REQUIRED": 1,
+      "PARTIALLY_RESOLVED": 0,
+      "UNRESOLVED": 0,
+      "BLOCKED": 0
+    }
+  },
+  "phase04Summary": {
+    "totalRegisterEntries": 32,
+    "activeDefectsBefore": 11,
+    "activeDefectsAfter": 9,
+    "criticalBefore": 0,
+    "criticalAfter": 0,
+    "phase04TargetedDefects": 2,
+    "phase04ResolvedDefects": 2,
+    "resolvedDefectIds": ["REC-020", "REC-026"],
+    "byCumulativeStatus": {
+      "RESOLVED": 22,
+      "DEFERRED": 9,
       "DESIGN_DECISION_REQUIRED": 1,
       "PARTIALLY_RESOLVED": 0,
       "UNRESOLVED": 0,

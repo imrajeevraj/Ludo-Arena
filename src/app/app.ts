@@ -6,9 +6,17 @@ import {
   inject,
   signal
 } from '@angular/core';
-import { FormsModule } from '@angular/forms';
 import { LudoBoardComponent } from './features/game/ludo-board.component';
 import { WinnerCelebrationComponent } from './features/game/winner-celebration.component';
+import { AnimationQualityService } from './core/animation/animation-quality.service';
+import {
+  CLOCKWISE_COLORS,
+  getPlayerYardSlotDisplayCoord,
+  isDisplayCenterCell,
+  isDisplayHomeLaneCell,
+  isDisplayStarCell,
+  toDisplayCoord as projectToDisplayCoord
+} from './core/engine/board-geometry';
 import { AnimationCoordinatorService } from './core/services/animation-coordinator.service';
 import { DiceAnimationService } from './core/services/dice-animation.service';
 import { DiceProbabilityService, isValidCustomSixPercent } from './core/services/dice.service';
@@ -41,12 +49,10 @@ import {
 } from './core/models/session.models';
 import { STORAGE_UNAVAILABLE_WARNING, StorageHealth } from './core/models/storage.models';
 
-const CLOCKWISE_COLORS: PlayerColor[] = ['red', 'green', 'yellow', 'blue'];
-
 @Component({
   selector: 'app-root',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FormsModule, LudoBoardComponent, WinnerCelebrationComponent],
+  imports: [LudoBoardComponent, WinnerCelebrationComponent],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
@@ -56,6 +62,7 @@ export class App implements OnInit, OnDestroy {
   readonly tokenAnimation = inject(TokenAnimationService);
   readonly visualEffects = inject(VisualEffectsService);
   readonly coordinator = inject(AnimationCoordinatorService);
+  readonly animationQuality = inject(AnimationQualityService);
   readonly turnManager = inject(TurnManagerService);
   readonly audio = inject(GameAudioService);
   readonly botPlayer = inject(BotPlayerService);
@@ -654,17 +661,9 @@ export class App implements OnInit, OnDestroy {
         startDisplayCoord,
         stepDisplayCoords,
         isHomeRelease,
-        isSafeStarCell: (dr, dc) =>
-          (dr === 8 && dc === 2) ||
-          (dr === 2 && dc === 6) ||
-          (dr === 6 && dc === 12) ||
-          (dr === 12 && dc === 8),
-        isHomeLaneCell: (dr, dc) =>
-          (dr === 7 && dc >= 1 && dc <= 5) ||
-          (dc === 7 && dr >= 1 && dr <= 5) ||
-          (dr === 7 && dc >= 9 && dc <= 13) ||
-          (dc === 7 && dr >= 9 && dr <= 13),
-        isFinalHomeCell: (dr, dc) => dr >= 6 && dr <= 8 && dc >= 6 && dc <= 8,
+        isSafeStarCell: isDisplayStarCell,
+        isHomeLaneCell: isDisplayHomeLaneCell,
+        isFinalHomeCell: isDisplayCenterCell,
         effects: this.visualEffects,
         audio: this.audio,
         reducedMotion: this.isReducedMotion()
@@ -1060,6 +1059,32 @@ export class App implements OnInit, OnDestroy {
     this.refresh();
   }
 
+  onSelectValue(event: Event): string {
+    return (event.target as HTMLSelectElement | HTMLInputElement).value;
+  }
+
+  onCustomBlueInput(raw: string): void {
+    this.customBlueSix = Number(raw);
+    this.applyDicePreset();
+  }
+
+  onCustomRedInput(raw: string): void {
+    this.customRedSix = Number(raw);
+    this.applyDicePreset();
+  }
+
+  onPlayerNameInput(index: number, value: string): void {
+    this.playerNames[index] = value;
+  }
+
+  onPlayerColorChange(index: number, value: string): void {
+    this.selectedColors[index] = value as PlayerColor;
+  }
+
+  onPlayerTypeChange(index: number, value: string): void {
+    this.types[index] = value as PlayerType;
+  }
+
   private enterHydratedSession(snapshot: PersistedGameV2): void {
     this.syncComponentFieldsFromConfiguration(snapshot.configuration);
     this.validTokens =
@@ -1170,8 +1195,11 @@ export class App implements OnInit, OnDestroy {
 
   private handleBackgroundCheckpoint(): void {
     if (this.screen !== 'game') return;
-    // Pause pending bot timers while hidden so bots do not fire unobserved background actions
+    // Pause pending bot timers and cancel any pending async AI search while tab is hidden (`P04.9` / `REC-020`)
     this.turnManager.cancelBotSchedule();
+    this.botPlayer.aiDecisionService.cancelActiveSearch('TAB_HIDDEN');
+    // Fast-forward active visual tracks & clear decorative effects so backgrounded tabs never stall for 7+s
+    this.coordinator.handleVisibilityHidden();
     // Save safe logical checkpoint when in a stable non-animating state (interrupted rolls already saved pendingRoll)
     if (!this.rolling && !this.animatingMove && this.sessionStore.multiTabConflict() === null) {
       this.save();
@@ -1179,6 +1207,7 @@ export class App implements OnInit, OnDestroy {
   }
 
   private handleForegroundResume(): void {
+    this.coordinator.handleVisibilityVisible();
     this.sessionFacade.handleExternalStorageCheck();
     if (
       this.screen === 'game' &&
@@ -1219,40 +1248,15 @@ export class App implements OnInit, OnDestroy {
   }
 
   private isReducedMotion(): boolean {
-    return (
-      typeof window !== 'undefined' &&
-      typeof window.matchMedia === 'function' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    );
+    return this.animationQuality.refreshOsReducedMotion() || this.animationQuality.isReducedMotion();
   }
 
   private toDisplayCoord([engineRow, engineCol]: [number, number]): [number, number] {
-    const anchor = this.engine.players[0]?.color ?? 'red';
-    switch (anchor) {
-      case 'red':
-        return [14 - engineCol, engineRow];
-      case 'green':
-        return [14 - engineRow, 14 - engineCol];
-      case 'yellow':
-        return [engineCol, 14 - engineRow];
-      case 'blue':
-        return [engineRow, engineCol];
-    }
+    return projectToDisplayCoord(this.engine.players[0]?.color ?? 'red', engineRow, engineCol);
   }
 
   private getYardSlotDisplayCoord(color: PlayerColor, slotIndex: number): [number, number] {
-    const anchor = this.engine.players[0]?.color ?? 'red';
-    const baseIdx = Math.max(0, CLOCKWISE_COLORS.indexOf(anchor));
-    const offset = (CLOCKWISE_COLORS.indexOf(color) - baseIdx + 4) % 4;
-    const quadrantSlot =
-      offset === 0
-        ? 'bottom-left'
-        : offset === 1
-          ? 'top-left'
-          : offset === 2
-            ? 'top-right'
-            : 'bottom-right';
-    return this.tokenAnimation.getYardSlotDisplayCoord(quadrantSlot, slotIndex);
+    return getPlayerYardSlotDisplayCoord(this.engine.players[0]?.color ?? 'red', color, slotIndex);
   }
 
   private refresh(): void {

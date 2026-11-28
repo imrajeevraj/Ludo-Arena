@@ -1,0 +1,195 @@
+{
+  "schemaVersion": "1.0.0",
+  "testedBrowser": "Chromium 158.0.8127.37 (Windows x64)",
+  "unverifiedPlatforms": [
+    "Firefox",
+    "WebKit/Safari",
+    "Physical Android Chrome device"
+  ],
+  "pageErrorsCount": 0,
+  "pageErrors": [],
+  "cdpTraceCaptured": {
+    "file": "audit/phase-04/evidence/traces/phase04-animation-trace.json",
+    "totalTraceEvents": 24609
+  },
+  "viewportMatrix": [
+    {
+      "name": "small-mobile",
+      "width": 320,
+      "height": 568,
+      "boardWidth": 320,
+      "boardHeight": 320,
+      "cellCount": 225,
+      "cellSizePx": 21.33,
+      "overlayAligned": true,
+      "verticalOverflowPx": 0,
+      "coordinateMappingValid": true
+    },
+    {
+      "name": "standard-mobile",
+      "width": 360,
+      "height": 800,
+      "boardWidth": 360,
+      "boardHeight": 360,
+      "cellCount": 225,
+      "cellSizePx": 24,
+      "overlayAligned": true,
+      "verticalOverflowPx": 0,
+      "coordinateMappingValid": true
+    },
+    {
+      "name": "modern-mobile",
+      "width": 390,
+      "height": 844,
+      "boardWidth": 390,
+      "boardHeight": 390,
+      "cellCount": 225,
+      "cellSizePx": 26,
+      "overlayAligned": true,
+      "verticalOverflowPx": 0,
+      "coordinateMappingValid": true
+    },
+    {
+      "name": "large-mobile",
+      "width": 430,
+      "height": 932,
+      "boardWidth": 430,
+      "boardHeight": 430,
+      "cellCount": 225,
+      "cellSizePx": 28.67,
+      "overlayAligned": true,
+      "verticalOverflowPx": 0,
+      "coordinateMappingValid": true
+    },
+    {
+      "name": "mobile-landscape",
+      "width": 844,
+      "height": 390,
+      "boardWidth": 240,
+      "boardHeight": 240,
+      "cellCount": 225,
+      "cellSizePx": 16,
+      "overlayAligned": true,
+      "verticalOverflowPx": 88,
+      "coordinateMappingValid": true
+    },
+    {
+      "name": "tablet-portrait",
+      "width": 768,
+      "height": 1024,
+      "boardWidth": 560,
+      "boardHeight": 560,
+      "cellCount": 225,
+      "cellSizePx": 37.33,
+      "overlayAligned": true,
+      "verticalOverflowPx": 0,
+      "coordinateMappingValid": true
+    },
+    {
+      "name": "tablet-landscape",
+      "width": 1024,
+      "height": 768,
+      "boardWidth": 533,
+      "boardHeight": 533,
+      "cellCount": 225,
+      "cellSizePx": 35.53,
+      "overlayAligned": true,
+      "verticalOverflowPx": 44,
+      "coordinateMappingValid": true
+    },
+    {
+      "name": "laptop",
+      "width": 1366,
+      "height": 768,
+      "boardWidth": 533,
+      "boardHeight": 533,
+      "cellCount": 225,
+      "cellSizePx": 35.53,
+      "overlayAligned": true,
+      "verticalOverflowPx": 44,
+      "coordinateMappingValid": true
+    },
+    {
+      "name": "desktop",
+      "width": 1920,
+      "height": 1080,
+      "boardWidth": 560,
+      "boardHeight": 560,
+      "cellCount": 225,
+      "cellSizePx": 37.33,
+      "overlayAligned": true,
+      "verticalOverflowPx": 0,
+      "coordinateMappingValid": true
+    },
+    {
+      "name": "large-desktop",
+      "width": 2560,
+      "height": 1440,
+      "boardWidth": 560,
+      "boardHeight": 560,
+      "cellCount": 225,
+      "cellSizePx": 37.33,
+      "overlayAligned": true,
+      "verticalOverflowPx": 0,
+      "coordinateMappingValid": true
+    }
+  ],
+  "all10ViewportsCoordinateValid": true,
+  "workflows": {
+    "workflow1_humanVs_easy_normalMotion": {
+      "passed": true,
+      "tokensAfter": [
+        5,
+        28,
+        46,
+        -1
+      ]
+    },
+    "workflow2_humanVs_medium_normalMotion": {
+      "passed": true,
+      "tokensAfter": [
+        5,
+        22,
+        52,
+        -1
+      ]
+    },
+    "workflow3_humanVs_hard_normalMotion": {
+      "passed": true,
+      "tokensAfter": [
+        5,
+        22,
+        52,
+        -1
+      ]
+    },
+    "workflow5_diceDuringViewportResize": {
+      "passed": true
+    },
+    "workflow6_tokenHopDuringViewportResize": {
+      "passed": true
+    },
+    "workflow7_backgroundForegroundDuringDice": {
+      "passed": true
+    },
+    "workflow8_backgroundForegroundDuringTokenHop": {
+      "passed": true,
+      "recoveryElapsedMs": 95
+    },
+    "workflow9_saveAndResumeDuringComputerTurn": {
+      "passed": true
+    },
+    "workflow10_restartAfterCaptureClean": {
+      "passed": true
+    },
+    "workflow4_and_12_fourPlayerComputerOffline": {
+      "passed": true,
+      "offlineRollsExecuted": 1
+    },
+    "workflow11_reducedMotionGameplay": {
+      "passed": true,
+      "reducedMotionRollMs": 70
+    }
+  },
+  "allWorkflowsPassed": true
+}

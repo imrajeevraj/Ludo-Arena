@@ -17,7 +17,7 @@ import { Player } from '../../core/models/game.models';
         <h2 id="winner-title">{{ winnerName() }} wins!</h2>
         <ol class="ranking-list">
           @for (playerId of ranking(); track playerId; let idx = $index) {
-            <li>
+            <li [style.animation-delay.ms]="idx * 70">
               <span class="rank-player">
                 <span class="rank-dot" [class]="'dot-' + playerColor(playerId)"></span>
                 {{ playerName(playerId) }}
@@ -92,6 +92,7 @@ import { Player } from '../../core/models/game.models';
       padding: 10px 14px;
       border-bottom: 1px solid rgba(147, 197, 253, 0.16);
       font-size: 14px;
+      animation: rank-reveal 240ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
     }
     .ranking-list li:last-child {
       border-bottom: 0;
@@ -145,6 +146,17 @@ import { Player } from '../../core/models/game.models';
     @keyframes trophy-float {
       from { transform: translateY(0) scale(1); }
       to   { transform: translateY(-4px) scale(1.04); }
+    }
+    @keyframes rank-reveal {
+      from { transform: translateY(6px); opacity: 0; }
+      to   { transform: translateY(0); opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .winner-card,
+      .trophy-badge,
+      .ranking-list li {
+        animation: none;
+      }
     }
   `]
 })

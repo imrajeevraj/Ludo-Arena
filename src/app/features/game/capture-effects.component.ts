@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { cellOverlayTransform } from '../../core/engine/board-geometry';
 import { CaptureBurstEffect, CapturedTokenMotion } from '../../core/models/animation.models';
 import { TokenComponent } from './token.component';
 
@@ -10,26 +11,24 @@ import { TokenComponent } from './token.component';
     <div class="capture-layer" aria-hidden="true">
       @for (burst of bursts(); track burst.id) {
         <span
-          class="capture-burst"
-          [class]="'burst-' + burst.attackerColor"
-          [style.left.%]="(burst.col + 0.5) / 15 * 100"
-          [style.top.%]="(burst.row + 0.5) / 15 * 100">
-          <svg viewBox="0 0 48 48" focusable="false">
-            <polygon
-              points="24,2 29,16 44,12 34,24 44,36 29,32 24,46 19,32 4,36 14,24 4,12 19,16"
-              fill="currentColor"
-              stroke="#ffffff"
-              stroke-width="2"/>
-          </svg>
+          class="capture-burst-anchor"
+          [style.transform]="cellTransform(burst.row, burst.col)">
+          <span class="capture-burst" [class]="'burst-' + burst.attackerColor">
+            <svg viewBox="0 0 48 48" focusable="false">
+              <polygon
+                points="24,2 29,16 44,12 34,24 44,36 29,32 24,46 19,32 4,36 14,24 4,12 19,16"
+                fill="currentColor"
+                stroke="#ffffff"
+                stroke-width="2"/>
+            </svg>
+          </span>
         </span>
       }
 
       @for (captured of capturedTokens(); track captured.key) {
         <span
           class="captured-traveler"
-          [style.left.%]="(captured.displayCol + 0.5) / 15 * 100"
-          [style.top.%]="(captured.displayRow + 0.5) / 15 * 100"
-          [style.transform]="'rotate(' + captured.rotationDeg + 'deg)'">
+          [style.transform]="capturedTransform(captured)">
           <app-token
             [color]="captured.color"
             state="CAPTURED"
@@ -54,11 +53,19 @@ import { TokenComponent } from './token.component';
       width: 100%;
       height: 100%;
     }
-    .capture-burst {
+    .capture-burst-anchor {
       position: absolute;
-      width: 11%;
-      height: 11%;
-      transform: translate(-50%, -50%);
+      top: 0;
+      left: 0;
+      width: 6.6667%;
+      height: 6.6667%;
+      display: grid;
+      place-items: center;
+    }
+    .capture-burst {
+      width: 165%;
+      height: 165%;
+      display: block;
       animation: burst-pop 400ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     .capture-burst svg {
@@ -74,19 +81,36 @@ import { TokenComponent } from './token.component';
 
     .captured-traveler {
       position: absolute;
+      top: 0;
+      left: 0;
       width: 6.6667%;
       height: 6.6667%;
-      will-change: left, top, transform;
+      will-change: transform;
     }
 
     @keyframes burst-pop {
-      0%   { transform: translate(-50%, -50%) scale(0.3) rotate(-15deg); opacity: 1; }
-      55%  { transform: translate(-50%, -50%) scale(1.25) rotate(12deg); opacity: 0.95; }
-      100% { transform: translate(-50%, -50%) scale(1.5) rotate(25deg); opacity: 0; }
+      0%   { transform: scale(0.3) rotate(-15deg); opacity: 1; }
+      55%  { transform: scale(1.25) rotate(12deg); opacity: 0.95; }
+      100% { transform: scale(1.5) rotate(25deg); opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .capture-burst {
+        animation: none;
+        opacity: 0.7;
+      }
     }
   `]
 })
 export class CaptureEffectsComponent {
   bursts = input<CaptureBurstEffect[]>([]);
   capturedTokens = input<CapturedTokenMotion[]>([]);
+
+  cellTransform(row: number, col: number): string {
+    return cellOverlayTransform(row, col);
+  }
+
+  capturedTransform(captured: CapturedTokenMotion): string {
+    return `${cellOverlayTransform(captured.displayRow, captured.displayCol)} rotate(${captured.rotationDeg.toFixed(1)}deg)`;
+  }
 }

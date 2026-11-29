@@ -58,6 +58,21 @@ export class ResilientStorageAdapter implements StorageAdapter {
   }
 
   /**
+   * Notifies `ResilientStorageAdapter` when an asynchronous native primary write or removal
+   * rejects after optimistic mirror enqueueing (`P06.3 §2`), immediately downgrading reported
+   * durability to `memory-only` and preserving memory authority / deletion tombstones.
+   */
+  notifyAsyncPrimaryFailure(key: string, errorCode: StorageErrorCode): void {
+    const memRes = this.fallback.getItem(key);
+    const hasMemValue = memRes.ok && memRes.value !== null;
+    this.authorityByKey.set(key, {
+      memoryAuthoritative: hasMemValue,
+      deletedTombstone: !hasMemValue
+    });
+    this.recordDegraded('memory-only', errorCode);
+  }
+
+  /**
    * Reads directly from durable primary storage WITHOUT masking by memory fallback,
    * used strictly for multi-tab remote revision inspection when durable storage is healthy.
    */
@@ -149,18 +164,10 @@ export class ResilientStorageAdapter implements StorageAdapter {
         memoryAuthoritative: false,
         deletedTombstone: false
       });
-      const now = Date.now();
-      this.healthState.set({
-        mode: 'persistent',
-        durable: true,
-        lastSuccessfulWriteAt: now
-      });
-      return {
-        ok: true,
-        value: undefined,
-        durable: true,
-        mode: 'persistent'
-      };
+      if (primaryWrite.durable) {
+        this.healthState.set({ mode: 'persistent', durable: true, lastSuccessfulWriteAt: Date.now() });
+      }
+      return primaryWrite;
     }
 
     if (memWrite.ok) {
@@ -193,12 +200,7 @@ export class ResilientStorageAdapter implements StorageAdapter {
     if (primaryRemove.ok) {
       this.authorityByKey.delete(key);
       this.recordHealthyRead();
-      return {
-        ok: true,
-        value: undefined,
-        durable: true,
-        mode: 'persistent'
-      };
+      return primaryRemove;
     }
 
     // Record deletion tombstone so stale durable value cannot resurrect on subsequent getItem()!

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer warm-gold Ludo Arena crest inside 66dp safe zone (24..84) -->
+    <path
+        android:fillColor="#F3C56C"
+        android:pathData="M34,24L74,24A10,10 0 0,1 84,34L84,74A10,10 0 0,1 74,84L34,84A10,10 0 0,1 24,74L24,34A10,10 0 0,1 34,24Z" />
+    <!-- Inner Midnight Arena board field (27..81) -->
+    <path
+        android:fillColor="#0F1B33"
+        android:pathData="M35,27L73,27A8,8 0 0,1 81,35L81,73A8,8 0 0,1 73,81L35,81A8,8 0 0,1 27,73L27,35A8,8 0 0,1 35,27Z" />
+    <!-- Red Yard (TL) -->
+    <path
+        android:fillColor="#E15555"
+        android:pathData="M35,31L46,31A4,4 0 0,1 50,35L50,46A4,4 0 0,1 46,50L35,50A4,4 0 0,1 31,46L31,35A4,4 0 0,1 35,31Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M40.5,40.5m-3.6,0a3.6,3.6 0 1,0 7.2,0a3.6,3.6 0 1,0 -7.2,0" />
+    <!-- Green Yard (TR) -->
+    <path
+        android:fillColor="#38AE76"
+        android:pathData="M62,31L73,31A4,4 0 0,1 77,35L77,46A4,4 0 0,1 73,50L62,50A4,4 0 0,1 58,46L58,35A4,4 0 0,1 62,31Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M67.5,40.5m-3.6,0a3.6,3.6 0 1,0 7.2,0a3.6,3.6 0 1,0 -7.2,0" />
+    <!-- Blue Yard (BL) -->
+    <path
+        android:fillColor="#408BE5"
+        android:pathData="M35,58L46,58A4,4 0 0,1 50,62L50,73A4,4 0 0,1 46,77L35,77A4,4 0 0,1 31,73L31,62A4,4 0 0,1 35,58Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M40.5,67.5m-3.6,0a3.6,3.6 0 1,0 7.2,0a3.6,3.6 0 1,0 -7.2,0" />
+    <!-- Yellow Yard (BR) -->
+    <path
+        android:fillColor="#E2B949"
+        android:pathData="M62,58L73,58A4,4 0 0,1 77,62L77,73A4,4 0 0,1 73,77L62,77A4,4 0 0,1 58,73L58,62A4,4 0 0,1 62,58Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M67.5,67.5m-3.6,0a3.6,3.6 0 1,0 7.2,0a3.6,3.6 0 1,0 -7.2,0" />
+    <!-- Central Home Diamond -->
+    <path
+        android:fillColor="#F3C56C"
+        android:pathData="M54,46L62,54L54,62L46,54Z" />
+</vector>

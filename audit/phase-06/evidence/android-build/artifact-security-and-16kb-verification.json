@@ -1,0 +1,62 @@
+{
+  "verifiedAt": "2026-11-28T20:49:36.248Z",
+  "applicationId": "com.smvmsoftware.ludoarena",
+  "versionCode": 1,
+  "versionName": "1.0.0-beta.1",
+  "minSdkVersion": 26,
+  "targetSdkVersion": 36,
+  "compileSdkVersion": 36,
+  "artifacts": [
+    {
+      "name": "LudoArena-1.0.0-beta.1-debug.apk",
+      "path": "dist/android-artifacts/LudoArena-1.0.0-beta.1-debug.apk",
+      "sizeBytes": 4309019,
+      "sizeMB": 4.11,
+      "sha256": "a5bc47edd10eef5176c42e0f4c8ce472a9ab3db93cdc3c457c4131fbdd153795",
+      "signingStatus": "DEBUG_SIGNED_V1_V2_V3",
+      "apksignerVerified": true
+    },
+    {
+      "name": "LudoArena-1.0.0-beta.1-release-unsigned.apk",
+      "path": "dist/android-artifacts/LudoArena-1.0.0-beta.1-release-unsigned.apk",
+      "sizeBytes": 3362124,
+      "sizeMB": 3.21,
+      "sha256": "94e6bd9230855061973c43d53ca3bfd13501658e4cf0d0e56fca507a7b6112af",
+      "signingStatus": "UNSIGNED_RELEASE_REQUIRES_PRODUCTION_KEYSTORE",
+      "apksignerVerified": false
+    },
+    {
+      "name": "LudoArena-1.0.0-beta.1-release.aab",
+      "path": "dist/android-artifacts/LudoArena-1.0.0-beta.1-release.aab",
+      "sizeBytes": 3233903,
+      "sizeMB": 3.08,
+      "sha256": "33943cc8ebabb50577442cac536d6ad4c633dafaf35ed39d644ab4340cf01c3b",
+      "signingStatus": "UNSIGNED_AAB_REQUIRES_PLAY_UPLOAD_KEY"
+    }
+  ],
+  "permissionsInReleaseApk": [
+    "uses-permission: name='android.permission.VIBRATE'",
+    "uses-permission: name='com.smvmsoftware.ludoarena.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'"
+  ],
+  "pageSize16KBCompatibility": {
+    "apkNativeSharedLibrariesCount": 0,
+    "aabNativeSharedLibrariesCount": 0,
+    "nativeSharedLibraries": [],
+    "compatible16KBPageSize": true,
+    "explanation": "100% pure Java/Kotlin + WebView architecture containing zero native NDK (.so) shared libraries; inherently compatible with both 4 KB and 16 KB Android 15/16 memory page sizes across all ABIs (arm64-v8a, armeabi-v7a, x86_64)."
+  },
+  "packagedWebAssetsVerification": {
+    "totalWebAssetFiles": 50,
+    "totalWebAssetsUncompressedKB": 803.57,
+    "packagedSvgFilesCount": 15,
+    "hasIndexHtml": true,
+    "serviceWorkerDisabledAtRuntimeOnNative": true,
+    "hasStaticNgswWorkerFileInBundle": true
+  },
+  "securityChecks": {
+    "cleartextTrafficPermittedInMergedManifest": false,
+    "networkSecurityConfigReferenced": true,
+    "backupRulesReferenced": true,
+    "secretKeyFilesTrackedInGit": 0
+  }
+}

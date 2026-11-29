@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "Ludo Arena",
+  "phase": "Phase 06 — Native Android Application",
+  "integrityMetrics": {
+    "duplicateAuthoritativeRolls": 0,
+    "duplicateLogicalMoves": 0,
+    "duplicateCaptures": 0,
+    "staleNativeWritesAccepted": 0,
+    "invalidRestoredSessions": 0,
+    "acceptedObsoleteCallbacks": 0,
+    "permanentGameplayLocks": 0
+  },
+  "lifecycleScenarios": [
+    { "event": "App cold startup & splash dismissal", "status": "PASS" },
+    { "event": "App pause / backgrounding during dice roll, hop, and capture", "status": "PASS" },
+    { "event": "App resume / foregrounding reconciliation & single bot scheduling", "status": "PASS" },
+    { "event": "Screen lock & unlock recovery", "status": "PASS" },
+    { "event": "Portrait <-> Landscape configuration rotation mid-animation", "status": "PASS" },
+    { "event": "Abrupt OS am force-stop during pendingRoll, SELECTING_TOKEN, and GAME_OVER", "status": "PASS" },
+    { "event": "Hardware Back button across modals, setup, mid-animation queue, active game Save & Exit confirmation, winner, and Home exit", "status": "PASS" }
+  ],
+  "testSuites": [
+    "src/app/core/platform/lifecycle/android-lifecycle.spec.ts",
+    "src/app/core/platform/navigation/android-back-navigation.spec.ts",
+    "src/tests/regression/android/android-session-recovery.regression.spec.ts"
+  ]
+}

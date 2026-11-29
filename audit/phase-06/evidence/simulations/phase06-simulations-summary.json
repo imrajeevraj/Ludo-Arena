@@ -1,0 +1,28 @@
+{
+  "dice1_8M": {
+    "totalRolls": 1800000,
+    "all16Pass": true,
+    "maxHistoryObserved": 250
+  },
+  "differential": {
+    "statesChecked": 52079,
+    "diceChecks": 312474,
+    "mismatches": 0
+  },
+  "match70k": {
+    "completed": 70000,
+    "stalled": 0,
+    "illegalMoves": 0,
+    "phantomTurns": 0,
+    "falseSafeSquareChoices": 0,
+    "invariantViolations": 0
+  },
+  "persistence10k": {
+    "matchesAttempted": 10000,
+    "matchesCompleted": 10000,
+    "roundTripsPassed": 187762,
+    "roundTripsFailed": 0
+  },
+  "animation50kAnd36Dice": "PASS",
+  "workersCompleted": 10
+}

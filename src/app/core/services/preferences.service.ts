@@ -29,6 +29,8 @@ function isValidPreferencesObject(value: unknown): value is UserPreferences {
   const validOptionalVolume =
     p.volume === undefined ||
     (typeof p.volume === 'number' && Number.isFinite(p.volume) && p.volume >= 0 && p.volume <= 1);
+  const validOptionalHaptics =
+    p.hapticsEnabled === undefined || typeof p.hapticsEnabled === 'boolean';
   return (
     p.version === 1 &&
     (p.theme === 'light' || p.theme === 'dark') &&
@@ -41,7 +43,8 @@ function isValidPreferencesObject(value: unknown): value is UserPreferences {
     p.defaultMaxConsecutiveSixes >= 0 &&
     p.defaultMaxConsecutiveSixes <= 6 &&
     validOptionalQuality &&
-    validOptionalVolume
+    validOptionalVolume &&
+    validOptionalHaptics
   );
 }
 
@@ -58,6 +61,9 @@ function sanitizeCleanPrefs(parsed: UserPreferences): UserPreferences {
   }
   if (typeof parsed.volume === 'number' && Number.isFinite(parsed.volume)) {
     clean.volume = Math.min(1, Math.max(0, Number(parsed.volume.toFixed(2))));
+  }
+  if (typeof parsed.hapticsEnabled === 'boolean') {
+    clean.hapticsEnabled = parsed.hapticsEnabled;
   }
   return clean;
 }
@@ -79,6 +85,7 @@ export class PreferencesService {
     () => this.prefsState().visualQuality ?? 'AUTO'
   );
   readonly volume = computed<number>(() => this.prefsState().volume ?? 0.8);
+  readonly hapticsEnabled = computed<boolean>(() => this.prefsState().hapticsEnabled ?? true);
 
   constructor(@Optional() storage?: ResilientStorageAdapter) {
     this.storage = storage ?? new ResilientStorageAdapter();
@@ -178,6 +185,18 @@ export class PreferencesService {
     const next: UserPreferences = { ...this.prefsState(), volume: clamped };
     this.prefsState.set(next);
     this.persistCurrent(next);
+  }
+
+  updateHapticsEnabled(enabled: boolean): void {
+    const next: UserPreferences = { ...this.prefsState(), hapticsEnabled: Boolean(enabled) };
+    this.prefsState.set(next);
+    this.persistCurrent(next);
+  }
+
+  toggleHaptics(): boolean {
+    const nextEnabled = !this.hapticsEnabled();
+    this.updateHapticsEnabled(nextEnabled);
+    return nextEnabled;
   }
 
   resetPreferences(): UserPreferences {

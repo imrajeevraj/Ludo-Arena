@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <!-- P06.11: Include only validated local preferences & atomic checkpoints; exclude WebView caches -->
+    <include domain="sharedpref" path="CapacitorStorage.xml" />
+    <include domain="file" path="ludo-arena-checkpoints" />
+</full-backup-content>

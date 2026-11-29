@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "Ludo Arena",
+  "phase": "Phase 06 — Native Android Application",
+  "migratorLineCoveragePct": 100.0,
+  "migratorBranchCoveragePct": 100.0,
+  "scenariosVerified": [
+    { "scenario": "Legacy WebView V1 save -> Native V2 atomic storage with read-back verification before legacy cleanup", "status": "PASS" },
+    { "scenario": "Legacy WebView V2 save & preferences -> Native storage", "status": "PASS" },
+    { "scenario": "Interrupted migration (native write failure) preserves legacy WebView data intact for retry", "status": "PASS" },
+    { "scenario": "In-place native V1 save upgraded to V2 on startup", "status": "PASS" },
+    { "scenario": "Unsupported future schema version (v7 / v99) preserved non-destructively", "status": "PASS" },
+    { "scenario": "Corrupt/malformed JSON discarded safely without crashing initialization", "status": "PASS" },
+    { "scenario": "In-place APK upgrade (versionCode 1 -> 2) preserves native save & preferences", "status": "PASS" }
+  ],
+  "browserSandboxBoundaryDisclosed": true,
+  "testSuites": [
+    "src/app/core/platform/storage/native-migration.spec.ts",
+    "src/app/core/persistence/game-save-migrator.spec.ts"
+  ]
+}

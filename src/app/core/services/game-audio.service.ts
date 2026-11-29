@@ -94,7 +94,7 @@ export class GameAudioService {
   }
 
   play(sound: GameSound): void {
-    if (this.hapticsEnabled && !this.muted) {
+    if (this.hapticsEnabled) {
       const hapticEvent = SOUND_TO_HAPTIC[sound];
       if (hapticEvent) {
         if (this.quality) {

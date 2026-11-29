@@ -1,0 +1,29 @@
+{
+  "verifiedAt": "2026-11-29T10:33:31.732Z",
+  "platformDetectedAsWeb": true,
+  "serviceWorkerRegisteredOnWeb": true,
+  "browserLocalStorageSaveVerified": true,
+  "darkThemeSwitchVerified": true,
+  "offlinePwaReloadVerified": true,
+  "winnerAndReplayVerified": true,
+  "responsiveViewports": [
+    {
+      "viewport": "390x844",
+      "overflowX": 0,
+      "overflowY": 0
+    },
+    {
+      "viewport": "844x390",
+      "overflowX": 0,
+      "overflowY": 0
+    },
+    {
+      "viewport": "1920x1080",
+      "overflowX": 0,
+      "overflowY": 0
+    }
+  ],
+  "allViewportsZeroOverflow": true,
+  "consoleErrorsCount": 0,
+  "consoleErrors": []
+}

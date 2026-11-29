@@ -15,6 +15,7 @@ export interface UserPreferences {
   defaultMaxConsecutiveSixes: number;
   visualQuality?: VisualQualityMode;
   volume?: number;
+  hapticsEnabled?: boolean;
 }
 
 export const DEFAULT_USER_PREFERENCES: Readonly<UserPreferences> = Object.freeze({

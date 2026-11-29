@@ -25,12 +25,12 @@
   --radius-modal: 24px;
   --radius-pill: 999px;
 
-  /* Interactive & Safe-Area Geometry */
+  /* Interactive & Safe-Area Geometry (P05.1 & P06.6 — max() prevents double inset application) */
   --touch-target: 44px;
-  --safe-top: env(safe-area-inset-top, 0px);
-  --safe-right: env(safe-area-inset-right, 0px);
-  --safe-bottom: env(safe-area-inset-bottom, 0px);
-  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-top: max(env(safe-area-inset-top, 0px), var(--native-safe-top, 0px));
+  --safe-right: max(env(safe-area-inset-right, 0px), var(--native-safe-right, 0px));
+  --safe-bottom: max(env(safe-area-inset-bottom, 0px), var(--native-safe-bottom, 0px));
+  --safe-left: max(env(safe-area-inset-left, 0px), var(--native-safe-left, 0px));
 
   /* Motion & Z-Index Layers */
   --duration-fast: 140ms;

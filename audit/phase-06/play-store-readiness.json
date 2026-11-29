@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "Ludo Arena",
+  "organization": "SMVM Software",
+  "provisionalApplicationId": "com.smvmsoftware.ludoarena",
+  "versionName": "1.0.0-beta.1",
+  "versionCode": 1,
+  "technicalReadiness": {
+    "minSdkVersion": 26,
+    "targetSdkVersion": 36,
+    "compileSdkVersion": 36,
+    "meetsGooglePlay2026TargetSdk": true,
+    "aabGenerated": true,
+    "aabSignedForUpload": false,
+    "compatible16KBPageSize": true,
+    "nativeSharedLibrariesCount": 0,
+    "dangerousPermissionsCount": 0,
+    "thirdPartyAdOrTrackingSdksCount": 0,
+    "requiresInternetForGameplay": false,
+    "requiresAccountRegistration": false
+  },
+  "dataSafetyProfile": {
+    "collectsUserData": false,
+    "sharesUserData": false,
+    "transmitsNetworkData": false,
+    "localStorageDomains": ["ludo-arena-prefs", "ludo-arena-save"],
+    "userInitiatedDeletionSupported": true
+  },
+  "storeListingDraft": {
+    "title": "Ludo Arena",
+    "shortDescription": "Offline tactical Ludo for 2–4 players with smart AI, 3D dice & instant resume.",
+    "category": "Board",
+    "monetization": "Free, no ads, no in-app purchases, no real-money gaming"
+  },
+  "externalBlockersBeforePlayProduction": [
+    "Provision authorized SMVM Software Play App Signing upload keystore and sign LudoArena-1.0.0-beta.1-release.aab",
+    "Execute physical Android handset & live TalkBack human QA qualification",
+    "Complete Phase 08 strict CSP / security audit (REC-028) and Phase 09 release governance (REC-031)",
+    "Complete SMVM Software Play Console account verification, IARC rating questionnaire, and hosted privacy policy URL"
+  ]
+}

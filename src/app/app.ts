@@ -53,6 +53,11 @@ import {
   ResumableMatchSummary
 } from './core/models/session.models';
 import { STORAGE_UNAVAILABLE_WARNING, StorageHealth } from './core/models/storage.models';
+import { HapticFeedbackService } from './core/platform/feedback/haptic-feedback.service';
+import { AndroidLifecycleService } from './core/platform/lifecycle/android-lifecycle.service';
+import { AndroidBackNavigationService } from './core/platform/navigation/android-back-navigation.service';
+import { PlatformService } from './core/platform/platform.service';
+import { SystemUiService } from './core/platform/system-ui/system-ui.service';
 import { AccessibleDialogDirective } from './shared/directives/accessible-dialog.directive';
 
 @Component({
@@ -75,12 +80,17 @@ export class App implements OnInit, OnDestroy {
   readonly persistence = inject(GamePersistenceService);
   readonly preferences = inject(PreferencesService);
   readonly pwaInstall = inject(PwaInstallService);
+  readonly platform = inject(PlatformService);
+  readonly haptics = inject(HapticFeedbackService);
+  readonly androidLifecycle = inject(AndroidLifecycleService);
+  readonly backNavigation = inject(AndroidBackNavigationService);
+  readonly systemUi = inject(SystemUiService);
   readonly sessionStore = inject(GameSessionStore);
   readonly sessionFacade = inject(GameSessionFacade);
   readonly engine = inject(GameEngineService);
   readonly revision = signal(0);
 
-  readonly appVersion = '1.5.0-beta';
+  readonly appVersion = '1.0.0-beta.1';
   screen: 'home' | 'setup' | 'game' = 'home';
   playerCount = 4;
   gameMode: GameMode = 'classic';
@@ -94,7 +104,7 @@ export class App implements OnInit, OnDestroy {
   showRules = false;
   showSettings = false;
   showReplaceSaveConfirm = false;
-  pendingConfirmAction: 'discard-save' | 'restart-match' | null = null;
+  pendingConfirmAction: 'discard-save' | 'restart-match' | 'save-and-exit' | null = null;
   winnerOverlayDismissed = false;
   isFullscreen = false;
   playerNames: string[] = ['Red Player', 'Green Player', 'Yellow Player', 'Blue Player'];
@@ -140,6 +150,10 @@ export class App implements OnInit, OnDestroy {
     return Math.round(this.preferences.volume() * 100);
   }
 
+  get hapticsEnabled(): boolean {
+    return this.preferences.hapticsEnabled();
+  }
+
   get humanSeatCount(): number {
     return this.types.slice(0, this.playerCount).filter(t => t === 'human').length;
   }
@@ -181,12 +195,15 @@ export class App implements OnInit, OnDestroy {
     const prefs = this.preferences.loadAndMigrate();
     this.audio.muted = prefs.muted;
     this.audio.volume = prefs.volume ?? 0.8;
+    this.audio.hapticsEnabled = prefs.hapticsEnabled ?? true;
     if (prefs.visualQuality) {
       this.animationQuality.setMode(prefs.visualQuality);
     }
     this.registerLifecycleListeners();
+    this.registerNativePlatformBridges();
 
     if (this.sessionInitiated || this.screen !== 'home') {
+      void this.finishInitialNativePresentation();
       return;
     }
 
@@ -199,20 +216,25 @@ export class App implements OnInit, OnDestroy {
       this.announcement = 'Previous saved game was invalid and could not be restored.';
       this.screen = 'home';
       this.refresh();
+      void this.finishInitialNativePresentation();
       return;
     }
     if (loadRes.status === 'UNSUPPORTED_VERSION') {
       this.announcement = `Saved match uses a newer format (v${loadRes.version}) and requires an updated app version.`;
       this.screen = 'home';
       this.refresh();
+      void this.finishInitialNativePresentation();
       return;
     }
     if (loadRes.status === 'SUCCESS') {
       this.enterHydratedSession(loadRes.snapshot);
     }
+    void this.finishInitialNativePresentation();
   }
 
   ngOnDestroy(): void {
+    this.androidLifecycle.registerSessionCallbacks(null);
+    this.backNavigation.registerTarget(null);
     this.unregisterLifecycleListeners();
     this.cancelAllAnimations();
   }
@@ -460,6 +482,13 @@ export class App implements OnInit, OnDestroy {
     this.refresh();
   }
 
+  requestSaveAndExitMatch(): void {
+    this.showSettings = false;
+    this.showRules = false;
+    this.pendingConfirmAction = 'save-and-exit';
+    this.refresh();
+  }
+
   confirmPendingSessionAction(): void {
     const action = this.pendingConfirmAction;
     this.pendingConfirmAction = null;
@@ -467,6 +496,8 @@ export class App implements OnInit, OnDestroy {
       this.discardSavedMatch();
     } else if (action === 'restart-match') {
       this.restart();
+    } else if (action === 'save-and-exit') {
+      this.backHome();
     } else {
       this.refresh();
     }
@@ -593,9 +624,19 @@ export class App implements OnInit, OnDestroy {
       { playerId: activePlayer.id, dice: result },
       this.diceDisplayByPlayer
     );
-
     this.coordinator.markDiceRolling(epoch);
     this.refresh();
+
+    if (this.platform.isAndroidNative()) {
+      await this.persistence.flushPendingWrites();
+      if (
+        !this.coordinator.isEpochValid(epoch) ||
+        this.turnSequence !== turnAtStart ||
+        this.screen !== 'game'
+      ) {
+        return;
+      }
+    }
 
     try {
       await this.diceAnimation.animateRoll(
@@ -634,6 +675,7 @@ export class App implements OnInit, OnDestroy {
     this.rolling = false;
     this.diceService.releaseLock();
     this.resolveRoll(result, epoch);
+    this.backNavigation.flushQueuedBackRequestIfIdle();
     this.refresh();
   }
 
@@ -703,6 +745,7 @@ export class App implements OnInit, OnDestroy {
       this.announcement = `Rolled ${result}. ${count} legal token${count > 1 ? 's' : ''} available — choose a highlighted token`;
     }
     this.save();
+    this.backNavigation.flushQueuedBackRequestIfIdle();
     this.refresh();
     this.scheduleComputerTurn();
   }
@@ -881,6 +924,7 @@ export class App implements OnInit, OnDestroy {
       this.engine.currentPlayer.color
     );
     this.save();
+    this.backNavigation.flushQueuedBackRequestIfIdle();
     this.refresh();
     this.scheduleComputerTurn();
   }
@@ -1058,6 +1102,15 @@ export class App implements OnInit, OnDestroy {
         } else {
           this.announcement = STORAGE_UNAVAILABLE_WARNING;
         }
+      } else if (this.platform.isAndroidNative() && this.persistence.hasPendingNativeWrites()) {
+        this.announcement = 'Saving game?';
+        const turn = this.turnSequence;
+        void this.persistence.flushPendingWrites().then(saved => {
+          if (this.screen !== 'home' || this.turnSequence !== turn) return;
+          this.sessionFacade.refreshStoredSummaries();
+          this.announcement = saved ? 'Game saved.' : STORAGE_UNAVAILABLE_WARNING;
+          this.refresh();
+        });
       } else if (!pauseRes.durable) {
         this.announcement = STORAGE_UNAVAILABLE_WARNING;
       } else {
@@ -1122,6 +1175,13 @@ export class App implements OnInit, OnDestroy {
   }
 
   toggleFullscreen(): void {
+    if (this.platform.isAndroidNative()) {
+      void this.systemUi.toggleImmersiveMode(true).then(immersive => {
+        this.isFullscreen = immersive;
+        this.refresh();
+      });
+      return;
+    }
     if (typeof document === 'undefined') return;
     if (!document.fullscreenElement) {
       document.documentElement
@@ -1156,6 +1216,7 @@ export class App implements OnInit, OnDestroy {
 
   toggleTheme(): void {
     this.preferences.toggleTheme();
+    void this.systemUi.syncSystemBars(this.isActiveSurfaceDark());
     this.refresh();
   }
 
@@ -1164,6 +1225,15 @@ export class App implements OnInit, OnDestroy {
     this.audio.muted = nextMuted;
     if (!nextMuted) {
       this.audio.warmUp();
+    }
+    this.refresh();
+  }
+
+  toggleHaptics(): void {
+    const nextEnabled = this.preferences.toggleHaptics();
+    this.audio.hapticsEnabled = nextEnabled;
+    if (nextEnabled) {
+      this.haptics.triggerPrimaryTap();
     }
     this.refresh();
   }
@@ -1369,6 +1439,47 @@ export class App implements OnInit, OnDestroy {
   }
 
   private refresh(): void {
+    void this.systemUi.syncSystemBars(this.isActiveSurfaceDark());
     this.revision.update(value => value + 1);
+  }
+
+  private isActiveSurfaceDark(): boolean {
+    return this.screen === 'game' ? true : this.darkTheme;
+  }
+
+  private async finishInitialNativePresentation(): Promise<void> {
+    await this.systemUi.syncSystemBars(this.isActiveSurfaceDark());
+    await this.systemUi.hideSplashScreenOnce();
+  }
+
+  private registerNativePlatformBridges(): void {
+    this.androidLifecycle.registerSessionCallbacks({
+      onBackground: async () => {
+        this.handleBackgroundCheckpoint();
+        await this.persistence.flushPendingWrites();
+      },
+      onForeground: () => {
+        this.handleForegroundResume();
+      }
+    });
+
+    this.backNavigation.registerTarget({
+      hasOpenInfoOrSettingsModal: () => this.showRules || this.showSettings,
+      closeInfoOrSettingsModal: () => this.closeModal(),
+      hasOpenConfirmationDialog: () =>
+        this.showReplaceSaveConfirm || this.pendingConfirmAction !== null,
+      cancelConfirmationDialog: () => {
+        if (this.showReplaceSaveConfirm) {
+          this.cancelReplaceSaveConfirm();
+        } else {
+          this.cancelPendingSessionAction();
+        }
+      },
+      getCurrentScreen: () => this.screen,
+      isMatchCompleted: () => (this.engine.phase as string) === 'GAME_OVER',
+      isAnimationInFlight: () => this.rolling || this.animatingMove,
+      openSaveAndExitConfirmation: () => this.requestSaveAndExitMatch(),
+      returnToHome: () => this.backHome()
+    });
   }
 }

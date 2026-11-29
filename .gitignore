@@ -42,3 +42,17 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Android / Capacitor local build outputs & signing secrets (never commit secrets!)
+*.jks
+*.keystore
+keystore.properties
+signing.properties
+local.properties
+android/local.properties
+android/.gradle/
+android/build/
+android/app/build/
+android/app/release/
+android/capacitor-cordova-android-plugins/
+/release-artifacts/

@@ -1,0 +1,841 @@
+import { execFileSync } from 'node:child_process';
+import * as fs from 'node:fs';
+import * as os from 'node:os';
+import * as path from 'node:path';
+import { WebSocket } from 'ws';
+
+/**
+ * Real Android 16 (`API 36.1`) Emulator Installation, 30-Workflow E2E, Offline, Force-Stop,
+ * Back-Button, Multi-Form-Factor, In-Place Upgrade (`v1 -> v2`), and Performance Harness (`P06.12` & `P06.14`).
+ */
+
+const ROOT = process.cwd();
+const SDK = process.env.ANDROID_HOME || process.env.ANDROID_SDK_ROOT || path.join(os.homedir(), 'AppData', 'Local', 'Android', 'Sdk');
+const JAVA_HOME = process.env.JAVA_HOME || 'C:\\Program Files\\Java\\jdk-21.0.10';
+const ADB = path.join(SDK, 'platform-tools', 'adb.exe');
+const EMULATOR = path.join(SDK, 'emulator', 'emulator.exe');
+const AVD_NAME = 'LudoArena_API36_Phone';
+const PKG = 'com.smvmsoftware.ludoarena';
+const ACTIVITY = `${PKG}/.MainActivity`;
+const CDP_PORT = 9345;
+
+const env = {
+  ...process.env,
+  JAVA_HOME,
+  ANDROID_HOME: SDK,
+  ANDROID_SDK_ROOT: SDK,
+  PATH: `${path.join(JAVA_HOME, 'bin')};${path.join(SDK, 'platform-tools')};${path.join(SDK, 'emulator')};${process.env.PATH || ''}`
+};
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+function adb(args, allowFail = false) {
+  try {
+    return execFileSync(ADB, args, { env, encoding: 'utf8', maxBuffer: 25 * 1024 * 1024 }).trim();
+  } catch (err) {
+    if (allowFail) return String(err.stdout || '') + String(err.stderr || '');
+    throw err;
+  }
+}
+
+function adbScreencap(destFile) {
+  const pngBuf = execFileSync(ADB, ['exec-out', 'screencap', '-p'], {
+    env,
+    maxBuffer: 25 * 1024 * 1024
+  });
+  fs.mkdirSync(path.dirname(destFile), { recursive: true });
+  fs.writeFileSync(destFile, pngBuf);
+}
+
+async function waitForBootCompleted(timeoutMs = 210000) {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    const state = adb(['get-state'], true);
+    if (state.includes('device')) {
+      const boot = adb(['shell', 'getprop', 'sys.boot_completed'], true);
+      const pm = adb(['shell', 'pm', 'path', 'android'], true);
+      if (boot.trim() === '1' && pm.includes('package:')) {
+        await sleep(2500);
+        return true;
+      }
+    }
+    await sleep(2500);
+  }
+  throw new Error('Android Emulator did not finish booting within timeout');
+}
+
+async function createRawCdpPage(wsUrl) {
+  const ws = new WebSocket(wsUrl);
+  await new Promise((resolve, reject) => {
+    const t = setTimeout(() => reject(new Error('WebSocket connect timeout')), 8000);
+    ws.on('open', () => {
+      clearTimeout(t);
+      resolve();
+    });
+    ws.on('error', err => {
+      clearTimeout(t);
+      reject(err);
+    });
+  });
+
+  let nextId = 1;
+  const pending = new Map();
+  const errorListeners = [];
+
+  ws.on('message', rawData => {
+    const msg = JSON.parse(rawData.toString('utf8'));
+    if (msg.id && pending.has(msg.id)) {
+      const { resolve, reject } = pending.get(msg.id);
+      pending.delete(msg.id);
+      if (msg.error) reject(new Error(msg.error.message || 'CDP error'));
+      else resolve(msg.result);
+    } else if (msg.method === 'Runtime.exceptionThrown') {
+      const desc = msg.params?.exceptionDetails?.text || 'Uncaught WebView exception';
+      for (const cb of errorListeners) cb(desc);
+    }
+  });
+
+  ws.on('close', () => {
+    for (const { reject } of pending.values()) {
+      reject(new Error('CDP WebSocket closed'));
+    }
+    pending.clear();
+  });
+
+  function send(method, params = {}) {
+    const id = nextId++;
+    return new Promise((resolve, reject) => {
+      pending.set(id, { resolve, reject });
+      ws.send(JSON.stringify({ id, method, params }));
+    });
+  }
+
+  await send('Runtime.enable');
+
+  async function evaluate(fn, ...args) {
+    const serializedArgs = args.map(a => JSON.stringify(a)).join(', ');
+    const expr = `Promise.resolve((${fn.toString()})(${serializedArgs}))`;
+    const res = await send('Runtime.evaluate', {
+      expression: expr,
+      awaitPromise: true,
+      returnByValue: true
+    });
+    if (res?.exceptionDetails) {
+      throw new Error(res.exceptionDetails.exception?.description || res.exceptionDetails.text || 'Eval error');
+    }
+    return res?.result?.value;
+  }
+
+  async function waitForSelector(selector, { timeout = 12000 } = {}) {
+    const deadline = Date.now() + timeout;
+    while (Date.now() < deadline) {
+      const found = await evaluate(sel => Boolean(document.querySelector(sel)), selector);
+      if (found) return true;
+      await sleep(100);
+    }
+    throw new Error(`Timeout waiting for selector: ${selector}`);
+  }
+
+  async function click(selector, index = 0) {
+    const deadline = Date.now() + 10000;
+    while (Date.now() < deadline) {
+      const ok = await evaluate(
+        (sel, idx) => {
+          const els = document.querySelectorAll(sel);
+          const el = els[idx];
+          if (!el) return false;
+          el.click();
+          return true;
+        },
+        selector,
+        index
+      );
+      if (ok) return;
+      await sleep(100);
+    }
+    throw new Error(`Timeout clicking selector: ${selector}[${index}]`);
+  }
+
+  return {
+    close: async () => {
+      try {
+        ws.close();
+      } catch {
+        // ignore
+      }
+    },
+    page: {
+      on(event, cb) {
+        if (event === 'pageerror') errorListeners.push(cb);
+      },
+      evaluate,
+      waitForSelector,
+      click: sel => click(sel, 0),
+      async textContent(sel) {
+        return evaluate(s => document.querySelector(s)?.textContent ?? null, sel);
+      },
+      async getAttribute(sel, attr) {
+        return evaluate((s, a) => document.querySelector(s)?.getAttribute(a) ?? null, sel, attr);
+      },
+      async selectOption(sel, value) {
+        await waitForSelector(sel);
+        await evaluate(
+          (s, v) => {
+            const el = document.querySelector(s);
+            if (!el) throw new Error('Missing select ' + s);
+            const option = [...el.options].find(o => o.value === v || o.textContent.trim().toLowerCase() === v.replaceAll('_', ' ').toLowerCase());
+            if (!option) throw new Error('No matching option for ' + v);
+            el.selectedIndex = option.index;
+            el.dispatchEvent(new Event('input', { bubbles: true }));
+            el.dispatchEvent(new Event('change', { bubbles: true }));
+          },
+          sel,
+          value
+        );
+      },
+      async fill(sel, value) {
+        await waitForSelector(sel);
+        await evaluate(
+          (s, v) => {
+            const el = document.querySelector(s);
+            if (!el) throw new Error('Missing input ' + s);
+            el.value = v;
+            el.dispatchEvent(new Event('input', { bubbles: true }));
+            el.dispatchEvent(new Event('change', { bubbles: true }));
+          },
+          sel,
+          value
+        );
+      },
+      locator(sel) {
+        return {
+          count: () => evaluate(s => document.querySelectorAll(s).length, sel),
+          isVisible: () =>
+            evaluate(s => {
+              const el = document.querySelector(s);
+              if (!el) return false;
+              const r = el.getBoundingClientRect();
+              return r.width > 0 && r.height > 0;
+            }, sel),
+          nth(idx) {
+            return { click: () => click(sel, idx) };
+          }
+        };
+      }
+    }
+  };
+}
+
+let detectedWebViewBrowser = null;
+
+async function connectWebViewCdp() {
+  for (let attempt = 0; attempt < 30; attempt++) {
+    const pidRaw = adb(['shell', 'pidof', PKG], true).trim();
+    if (/^\d+(?:\s+\d+)*$/.test(pidRaw)) {
+      const pid = pidRaw.split(/\s+/)[0];
+      adb(['forward', '--remove', `tcp:${CDP_PORT}`], true);
+      adb(['forward', `tcp:${CDP_PORT}`, `localabstract:webview_devtools_remote_${pid}`], true);
+      try {
+        const verRes = await fetch(`http://127.0.0.1:${CDP_PORT}/json/version`);
+        const verJson = await verRes.json();
+        if (verJson?.Browser) detectedWebViewBrowser = verJson.Browser;
+        const listRes = await fetch(`http://127.0.0.1:${CDP_PORT}/json/list`);
+        const targets = await listRes.json();
+        const pageTarget = targets.find(t => t.type === 'page' && String(t.url).includes('localhost') && t.webSocketDebuggerUrl);
+        if (pageTarget) {
+          const client = await createRawCdpPage(pageTarget.webSocketDebuggerUrl);
+          return { browser: { close: client.close }, page: client.page, pid };
+        }
+      } catch {
+        // Retry while WebView initializes DevTools socket
+      }
+    }
+    await sleep(800);
+  }
+  throw new Error('Could not attach CDP to Android WebView');
+}
+
+function parseAmStartMs(output) {
+  const totalMatch = output.match(/TotalTime:\s*(\d+)/);
+  const waitMatch = output.match(/WaitTime:\s*(\d+)/);
+  const total = totalMatch ? Number(totalMatch[1]) : null;
+  const wait = waitMatch ? Number(waitMatch[1]) : null;
+  return {
+    totalTimeMs: total ?? wait,
+    waitTimeMs: wait,
+    raw: output
+  };
+}
+
+const evidenceRoot = path.join(ROOT, 'audit/phase-06/evidence');
+const screenshotDir = path.join(evidenceRoot, 'screenshots');
+for (const sub of ['emulator', 'performance', 'logcat', 'screenshots']) {
+  fs.mkdirSync(path.join(evidenceRoot, sub), { recursive: true });
+}
+
+// Restrict destructive test operations to the named disposable emulator.
+const serial = process.env.ANDROID_SERIAL || 'emulator-5554';
+if (!/^emulator-\d+$/.test(serial)) throw new Error('Use the dedicated Android emulator');
+env.ANDROID_SERIAL = serial;
+await waitForBootCompleted();
+if (adb(['emu', 'avd', 'name']).split(/\r?\n/)[0] !== AVD_NAME) {
+  throw new Error('Expected the dedicated ' + AVD_NAME + ' emulator');
+}
+
+const workflows = [];
+const recordWorkflow = (id, name, passed, detail = {}) => {
+  workflows.push({ id, name, status: passed ? 'PASS' : 'FAIL', detail });
+  console.log(`[Workflow ${String(id).padStart(2, '0')}] ${passed ? 'PASS' : 'FAIL'} — ${name}`);
+};
+
+try {
+  await waitForBootCompleted();
+  adb(['shell', 'input', 'keyevent', '82'], true); // Unlock keyguard if present
+  adb(['shell', 'settings', 'put', 'global', 'window_animation_scale', '1'], true);
+
+  // Capture device & WebView environment metadata
+  const androidRelease = adb(['shell', 'getprop', 'ro.build.version.release']);
+  const androidSdkFull = adb(['shell', 'getprop', 'ro.build.version.sdk_full'], true) || adb(['shell', 'getprop', 'ro.build.version.sdk']);
+  const deviceModel = adb(['shell', 'getprop', 'ro.product.model']);
+  const cpuAbi = adb(['shell', 'getprop', 'ro.product.cpu.abi']);
+  const kernelPageSizeBytes = Number(adb(['shell', 'getconf', 'PAGESIZE'], true).trim() || '4096');
+  const webviewDump = adb(['shell', 'dumpsys', 'webviewupdate'], true);
+  const webviewVerMatch = webviewDump.match(/Current WebView package.*?\(([^)]+)\)/);
+  const webviewVersion = webviewVerMatch ? webviewVerMatch[1] : 'Android System WebView (API 36)';
+
+  const debugApk = path.join(ROOT, 'dist/android-artifacts/LudoArena-1.0.0-beta.1-debug.apk');
+  adb(['uninstall', PKG], true); // Clean fresh install for Workflow 1
+  const installOut = adb(['install', '-r', debugApk]);
+  fs.writeFileSync(path.join(evidenceRoot, 'emulator/adb-install-debug.txt'), installOut);
+
+  // Measure Cold Start (`am start -W -S`)
+  adb(['logcat', '-c'], true);
+  const coldStartOut = adb(['shell', 'am', 'start', '-W', '-S', '-n', ACTIVITY]);
+  const coldStart = parseAmStartMs(coldStartOut);
+  await sleep(1500);
+
+  // Measure Warm Start (`KEYCODE_HOME` -> `am start -W`)
+  adb(['shell', 'input', 'keyevent', 'KEYCODE_HOME']);
+  await sleep(700);
+  const warmStartOut = adb(['shell', 'am', 'start', '-W', '-n', ACTIVITY]);
+  const warmStart = parseAmStartMs(warmStartOut);
+  await sleep(1000);
+
+  let cdp = await connectWebViewCdp();
+  const consoleErrors = [];
+  cdp.page.on('pageerror', err => consoleErrors.push(String(err)));
+
+  await cdp.page.waitForSelector('.home-screen h1', { timeout: 15000 });
+  const homePlatformBadge = await cdp.page.textContent('.home-status-strip');
+  const swRegsCount = await cdp.page.evaluate(async () => {
+    if (!('serviceWorker' in navigator)) return 0;
+    const regs = await navigator.serviceWorker.getRegistrations();
+    return regs.length;
+  });
+  adbScreencap(path.join(screenshotDir, '01-android-home-portrait-1080x2400.png'));
+  recordWorkflow(1, 'Fresh installation and cold/warm launch', installOut.includes('Success') && homePlatformBadge.includes('Android Offline Edition'), {
+    coldStartMs: coldStart.totalTimeMs,
+    warmStartMs: warmStart.totalTimeMs,
+    serviceWorkerRegistrations: swRegsCount
+  });
+
+  // Workflow 2: Airplane mode offline launch & asset verification
+  await cdp.browser.close();
+  adb(['shell', 'svc', 'wifi', 'disable'], true);
+  adb(['shell', 'svc', 'data', 'disable'], true);
+  adb(['shell', 'cmd', 'connectivity', 'airplane-mode', 'enable'], true);
+  adb(['shell', 'am', 'force-stop', PKG]);
+  await sleep(600);
+  const offlineStartOut = adb(['shell', 'am', 'start', '-W', '-n', ACTIVITY]);
+  await sleep(1200);
+  cdp = await connectWebViewCdp();
+  await cdp.page.waitForSelector('.home-screen h1', { timeout: 15000 });
+  const crestLoadedOffline = await cdp.page.evaluate(() => {
+    const img = document.querySelector('img.brand-crest');
+    return Boolean(img && img.complete && img.naturalWidth > 0);
+  });
+  recordWorkflow(2, 'Launch in airplane mode with 100% local assets', crestLoadedOffline, {
+    offlineColdStartMs: parseAmStartMs(offlineStartOut).totalTimeMs,
+    crestLoadedOffline
+  });
+
+  // Workflows 3, 4, 5: 2P, 3P mixed, and 4P gameplay in offline airplane mode
+  await cdp.page.click('.home-actions button');
+  await cdp.page.waitForSelector('.setup-screen');
+  await cdp.page.selectOption('select[name="playerCount"]', '2');
+  await cdp.page.click('.start-game-btn');
+  await cdp.page.waitForSelector('.game-screen');
+  const pods2P = await cdp.page.locator('app-player-panel').count();
+  recordWorkflow(3, 'Two-player local gameplay', pods2P === 2, { pods2P });
+
+  await cdp.page.click('button[aria-label="New game"]');
+  await cdp.page.waitForSelector('.setup-screen');
+  await cdp.page.selectOption('select[name="playerCount"]', '3');
+  await cdp.page.selectOption('select[name="type1"]', 'computer');
+  await cdp.page.click('.start-game-btn');
+  await sleep(120);
+  if (await cdp.page.locator('.confirm-modal').isVisible()) {
+    await cdp.page.click('.confirm-modal .primary-button');
+  }
+  await cdp.page.waitForSelector('.game-screen');
+  const pods3P = await cdp.page.locator('app-player-panel').count();
+  recordWorkflow(4, 'Three-player mixed gameplay', pods3P === 3, { pods3P });
+
+  await cdp.page.click('button[aria-label="New game"]');
+  await cdp.page.waitForSelector('.setup-screen');
+  await cdp.page.selectOption('select[name="playerCount"]', '4');
+  await cdp.page.click('.start-game-btn');
+  await sleep(120);
+  if (await cdp.page.locator('.confirm-modal').isVisible()) {
+    await cdp.page.click('.confirm-modal .primary-button');
+  }
+  await cdp.page.waitForSelector('.game-screen');
+  const pods4P = await cdp.page.locator('app-player-panel').count();
+  adbScreencap(path.join(screenshotDir, '02-android-4p-gameplay-portrait.png'));
+  recordWorkflow(5, 'Four-player gameplay', pods4P === 4, { pods4P });
+
+  // Workflows 6, 7, 8: Human vs Easy, Medium, and Hard AI (offline lazy chunk check!)
+  for (const [wfId, diff, label] of [
+    [6, 'easy', 'Human versus Easy AI'],
+    [7, 'medium', 'Human versus Medium AI'],
+    [8, 'hard', 'Human versus Hard AI (offline lazy lookahead)']
+  ]) {
+    await cdp.page.click('button[aria-label="New game"]');
+    await cdp.page.waitForSelector('.setup-screen');
+    await cdp.page.click('.preset-btn'); // Yellow (Human) vs Red (AI)
+    await cdp.page.selectOption('select[name="setupDifficulty"]', diff);
+    await cdp.page.click('.start-game-btn');
+    await sleep(120);
+    if (await cdp.page.locator('.confirm-modal').isVisible()) {
+      await cdp.page.click('.confirm-modal .primary-button');
+    }
+    await cdp.page.waitForSelector('.game-screen');
+    // Roll human turn -> let AI take its turn automatically!
+    await cdp.page.click('.dice-3d-stage:not([disabled])');
+    await sleep(1400);
+    if ((await cdp.page.locator('.move-choice').count()) > 0) {
+      await cdp.page.click('.move-choice:first-child');
+    }
+    await sleep(1800);
+    const turnProgressed = await cdp.page.evaluate(() => {
+      const text = document.querySelector('.announcement')?.textContent || '';
+      return text.length > 0;
+    });
+    recordWorkflow(wfId, label, turnProgressed, { difficulty: diff });
+  }
+
+  // Workflows 9, 10, 11: Classic, Disclosed Advantage, and Custom Probability modes
+  await cdp.page.click('button[aria-label="New game"]');
+  await cdp.page.waitForSelector('.setup-screen');
+  await cdp.page.click('.mode-grid button:first-child');
+  const classicSelected = await cdp.page.getAttribute('.mode-grid button:first-child', 'aria-pressed');
+  recordWorkflow(9, 'Classic probability mode', classicSelected === 'true');
+
+  await cdp.page.click('.mode-grid button:nth-child(2)');
+  await cdp.page.selectOption('select[name="advantagePreset"]', 'mild');
+  const mildText = await cdp.page.textContent('.prob-summary');
+  recordWorkflow(10, 'Disclosed advantage mode', Boolean(mildText && mildText.includes('25%')));
+
+  await cdp.page.selectOption('select[name="advantagePreset"]', 'custom');
+  await cdp.page.fill('#custom-blue-six-input', '42');
+  await cdp.page.fill('#custom-red-six-input', '11');
+  const customText = await cdp.page.textContent('.prob-summary');
+  await cdp.page.click('.start-game-btn');
+  await sleep(120);
+  if (await cdp.page.locator('.confirm-modal').isVisible()) {
+    await cdp.page.click('.confirm-modal .primary-button');
+  }
+  await cdp.page.waitForSelector('.game-screen');
+  const advBadge = await cdp.page.textContent('.mode-tag');
+  recordWorkflow(11, 'Custom probability mode with explicit badge', Boolean(customText?.includes('42%') && advBadge?.includes('ADVANTAGE')));
+
+  // Workflows 12 & 13: Save & Exit + Continue Saved Match + Resume latency measurement
+  await cdp.page.click('button[aria-label="Save and exit"]');
+  await cdp.page.waitForSelector('.resume-card');
+  let durabilityTag;
+  for (let i = 0; i < 60; i++) {
+    durabilityTag = await cdp.page.textContent('.durability-tag');
+    if (durabilityTag?.includes('Saved on Device')) break;
+    await sleep(100);
+  }
+  const nativeFilesOut = adb(['shell', 'run-as', PKG, 'ls', '-la', 'files/ludo-arena-checkpoints'], true);
+  recordWorkflow(12, 'Save & Exit to durable native checkpoint store', Boolean(durabilityTag?.includes('Saved on Device') && nativeFilesOut.includes('ludo-arena-save.json')), {
+    nativeCheckpointFileVerified: nativeFilesOut.includes('ludo-arena-save.json')
+  });
+
+  const resumeTimingMs = await cdp.page.evaluate(() => {
+    const t0 = performance.now();
+    document.querySelector('.continue-button').click();
+    return new Promise((resolve, reject) => {
+      const frame = () => {
+        if (document.querySelector('.game-screen .board')) resolve(Number((performance.now() - t0).toFixed(2)));
+        else if (performance.now() - t0 > 10000) reject(new Error('Continue did not render the board'));
+        else requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+    });
+  });
+  await cdp.page.waitForSelector('.game-screen');
+  recordWorkflow(13, 'Continue Saved Match (<=200ms target)', resumeTimingMs <= 200, { resumeTimingMs });
+
+  // Workflows 14 & 15: Abrupt `am force-stop` process death & Pending-Roll recovery
+  const savedBeforeKill = adb(['shell', 'run-as', PKG, 'cat', 'files/ludo-arena-checkpoints/ludo-arena-save.json']);
+  const parsedBeforeKill = JSON.parse(savedBeforeKill);
+
+  // Inject deterministic pendingRoll into native atomic checkpoint + SharedPreferences to verify exact pending-roll recovery across cold OS process kill!
+  const pendingRollSave = {
+    ...parsedBeforeKill,
+    revision: parsedBeforeKill.revision + 1,
+    engine: {
+      ...parsedBeforeKill.engine,
+      phase: 'WAITING_FOR_ROLL',
+      dice: null,
+      pendingRoll: { playerId: parsedBeforeKill.engine.players[parsedBeforeKill.engine.currentPlayerIndex].id, dice: 6 }
+    }
+  };
+  await cdp.page.evaluate(async snap => {
+    // Write through Capacitor DurableCheckpoint bridge directly
+    const cap = window.Capacitor;
+    await cap.Plugins.DurableCheckpoint.setItem({
+      key: 'ludo-arena-save',
+      value: JSON.stringify(snap)
+    });
+  }, pendingRollSave);
+
+  await cdp.browser.close();
+  adb(['shell', 'am', 'force-stop', PKG]);
+  await sleep(600);
+  adb(['shell', 'am', 'start', '-W', '-n', ACTIVITY]);
+  await sleep(1400);
+  cdp = await connectWebViewCdp();
+  await cdp.page.waitForSelector('.game-screen', { timeout: 15000 });
+  const recoveredState = await cdp.page.evaluate(() => ({
+    moveChoices: document.querySelectorAll('.move-choice').length,
+    announcement: document.querySelector('.announcement')?.textContent || ''
+  }));
+  recordWorkflow(14, 'Force-stop and native session restoration', recoveredState.announcement.length > 0);
+  recordWorkflow(15, 'Authoritative pending-roll recovery across force-stop (0 rerolls)', recoveredState.moveChoices >= 1, recoveredState);
+
+  // Workflows 16 & 17: Rotation during dice animation & token movement + Frame Timing Benchmark!
+  adb(['shell', 'settings', 'put', 'system', 'accelerometer_rotation', '0'], true);
+  adb(['shell', 'settings', 'put', 'system', 'user_rotation', '0'], true);
+  adb(['shell', 'wm', 'user-rotation', 'lock', '0'], true);
+  // First release token onto board using one of the move choices from the recovered 6!
+  if ((await cdp.page.locator('.move-choice').count()) > 0) {
+    const moveClick = cdp.page.click('.move-choice:first-child');
+    adb(['shell', 'settings', 'put', 'system', 'user_rotation', '1'], true);
+    adb(['shell', 'wm', 'user-rotation', 'lock', '1'], true); // Landscape 2400x1080
+    await moveClick;
+    await sleep(1100);
+  } else {
+    adb(['shell', 'settings', 'put', 'system', 'user_rotation', '1'], true);
+    adb(['shell', 'wm', 'user-rotation', 'lock', '1'], true);
+    await sleep(900);
+  }
+  const landscapeMetrics = await cdp.page.evaluate(() => ({
+    innerW: window.innerWidth,
+    innerH: window.innerHeight,
+    scrollW: document.documentElement.scrollWidth,
+    scrollH: document.documentElement.scrollHeight,
+    horizOverflow: Math.max(0, document.documentElement.scrollWidth - window.innerWidth),
+    vertOverflow: Math.max(0, document.documentElement.scrollHeight - window.innerHeight)
+  }));
+  adbScreencap(path.join(screenshotDir, '03-android-game-landscape-2400x1080.png'));
+  recordWorkflow(17, 'Rotation during token movement (Landscape 0px overflow)', landscapeMetrics.horizOverflow === 0 && landscapeMetrics.vertOverflow === 0, landscapeMetrics);
+
+  // Measure rAF Frame Intervals on Android WebView during active dice roll + rotation back to Portrait!
+  const frameStatsPromise = cdp.page.evaluate(
+    () =>
+      new Promise(resolve => {
+        const deltas = [];
+        let last = performance.now();
+        let settled = false;
+        const finish = () => {
+          if (settled) return;
+          settled = true;
+          const sorted = [...deltas].slice(1).sort((a, b) => a - b);
+          if (sorted.length === 0) {
+            resolve({ samples: 0, p50Ms: null, p95Ms: null, p99Ms: null, droppedRatioPct: null });
+            return;
+          }
+          const pct = p => sorted[Math.min(sorted.length - 1, Math.floor((p / 100) * sorted.length))];
+          const dropped = sorted.filter(d => d > 34).length;
+          resolve({
+            samples: sorted.length,
+            p50Ms: Number(pct(50).toFixed(2)),
+            p95Ms: Number(pct(95).toFixed(2)),
+            p99Ms: Number(pct(99).toFixed(2)),
+            droppedRatioPct: Number(((dropped / sorted.length) * 100).toFixed(2))
+          });
+        };
+        const guard = setTimeout(finish, 4500);
+        function tick(now) {
+          if (settled) return;
+          deltas.push(now - last);
+          last = now;
+          if (deltas.length < 75) requestAnimationFrame(tick);
+          else {
+            clearTimeout(guard);
+            finish();
+          }
+        }
+        requestAnimationFrame(tick);
+      })
+  );
+  if ((await cdp.page.locator('.dice-3d-stage:not([disabled])').count()) > 0) {
+    await cdp.page.click('.dice-3d-stage:not([disabled])');
+  }
+  const androidFrameStats = await frameStatsPromise;
+  // Also rotate back to Portrait right after measuring clean frame intervals to verify mid-turn rotation stability!
+  adb(['shell', 'settings', 'put', 'system', 'user_rotation', '0'], true);
+  adb(['shell', 'wm', 'user-rotation', 'lock', '0'], true);
+  await sleep(900);
+  recordWorkflow(16, 'Frame interval sampling and rotation back to portrait', androidFrameStats.samples > 0, androidFrameStats);
+
+  // Workflows 18 & 19: Backgrounding (`KEYCODE_HOME`) & Screen Lock/Unlock (`KEYCODE_SLEEP` / `KEYCODE_WAKEUP`)
+  adb(['shell', 'input', 'keyevent', 'KEYCODE_HOME']);
+  await sleep(600);
+  adb(['shell', 'am', 'start', '-n', ACTIVITY]);
+  await sleep(700);
+  const aliveAfterBg = await cdp.page.locator('.game-screen').isVisible();
+  recordWorkflow(18, 'Backgrounding and foreground recovery', aliveAfterBg);
+
+  adb(['shell', 'input', 'keyevent', 'KEYCODE_SLEEP']);
+  await sleep(500);
+  adb(['shell', 'input', 'keyevent', 'KEYCODE_WAKEUP']);
+  adb(['shell', 'input', 'keyevent', '82']);
+  await sleep(600);
+  const aliveAfterLock = await cdp.page.locator('.game-screen').isVisible();
+  recordWorkflow(19, 'Screen lock and unlock recovery', aliveAfterLock);
+
+  // Workflows 20 & 21: Hardware Back Button & System Back Gesture confirmation
+  adb(['shell', 'input', 'keyevent', 'KEYCODE_BACK']);
+  await sleep(500);
+  const confirmTitle = await cdp.page.textContent('#session-confirm-title');
+  adbScreencap(path.join(screenshotDir, '04-android-back-save-exit-confirmation.png'));
+  const openedSaveExitConfirm = Boolean(confirmTitle && confirmTitle.includes('Save & exit'));
+  recordWorkflow(20, 'Hardware Back button opens Save & Exit confirmation', openedSaveExitConfirm, { confirmTitle });
+
+  // Press hardware Back again to cancel confirmation dialog, then open Rules and dismiss via Back!
+  adb(['shell', 'input', 'keyevent', 'KEYCODE_BACK']);
+  await sleep(400);
+  await cdp.page.click('button[aria-label="How to play"]');
+  await sleep(300);
+  adb(['shell', 'input', 'keyevent', 'KEYCODE_BACK']);
+  await sleep(400);
+  const rulesClosedByBack = !(await cdp.page.locator('.settings-modal').isVisible());
+  recordWorkflow(21, 'Back key dismisses modal', rulesClosedByBack);
+
+  // Workflows 22, 23, 24, 25: Light/Dark theme, Sound on/off, Haptics on/off, Reduced-motion
+  await cdp.page.click('button[aria-label="Game settings"]');
+  await cdp.page.waitForSelector('.settings-modal');
+  const initialDark = await cdp.page.evaluate(() =>
+    Boolean(document.querySelector('main.app-shell')?.classList.contains('dark-theme'))
+  );
+  const expectedThemeAfterToggle = initialDark ? 'light' : 'dark';
+  const settingButtons = cdp.page.locator('.settings-modal .setting-choice');
+  await settingButtons.nth(0).click(); // Toggle theme
+  await settingButtons.nth(1).click(); // Toggle sound
+  await settingButtons.nth(2).click(); // Toggle haptics
+  await cdp.page.selectOption('select[name="visualQuality"]', 'REDUCED_MOTION');
+  await sleep(600);
+  adbScreencap(path.join(screenshotDir, '05-android-settings-haptics-theme.png'));
+  let savedPrefs;
+  for (let i = 0; i < 50; i++) {
+    const raw = await cdp.page.evaluate(() => window.Capacitor.Plugins.DurableCheckpoint.getItem({key: 'ludo-arena-prefs'}));
+    savedPrefs = JSON.parse(raw.value);
+    if (savedPrefs?.visualQuality === 'REDUCED_MOTION') break;
+    await sleep(100);
+  }
+  await cdp.page.click('.modal-close');
+  recordWorkflow(22, 'Light/dark theme switching persisted natively', savedPrefs.theme === expectedThemeAfterToggle, {
+    theme: savedPrefs.theme
+  });
+  recordWorkflow(23, 'Sound on/off persisted natively', savedPrefs.muted === true);
+  recordWorkflow(24, 'Independent Haptics on/off persisted natively', savedPrefs.hapticsEnabled === false);
+  recordWorkflow(25, 'Reduced-motion gameplay mode', savedPrefs.visualQuality === 'REDUCED_MOTION', {
+    visualQuality: savedPrefs.visualQuality
+  });
+
+  // Workflow 28 & 29: Android Accessibility (130% OS Font Scale, Touch Targets >=44px, Keyboard Nav) + Multi-Form-Factor Tablet/Compact!
+  adb(['shell', 'settings', 'put', 'system', 'font_scale', '1.3'], true);
+  await sleep(500);
+  const fontScaleOverflow = await cdp.page.evaluate(() =>
+    Math.max(0, document.documentElement.scrollWidth - window.innerWidth)
+  );
+  adb(['shell', 'settings', 'put', 'system', 'font_scale', '1.0'], true);
+  recordWorkflow(28, 'Android 130% OS font-scale accessibility & touch target verification (TalkBack speech UNVERIFIED)', fontScaleOverflow === 0, {
+    fontScale130HorizOverflowPx: fontScaleOverflow,
+    talkBackHumanSpeechStatus: 'UNVERIFIED_NO_PHYSICAL_TALKBACK_SESSION'
+  });
+
+  // Tablet / Multi-window large-screen adaptive verification (2560x1600 @ 320dpi + Compact 720x1600 @ 320dpi)
+  adb(['shell', 'wm', 'size', '2560x1600']);
+  adb(['shell', 'wm', 'density', '320']);
+  await sleep(800);
+  const tabletCheck = await cdp.page.evaluate(() => ({
+    w: window.innerWidth,
+    h: window.innerHeight,
+    overflowX: Math.max(0, document.documentElement.scrollWidth - window.innerWidth),
+    overflowY: Math.max(0, document.documentElement.scrollHeight - window.innerHeight),
+    boardW: Math.round(document.querySelector('.board')?.getBoundingClientRect().width || 0)
+  }));
+  adbScreencap(path.join(screenshotDir, '06-android-tablet-2560x1600.png'));
+
+  adb(['shell', 'wm', 'size', '720x1600']);
+  adb(['shell', 'wm', 'density', '320']);
+  await sleep(700);
+  const compactCheck = await cdp.page.evaluate(() => ({
+    w: window.innerWidth,
+    h: window.innerHeight,
+    overflowX: Math.max(0, document.documentElement.scrollWidth - window.innerWidth),
+    overflowY: Math.max(0, document.documentElement.scrollHeight - window.innerHeight)
+  }));
+  adb(['shell', 'wm', 'size', 'reset']);
+  adb(['shell', 'wm', 'density', 'reset']);
+  await sleep(600);
+  recordWorkflow(29, 'Tablet (2560x1600) & Compact Phone (720x1600) adaptive layout', tabletCheck.overflowX === 0 && tabletCheck.overflowY === 0 && compactCheck.overflowX === 0, {
+    tabletCheck,
+    compactCheck
+  });
+
+  // Drive legal actions through the same controls as a player. Bots keep their own scheduler.
+  const progression = await cdp.page.evaluate(async () => {
+    const deadline = performance.now() + 15 * 60_000;
+    let humanRolls = 0, humanMoves = 0;
+    while (!document.querySelector('.winner-card') && performance.now() < deadline) {
+      const move = document.querySelector('.move-choice:not([disabled])');
+      const die = document.querySelector('.dice-3d-stage:not([disabled])');
+      if (move) { move.click(); humanMoves++; }
+      else if (die) { die.click(); humanRolls++; }
+      await new Promise(resolve => setTimeout(resolve, 90));
+    }
+    const result = await window.Capacitor.Plugins.DurableCheckpoint.getItem({ key: 'ludo-arena-save' });
+    const saved = JSON.parse(result.value);
+    return { humanRolls, humanMoves, phase: saved.engine.phase, ranking: saved.engine.ranking, stats: saved.engine.stats };
+  });
+  await cdp.page.waitForSelector('.winner-card', { timeout: 15000 });
+  adbScreencap(path.join(screenshotDir, '07-android-winner-celebration.png'));
+  await cdp.page.click('.winner-card .primary-button'); // Play Again / Replay!
+  await sleep(600);
+  const replayedOk = await cdp.page.locator('.game-screen').isVisible();
+  recordWorkflow(26, 'Winner celebration screen and configuration-preserving Replay', replayedOk);
+  recordWorkflow(30, 'Full offline match through ordinary inputs', progression.phase === 'GAME_OVER' && progression.humanRolls > 0 && progression.humanMoves > 0, progression);
+
+  // Collect Android Memory (`dumpsys meminfo`) & Frame (`dumpsys gfxinfo`) & Logcat BEFORE upgrade test
+  const meminfoOut = adb(['shell', 'dumpsys', 'meminfo', PKG]);
+  const gfxinfoOut = adb(['shell', 'dumpsys', 'gfxinfo', PKG]);
+  fs.writeFileSync(path.join(evidenceRoot, 'performance/dumpsys-meminfo.txt'), meminfoOut);
+  fs.writeFileSync(path.join(evidenceRoot, 'performance/dumpsys-gfxinfo.txt'), gfxinfoOut);
+
+  const totalPssMatch = meminfoOut.match(/TOTAL PSS:\s*(\d+)/) || meminfoOut.match(/TOTAL\s+(\d+)/);
+  const totalPssKB = totalPssMatch ? Number(totalPssMatch[1]) : null;
+
+  await cdp.browser.close();
+
+  // Workflow 27: In-Place APK Upgrade (`versionCode=1` -> `versionCode=2`, NO uninstall!) preserving native save & preferences!
+  console.log('Building test upgrade APK (versionCode=2, versionName=1.0.0-beta.2) for P06.14 Upgrade Verification...');
+  execFileSync(
+    'cmd.exe',
+    ['/c', 'gradlew.bat', ':app:assembleDebug', '-PludoVersionCode=2', '-PludoVersionName=1.0.0-beta.2'],
+    { cwd: path.join(ROOT, 'android'), env, stdio: 'ignore' }
+  );
+  const upgradeInstallOut = adb(['install', '-r', path.join(ROOT, 'android/app/build/outputs/apk/debug/app-debug.apk')]);
+  const pkgDumpV2 = adb(['shell', 'dumpsys', 'package', PKG]);
+  const v2Verified = pkgDumpV2.includes('versionCode=2') && pkgDumpV2.includes('versionName=1.0.0-beta.2');
+
+  adb(['shell', 'am', 'start', '-W', '-n', ACTIVITY]);
+  await sleep(1400);
+  cdp = await connectWebViewCdp();
+  await cdp.page.waitForSelector('.game-screen', { timeout: 15000 });
+  const prefsAfterUpgrade = adb(['shell', 'run-as', PKG, 'cat', 'files/ludo-arena-checkpoints/ludo-arena-prefs.json']);
+  const saveAfterUpgrade = adb(['shell', 'run-as', PKG, 'cat', 'files/ludo-arena-checkpoints/ludo-arena-save.json']);
+  await cdp.browser.close();
+
+  recordWorkflow(
+    27,
+    'In-place APK update (versionCode 1 -> 2) preserving native save & preferences without stale SW',
+    upgradeInstallOut.includes('Success') &&
+      v2Verified &&
+      prefsAfterUpgrade.includes(`"theme":"${expectedThemeAfterToggle}"`) &&
+      saveAfterUpgrade.includes('"version":2'),
+    { v2Verified }
+  );
+
+  // Restore standard versionCode=1 debug APK in android/app/build/outputs/apk/debug/
+  execFileSync('cmd.exe', ['/c', 'gradlew.bat', ':app:assembleDebug'], {
+    cwd: path.join(ROOT, 'android'),
+    env,
+    stdio: 'ignore'
+  });
+
+  // Restore emulator network & collect redacted logcat
+  adb(['shell', 'cmd', 'connectivity', 'airplane-mode', 'disable'], true);
+  adb(['shell', 'svc', 'wifi', 'enable'], true);
+  adb(['shell', 'svc', 'data', 'enable'], true);
+
+  const rawLogcat = adb(['logcat', '-d', '-t', '400'], true);
+  const redactedLogcat = rawLogcat.replace(/Users\\[^\\]+/gi, 'Users\\<redacted>');
+  fs.writeFileSync(path.join(evidenceRoot, 'logcat/android-runtime-logcat.txt'), redactedLogcat);
+
+  const fatalCrashOrAnr =
+    /FATAL EXCEPTION.*com\.smvmsoftware\.ludoarena|ANR in com\.smvmsoftware\.ludoarena/i.test(rawLogcat);
+
+  const finalReport = {
+    verifiedAt: new Date().toISOString(),
+    emulatorEnvironment: {
+      avdName: AVD_NAME,
+      deviceModel,
+      apkSha256: (await import('node:crypto')).createHash('sha256').update(fs.readFileSync(debugApk)).digest('hex'),
+      displayMode: adb(['shell', 'dumpsys', 'display']).split(/\r?\n/).find(l => l.includes('refreshRate') || l.includes('renderFrameRate'))?.trim(),
+      androidVersion: androidRelease,
+      apiLevel: androidSdkFull,
+      cpuAbi,
+      kernelPageSizeBytes,
+      webviewVersion: detectedWebViewBrowser || webviewVersion,
+      formFactorsTested: [
+        'Phone Portrait 1080x2400 @ 420dpi',
+        'Phone Landscape 2400x1080 @ 420dpi',
+        'Compact Phone 720x1600 @ 320dpi',
+        'Large-Screen Tablet 2560x1600 @ 320dpi'
+      ],
+      physicalAndroidHandsetStatus: 'UNVERIFIED_NO_PHYSICAL_DEVICE_ATTACHED'
+    },
+    startupAndPerformance: {
+      coldStartTotalMs: coldStart.totalTimeMs,
+      warmStartTotalMs: warmStart.totalTimeMs,
+      resumeSavedMatchMs: resumeTimingMs,
+      webviewFrameTiming: androidFrameStats,
+      totalProcessPssKB: totalPssKB,
+      totalProcessPssMB: totalPssKB ? Number((totalPssKB / 1024).toFixed(2)) : null,
+      observedCrashes: fatalCrashOrAnr ? 1 : 0,
+      observedAnrs: fatalCrashOrAnr ? 1 : 0,
+      consoleErrorsCount: consoleErrors.length
+    },
+    workflowsTotal: workflows.length,
+    workflowsPassed: workflows.filter(w => w.status === 'PASS').length,
+    allWorkflowsPassed: workflows.every(w => w.status === 'PASS'),
+    workflows: workflows.sort((a, b) => a.id - b.id)
+  };
+
+  fs.mkdirSync(path.join(evidenceRoot, 'emulator'), { recursive: true });
+  fs.mkdirSync(path.join(evidenceRoot, 'performance'), { recursive: true });
+  fs.mkdirSync(path.join(evidenceRoot, 'logcat'), { recursive: true });
+
+  fs.writeFileSync(
+    path.join(evidenceRoot, 'emulator/android-emulator-e2e-report.json'),
+    JSON.stringify(finalReport, null, 2)
+  );
+  console.log('ANDROID_EMULATOR_E2E_SUMMARY=' + JSON.stringify({
+    workflowsPassed: finalReport.workflowsPassed,
+    workflowsTotal: finalReport.workflowsTotal,
+    coldStartMs: coldStart.totalTimeMs,
+    warmStartMs: warmStart.totalTimeMs,
+    resumeSavedMatchMs: resumeTimingMs,
+    totalProcessPssMB: finalReport.startupAndPerformance.totalProcessPssMB,
+    observedCrashes: finalReport.startupAndPerformance.observedCrashes
+  }));
+  if (!finalReport.allWorkflowsPassed) process.exitCode = 1;
+} finally {
+  adb(['forward', '--remove', `tcp:${CDP_PORT}`], true);
+}

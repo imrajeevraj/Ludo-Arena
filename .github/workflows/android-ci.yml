@@ -1,0 +1,90 @@
+name: Android Build & Artifact Verification
+
+on:
+  push:
+    branches:
+      - main
+      - 'feature/phase-06**'
+      - 'feature/phase-09**'
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+env:
+  CI: 'true'
+  NG_CLI_ANALYTICS: 'false'
+  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+
+jobs:
+  android-verify:
+    name: Web Gate, Capacitor Sync, Gradle Lint/Tests & Unsigned APK/AAB Verification
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure Node.js 20 LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20.20.0'
+          cache: 'npm'
+
+      - name: Configure Java JDK 21 LTS
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+          cache: 'gradle'
+
+      - name: Install required Android platform and build tools
+        run: sdkmanager 'platforms;android-36' 'build-tools;36.1.0'
+
+      - name: Install npm dependencies reproducibly
+        run: npm ci
+
+      - name: TypeScript checks (application & specs)
+        run: |
+          npx tsc --noEmit -p tsconfig.app.json
+          npx tsc --noEmit -p tsconfig.spec.json
+
+      - name: Execute complete blocking web & platform test suite
+        run: npx ng test --watch=false --coverage
+
+      - name: Build Angular production bundle & sync Capacitor Android
+        run: npm run android:sync
+
+      - name: Generate deterministic Android launcher & splash resources
+        run: node scripts/android/generate-android-branding.mjs
+
+      - name: Execute native Gradle unit tests & Android lint
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew testDebugUnitTest lintDebug
+
+      - name: Build Debug APK, Unsigned Release APK & Unsigned Release AAB (zero PR secrets exposed)
+        run: node scripts/android/android-workflow.mjs package-all
+
+      - name: Validate generated artifacts & checksums
+        run: |
+          test -f dist/android-artifacts/LudoArena-1.0.0-beta.1-debug.apk
+          test -f dist/android-artifacts/LudoArena-1.0.0-beta.1-release-unsigned.apk
+          test -f dist/android-artifacts/LudoArena-1.0.0-beta.1-release.aab
+          test -f dist/android-artifacts/SHA256SUMS.txt
+          (cd dist/android-artifacts && sha256sum --check SHA256SUMS.txt)
+
+      - name: Upload Android build verification artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ludo-arena-android-verification-artifacts
+          retention-days: 14
+          path: |
+            dist/android-artifacts/
+            android/app/build/reports/lint-results-debug.html
+            android/app/build/reports/tests/testDebugUnitTest/

@@ -11,6 +11,7 @@ import { StorageOperationResult } from '../models/storage.models';
 import { migratePersistedGame } from '../persistence/game-save-migrator';
 import { validatePersistedGameV2 } from '../persistence/game-save-validator';
 import { ResilientStorageAdapter } from '../persistence/resilient-storage.adapter';
+import { NativeStorageAdapter } from '../platform/storage/native-storage.adapter';
 
 export function buildResumableSummary(
   snapshot: PersistedGameV2,
@@ -56,12 +57,31 @@ export function buildResumableSummary(
 export class GamePersistenceService {
   readonly storage: ResilientStorageAdapter;
 
-  constructor(@Optional() storage?: ResilientStorageAdapter) {
+  constructor(
+    @Optional() storage?: ResilientStorageAdapter,
+    @Optional() private readonly nativeStorage?: NativeStorageAdapter
+  ) {
     this.storage = storage ?? new ResilientStorageAdapter();
   }
 
   get storageHealth() {
     return this.storage.health;
+  }
+
+  /**
+   * Awaits any queued asynchronous native storage writes (`P06.3 §2` & `§3`).
+   * On Web/PWA this resolves immediately with the current synchronous durability state.
+   */
+  hasPendingNativeWrites(): boolean {
+    return this.nativeStorage?.hasPendingWrites() ?? false;
+  }
+
+  async flushPendingWrites(): Promise<boolean> {
+    if (this.nativeStorage?.initialized()) {
+      const res = await this.nativeStorage.flushPendingWrites();
+      return res.ok && res.durable && this.storage.health().durable;
+    }
+    return this.storage.health().durable;
   }
 
   /**

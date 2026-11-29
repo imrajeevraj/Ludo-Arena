@@ -88,13 +88,13 @@
           <div class="resume-header">
             <span class="resume-kicker">SAVED MATCH READY</span>
             <span class="durability-tag" [class.tag-warn]="!summary.durable">
-              {{ summary.durable ? 'Saved on Device' : 'Session Memory Only' }}
+              {{ persistence.hasPendingNativeWrites() ? 'Saving?' : summary.durable ? 'Saved on Device' : 'Session Memory Only' }}
             </span>
           </div>
           <p class="resume-meta">
             {{ summary.playerCount }} Players · {{ summary.modeLabel }} · Current turn:
             <b>{{ summary.currentPlayerName }}</b>
-            @if (!summary.durable) {
+            @if (!summary.durable && !persistence.hasPendingNativeWrites()) {
               <em>(Session memory only)</em>
             }
           </p>
@@ -163,8 +163,14 @@
       </nav>
 
       <footer class="home-status-strip" aria-label="Application readiness">
-        <span class="status-dot" [class.offline-dot]="!pwaInstall.isOnline()"></span>
-        <span>{{ pwaInstall.isOnline() ? 'Offline-Ready PWA' : 'Offline Mode Active' }}</span>
+        <span class="status-dot" [class.offline-dot]="!platform.isAndroidNative() && !pwaInstall.isOnline()"></span>
+        <span>{{
+          platform.isAndroidNative()
+            ? 'Android Offline Edition'
+            : pwaInstall.isOnline()
+              ? 'Offline-Ready PWA'
+              : 'Offline Mode Active'
+        }}</span>
         <span aria-hidden="true">·</span>
         <span>{{ storageHealth().durable ? 'Local Save Enabled' : 'Memory-Only Session' }}</span>
         @if (pwaInstall.isStandalone()) {
@@ -533,13 +539,21 @@
         (click)="$event.stopPropagation()">
         <p class="eyebrow">CONFIRM SESSION ACTION</p>
         <h2 id="session-confirm-title">
-          {{ pendingConfirmAction === 'discard-save' ? 'Discard saved match?' : 'Abandon match &amp; setup new?' }}
+          {{
+            pendingConfirmAction === 'discard-save'
+              ? 'Discard saved match?'
+              : pendingConfirmAction === 'save-and-exit'
+                ? 'Save &amp; exit to Home?'
+                : 'Abandon match &amp; setup new?'
+          }}
         </h2>
         <p class="confirm-copy">
           {{
             pendingConfirmAction === 'discard-save'
               ? 'This permanently removes your saved match progress from local storage.'
-              : 'Current active board progress will be cleared and you will return to Match Setup.'
+              : pendingConfirmAction === 'save-and-exit'
+                ? 'Your current match progress will be saved on this device so you can continue anytime from Home.'
+                : 'Current active board progress will be cleared and you will return to Match Setup.'
           }}
         </p>
         <div class="confirm-actions">
@@ -548,10 +562,16 @@
             class="primary-button"
             data-dialog-autofocus
             (click)="confirmPendingSessionAction()">
-            {{ pendingConfirmAction === 'discard-save' ? 'Discard Saved Match' : 'Clear &amp; Open Setup' }}
+            {{
+              pendingConfirmAction === 'discard-save'
+                ? 'Discard Saved Match'
+                : pendingConfirmAction === 'save-and-exit'
+                  ? 'Save &amp; Exit'
+                  : 'Clear &amp; Open Setup'
+            }}
           </button>
           <button type="button" class="secondary-button" (click)="cancelPendingSessionAction()">
-            Cancel
+            {{ pendingConfirmAction === 'save-and-exit' ? 'Keep Playing' : 'Cancel' }}
           </button>
         </div>
       </section>
@@ -641,6 +661,11 @@
                 <option value="25" [selected]="audioVolumePercent === 25">25%</option>
               </select>
             </label>
+            <label class="setting-row">Haptic feedback
+              <button type="button" class="setting-choice" (click)="toggleHaptics()">
+                {{ hapticsEnabled ? 'On' : 'Off' }} · Change
+              </button>
+            </label>
           </div>
 
           <div class="settings-section">
@@ -696,7 +721,13 @@
             <h3 class="settings-heading">About</h3>
             <p class="about-line">
               <b>Ludo Arena</b> v{{ appVersion }} · SMVM Software ·
-              {{ pwaInstall.isOnline() ? 'Offline-Ready PWA' : 'Offline Active' }} ·
+              {{
+                platform.isAndroidNative()
+                  ? 'Android Offline Edition'
+                  : pwaInstall.isOnline()
+                    ? 'Offline-Ready PWA'
+                    : 'Offline Active'
+              }} ·
               {{ storageHealth().durable ? 'Durable Storage' : 'Memory Fallback' }}
             </p>
             <button type="button" class="text-control" (click)="openRules()">View Rules Guide →</button>

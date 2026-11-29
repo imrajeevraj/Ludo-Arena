@@ -1,6 +1,7 @@
 import { Injectable, OnDestroy, Optional, computed, signal } from '@angular/core';
 import { SwUpdate, VersionEvent } from '@angular/service-worker';
 import { Subscription } from 'rxjs';
+import { PlatformService } from '../platform/platform.service';
 
 export interface BeforeInstallPromptEvent extends Event {
   readonly platforms?: string[];
@@ -54,6 +55,7 @@ export class PwaInstallService implements OnDestroy {
   readonly updateAvailable = this.updateReadyState.asReadonly();
 
   readonly supportsManualIosInstall = computed<boolean>(() => {
+    if (this.platform?.isAndroidNative()) return false;
     if (this.standaloneState() || this.canPromptState()) return false;
     if (typeof navigator === 'undefined') return false;
     const ua = navigator.userAgent || '';
@@ -61,10 +63,16 @@ export class PwaInstallService implements OnDestroy {
   });
 
   readonly showInstallAction = computed<boolean>(
-    () => !this.standaloneState() && (this.canPromptState() || this.supportsManualIosInstall())
+    () =>
+      !this.platform?.isAndroidNative() &&
+      !this.standaloneState() &&
+      (this.canPromptState() || this.supportsManualIosInstall())
   );
 
-  constructor(@Optional() private readonly swUpdate?: SwUpdate) {
+  constructor(
+    @Optional() private readonly swUpdate?: SwUpdate,
+    @Optional() private readonly platform?: PlatformService
+  ) {
     this.detectInitialEnvironment();
     if (this.swUpdate?.isEnabled) {
       this.swSub = this.swUpdate.versionUpdates.subscribe((evt: VersionEvent) => {

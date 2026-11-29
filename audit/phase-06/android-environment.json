@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "Ludo Arena",
+  "phase": "Phase 06 — Native Android Application",
+  "hostEnvironment": {
+    "os": "Microsoft Windows NT 10.0.26300.0 (Windows 11 x64)",
+    "diskFreeGB": { "C": 109.04, "D": 55.88 },
+    "nodeVersion": "v20.20.0",
+    "npmVersion": "11.12.1",
+    "javaVersion": "21.0.10 LTS (Java HotSpot 64-Bit Server VM 21.0.10+8-LTS-217)",
+    "javaHome": "C:\\Program Files\\Java\\jdk-21.0.10",
+    "androidSdkRoot": "C:\\Users\\rajee\\AppData\\Local\\Android\\Sdk",
+    "adbVersion": "1.0.41 (36.0.2-14143358)",
+    "emulatorVersion": "36.3.10.0 (build_id 14472402)",
+    "hardwareVirtualization": "WHPX (10.0.26300) installed and usable (accel: 0)",
+    "installedPlatforms": ["android-36"],
+    "installedBuildTools": ["35.0.0", "36.1.0"],
+    "installedNdk": ["26.3.11579264"],
+    "installedSystemImages": ["system-images\\android-36.1\\google_apis_playstore\\x86_64"],
+    "sdkLicensesAccepted": ["android-sdk-license"],
+    "connectedPhysicalDevicesAtAudit": 0
+  }
+}

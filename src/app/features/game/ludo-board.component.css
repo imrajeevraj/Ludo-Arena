@@ -13,9 +13,15 @@
   justify-content: center;
   width: 100%;
   gap: 6px;
+  --safe-v: calc(var(--safe-top, 0px) + var(--safe-bottom, 0px));
+  --safe-h: calc(var(--safe-left, 0px) + var(--safe-right, 0px));
   --portrait-board-size: clamp(
     240px,
-    min(calc(100vw - 16px), calc(100svh - 292px), calc(100dvh - 292px)),
+    min(
+      calc(100vw - 16px - var(--safe-h)),
+      calc(100svh - 292px - var(--safe-v)),
+      calc(100dvh - 292px - var(--safe-v))
+    ),
     640px
   );
 }
@@ -236,8 +242,12 @@
 @media (orientation: portrait) and (max-width: 440px) {
   .board-shell {
     --portrait-board-size: clamp(
-      230px,
-      min(calc(100vw - 10px), calc(100svh - 254px), calc(100dvh - 254px)),
+      216px,
+      min(
+        calc(100vw - 10px - var(--safe-h)),
+        calc(100svh - 254px - var(--safe-v)),
+        calc(100dvh - 254px - var(--safe-v))
+      ),
       420px
     );
   }
@@ -248,8 +258,12 @@
   .board-shell {
     gap: 4px;
     --portrait-board-size: clamp(
-      216px,
-      min(calc(100vw - 8px), calc(100svh - 256px), calc(100dvh - 256px)),
+      204px,
+      min(
+        calc(100vw - 8px - var(--safe-h)),
+        calc(100svh - 256px - var(--safe-v)),
+        calc(100dvh - 256px - var(--safe-v))
+      ),
       300px
     );
   }
@@ -283,7 +297,11 @@
     padding-inline: clamp(4px, 1.2vw, 18px);
     --landscape-board-size: clamp(
       220px,
-      min(calc(100svh - 144px), calc(100dvh - 144px), calc(100vw - 472px)),
+      min(
+        calc(100svh - 144px - var(--safe-v)),
+        calc(100dvh - 144px - var(--safe-v)),
+        calc(100vw - 472px - var(--safe-h))
+      ),
       840px
     );
   }
@@ -319,8 +337,12 @@
     column-gap: 6px;
     padding-inline: 4px;
     --landscape-board-size: clamp(
-      196px,
-      min(calc(100svh - 96px), calc(100dvh - 96px), calc(100vw - 324px)),
+      180px,
+      min(
+        calc(100svh - 96px - var(--safe-v)),
+        calc(100dvh - 96px - var(--safe-v)),
+        calc(100vw - 324px - var(--safe-h))
+      ),
       380px
     );
   }

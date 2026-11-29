@@ -40,3 +40,8 @@ subprojects {
 task clean(type: Delete) {
     delete rootProject.buildDir
 }
+
+tasks.named('wrapper') {
+    gradleVersion = '8.13'
+    distributionType = Wrapper.DistributionType.BIN
+}

@@ -278,7 +278,7 @@ const serial = process.env.ANDROID_SERIAL || 'emulator-5554';
 if (!/^emulator-\d+$/.test(serial)) throw new Error('Use the dedicated Android emulator');
 env.ANDROID_SERIAL = serial;
 await waitForBootCompleted();
-if (adb(['emu', 'avd', 'name']).split(/\r?\n/)[0] !== AVD_NAME) {
+if (adb(['emu', 'avd', 'name']).split(/\r?\n/)[0].trim() !== AVD_NAME) {
   throw new Error('Expected the dedicated ' + AVD_NAME + ' emulator');
 }
 
@@ -722,6 +722,25 @@ try {
   recordWorkflow(26, 'Winner celebration screen and configuration-preserving Replay', replayedOk);
   recordWorkflow(30, 'Full offline match through ordinary inputs', progression.phase === 'GAME_OVER' && progression.humanRolls > 0 && progression.humanMoves > 0, progression);
 
+  const bridgeTimings = await cdp.page.evaluate(async () => {
+    const api = window.Capacitor.Plugins.DurableCheckpoint;
+    const key = 'verification-only-latency';
+    const value = (await api.getItem({key: 'ludo-arena-save'})).value;
+    if (!value) throw new Error('Missing checkpoint sample');
+    const writeMs = [], readMs = [];
+    try {
+      for (let i = 0; i < 20; i++) {
+        let start = performance.now();
+        const ack = await api.setItem({key, value});
+        writeMs.push(performance.now() - start);
+        start = performance.now();
+        const result = await api.getItem({key});
+        readMs.push(performance.now() - start);
+        if (!ack.durable || result.value !== value) throw new Error('Checkpoint read-back mismatch');
+      }
+      return {payloadBytes: new TextEncoder().encode(value).length, writeMs, readMs};
+    } finally { await api.removeItem({key}); }
+  });
   // Collect Android Memory (`dumpsys meminfo`) & Frame (`dumpsys gfxinfo`) & Logcat BEFORE upgrade test
   const meminfoOut = adb(['shell', 'dumpsys', 'meminfo', PKG]);
   const gfxinfoOut = adb(['shell', 'dumpsys', 'gfxinfo', PKG]);
@@ -774,12 +793,12 @@ try {
   adb(['shell', 'svc', 'wifi', 'enable'], true);
   adb(['shell', 'svc', 'data', 'enable'], true);
 
-  const rawLogcat = adb(['logcat', '-d', '-t', '400'], true);
+  const rawLogcat = adb(['logcat', '-d', '-s', 'AndroidRuntime:E', 'ActivityManager:E', 'chromium:E'], true);
   const redactedLogcat = rawLogcat.replace(/Users\\[^\\]+/gi, 'Users\\<redacted>');
   fs.writeFileSync(path.join(evidenceRoot, 'logcat/android-runtime-logcat.txt'), redactedLogcat);
 
-  const fatalCrashOrAnr =
-    /FATAL EXCEPTION.*com\.smvmsoftware\.ludoarena|ANR in com\.smvmsoftware\.ludoarena/i.test(rawLogcat);
+  const observedCrashes = (rawLogcat.match(/Process: com\.smvmsoftware\.ludoarena,/g) || []).length;
+  const observedAnrs = (rawLogcat.match(/ANR in com\.smvmsoftware\.ludoarena/g) || []).length;
 
   const finalReport = {
     verifiedAt: new Date().toISOString(),
@@ -803,13 +822,16 @@ try {
     },
     startupAndPerformance: {
       coldStartTotalMs: coldStart.totalTimeMs,
-      warmStartTotalMs: warmStart.totalTimeMs,
+      foregroundStart: warmStart,
+      coldStart: coldStart,
+      warmStartTotalMs: /LaunchState:\s*WARM/.test(warmStart.raw) ? warmStart.totalTimeMs : null,
       resumeSavedMatchMs: resumeTimingMs,
+      nativeCheckpointBridge: bridgeTimings,
       webviewFrameTiming: androidFrameStats,
       totalProcessPssKB: totalPssKB,
       totalProcessPssMB: totalPssKB ? Number((totalPssKB / 1024).toFixed(2)) : null,
-      observedCrashes: fatalCrashOrAnr ? 1 : 0,
-      observedAnrs: fatalCrashOrAnr ? 1 : 0,
+      observedCrashes,
+      observedAnrs,
       consoleErrorsCount: consoleErrors.length
     },
     workflowsTotal: workflows.length,

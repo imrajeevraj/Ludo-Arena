@@ -14,6 +14,8 @@ import { migratePersistedGame } from '../../persistence/game-save-migrator';
 import { NATIVE_KV_DRIVER, NativeKeyValueDriver } from '../platform.models';
 import { createCapacitorKeyValueDriver } from './capacitor-kv.driver';
 
+import { isValidPreferencesObject } from '../../persistence/preferences-validator';
+
 export const NATIVE_WEBVIEW_MIGRATION_MARKER = 'ludo-arena-native-migrated-v1';
 
 const PRELOADED_KEYS = [
@@ -434,6 +436,13 @@ export class NativeStorageAdapter implements StorageAdapter {
           interrupted = true;
         }
         if (rawLegacy !== null && !this.mirror.has(prefKey)) {
+          try {
+            if (prefKey === PREFS_STORAGE_KEY && !isValidPreferencesObject(JSON.parse(rawLegacy))) continue;
+            if (prefKey === LEGACY_THEME_KEY && !['light', 'dark'].includes(rawLegacy)) continue;
+            if (prefKey === LEGACY_MUTED_KEY && !['true', 'false'].includes(rawLegacy)) continue;
+          } catch {
+            continue;
+          }
           const ok = await this.writeAndVerifyDurable(prefKey, rawLegacy);
           if (ok) {
             this.mirror.set(prefKey, rawLegacy);

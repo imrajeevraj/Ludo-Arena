@@ -71,9 +71,12 @@ describe('P06.3 — NativeStorageAdapter Read/Write/Remove, Barrier & Failure De
     // Write & flush
     const writeRes = adapter.setItem(SAVE_STORAGE_KEY, '{"sessionId":"s1","revision":1}');
     expect(writeRes.ok).toBe(true);
+    expect(writeRes.durable).toBe(false);
+    expect(adapter.getItem(SAVE_STORAGE_KEY).durable).toBe(false);
     const flushed = await adapter.flushPendingWrites();
     expect(flushed.ok).toBe(true);
     expect(flushed.durable).toBe(true);
+    expect(adapter.getItem(SAVE_STORAGE_KEY).durable).toBe(true);
     expect(flushed.confirmedRevision).toBe(1);
     expect(store.get(SAVE_STORAGE_KEY)).toBe('{"sessionId":"s1","revision":1}');
 
@@ -249,7 +252,7 @@ describe('P06.3 — NativeStorageAdapter Read/Write/Remove, Barrier & Failure De
         throw new Error('Cannot remove legacy item');
       }
     });
-    expect(repRemThrow.migratedPrefsFromWebView).toBe(true);
+    expect(repRemThrow.migratedPrefsFromWebView).toBe(false); // Incomplete legacy preference schema is preserved in the WebView.
     expect(repRemThrow.migratedSaveFromWebView).toBe(true);
   });
 });

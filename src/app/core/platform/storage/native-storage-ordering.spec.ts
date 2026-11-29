@@ -62,6 +62,7 @@ describe('P06.3 — NativeStorageAdapter Revision Ordering & Out-of-Order Write 
     expect(newSessionRes.ok).toBe(true);
     await adapter.flushPendingWrites();
     expect(JSON.parse(store.get(SAVE_STORAGE_KEY)!).sessionId).toBe('sess-beta');
+    expect(adapter.lastConfirmedRevision()).toBe(1);
 
     // removeItem followed immediately by setItem before removeItem flushes preserves the new value
     adapter.removeItem(SAVE_STORAGE_KEY);

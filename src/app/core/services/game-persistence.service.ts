@@ -392,6 +392,9 @@ export class GamePersistenceService {
 
     const writeRes = this.save(validated.state);
     if (!writeRes.ok) {
+      if (writeRes.errorCode === 'STALE_WRITE') {
+        return {ok: false, reason: 'CONFLICT_DETECTED', detail: 'STALE_NATIVE_CHECKPOINT', durable: false, mode: writeRes.mode};
+      }
       return {
         ok: false,
         reason: 'STORAGE_FAILED',

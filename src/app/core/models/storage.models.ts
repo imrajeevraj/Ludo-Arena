@@ -5,6 +5,7 @@ export type StorageErrorCode =
   | 'QUOTA_EXCEEDED'
   | 'STORAGE_UNAVAILABLE'
   | 'READ_FAILED'
+  | 'STALE_WRITE'
   | 'WRITE_FAILED'
   | 'REMOVE_FAILED'
   | 'SERIALIZATION_ERROR';

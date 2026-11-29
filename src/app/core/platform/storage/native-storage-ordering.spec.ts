@@ -1,3 +1,4 @@
+import { ResilientStorageAdapter } from '../../persistence/resilient-storage.adapter';
 import { describe, expect, it } from 'vitest';
 import { SAVE_STORAGE_KEY } from '../../models/persistence.models';
 import { NativeKeyValueDriver } from '../platform.models';
@@ -63,6 +64,12 @@ describe('P06.3 — NativeStorageAdapter Revision Ordering & Out-of-Order Write 
     await adapter.flushPendingWrites();
     expect(JSON.parse(store.get(SAVE_STORAGE_KEY)!).sessionId).toBe('sess-beta');
     expect(adapter.lastConfirmedRevision()).toBe(1);
+
+    const resilient = new ResilientStorageAdapter(adapter);
+    const late = resilient.setItem(SAVE_STORAGE_KEY, JSON.stringify({sessionId: 'sess-alpha', revision: 99}));
+    expect(late).toMatchObject({ok: false, errorCode: 'STALE_WRITE'});
+    expect(resilient.getItem(SAVE_STORAGE_KEY)).toMatchObject({value: JSON.stringify({sessionId: 'sess-beta', revision: 1})});
+    expect(adapter.setItem(SAVE_STORAGE_KEY, JSON.stringify({sessionId: 'sess-beta', revision: 1, altered: true})).ok).toBe(false);
 
     // removeItem followed immediately by setItem before removeItem flushes preserves the new value
     adapter.removeItem(SAVE_STORAGE_KEY);

@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process';
+import { execFile, execFileSync } from 'node:child_process';
 import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
@@ -143,7 +143,7 @@ async function createRawCdpPage(wsUrl) {
         (sel, idx) => {
           const els = document.querySelectorAll(sel);
           const el = els[idx];
-          if (!el) return false;
+          if (!el || el.disabled) return false;
           el.click();
           return true;
         },
@@ -213,7 +213,7 @@ async function createRawCdpPage(wsUrl) {
           isVisible: () =>
             evaluate(s => {
               const el = document.querySelector(s);
-              if (!el) return false;
+              if (!el || el.disabled) return false;
               const r = el.getBoundingClientRect();
               return r.width > 0 && r.height > 0;
             }, sel),
@@ -282,9 +282,89 @@ if (adb(['emu', 'avd', 'name']).split(/\r?\n/)[0].trim() !== AVD_NAME) {
   throw new Error('Expected the dedicated ' + AVD_NAME + ' emulator');
 }
 
+if (process.argv.includes('--offline-install')) {
+  const oldMode = adb(['shell', 'settings', 'get', 'global', 'airplane_mode_on']);
+  try {
+    adb(['shell', 'cmd', 'connectivity', 'airplane-mode', 'enable']);
+    adb(['uninstall', PKG], true);
+    const installed = adb(['install', path.join(ROOT, 'dist/android-artifacts/LudoArena-1.0.0-beta.1-debug.apk')]);
+    const start = performance.now();
+    const launch = adb(['shell', 'am', 'start', '-W', '-n', ACTIVITY]);
+    const cold = await connectWebViewCdp();
+    await cold.page.waitForSelector('.home-screen h1');
+    const home = await cold.page.evaluate(() => ({
+      title: document.querySelector('.home-screen h1').innerText,
+      ready: Boolean(document.querySelector('.home-actions button:not([disabled])')),
+      origin: location.origin,
+      requestedOrigins: [...new Set(performance.getEntriesByType('resource').map(r => new URL(r.name).origin))],
+      navigation: performance.getEntriesByType('navigation')[0]?.toJSON(),
+    }));
+    const homeObservedByMs = Math.round(performance.now() - start);
+    await cold.browser.close();
+    const beforePid = adb(['shell', 'pidof', PKG]);
+    const warm = adb(['shell', 'am', 'start', '-W', '-f', '0x10008000', '-n', ACTIVITY]);
+    const afterPid = adb(['shell', 'pidof', PKG]);
+    const mode = adb(['shell', 'settings', 'get', 'global', 'airplane_mode_on']);
+    fs.writeFileSync(path.join(evidenceRoot, 'emulator/offline-cold-and-warm.json'), JSON.stringify({
+      installed, mode, launch, homeObservedByMs, home, warm, beforePid, afterPid
+    }, null, 2));
+    if (!installed.includes('Success') || mode !== '1' || !home.ready || home.origin !== 'https://localhost') process.exitCode = 1;
+  } finally {
+    adb(['forward', '--remove', 'tcp:' + CDP_PORT], true);
+    adb(['shell', 'cmd', 'connectivity', 'airplane-mode', oldMode === '1' ? 'enable' : 'disable']);
+  }
+  process.exit(process.exitCode || 0);
+}
+
+// A separate invocation can reproduce process death without altering the user's match.
+if (process.argv.includes('--interrupt-write')) {
+  const key = 'phase06-interruption-probe';
+  const evidence = [];
+  try {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      adb(['shell', 'am', 'start', '-W', '-n', ACTIVITY]);
+      const cdp = await connectWebViewCdp();
+      await cdp.page.evaluate(async key => {
+        await window.Capacitor.Plugins.DurableCheckpoint.setItem({key, value: 'previous'});
+      }, key);
+      // Watch the specific temporary file on the guest. Stop the app as soon as it is observed.
+      const watch = new Promise((resolve, reject) => execFile(ADB, ['shell',
+        'for n in $(seq 1 1500); do if run-as ' + PKG + ' test -f files/ludo-arena-checkpoints/' + key +
+        '.tmp; then am force-stop ' + PKG + '; echo observed; exit 0; fi; done; exit 1'
+      ], {env, timeout: 30000}, (err, stdout) => err ? reject(err) : resolve(stdout.trim())));
+      const writers = cdp.page.evaluate(async key => {
+        const value = 'x'.repeat(512 * 1024);
+        for (let i = 0; i < 100; i++) await window.Capacitor.Plugins.DurableCheckpoint.setItem({key, value});
+      }, key).catch(() => {}); // Closing the process also closes its debug socket.
+      const observed = await watch;
+      await writers;
+      await cdp.browser.close();
+      adb(['shell', 'am', 'start', '-W', '-n', ACTIVITY]);
+      const reopened = await connectWebViewCdp();
+      const result = await reopened.page.evaluate(async key => {
+        const store = window.Capacitor.Plugins.DurableCheckpoint;
+        const {value} = await store.getItem({key});
+        const intact = value === 'previous' || value === 'x'.repeat(512 * 1024);
+        await store.removeItem({key});
+        return { intact, bytes: value?.length ?? 0, previous: value === 'previous' };
+      }, key);
+      await reopened.browser.close();
+      evidence.push({observed, ...result});
+      if (!result.intact) throw new Error('Torn native checkpoint after force-stop');
+    }
+  } finally {
+    fs.writeFileSync(path.join(evidenceRoot, 'storage/process-interruption.json'), JSON.stringify(evidence, null, 2));
+    adb(['forward', '--remove', 'tcp:' + CDP_PORT], true);
+  }
+  process.exit(0);
+}
+
 const workflows = [];
 const recordWorkflow = (id, name, passed, detail = {}) => {
   workflows.push({ id, name, status: passed ? 'PASS' : 'FAIL', detail });
+  fs.writeFileSync(path.join(evidenceRoot, 'emulator/workflow-progress.json'), JSON.stringify({
+    recordedAt: new Date().toISOString(), serial, workflows
+  }, null, 2));
   console.log(`[Workflow ${String(id).padStart(2, '0')}] ${passed ? 'PASS' : 'FAIL'} — ${name}`);
 };
 
@@ -410,18 +490,22 @@ try {
       await cdp.page.click('.confirm-modal .primary-button');
     }
     await cdp.page.waitForSelector('.game-screen');
-    // Roll human turn -> let AI take its turn automatically!
-    await cdp.page.click('.dice-3d-stage:not([disabled])');
-    await sleep(1400);
-    if ((await cdp.page.locator('.move-choice').count()) > 0) {
-      await cdp.page.click('.move-choice:first-child');
-    }
-    await sleep(1800);
-    const turnProgressed = await cdp.page.evaluate(() => {
-      const text = document.querySelector('.announcement')?.textContent || '';
-      return text.length > 0;
-    });
-    recordWorkflow(wfId, label, turnProgressed, { difficulty: diff });
+    const botTurn = await cdp.page.evaluate(async difficulty => {
+      const deadline = performance.now() + 35000;
+      while (performance.now() < deadline) {
+        const raw = await window.Capacitor.Plugins.DurableCheckpoint.getItem({ key: 'ludo-arena-save' });
+        const snap = JSON.parse(raw.value);
+        const bot = snap?.engine.players.find(p => p.type === 'computer');
+        const roll = snap?.presentation.diceDisplayByPlayer.find(([id]) => id === bot?.id);
+        if (snap?.configuration.difficulty === difficulty && roll && roll[1] >= 1 && roll[1] <= 6) {
+          return { difficulty, playerId: bot.id, dice: roll[1], revision: snap.revision };
+        }
+        (document.querySelector('.move-choice:not([disabled])') || document.querySelector('.dice-3d-stage:not([disabled])'))?.click();
+        await new Promise(resolve => setTimeout(resolve, 120));
+      }
+      return null;
+    }, diff);
+    recordWorkflow(wfId, label, Boolean(botTurn), { botTurn });
   }
 
   // Workflows 9, 10, 11: Classic, Disclosed Advantage, and Custom Probability modes

@@ -156,8 +156,9 @@ export class ResilientStorageAdapter implements StorageAdapter {
   }
 
   setItem(key: string, value: string): StorageOperationResult<void> {
-    const memWrite = this.fallback.setItem(key, value);
     const primaryWrite = this.primary.setItem(key, value);
+    if (!primaryWrite.ok && primaryWrite.errorCode === 'STALE_WRITE') return primaryWrite;
+    const memWrite = this.fallback.setItem(key, value);
 
     if (primaryWrite.ok) {
       this.authorityByKey.set(key, {

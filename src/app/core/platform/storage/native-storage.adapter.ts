@@ -88,6 +88,7 @@ export class NativeStorageAdapter implements StorageAdapter {
   private readonly driver: NativeKeyValueDriver;
   private readonly mirror = new Map<string, string>();
   private readonly pendingByKey = new Map<string, symbol>();
+  private readonly retiredSaveSessions = new Set<string>();
   private readonly revisionByKey = new Map<string, RevisionMeta>();
   private readonly asyncFailureListeners = new Set<
     (key: string, errorCode: StorageErrorCode) => void
@@ -177,21 +178,22 @@ export class NativeStorageAdapter implements StorageAdapter {
 
     const candidateMeta = extractSessionRevision(value);
     const currentMeta = this.revisionByKey.get(key);
-    if (
-      candidateMeta &&
-      currentMeta &&
-      candidateMeta.sessionId === currentMeta.sessionId &&
-      candidateMeta.revision < currentMeta.revision
-    ) {
+    const sameSession = candidateMeta && currentMeta && candidateMeta.sessionId === currentMeta.sessionId;
+    const staleRevision = sameSession && (candidateMeta.revision < currentMeta.revision ||
+      (candidateMeta.revision === currentMeta.revision && value !== this.mirror.get(key)));
+    if (candidateMeta && (staleRevision || (key === SAVE_STORAGE_KEY && this.retiredSaveSessions.has(candidateMeta.sessionId)))) {
       this.staleWritesRejectedSignal.update(n => n + 1);
       return {
         ok: false,
-        errorCode: 'WRITE_FAILED',
+        errorCode: 'STALE_WRITE',
         durable: false,
-        mode: 'unavailable'
+        mode: 'persistent'
       };
     }
 
+    if (key === SAVE_STORAGE_KEY && currentMeta && candidateMeta && !sameSession) {
+      this.retiredSaveSessions.add(currentMeta.sessionId);
+    }
     this.mirror.set(key, value);
     if (candidateMeta) {
       this.revisionByKey.set(key, candidateMeta);
@@ -219,6 +221,8 @@ export class NativeStorageAdapter implements StorageAdapter {
       };
     }
 
+    const previous = this.revisionByKey.get(key);
+    if (key === SAVE_STORAGE_KEY && previous) this.retiredSaveSessions.add(previous.sessionId);
     this.mirror.delete(key);
     this.revisionByKey.delete(key);
     this.enqueueNativeOperation(key, 'remove', undefined, null);

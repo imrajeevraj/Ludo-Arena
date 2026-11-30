@@ -1,0 +1,16 @@
+{
+  "navigationMode": "2",
+  "swipe": [
+    "shell",
+    "input",
+    "swipe",
+    "2",
+    "1120",
+    "680",
+    "1120",
+    "420"
+  ],
+  "dialogTitle": "Save & exit to Home?",
+  "boardVisible": true,
+  "predictiveAnimationFramesMeasured": false
+}

@@ -1,25 +1,9 @@
-# 07 — Android Lifecycle & Process-Death Recovery (`P06.4`)
+# Android lifecycle and process recovery
 
-- **Organization:** SMVM Software | **Project:** Ludo Arena — Phase 06
-- **Implementation:** `AndroidLifecycleService` (`src/app/core/platform/lifecycle/android-lifecycle.service.ts`), `App.handleBackgroundCheckpoint()` / `handleForegroundResume()`
-- **Verification:** `android-lifecycle.spec.ts`, `android-session-recovery.regression.spec.ts`, Android Emulator Workflows 14, 15, 18, 19
+The native app-state listener, visibility handlers and session epochs control turn scheduling, animation cancellation and background audio. Restore uses validated stable snapshots and re-evaluates an outstanding authoritative roll. The queue can flush on backgrounding. Ordinary recovery uses checkpoints already persisted during play.
 
----
+The emulator exercises Home/foreground, screen lock, unlock and forced relaunch. Vitest covers cancellation under a delayed checkpoint write. Consult lifecycle-verification.json for the scope of each observation. The interval between issuing a termination request and kernel delivery is unmeasured. Counts from deterministic engine simulations do not establish device-wide lifecycle invariants.
 
-## 1. Background & Foreground Policy
+Five targeted force-stops used prepared boards to make the waiting, rolling, selecting, hopping and capture states repeatable. The probe detected each state on screen before requesting termination. After relaunch, the board and counters matched the durable checkpoint. A pending die restored to the same value. The interrupted hop and capture each finished with exactly one logical move and one capture. [Device results](evidence/emulator/animation-recovery.json).
 
-- **On Background (`appStateChange: isActive=false` / `pause` / screen lock):**
-  - Deduplicates simultaneous Capacitor `appStateChange` and WebView `visibilitychange` events.
-  - Cancels pending bot timers (`turnManager.cancelBotSchedule()`) and active AI searches (`cancelActiveSearch`).
-  - Fast-forwards active 3D dice / token hop / capture animations (`coordinator.handleVisibilityHidden()`) and clears decorative VFX (`0` active `rAF` handles while backgrounded).
-  - Suspends Web Audio (`audio.suspendForBackground()`).
-  - Persists stable checkpoint and awaits `persistence.flushPendingWrites()`.
-- **On Foreground (`isActive=true` / `resume` / unlock):**
-  - Refreshes `prefers-reduced-motion` and safe-area window insets.
-  - Validates `sessionId`, `revision`, and `sessionEpoch`, reconciles visible 3D dice faces and token coordinates, resumes permitted audio, and schedules computer turns **at most once**.
-
-## 2. Process-Death Integrity Results
-
-Verified across Vitest fault-injection (`android-session-recovery.regression.spec.ts`) and live Android 16 `adb shell am force-stop`:
-- `Duplicate authoritative rolls = 0` | `Duplicate logical moves = 0` | `Duplicate captures = 0`
-- `Stale native writes = 0` | `Invalid restored sessions = 0` | `Accepted obsolete callbacks = 0` | `Permanent gameplay locks = 0`
+Two further emulator runs paused the shipped JavaScript at the computer decision and Save & Exit calls, then terminated the Android process. After restart the bot completed one move from its saved die. The interrupted exit recovered the same selectable move, board and counters. [Targeted process-death results](evidence/emulator/critical-recovery.json).

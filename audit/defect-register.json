@@ -1456,6 +1456,7 @@
       "rootCause": "Native Android packaging has not yet been started.",
       "recommendedCorrection": "Implement Capacitor Android integration in Phase 06 after Phases 01-05 harden the web core.",
       "assignedPhase": "Phase 06",
+      "phase06Remediation": {"status": "PARTIALLY_RESOLVED", "evidence": "phase-06/25_DEFECT_RECONCILIATION_REGISTER.md"},
       "phase01Remediation": {
         "status": "DEFERRED",
         "assignedPhase": "Phase 06"
@@ -1549,5 +1550,13 @@
       "UNRESOLVED": 0,
       "BLOCKED": 0
     }
+  },
+  "phase06Reconciliation": {
+    "critical": 0,
+    "active": 4,
+    "partiallyResolved": ["REC-032"],
+    "deferred": ["REC-028", "REC-031"],
+    "newPerformanceQualificationIssue": "P06-PERF-01",
+    "evidence": "phase-06/defect-remediation-register.json"
   }
 }

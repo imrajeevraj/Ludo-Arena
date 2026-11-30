@@ -23,12 +23,17 @@
     "collectsUserData": false,
     "sharesUserData": false,
     "transmitsNetworkData": false,
-    "localStorageDomains": ["ludo-arena-prefs", "ludo-arena-save"],
-    "userInitiatedDeletionSupported": true
+    "localStorageDomains": [
+      "ludo-arena-prefs",
+      "ludo-arena-save"
+    ],
+    "userInitiatedDeletionSupported": true,
+    "platformBackup": "Android-managed cloud backup and device transfer include the checkpoint directory and legacy preferences, subject to system settings.",
+    "declarationStatus": "Publisher review required"
   },
   "storeListingDraft": {
     "title": "Ludo Arena",
-    "shortDescription": "Offline tactical Ludo for 2–4 players with smart AI, 3D dice & instant resume.",
+    "shortDescription": "Offline tactical Ludo for 2\u20134 players with smart AI, 3D dice & instant resume.",
     "category": "Board",
     "monetization": "Free, no ads, no in-app purchases, no real-money gaming"
   },

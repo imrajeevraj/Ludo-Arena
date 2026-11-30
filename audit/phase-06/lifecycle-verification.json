@@ -2,27 +2,56 @@
   "schemaVersion": "1.0.0",
   "project": "Ludo Arena",
   "phase": "Phase 06 — Native Android Application",
-  "integrityMetrics": {
-    "duplicateAuthoritativeRolls": 0,
-    "duplicateLogicalMoves": 0,
-    "duplicateCaptures": 0,
-    "staleNativeWritesAccepted": 0,
-    "invalidRestoredSessions": 0,
-    "acceptedObsoleteCallbacks": 0,
-    "permanentGameplayLocks": 0
-  },
   "lifecycleScenarios": [
-    { "event": "App cold startup & splash dismissal", "status": "PASS" },
-    { "event": "App pause / backgrounding during dice roll, hop, and capture", "status": "PASS" },
-    { "event": "App resume / foregrounding reconciliation & single bot scheduling", "status": "PASS" },
-    { "event": "Screen lock & unlock recovery", "status": "PASS" },
-    { "event": "Portrait <-> Landscape configuration rotation mid-animation", "status": "PASS" },
-    { "event": "Abrupt OS am force-stop during pendingRoll, SELECTING_TOKEN, and GAME_OVER", "status": "PASS" },
-    { "event": "Hardware Back button across modals, setup, mid-animation queue, active game Save & Exit confirmation, winner, and Home exit", "status": "PASS" }
+    {
+      "event": "Cold launch and splash dismissal",
+      "status": "PASS",
+      "evidence": "evidence/emulator/offline-cold-and-warm.json"
+    },
+    {
+      "event": "Background and foreground recovery",
+      "status": "PASS",
+      "scope": "Foreground returned to the board. Coverage by individual animation phase remains open."
+    },
+    {
+      "event": "Screen lock and unlock recovery",
+      "status": "PASS",
+      "workflow": 19
+    },
+    {
+      "event": "Rotation and board layout",
+      "status": "PASS",
+      "scope": "An issued move preceded rotation. Precise animation-frame boundaries were not observed."
+    },
+    {
+      "event": "Recovery across force-stop",
+      "status": "PARTIAL",
+      "scope": "See deviceDeathMatrix for each checkpoint."
+    },
+    {
+      "event": "Android Back",
+      "status": "PARTIAL",
+      "scope": "Android Back key and OS edge swipes opened and dismissed the game exit confirmation. Predictive transition animation and physical gesture ergonomics remain open."
+    }
   ],
   "testSuites": [
     "src/app/core/platform/lifecycle/android-lifecycle.spec.ts",
     "src/app/core/platform/navigation/android-back-navigation.spec.ts",
     "src/tests/regression/android/android-session-recovery.regression.spec.ts"
-  ]
+  ],
+  "scope": "Unit fault injection and observed emulator workflows. Device-wide duplicate and stale-callback counts were not instrumented.",
+  "deviceDeathMatrix": {
+    "waitingForRoll": "Force-stop with an enabled die. Same session and unchanged board restored.",
+    "pendingRoll": "Observed a real in-flight pending die and a separate prepared six. Recovery retained the authoritative die.",
+    "diceRotation": "Force-stop requested after Android WebView displayed the rolling die. The on-disk pending die restored to legal selection.",
+    "tokenSelection": "Force-stop on active move choices restored the same board, die and selectable moves.",
+    "tokenMovement": "Force-stop requested while a hopping token was visible. Recovered choice completed one move and one capture.",
+    "captureAnimation": "Force-stop requested with the captured traveler visible. After recovery the selected move produced one capture and one move.",
+    "computerThinking": "Stopped at a debugger breakpoint in the production synchronous decision service. The saved die resumed into one computer move and one completed roll.",
+    "completion": "Natural four-player winning checkpoint restored to the winner overlay after force-stop.",
+    "saveAndExit": "Stopped in backHome at the pauseSession call. The same board, die, counters and legal selection restored.",
+    "nativeWrite": "Three observed temporary files, three kill requests and three intact read-backs"
+  },
+  "animationInterruptionEvidence": "evidence/emulator/animation-recovery.json",
+  "criticalRecoveryEvidence": "evidence/emulator/critical-recovery.json"
 }

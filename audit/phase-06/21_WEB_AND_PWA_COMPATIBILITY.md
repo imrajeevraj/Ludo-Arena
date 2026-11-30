@@ -1,19 +1,7 @@
-# 21 — Web & PWA Backward Compatibility Verification (`P06.15`)
+# Web and PWA regression
 
-- **Organization:** SMVM Software | **Project:** Ludo Arena — Phase 06
-- **Evidence:** `audit/phase-06/evidence/after/npm-run-build-after.txt`, `src/app/core/platform/pwa/platform-pwa-isolation.spec.ts`
+The production bundle measured 473.35 kB raw and 118.21 kB estimated transfer. Phase 05 measured 439.26 and 110.04 kB respectively. The existing 500 kB warning budget leaves 26.65 kB headroom.
 
----
+The local browser run verified browser storage, service-worker registration, offline reload, a visible theme change, winner restoration and replay. The full historical harness passed all 27 workflows, 14 mandatory viewports and six intermediate layouts. Chrome and Edge were available. Its measured frame statistics apply only to the desktop run.
 
-## 1. Web Production Bundle & Budget Preservation
-
-| Metric | Phase 05 Baseline | Phase 06 Web Build | Budget / Gate | Status |
-|---|---:|---:|---:|---|
-| Initial Web Bundle (Raw) | `439.26 kB` | **`471.88 kB`** (`+32.62 kB`) | `< 500.00 kB` (stretch `<= 480 kB`) | **PASS (`28.12 kB` headroom, beats stretch!)** |
-| Initial Web Bundle (Transfer) | `110.04 kB` | **`117.90 kB`** (`+7.86 kB`) | `0` warnings / `0` errors | **PASS (`0` warnings, `0` errors)** |
-| `angular.json` Budget Modified? | `false` | **`false`** | Never inflate budget | **PASS** |
-| Lazy Plugin Code-Splitting | `4` chunks | **`14` lazy chunks** (`127 B`–`8.64 kB`) | Native plugins lazy-loaded | **PASS** |
-
-## 2. Preserved Browser & PWA Capabilities
-
-- On `WEB` and `PWA` (`isNativeAndroidRuntime() === false`), `PRIMARY_STORAGE_ADAPTER` resolves to `BrowserStorageAdapter`, `provideServiceWorker('ngsw-worker.js', { enabled: !isDevMode() })` remains active, `PwaInstallService` preserves `beforeinstallprompt` and iOS manual guidance, and all `54` historical web/UI/accessibility/engine/AI/animation test suites (`186 / 186` tests) pass without modification.
+See evidence/tests/current-browser-matrix.txt, evidence/tests/web-pwa-compatibility-after.json and evidence/after/current-sync.txt.

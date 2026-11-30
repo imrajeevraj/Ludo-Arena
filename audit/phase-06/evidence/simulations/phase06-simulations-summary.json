@@ -20,7 +20,7 @@
   "persistence10k": {
     "matchesAttempted": 10000,
     "matchesCompleted": 10000,
-    "roundTripsPassed": 187762,
+    "roundTripsPassed": 188029,
     "roundTripsFailed": 0
   },
   "animation50kAnd36Dice": "PASS",

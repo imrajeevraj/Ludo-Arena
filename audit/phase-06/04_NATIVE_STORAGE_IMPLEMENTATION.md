@@ -1,19 +1,11 @@
-# 04 — Native Storage Implementation & Async Ordering (`P06.3`)
+# Native storage
 
-- **Organization:** SMVM Software | **Project:** Ludo Arena — Phase 06
-- **Implemented Files:**
-  - Native Java: `DurableCheckpointStore.java`, `DurableCheckpointPlugin.java` (`android/app/src/main/java/com/smvmsoftware/ludoarena/`)
-  - TypeScript: `NativeStorageAdapter` (`src/app/core/platform/storage/native-storage.adapter.ts`), `PlatformBootstrapService`, `ResilientStorageAdapter`
-- **Verification:** `DurableCheckpointStoreTest.java` (Gradle JUnit), `native-storage-adapter.spec.ts`, `native-storage-ordering.spec.ts`, `native-checkpoint-durability.spec.ts`
+Angular preloads the two logical domains into a synchronous memory mirror during application initialization. Writes enter a serialized bridge queue. A queued write returns durable=false. Read-back from that key remains pending until its latest operation settles. Save & Exit shows a pending label and refreshes the summary after that queue settles.
 
----
+DurableCheckpointStore syncs a temporary file in the application directory and atomically replaces its sibling checkpoint. The Java bridge reads legacy SharedPreferences only when the file is absent. Deletion clears the old preference before removing the authoritative file. This ordering protects against resurrection if Android kills the process between those two operations.
 
-## 1. Hybrid Preloaded Mirror + Serialized `fsync` Native Backend
+An asynchronous rejection informs ResilientStorageAdapter. It retains memory authority and removal tombstones for the current process. Persistence after a storage failure depends on recovery of the backend. The files contain plaintext locally. Android OS backup eligibility is documented in report 14.
 
-1. **Startup Initialization Barrier (`provideAppInitializer`):** `PlatformBootstrapService.initializeApplication()` awaits `NativeStorageAdapter.initialize()` **before** Angular instantiates `App`, preloading `ludo-arena-prefs` and `ludo-arena-save` so preference and match restoration never race.
-2. **Crash-Consistent Native Backend (`DurableCheckpointPlugin`):**
-   - Standard `@capacitor/preferences` uses asynchronous `SharedPreferences.Editor.apply()`. To guarantee true process-death durability without SQLite bloat, `DurableCheckpointStore.java` writes UTF-8 payloads to `<key>.tmp`, invokes `FileOutputStream.getFD().sync()` (`fsync`), atomically renames `<key>.tmp -> <key>.json` (`ATOMIC_MOVE`), and commits synchronously (`SharedPreferences.Editor.commit()`) to `CapacitorStorage` (falling back seamlessly to `@capacitor/preferences` if unavailable).
-3. **Revision-Aware FIFO Write Queue & Honest Durability Accounting:**
-   - Rejects stale out-of-order writes (`candidate.revision < current.revision` for the same `sessionId`).
-   - Distinguishes queued writes (`hasPendingWrites()`) from confirmed native writes (`flushPendingWrites()`).
-   - If an async native write or removal rejects, `NativeStorageAdapter` marks `nativeHealthy = false` and notifies `ResilientStorageAdapter.notifyAsyncPrimaryFailure()`, immediately downgrading `storageHealth()` to `durable: false, mode: 'memory-only'` with anti-resurrection tombstones.
+See native-storage-verification.json and the JVM tests under android/app/src/test/java/com/smvmsoftware/ludoarena.
+
+Replacing or clearing a native save retires its session ID in the current process. Older revisions, divergent writes at the same revision and callbacks carrying a retired ID return STALE_WRITE. The resilient adapter propagates conflicts before changing the memory fallback.

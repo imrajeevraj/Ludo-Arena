@@ -1,0 +1,74 @@
+{
+  "app/core/persistence/game-save-migrator.ts": {
+    "statements": 100,
+    "branches": 100,
+    "functions": 100,
+    "lines": 100
+  },
+  "app/core/platform/platform-bootstrap.service.ts": {
+    "statements": 93.33,
+    "branches": 88.88,
+    "functions": 80,
+    "lines": 92.59
+  },
+  "app/core/platform/platform.models.ts": {
+    "statements": 100,
+    "branches": 100,
+    "functions": 100,
+    "lines": 100
+  },
+  "app/core/platform/platform.service.ts": {
+    "statements": 92.45,
+    "branches": 96.87,
+    "functions": 100,
+    "lines": 93.61
+  },
+  "app/core/platform/feedback/haptic-feedback.service.ts": {
+    "statements": 88.23,
+    "branches": 93.54,
+    "functions": 76.92,
+    "lines": 90.9
+  },
+  "app/core/platform/lifecycle/android-lifecycle.service.ts": {
+    "statements": 100,
+    "branches": 96,
+    "functions": 100,
+    "lines": 100
+  },
+  "app/core/platform/navigation/android-back-navigation.service.ts": {
+    "statements": 92.5,
+    "branches": 90.69,
+    "functions": 100,
+    "lines": 94.66
+  },
+  "app/core/platform/pwa/platform-pwa-isolation.service.ts": {
+    "statements": 95,
+    "branches": 94.44,
+    "functions": 100,
+    "lines": 93.33
+  },
+  "app/core/platform/security/android-security-policy.ts": {
+    "statements": 100,
+    "branches": 100,
+    "functions": 100,
+    "lines": 100
+  },
+  "app/core/platform/storage/capacitor-kv.driver.ts": {
+    "statements": 89.47,
+    "branches": 75,
+    "functions": 100,
+    "lines": 89.47
+  },
+  "app/core/platform/storage/native-storage.adapter.ts": {
+    "statements": 99.54,
+    "branches": 95.83,
+    "functions": 95.83,
+    "lines": 99.51
+  },
+  "app/core/platform/system-ui/system-ui.service.ts": {
+    "statements": 91.2,
+    "branches": 92.15,
+    "functions": 100,
+    "lines": 92.85
+  }
+}

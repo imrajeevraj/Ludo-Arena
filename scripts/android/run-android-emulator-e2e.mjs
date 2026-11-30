@@ -81,6 +81,7 @@ async function createRawCdpPage(wsUrl) {
   let nextId = 1;
   const pending = new Map();
   const errorListeners = [];
+  let onPause;
 
   ws.on('message', rawData => {
     const msg = JSON.parse(rawData.toString('utf8'));
@@ -89,6 +90,8 @@ async function createRawCdpPage(wsUrl) {
       pending.delete(msg.id);
       if (msg.error) reject(new Error(msg.error.message || 'CDP error'));
       else resolve(msg.result);
+    } else if (msg.method === 'Debugger.paused') {
+      onPause?.(msg.params);
     } else if (msg.method === 'Runtime.exceptionThrown') {
       const desc = msg.params?.exceptionDetails?.text || 'Uncaught WebView exception';
       for (const cb of errorListeners) cb(desc);
@@ -165,6 +168,13 @@ async function createRawCdpPage(wsUrl) {
       }
     },
     page: {
+      send,
+      onDebuggerPause(callback) { onPause = callback; },
+      async evaluateBenchmark(expression) {
+        const response = await send('Runtime.evaluate', {expression, awaitPromise: true, returnByValue: true});
+        if (response.exceptionDetails) throw new Error(response.exceptionDetails.exception?.description || response.exceptionDetails.text);
+        return response.result.value;
+      },
       on(event, cb) {
         if (event === 'pageerror') errorListeners.push(cb);
       },
@@ -280,6 +290,182 @@ env.ANDROID_SERIAL = serial;
 await waitForBootCompleted();
 if (adb(['emu', 'avd', 'name']).split(/\r?\n/)[0].trim() !== AVD_NAME) {
   throw new Error('Expected the dedicated ' + AVD_NAME + ' emulator');
+}
+
+if (process.argv.includes('--edge-back')) {
+  adb(['shell', 'input', 'keyevent', 'KEYCODE_WAKEUP']);
+  adb(['shell', 'wm', 'dismiss-keyguard']);
+  adb(['shell', 'am', 'start', '-W', '-n', ACTIVITY]);
+  const cdp = await connectWebViewCdp();
+  try {
+    await cdp.page.waitForSelector('.game-screen');
+    const navigationMode = adb(['shell', 'settings', 'get', 'secure', 'navigation_mode']);
+    if (navigationMode !== '2') throw new Error('Expected gesture navigation');
+    const swipe = ['shell', 'input', 'swipe', '2', '1120', '680', '1120', '420'];
+    adb(swipe);
+    await cdp.page.waitForSelector('#session-confirm-title');
+    const dialogTitle = (await cdp.page.textContent('#session-confirm-title')).trim();
+    if (!dialogTitle.includes('Save & exit')) throw new Error('Unexpected Android back dialog');
+    adb(swipe);
+    await sleep(850);
+    const boardVisible = await cdp.page.evaluate(() => !document.querySelector('#session-confirm-title') && !!document.querySelector('.game-screen'));
+    if (!boardVisible) throw new Error('Edge gesture did not dismiss the dialog');
+    fs.writeFileSync(path.join(evidenceRoot, 'emulator/edge-back.json'), JSON.stringify({
+      navigationMode, swipe, dialogTitle, boardVisible, predictiveAnimationFramesMeasured: false
+    }, null, 2));
+  } finally {
+    await cdp.browser.close();
+    adb(['forward', '--remove', 'tcp:' + CDP_PORT], true);
+  }
+  process.exit(0);
+}
+
+if (process.argv.includes('--measure-hydration')) {
+  adb(['shell', 'am', 'start', '-W', '-n', ACTIVITY]);
+  const cdp = await connectWebViewCdp();
+  try {
+    await cdp.page.waitForSelector('.game-screen');
+    const url = await cdp.page.evaluate(() => Array.from(document.scripts, s => s.src)
+      .find(src => /\/main-[^/]+\.js$/.test(src)));
+    const source = fs.readFileSync(path.join(ROOT, 'dist/ludo-arena/browser', path.basename(new URL(url).pathname)), 'utf8');
+    const assignment = 'this.lastInitReport=await this.nativeStorage.initialize(';
+    const start = source.indexOf(assignment);
+    if (start < 0) throw new Error('Cannot locate the native storage initialization report in this build');
+    const nextStatement = source.indexOf(';', start) + 1;
+    const lines = source.slice(0, nextStatement).split('\n');
+    await cdp.page.send('Debugger.enable');
+    await cdp.page.send('Debugger.setBreakpointByUrl', {
+      url, lineNumber: lines.length - 1, columnNumber: lines.at(-1).length,
+      condition: '(globalThis.__ludoStorageProbe = {...this.lastInitReport}, false)'
+    });
+    const samples = [];
+    for (let i = 0; i < 3; i++) {
+      await cdp.page.send('Page.reload');
+      await sleep(1500);
+      await cdp.page.waitForSelector('.game-screen');
+      const report = await cdp.page.evaluate(() => globalThis.__ludoStorageProbe);
+      if (!report?.initialized || !Number.isFinite(report.durationMs)) throw new Error('Storage initialization was not observed');
+      samples.push(report);
+    }
+    fs.writeFileSync(path.join(evidenceRoot, 'performance/native-hydration.json'), JSON.stringify(samples, null, 2));
+  } finally {
+    await cdp.browser.close();
+    adb(['forward', '--remove', 'tcp:' + CDP_PORT], true);
+  }
+  process.exit(0);
+}
+
+if (process.argv.includes('--animation-recovery') || process.argv.includes('--critical-recovery')) {
+  const { testAnimationRecovery, testCriticalRecovery } = await import('./test-animation-recovery.mjs');
+  const critical = process.argv.includes('--critical-recovery');
+  const runTest = critical ? testCriticalRecovery : testAnimationRecovery;
+  await runTest({
+    start: () => adb(['shell', 'am', 'start', '-W', '-n', ACTIVITY]),
+    stop: () => adb(['shell', 'am', 'force-stop', PKG]),
+    read: key => JSON.parse(adb(['shell', 'run-as', PKG, 'cat', 'files/ludo-arena-checkpoints/' + key + '.json'])),
+    write: (key, value) => execFileSync(ADB, ['shell', '-T', 'run-as', PKG, 'tee', 'files/ludo-arena-checkpoints/' + key + '.json'], { env, input: JSON.stringify(value) }),
+    connect: connectWebViewCdp,
+    output: path.join(evidenceRoot, critical ? 'emulator/critical-recovery.json' : 'emulator/animation-recovery.json')
+  });
+  process.exit(0);
+}
+
+if (process.argv.includes('--four-player-offline')) {
+  const priorNetwork = adb(['shell', 'settings', 'get', 'global', 'airplane_mode_on']);
+  let cdp;
+  const readSave = page => page.evaluate(async () => JSON.parse((await window.Capacitor.Plugins.DurableCheckpoint.getItem({key:'ludo-arena-save'})).value));
+  try {
+    adb(['shell', 'cmd', 'connectivity', 'airplane-mode', 'enable']);
+    adb(['uninstall', PKG], true);
+    adb(['install', path.join(ROOT, 'dist/android-artifacts/LudoArena-1.0.0-beta.1-debug.apk')]);
+    adb(['shell', 'am', 'start', '-W', '-n', ACTIVITY]);
+    cdp = await connectWebViewCdp();
+    await cdp.page.click('.home-actions button');
+    await cdp.page.selectOption('select[name="playerCount"]', '4');
+    await cdp.page.selectOption('select[name="type1"]', 'computer');
+    await cdp.page.selectOption('select[name="setupDifficulty"]', 'hard');
+    await cdp.page.click('.start-game-btn');
+    await cdp.page.waitForSelector('.game-screen');
+    await cdp.page.click('button[aria-label="Game settings"]');
+    await cdp.page.selectOption('select[name="visualQuality"]', 'REDUCED_MOTION');
+    await cdp.page.click('.modal-close');
+    await cdp.page.click('.dice-3d-stage:not([disabled])');
+    await cdp.page.click('button[aria-label="Save and exit"]');
+    await cdp.page.waitForSelector('.continue-button');
+    const before = await readSave(cdp.page);
+    await cdp.browser.close();
+    adb(['shell', 'am', 'force-stop', PKG]);
+    adb(['shell', 'am', 'start', '-W', '-n', ACTIVITY]);
+    cdp = await connectWebViewCdp();
+    await cdp.page.waitForSelector('main.app-shell');
+    if (await cdp.page.locator('.continue-button').isVisible()) await cdp.page.click('.continue-button');
+    await cdp.page.waitForSelector('.game-screen');
+    const restored = await readSave(cdp.page);
+    if (restored.sessionId !== before.sessionId || restored.engine.players.length !== 4) throw new Error('Four-player restore mismatch');
+    await cdp.page.evaluate(async () => {
+      const deadline = performance.now() + 22 * 60_000;
+      while (performance.now() < deadline) {
+        if (document.querySelector('.winner-card')) return;
+        (document.querySelector('.move-choice:not([disabled])') || document.querySelector('.dice-3d-stage:not([disabled])'))?.click();
+        await new Promise(r => setTimeout(r, 75));
+      }
+      throw new Error('Four-player match did not finish within the runtime limit');
+    });
+    // The winner overlay can render before the native queue acknowledges the final checkpoint.
+    let winner;
+    const checkpointDeadline = Date.now() + 15000;
+    do {
+      winner = await readSave(cdp.page);
+      if (winner?.engine.phase === 'GAME_OVER') break;
+      await sleep(100);
+    } while (Date.now() < checkpointDeadline);
+    if (winner?.engine.phase !== 'GAME_OVER') throw new Error('Winner checkpoint failed to reach disk');
+    await cdp.browser.close();
+    adb(['shell', 'am', 'force-stop', PKG]);
+    adb(['shell', 'am', 'start', '-W', '-n', ACTIVITY]);
+    cdp = await connectWebViewCdp();
+    await cdp.page.waitForSelector('.winner-card');
+
+    await cdp.page.click('.winner-card .primary-button');
+    await cdp.page.waitForSelector('.game-screen');
+    let replay;
+    const replayDeadline = Date.now() + 10000;
+    do {
+      replay = await readSave(cdp.page);
+      if (replay && replay.sessionId !== winner.sessionId) break;
+      await sleep(100);
+    } while (Date.now() < replayDeadline);
+
+    const result = {airplaneMode:adb(['shell','settings','get','global','airplane_mode_on']), beforeRevision:before.revision,
+      restoredRevision:restored.revision, sameSession:before.sessionId === restored.sessionId, difficulty:restored.configuration.difficulty,
+      playerTypes:restored.engine.players.map(p=>p.type), finalPhase:winner.engine.phase, ranking:winner.engine.ranking,
+      stats:winner.engine.stats, replayNewSession:replay.sessionId !== winner.sessionId, replayPlayers:replay.engine.players.length};
+    fs.writeFileSync(path.join(evidenceRoot,'emulator/four-player-offline.json'),JSON.stringify(result,null,2));
+    if (result.airplaneMode !== '1' || result.finalPhase !== 'GAME_OVER' || !result.replayNewSession || result.replayPlayers !== 4) process.exitCode = 1;
+  } finally {
+    if (cdp) await cdp.browser.close();
+    adb(['forward', '--remove', 'tcp:' + CDP_PORT], true);
+    adb(['shell','cmd','connectivity','airplane-mode',priorNetwork === '1' ? 'enable':'disable']);
+  }
+  process.exit(process.exitCode || 0);
+}
+
+if (process.argv.includes('--benchmark-ai')) {
+  const { build } = await import('esbuild');
+  const {outputFiles} = await build({
+    entryPoints: ['scripts/android/benchmark-ai.ts'], format: 'iife', globalName: 'LudoBenchmark',
+    bundle: true, write: false, target: 'es2022', logLevel: 'silent',
+  });
+  adb(['shell', 'am', 'start', '-W', '-n', ACTIVITY]);
+  const cdp = await connectWebViewCdp();
+  try {
+    const results = await cdp.page.evaluateBenchmark(outputFiles[0].text + '\nLudoBenchmark.measureDecisions()');
+    fs.writeFileSync(path.join(evidenceRoot, 'performance/ai-decisions.json'), JSON.stringify(results, null, 2));
+  } finally {
+    await cdp.browser.close();
+    adb(['forward', '--remove', 'tcp:' + CDP_PORT], true);
+  }
+  process.exit(0);
 }
 
 if (process.argv.includes('--offline-install')) {

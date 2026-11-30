@@ -1,0 +1,14 @@
+{
+  "debug": {
+    "Fatal": 0,
+    "Error": 0,
+    "Warning": 15,
+    "Information": 0
+  },
+  "release": {
+    "Fatal": 0,
+    "Error": 0,
+    "Warning": 15,
+    "Information": 0
+  }
+}

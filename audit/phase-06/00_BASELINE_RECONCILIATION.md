@@ -9,7 +9,7 @@
 
 ## 1. Reconciled Phase 05 Baseline Table
 
-Every reported Phase 05 metric was independently re-executed and verified prior to installing Capacitor:
+The Phase 05 scorecard and defect count are historical. The build and coverage logs in evidence/before independently record the baseline test and bundle measurements.
 
 | Metric | Reported Phase 05 | Re-Measured at `P06.0` | Reconciliation |
 |---|---:|---:|---|

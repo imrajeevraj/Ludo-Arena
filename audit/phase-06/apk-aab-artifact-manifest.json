@@ -1,0 +1,46 @@
+{
+  "applicationId": "com.smvmsoftware.ludoarena",
+  "versionCode": 1,
+  "versionName": "1.0.0-beta.1",
+  "minSdk": 26,
+  "compileSdk": 36,
+  "targetSdk": 36,
+  "artifacts": [
+    {
+      "name": "LudoArena-1.0.0-beta.1-debug.apk",
+      "path": "dist/android-artifacts/LudoArena-1.0.0-beta.1-debug.apk",
+      "sizeBytes": 4394496,
+      "sizeMB": 4.19,
+      "sha256": "47d4bea70b1bb12e11833f00d1a2e2f9461d3e596106edb3ec104ed04b3d5a99",
+      "signingStatus": "DEBUG_SIGNED",
+      "apksignerVerified": true,
+      "angularAssetFilesMatchedByteForByte": 48,
+      "nativeSharedLibraries": 0,
+      "sourceCommit": "18c140d649f033509e0304f4501bffda191526e8"
+    },
+    {
+      "name": "LudoArena-1.0.0-beta.1-release-unsigned.apk",
+      "path": "dist/android-artifacts/LudoArena-1.0.0-beta.1-release-unsigned.apk",
+      "sizeBytes": 3357760,
+      "sizeMB": 3.2,
+      "sha256": "1a9bd0e234ba504c46985bc158eac097de69da7d8379b683db5eb583adb93e80",
+      "signingStatus": "UNSIGNED_RELEASE_REQUIRES_PRODUCTION_KEYSTORE",
+      "apksignerVerified": false,
+      "angularAssetFilesMatchedByteForByte": 48,
+      "nativeSharedLibraries": 0,
+      "sourceCommit": "18c140d649f033509e0304f4501bffda191526e8"
+    },
+    {
+      "name": "LudoArena-1.0.0-beta.1-release.aab",
+      "path": "dist/android-artifacts/LudoArena-1.0.0-beta.1-release.aab",
+      "sizeBytes": 3229815,
+      "sizeMB": 3.08,
+      "sha256": "5c00938791a8d17acb007a7d882ac0cb1a6d29a4741047b94955f532dc5b0614",
+      "signingStatus": "UNSIGNED_AAB_REQUIRES_PLAY_UPLOAD_KEY",
+      "angularAssetFilesMatchedByteForByte": 48,
+      "nativeSharedLibraries": 0,
+      "sourceCommit": "18c140d649f033509e0304f4501bffda191526e8"
+    }
+  ],
+  "evidence": "evidence/android-build/final-package.txt"
+}

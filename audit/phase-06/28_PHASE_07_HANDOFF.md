@@ -11,7 +11,7 @@
 1. **Per-Match `AggregateMatchStats` (`src/app/core/models/session.models.ts` & `GameEngine.stats`):**
    - Already tracks `totalRolls`, `totalMoves`, `totalCaptures`, and `totalSixes` per match with saturating counters independent of the 250-entry `BoundedRingBuffer` history cap, and surfaces them on `WinnerCelebrationComponent`.
 2. **Cross-Platform Durable Storage Seam (`PRIMARY_STORAGE_ADAPTER`):**
-   - `ResilientStorageAdapter` seamlessly backs onto `NativeStorageAdapter` (`DurableCheckpoint` `fsync` + `SharedPreferences` on Android) and `BrowserStorageAdapter` (`localStorage` on Web/PWA). Adding `'ludo-arena-stats'` (`STATS_STORAGE_KEY`) to `PRELOADED_KEYS` in `NativeStorageAdapter` gives instant synchronous read + durable serialized native write parity across Web and Android!
+   - `ResilientStorageAdapter` seamlessly backs onto `NativeStorageAdapter` (`DurableCheckpoint` `fsync` + legacy `SharedPreferences` on Android) and `BrowserStorageAdapter` (`localStorage` on Web/PWA). Adding `'ludo-arena-stats'` (`STATS_STORAGE_KEY`) to `PRELOADED_KEYS` in `NativeStorageAdapter` gives instant synchronous read + durable serialized native write parity across Web and Android!
 
 ---
 
@@ -28,3 +28,5 @@
 4. **Privacy, Accessibility & Performance Targets:**
    - Provide explicit user-controlled **Reset Statistics** confirmation independent of active match saves (`ludo-arena-save`) and preferences (`ludo-arena-prefs`).
    - Render statistics views across all 14 mandatory viewports + Android portrait/landscape with WCAG 2.2 AA contrast, keyboard/dialog accessibility, and `< 5 ms` `p95` match-completion recording overhead.
+
+Deduplicate completion by session ID and commit a history entry with its lifetime counters in a single versioned payload. Assign stable local profile IDs independent of editable display names. Filter history by profile, date, mode and opponent. Specify migration fixtures and retry an interrupted archive without double-counting the winner. Test retention at its boundary and equivalent web and Android restore results before exposing the statistics view.

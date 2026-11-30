@@ -1,0 +1,23 @@
+{
+  "phase": 6,
+  "status": "CONDITIONAL",
+  "branch": "feature/phase-06-native-android",
+  "baselineCommit": "48efc356c1dd2c325230bca47c23c28b415217d1",
+  "verifiedImplementationCommit": "18c140d649f033509e0304f4501bffda191526e8",
+  "completion": 95.2,
+  "tests": 205,
+  "emulatorWorkflowsPassed": 30,
+  "activeDefects": 4,
+  "criticalDefects": 0,
+  "physicalDevices": 0,
+  "releaseGates": {
+    "internalWebDevelopment": "GO",
+    "publicWebBeta": "CONDITIONAL",
+    "internalAndroidTesting": "GO",
+    "publicApkDistribution": "NO-GO",
+    "playInternalTesting": "NO-GO",
+    "playProduction": "NO-GO",
+    "productionWeb": "NO-GO",
+    "phase07Development": "CONDITIONAL"
+  }
+}

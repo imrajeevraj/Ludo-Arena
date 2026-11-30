@@ -1,0 +1,279 @@
+{
+  "recordedAt": "2026-11-29T16:26:58.733Z",
+  "serial": "emulator-5554",
+  "workflows": [
+    {
+      "id": 1,
+      "name": "Fresh installation and cold/warm launch",
+      "status": "PASS",
+      "detail": {
+        "coldStartMs": 2601,
+        "warmStartMs": 112,
+        "serviceWorkerRegistrations": 0
+      }
+    },
+    {
+      "id": 2,
+      "name": "Launch in airplane mode with 100% local assets",
+      "status": "PASS",
+      "detail": {
+        "offlineColdStartMs": 2907,
+        "crestLoadedOffline": true
+      }
+    },
+    {
+      "id": 3,
+      "name": "Two-player local gameplay",
+      "status": "PASS",
+      "detail": {
+        "pods2P": 2
+      }
+    },
+    {
+      "id": 4,
+      "name": "Three-player mixed gameplay",
+      "status": "PASS",
+      "detail": {
+        "pods3P": 3
+      }
+    },
+    {
+      "id": 5,
+      "name": "Four-player gameplay",
+      "status": "PASS",
+      "detail": {
+        "pods4P": 4
+      }
+    },
+    {
+      "id": 6,
+      "name": "Human versus Easy AI",
+      "status": "PASS",
+      "detail": {
+        "botTurn": {
+          "difficulty": "easy",
+          "playerId": 2,
+          "dice": 5,
+          "revision": 5
+        }
+      }
+    },
+    {
+      "id": 7,
+      "name": "Human versus Medium AI",
+      "status": "PASS",
+      "detail": {
+        "botTurn": {
+          "difficulty": "medium",
+          "playerId": 2,
+          "dice": 6,
+          "revision": 5
+        }
+      }
+    },
+    {
+      "id": 8,
+      "name": "Human versus Hard AI (offline lazy lookahead)",
+      "status": "PASS",
+      "detail": {
+        "botTurn": {
+          "difficulty": "hard",
+          "playerId": 2,
+          "dice": 3,
+          "revision": 6
+        }
+      }
+    },
+    {
+      "id": 9,
+      "name": "Classic probability mode",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "id": 10,
+      "name": "Disclosed advantage mode",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "id": 11,
+      "name": "Custom probability mode with explicit badge",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "id": 12,
+      "name": "Save & Exit to durable native checkpoint store",
+      "status": "PASS",
+      "detail": {
+        "nativeCheckpointFileVerified": true
+      }
+    },
+    {
+      "id": 13,
+      "name": "Continue Saved Match (<=200ms target)",
+      "status": "PASS",
+      "detail": {
+        "resumeTimingMs": 36.2
+      }
+    },
+    {
+      "id": 14,
+      "name": "Force-stop and native session restoration",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "id": 15,
+      "name": "Authoritative pending-roll recovery across force-stop (0 rerolls)",
+      "status": "PASS",
+      "detail": {
+        "moveChoices": 4,
+        "announcement": "Rolled 6. 4 legal tokens available — choose a highlighted token"
+      }
+    },
+    {
+      "id": 17,
+      "name": "Rotation during token movement (Landscape 0px overflow)",
+      "status": "PASS",
+      "detail": {
+        "innerW": 914,
+        "innerH": 411,
+        "scrollW": 914,
+        "scrollH": 411,
+        "horizOverflow": 0,
+        "vertOverflow": 0
+      }
+    },
+    {
+      "id": 16,
+      "name": "Frame interval sampling and rotation back to portrait",
+      "status": "PASS",
+      "detail": {
+        "samples": 74,
+        "p50Ms": 33.3,
+        "p95Ms": 83.3,
+        "p99Ms": 316.7,
+        "droppedRatioPct": 12.16
+      }
+    },
+    {
+      "id": 18,
+      "name": "Backgrounding and foreground recovery",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "id": 19,
+      "name": "Screen lock and unlock recovery",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "id": 20,
+      "name": "Hardware Back button opens Save & Exit confirmation",
+      "status": "PASS",
+      "detail": {
+        "confirmTitle": " Save & exit to Home? "
+      }
+    },
+    {
+      "id": 21,
+      "name": "Back key dismisses modal",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "id": 22,
+      "name": "Light/dark theme switching persisted natively",
+      "status": "PASS",
+      "detail": {
+        "theme": "dark"
+      }
+    },
+    {
+      "id": 23,
+      "name": "Sound on/off persisted natively",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "id": 24,
+      "name": "Independent Haptics on/off persisted natively",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "id": 25,
+      "name": "Reduced-motion gameplay mode",
+      "status": "PASS",
+      "detail": {
+        "visualQuality": "REDUCED_MOTION"
+      }
+    },
+    {
+      "id": 28,
+      "name": "Android 130% OS font-scale accessibility & touch target verification (TalkBack speech UNVERIFIED)",
+      "status": "PASS",
+      "detail": {
+        "fontScale130HorizOverflowPx": 0,
+        "talkBackHumanSpeechStatus": "UNVERIFIED_NO_PHYSICAL_TALKBACK_SESSION"
+      }
+    },
+    {
+      "id": 29,
+      "name": "Tablet (2560x1600) & Compact Phone (720x1600) adaptive layout",
+      "status": "PASS",
+      "detail": {
+        "tabletCheck": {
+          "w": 1280,
+          "h": 800,
+          "overflowX": 0,
+          "overflowY": 0,
+          "boardW": 582
+        },
+        "compactCheck": {
+          "w": 360,
+          "h": 800,
+          "overflowX": 0,
+          "overflowY": 0
+        }
+      }
+    },
+    {
+      "id": 26,
+      "name": "Winner celebration screen and configuration-preserving Replay",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "id": 30,
+      "name": "Full offline match through ordinary inputs",
+      "status": "PASS",
+      "detail": {
+        "humanRolls": 84,
+        "humanMoves": 58,
+        "phase": "GAME_OVER",
+        "ranking": [
+          2,
+          1
+        ],
+        "stats": {
+          "totalRolls": 170,
+          "totalMoves": 139,
+          "totalCaptures": 1,
+          "totalSixes": 17
+        }
+      }
+    },
+    {
+      "id": 27,
+      "name": "In-place APK update (versionCode 1 -> 2) preserving native save & preferences without stale SW",
+      "status": "PASS",
+      "detail": {
+        "v2Verified": true
+      }
+    }
+  ]
+}

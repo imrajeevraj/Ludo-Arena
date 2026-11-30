@@ -1,0 +1,28 @@
+{
+  "airplaneMode": "1",
+  "beforeRevision": 3,
+  "restoredRevision": 4,
+  "sameSession": true,
+  "difficulty": "hard",
+  "playerTypes": [
+    "human",
+    "computer",
+    "human",
+    "human"
+  ],
+  "finalPhase": "GAME_OVER",
+  "ranking": [
+    2,
+    4,
+    1,
+    3
+  ],
+  "stats": {
+    "totalRolls": 453,
+    "totalMoves": 359,
+    "totalCaptures": 10,
+    "totalSixes": 78
+  },
+  "replayNewSession": true,
+  "replayPlayers": 4
+}

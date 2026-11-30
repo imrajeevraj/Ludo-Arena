@@ -1,13 +1,5 @@
-# 23 — Web & Android CI/CD Verification (`P06.15`)
+# Build automation
 
-- **Organization:** SMVM Software | **Project:** Ludo Arena — Phase 06
-- **Workflow Files:** `.github/workflows/ci.yml` (strict web gate preserved), `.github/workflows/android-ci.yml` (dedicated Android build & artifact verification pipeline)
+The Android workflow uses read-only repository access, Node 20, JDK 21, API 36, locked npm installation, TypeScript checks, Angular tests, fresh Capacitor assets, native tests and lint. It validates SHA-256 checksums and uploads internal artifacts. Pull-request jobs use unsigned release outputs.
 
----
-
-## 1. Dedicated Android Verification Pipeline (`android-ci.yml`)
-
-1. **Least-Privilege Permissions:** `permissions: { contents: read }` with **zero signing secrets exposed to pull-request workflows** and **zero automatic store publishing**.
-2. **End-to-End Pipeline Stages:**
-   - Checkout -> Node.js `20.20.0` + Temurin JDK `21` -> `npm ci` -> `tsc --noEmit` (app & specs) -> complete blocking Vitest + V8 coverage gate -> `npm run android:sync` -> `generate-android-branding.mjs` -> `./gradlew testDebugUnitTest lintDebug` -> `android-workflow.mjs package-all` (`assembleDebug`, `assembleRelease`, `bundleRelease`) -> `SHA256SUMS.txt` checksum validation -> artifact upload.
-3. **Honest Governance Distinction:** All pipeline commands were executed and verified locally on this workstation; remote GitHub Actions execution and release governance (`LICENSE`, `CHANGELOG.md`, `SECURITY.md`, Play Console CD) remain tracked under **`REC-031` (Phase 09)**.
+Local Gradle completed debug and release lint. Debug findings were {'Fatal': 0, 'Error': 0, 'Warning': 15, 'Information': 0}. Release findings were {'Fatal': 0, 'Error': 0, 'Warning': 15, 'Information': 0}. JVM test results are separate from JavaScript coverage. The CI definition has not been verified on a remote runner. REC-031 remains open.

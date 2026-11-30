@@ -1,21 +1,7 @@
-# 22 — Full Historical Regression & Simulation Verification (`P06.15`)
+# Regression and simulations
 
-- **Organization:** SMVM Software | **Project:** Ludo Arena — Phase 06
-- **Evidence Directory:** `audit/phase-06/evidence/simulations/` (`phase06-simulations-summary.json`, `match-simulations-70k.json`, `dice-and-ai-differential.json`, `persistence-10k-roundtrips.json`, `animation-50k-and-36-dice.txt`)
-- **Core Domain Source Equivalence:** `0` lines modified in `GameEngine`, `DiceProbabilityService`, `AIDecisionService`, `SimulationEngine`, `board-geometry.ts`, `GameSaveValidator`, and `GameSaveMigrator`.
+All 67 Angular suites and 205 tests passed, including the 186 baseline tests. App and spec TypeScript compilations passed. Global coverage reached 94.86% statements, 90.42% branches, 94.79% functions and 95.97% lines. File-level measurements and shortfalls are in evidence/coverage/platform-coverage.json. Platform TypeScript line coverage reached 96.21%. The native storage adapter reached 99.51% lines and 95.83% branches. The migrator reached 100% across all four measures. Java tests run through Gradle. Vitest does not measure Java execution.
 
----
+The historical runner completed 1,800,000 dice rolls, 70,000 matches, 52,079 differential states and 188,029 persistence round trips. It recorded zero stalled matches, illegal moves, differential mismatches and failed round trips. The animation run checked 50,000 paths and 36 orientation transitions. The sampled round-trip count can vary between runs. The workload and failure counts are retained in evidence/simulations.
 
-## 1. Quantitative Simulation Results (`100% PASS`)
-
-| Simulation / Gate | Target | Phase 06 Verified Result | Status |
-|---|---:|---:|---|
-| Original Automated Tests | `29 / 29` | **`29 / 29 PASS`** | **PASS** |
-| Historical Phase 05 Test Suites / Tests | `54` / `186` | **`54 / 54` suites, `186 / 186` tests PASS** | **PASS** |
-| Expanded Phase 06 Test Suites / Tests | `67` / `203` | **`67 / 67` suites, `203 / 203` tests PASS** | **PASS** |
-| Dice Probability Rolls (`1.8M` incl. isolation) | `16 / 16` Bonferroni PASS | **`1,800,000` rolls, `16 / 16` PASS, max history `250`** | **PASS** |
-| Authoritative Regression Matches (`70,000`) | `0` illegal / `0` phantom / `0` stalled | **`70,000 / 70,000` completed (`0` violations)** | **PASS** |
-| Persistence Round Trips (`10,000` matches) | `>= 100,000` (`0` failed) | **`187,762 / 187,762` passed (`0` failed)** | **PASS** |
-| AI Differential States (`6` faces/state) | `>= 50,000` (`0` mismatches) | **`52,079` states (`312,474` checks, `0` mismatches)** | **PASS** |
-| Bulk Animation Path Cases | `50,000` (`0` errors) | **`50,000 / 50,000` PASS (`0` skipped / bad finals)** | **PASS** |
-| 3D Dice Face Orientation Transitions | `36 / 36` (`0°` error) | **`36 / 36` PASS (`0.000000°` max error, `0` leaked handles)** | **PASS** |
+One earlier contention run exceeded the Medium AI latency threshold while other build workers were running. The final full run passed the original threshold. Both results are retained.

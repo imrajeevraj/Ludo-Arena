@@ -41,6 +41,27 @@ function createMemoryNativeDriver(options?: {
 }
 
 describe('P06.3 — NativeStorageAdapter Read/Write/Remove, Barrier & Failure Degradation', () => {
+  it('keeps malformed legacy preferences and applies only the latest queued preference', async () => {
+    const {driver, store} = createMemoryNativeDriver();
+    const adapter = new NativeStorageAdapter(driver);
+    const removeItem = vi.fn();
+    const report = await adapter.initialize({
+      getItem: key => key === PREFS_STORAGE_KEY ? '{truncated' : null,
+      removeItem
+    });
+    expect(report.migratedPrefsFromWebView).toBe(false);
+    expect(removeItem).not.toHaveBeenCalled();
+    expect(adapter.isAvailable()).toBe(true);
+    const write = vi.spyOn(driver, 'setItem');
+    adapter.setItem(PREFS_STORAGE_KEY, 'old');
+    adapter.setItem(PREFS_STORAGE_KEY, 'current');
+    expect(adapter.getItem(PREFS_STORAGE_KEY).durable).toBe(false);
+    await adapter.flushPendingWrites();
+    expect(write.mock.calls).toEqual([[PREFS_STORAGE_KEY, 'current']]);
+    expect(store.get(PREFS_STORAGE_KEY)).toBe('current');
+    expect(adapter.getItem(PREFS_STORAGE_KEY).durable).toBe(true);
+  });
+
   it('enforces explicit initialization barrier before permitting reads/writes and supports full CRUD', async () => {
     const { driver, store } = createMemoryNativeDriver();
     store.set(PREFS_STORAGE_KEY, '{"version":1,"theme":"dark","muted":false,"defaultDifficulty":"hard","defaultMaxConsecutiveSixes":3}');

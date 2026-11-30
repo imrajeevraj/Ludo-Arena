@@ -1,0 +1,33 @@
+{
+  "active": 4,
+  "critical": 0,
+  "defects": {
+    "REC-032": {
+      "originalSeverity": "High",
+      "originalRootCause": "Android host, native bridges and packaging absent",
+      "status": "PARTIALLY_RESOLVED",
+      "evidence": [
+        "apk-aab-artifact-manifest.json",
+        "android-e2e-results.json",
+        "native-storage-verification.json"
+      ],
+      "open": [
+        "Physical handset and assistive-technology qualification",
+        "Lifecycle and performance across target OS versions and hardware"
+      ]
+    },
+    "REC-028": {
+      "status": "DEFERRED_PHASE_08"
+    },
+    "REC-031": {
+      "status": "DEFERRED_PHASE_09"
+    },
+    "P06-PERF-01": {
+      "status": "OPEN",
+      "severity": "Performance qualification",
+      "observedP95Ms": 83.3,
+      "targetP95Ms": 20,
+      "scope": "Software-rendered API 36.1 emulator"
+    }
+  }
+}

@@ -10,9 +10,9 @@
 
 When Ludo Arena boots natively on Android prior to `NATIVE_WEBVIEW_MIGRATION_MARKER` (`ludo-arena-native-migrated-v1`):
 1. Safely reads legacy keys (`ludo-arena-save`, `ludo-arena-prefs`, `ludo-arena-theme`, `ludo-arena-muted`) from the Android WebView's `localStorage` only when native storage does not already hold an authoritative entry.
-2. Parses and validates schema invariants via `migratePersistedGame`.
+2. Validates saves with `migratePersistedGame` and checks the preference, theme and mute domains before migration. Malformed legacy values stay available for recovery.
 3. Deterministically upgrades `PersistedGameV1 -> PersistedGameV2` where needed (preserving unsupported future schema versions non-destructively).
-4. Writes the validated payload to native `DurableCheckpoint` (`fsync` atomic file + synchronous `SharedPreferences.commit()`).
+4. Writes the validated payload to native `DurableCheckpoint` (synced temporary file followed by atomic replacement).
 5. Reads back the persisted native payload and verifies byte-for-byte equality.
 6. Removes the legacy WebView `localStorage` key **only after** read-back verification succeeds (interrupted writes preserve the legacy WebView copy intact for automatic retry on next launch).
 

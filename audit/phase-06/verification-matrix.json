@@ -1,0 +1,132 @@
+{
+  "productionBuild": "PASS",
+  "typeChecking": "PASS",
+  "unitCoverage": {
+    "statements": 94.86,
+    "branches": 90.42,
+    "functions": 94.79,
+    "lines": 95.97
+  },
+  "nativeModuleCoverage": {
+    "aggregatePlatformLinePct": 96.21
+  },
+  "androidLint": {
+    "debug": {
+      "Fatal": 0,
+      "Error": 0,
+      "Warning": 15,
+      "Information": 0
+    },
+    "release": {
+      "Fatal": 0,
+      "Error": 0,
+      "Warning": 15,
+      "Information": 0
+    }
+  },
+  "simulations": {
+    "dice1_8M": {
+      "totalRolls": 1800000,
+      "all16Pass": true,
+      "maxHistoryObserved": 250
+    },
+    "differential": {
+      "statesChecked": 52079,
+      "diceChecks": 312474,
+      "mismatches": 0
+    },
+    "match70k": {
+      "completed": 70000,
+      "stalled": 0,
+      "illegalMoves": 0,
+      "phantomTurns": 0,
+      "falseSafeSquareChoices": 0,
+      "invariantViolations": 0
+    },
+    "persistence10k": {
+      "matchesAttempted": 10000,
+      "matchesCompleted": 10000,
+      "roundTripsPassed": 188029,
+      "roundTripsFailed": 0
+    },
+    "animation50kAnd36Dice": "PASS",
+    "workersCompleted": 10
+  },
+  "historicalBrowser": {
+    "pageErrorsCount": 0,
+    "all14MandatoryViewportsPassed": true,
+    "allIntermediateViewportsPassed": true,
+    "clsBoardTopDeltaPx": 0,
+    "allContrastsPassed": true,
+    "modalAccessibility": {
+      "initialFocusInsideModal": true,
+      "focusTrappedAfterTabs": true,
+      "rulesModalClosesOnEscape": true,
+      "focusRestoredToTrigger": true,
+      "winnerFitsLandscape": true
+    },
+    "all27WorkflowsPassed": true,
+    "failedWorkflows": [],
+    "failedViewports": [],
+    "warmHopCaptureFrameStats": {
+      "samples": 213,
+      "medianFps": 131.58,
+      "p50Ms": 7.6,
+      "p95Ms": 8.2,
+      "p99Ms": 8.6,
+      "maxMs": 8.6,
+      "droppedFrameRatioPct": 0
+    },
+    "edgeStatus": "VERIFIED"
+  },
+  "emulatorAssertions": "30/30",
+  "deviceCheckpointInterruption": [
+    {
+      "observed": "observed",
+      "intact": true,
+      "bytes": 524288,
+      "previous": false
+    },
+    {
+      "observed": "observed",
+      "intact": true,
+      "bytes": 524288,
+      "previous": false
+    },
+    {
+      "observed": "observed",
+      "intact": true,
+      "bytes": 524288,
+      "previous": false
+    }
+  ],
+  "unsignedReleasePackaging": "PASS",
+  "physicalQualification": "OPEN",
+  "humanTalkBackSpeech": "OPEN",
+  "nativeCoveragePct": null,
+  "signedUpload": "OPEN",
+  "releaseGates": {
+    "internalWebDevelopment": "GO",
+    "publicWebBeta": "CONDITIONAL",
+    "internalAndroidTesting": "GO",
+    "publicApkDistribution": "NO-GO",
+    "playInternalTesting": "NO-GO",
+    "playProduction": "NO-GO",
+    "productionWeb": "NO-GO",
+    "phase07Development": "CONDITIONAL"
+  },
+  "fourPlayerOfflineWinnerRecovery": "PASS",
+  "onDeviceCheckpointInstrumentation": "PASS",
+  "isolatedAiTiming": "evidence/performance/ai-decisions.json",
+  "observedAnimationRecovery": {
+    "verifiedStates": [
+      "waiting",
+      "dice",
+      "selection",
+      "hop",
+      "capture"
+    ],
+    "source": "evidence/emulator/animation-recovery.json"
+  },
+  "computerAndSaveExitRecovery": "evidence/emulator/critical-recovery.json"
+}

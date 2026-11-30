@@ -1,0 +1,26 @@
+{
+  "serviceConfigured": true,
+  "appNodeCount": 26,
+  "focusedLabels": [
+    "Turn sound off"
+  ],
+  "accessibleLabels": [
+    "Ludo Arena \u2014 Play, Plan, Conquer",
+    "4",
+    "Turn sound off",
+    "Switch to dark theme",
+    "How to play",
+    "Game settings",
+    "PLAY \u2022 PLAN \u2022 CONQUER",
+    "Ludo Arena",
+    "Tactical board gameplay for pass-and-play friends and offline AI rivals.",
+    "\u265f Play Offline Custom 2\u20134P Match",
+    "\u2667 Play with Friends Local Pass & Play",
+    "\u2726 Play vs Computer Solo vs Tactical AI",
+    "More options",
+    "How to Play",
+    "Game Settings",
+    "Application readiness"
+  ],
+  "speechIntelligibility": "Unmeasured"
+}

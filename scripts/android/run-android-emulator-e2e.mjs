@@ -1,4 +1,5 @@
 import { execFile, execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
@@ -342,6 +343,12 @@ if (process.argv.includes('--gameplay-refinement')) {
     const seed = read();
     await verifyGameplay({
       platform: 'Android emulator (airplane mode)', edition, boot, seed, read, reopen: session,
+      build: {
+        applicationId: PKG,
+        debugSha256: createHash('sha256').update(fs.readFileSync(packagePath)).digest('hex'),
+        androidVersion: adb(['shell', 'getprop', 'ro.build.version.release']),
+        webview: detectedWebViewBrowser
+      },
       rotate: async landscape => {
         adb(['shell', 'wm', 'user-rotation', 'lock', landscape ? '1' : '0']);
         await sleep(1200);
@@ -363,7 +370,7 @@ if (process.argv.includes('--gameplay-refinement')) {
     await session.client?.browser.close();
     adb(['forward', '--remove', 'tcp:' + CDP_PORT], true);
     adb(['shell', 'wm', 'user-rotation', ...(previousRotation.startsWith('lock') ? previousRotation.split(/\s+/) : ['free'])], true);
-    adb(['shell', 'cmd', 'connectivity', 'airplane-mode', previousMode === '1' ? 'enable' : 'disable']);
+    adb(['shell', 'cmd', 'connectivity', 'airplane-mode', previousMode === '1' ? 'enable' : 'disable'], true);
   }
   process.exit(0);
 }

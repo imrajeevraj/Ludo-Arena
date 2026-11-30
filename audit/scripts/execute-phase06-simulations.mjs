@@ -475,6 +475,11 @@ try {
   const persistence10k = JSON.parse(
     fs.readFileSync(path.join(simOutDir, 'persistence-10k-roundtrips.json'), 'utf8')
   );
+  const animationLog = fs.readFileSync(path.join(simOutDir, 'animation-50k-and-36-dice.txt'), 'utf8');
+  const animation = JSON.parse(animationLog.slice(animationLog.indexOf('{')));
+  const paths = animation.pathVerification;
+  const animationPassed = paths.cases >= 50_000 && paths.skipped === 0 && paths.badPaths === 0 &&
+    paths.badFinals === 0 && animation.dice36.totalTested === 36 && animation.dice36.allPassed;
 
   const masterSummary = {
     ruleset: traditional ? 'traditional-v2' : 'legacy-v1',
@@ -489,7 +494,7 @@ try {
       invariantViolations: match70kSummary.totalInvariantViolations
     },
     persistence10k,
-    animation50kAnd36Dice: 'PASS',
+    animation50kAnd36Dice: animationPassed ? 'PASS' : 'FAIL',
     workersCompleted: results.length
   };
 
@@ -498,6 +503,11 @@ try {
     JSON.stringify(masterSummary, null, 2)
   );
   console.log('PHASE06_SIMULATIONS_SUMMARY=' + JSON.stringify(masterSummary));
+  if (!animationPassed || !diffAndDice.dice1_8M.all16Pass || diffAndDice.differential.mismatches ||
+      persistence10k.roundTripsFailed || persistence10k.matchesCompleted !== 10_000 ||
+      Object.entries(masterSummary.match70k).some(([key, count]) => count !== (key === 'completed' ? 70_000 : 0))) {
+    process.exitCode = 1;
+  }
 } finally {
   for (const f of [shardRunnerTs, compiledShard, compiledAnim]) {
     if (fs.existsSync(f)) fs.unlinkSync(f);

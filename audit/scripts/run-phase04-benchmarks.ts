@@ -1,5 +1,6 @@
 import { LEGACY_RULESET, TRADITIONAL_RULESET } from '../../src/app/core/engine/board-routes';
 import * as fs from 'node:fs';
+import assert from 'node:assert/strict';
 import * as os from 'node:os';
 import * as path from 'node:path';
 import { performance } from 'node:perf_hooks';
@@ -20,7 +21,7 @@ import {
 import { GameEngine } from '../../src/app/core/engine/game-engine';
 import { Player, PlayerColor, ValidDiceValue } from '../../src/app/core/models/game.models';
 import { DiceAnimationService } from '../../src/app/core/services/dice-animation.service';
-import { TokenAnimationService } from '../../src/app/core/services/token-animation.service';
+import { DEFAULT_TOKEN_MOTION_SETTINGS, TokenAnimationService } from '../../src/app/core/services/token-animation.service';
 import { VisualEffectsService } from '../../src/app/core/services/visual-effects.service';
 
 function percentile(sorted: number[], p: number): number {
@@ -401,8 +402,57 @@ async function runMemoryStressBenchmark() {
 // ============================================================================
 // MAIN
 // ============================================================================
+async function verifyReverseRoutes() {
+  const engine = new GameEngine(3, true, TRADITIONAL_RULESET);
+  const lengths = [0, 5, 25, engine.route.homeStart - 1];
+  const durations: number[] = [];
+  const costs: number[] = [];
+  const settings = DEFAULT_TOKEN_MOTION_SETTINGS;
+  for (const anchor of CLOCKWISE_COLORS) {
+    for (const color of CLOCKWISE_COLORS) {
+      for (const position of lengths) {
+        const clock = new ManualFrameClock(0);
+        const scheduler = new AnimationScheduler(clock);
+        const animation = new TokenAnimationService(scheduler);
+        const path = engine.getReverseTrack(color, position).map(([r, c]) => toDisplayCoord(anchor, r, c));
+        const capture = animation.animateCaptures({
+          captures: [0, 1].map(tokenIndex => ({
+            playerId: 1, tokenIndex, color, reversePath: path, fromDisplayCoord: path[0],
+            toYardDisplayCoord: getPlayerYardSlotDisplayCoord(anchor, color, tokenIndex)
+          })),
+          attackerColor: 'red'
+        });
+        clock.advance(settings.captureReactMs);
+        for (const expected of path) {
+          const t = performance.now();
+          clock.advance(0);
+          costs.push(performance.now() - t);
+          assert.equal(animation.capturedMotions().length, 2);
+          for (const token of animation.capturedMotions()) {
+            assert.ok(Math.abs(token.displayRow - expected[0]) < 0.001);
+            assert.ok(Math.abs(token.displayCol - expected[1]) < 0.001);
+          }
+          if (expected !== path[path.length - 1]) clock.advance(settings.captureCellMs);
+        }
+        clock.flushAll(60, 500);
+        await capture;
+        assert.equal(animation.lastOutcome(), 'COMPLETED');
+        assert.equal(animation.capturedTokenKeys().size, 0);
+        assert.equal(scheduler.activeTrackCount(), 0);
+        durations.push(clock.now());
+      }
+    }
+  }
+  return {
+    cases: durations.length, simultaneousTokensPerCase: 2, positions: lengths,
+    minDurationMs: Math.round(Math.min(...durations)), maxDurationMs: Math.round(Math.max(...durations)),
+    sampledSchedulerWorkP95Ms: Number(percentile(costs.sort((a, b) => a - b), 95).toFixed(4))
+  };
+}
+
 const rootDir = process.cwd();
-const outPhase04 = path.join(rootDir, 'audit/phase-04');
+const traditional = process.argv.includes('--traditional');
+const outPhase04 = traditional ? rootDir : path.join(rootDir, 'audit/phase-04');
 fs.mkdirSync(path.join(outPhase04, 'evidence/memory'), { recursive: true });
 fs.mkdirSync(path.join(outPhase04, 'evidence/performance'), { recursive: true });
 
@@ -419,6 +469,9 @@ console.log('3/3 Running Memory & Resource Cleanup Stress Benchmark (1k dice / 2
 const memBench = await runMemoryStressBenchmark();
 fs.writeFileSync(path.join(outPhase04, 'memory-benchmark.json'), JSON.stringify(memBench, null, 2));
 fs.writeFileSync(path.join(outPhase04, 'evidence/memory/memory-benchmark.json'), JSON.stringify(memBench, null, 2));
+if (traditional) {
+  fs.writeFileSync(path.join(outPhase04, 'reverse-routes.json'), JSON.stringify(await verifyReverseRoutes(), null, 2));
+}
 
 console.log(
   JSON.stringify(

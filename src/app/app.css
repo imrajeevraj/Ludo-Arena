@@ -267,10 +267,6 @@
 }
 .game-icon-btn:disabled { opacity: 0.48; cursor: default; }
 
-.mode-tag { padding: 3px 9px; border-radius: 999px; font-size: 9.5px; font-weight: 900; letter-spacing: 0.07em; white-space: nowrap; }
-.mode-tag.classic-tag { border: 1px solid rgba(148, 163, 184, 0.4); background: rgba(26, 41, 67, 0.9); color: #E2E8F0; }
-.mode-tag.advantage-tag { border: 1px solid #F3C56C; background: #FFF4D8; color: #78350F; }
-
 .board-stage { display: flex; width: 100%; flex: 1; align-items: center; justify-content: center; }
 .game-footer { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; width: min(100%, 1280px); min-height: 36px; padding: 0 48px; text-align: center; }
 .announcement { margin: 0; color: #E2E8F0; font-size: 12.5px; font-weight: 700; }
@@ -278,7 +274,8 @@
 .fullscreen-btn { position: absolute; right: 8px; width: 36px; height: 36px; border-radius: 10px; font-size: 14px; }
 
 @media (max-width: 560px) {
-  .home-brand-pill span, .topbar-wordmark { display: none; }
+  .home-brand-pill span { display: none; }
+  .topbar-wordmark { font-size: 11px; }
   .home-mode-pair, .setup-grid-row { grid-template-columns: 1fr; }
   .prob-control-row { grid-template-columns: 1fr 76px; }
   .prob-control-row input[type="range"] { display: none; }

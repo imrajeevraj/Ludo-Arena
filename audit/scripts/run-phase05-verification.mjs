@@ -53,6 +53,7 @@ for (const sub of [
 }
 
 async function startCurrentSetup(page) {
+  await page.waitForSelector('.setup-screen');
   const consent = page.getByRole('checkbox', { name: /all players accept/i });
   if (await consent.count()) await consent.check();
   await page.click('.start-game-btn');
@@ -686,6 +687,7 @@ try {
 
   await recordWf(14, 'Settings during gameplay', async () => {
     await page.click('.home-actions button >> nth=0');
+    await page.locator('.mode-grid button').first().click();
     await startCurrentSetup(page);
     await page.click('.topbar-actions .game-icon-btn >> nth=3');
     await page.waitForSelector('.settings-modal');
@@ -714,7 +716,7 @@ try {
       await page.setViewportSize({ width: w, height: h });
       await page.waitForTimeout(80);
       const g = await measureActiveGameGeometry(page);
-      if (g.horizontalOverflowPx > 0 || g.verticalOverflowPx > 0 || g.dicePodsOverlapping) {
+      if (g.boardWidth === 0 || g.horizontalOverflowPx > 0 || g.verticalOverflowPx > 0 || g.dicePodsOverlapping) {
         throw new Error(`Layout violation at ${w}x${h}: ${JSON.stringify(g)}`);
       }
       return { boardWidth: g.boardWidth, overflowPx: 0 };

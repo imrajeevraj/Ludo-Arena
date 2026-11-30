@@ -29,8 +29,8 @@ function fixture(seed, name, position, roll, opponents = []) {
   return snap;
 }
 
-export async function verifyGameplay({ platform, edition, boot, seed, read, reopen, rotate, screenshot, record, output }) {
-  const proofs = { platform, edition, scenarios: {} };
+export async function verifyGameplay({ platform, edition, boot, seed, read, reopen, rotate, screenshot, record, output, build }) {
+  const proofs = { platform, edition, build, scenarios: {} };
   const saveProof = () => writeFileSync(output, JSON.stringify(proofs, null, 2) + '\n');
   assert.equal(seed.configuration.ruleset, 'traditional-v2');
   assert.deepEqual(seed.engine.players.slice(0, 2).map(p => p.color), ['red', 'green']);
@@ -79,6 +79,7 @@ export async function verifyGameplay({ platform, edition, boot, seed, read, reop
   assert.equal(entry.engine.stats.totalMoves, 1);
   assert.equal(await reopen.page.locator('.entry-arrow').count(), 4);
   assert.equal(await reopen.page.locator('.game-topbar .mode-tag').count(), 0);
+  assert.ok(await reopen.page.locator('.topbar-wordmark').isVisible());
   await screenshot('direct-home-entry');
   await rotate(true);
   await reopen.page.waitForSelector('.game-screen');
@@ -154,7 +155,30 @@ export async function verifyGameplay({ platform, edition, boot, seed, read, reop
     assert.equal((await read()).configuration.gameMode, 'advantage');
     await screenshot('personal-header');
     proofs.scenarios.advantagePreserved = true;
+    saveProof();
+
   }
+  if (edition === 'personal' && platform.startsWith('Chromium')) {
+    const bots = fixture(seed, 'four-bots', [3, 15, 26, 39], null,
+      [[4, 17, 28, 41], [2, 12, 34, 46], [1, 18, 31, 42]]);
+    bots.configuration.difficulty = 'hard';
+    for (const player of [...bots.engine.players, ...bots.configuration.players]) player.type = 'computer';
+    await boot(bots);
+    await reopen.page.waitForSelector('.game-screen');
+    const startedAt = Date.now();
+    const deadline = startedAt + 60000;
+    let progressed;
+    do {
+      progressed = await read();
+      if (progressed.engine.stats.totalRolls >= 12) break;
+      await new Promise(resolve => setTimeout(resolve, 180));
+    } while (Date.now() < deadline);
+    assert.equal(progressed.sessionId, bots.sessionId);
+    assert.ok(progressed.engine.stats.totalRolls >= 12 && progressed.engine.stats.totalMoves > 0);
+    await screenshot('four-bots');
+    proofs.scenarios.fourHardBots = { elapsedMs: Date.now() - startedAt, ...progressed.engine.stats };
+  }
+  proofs.complete = true;
   saveProof();
   return proofs;
 }

@@ -39,6 +39,7 @@ export function cloneMatchConfiguration(config: MatchConfiguration): MatchConfig
   return Object.freeze({
     players: frozenPlayers,
     ...(config.careerEdition ? { careerEdition: config.careerEdition } : {}),
+    ...(config.careerHardAi !== undefined ? { careerHardAi: config.careerHardAi } : {}),
     ...(config.profileIds ? { profileIds: Object.freeze([...config.profileIds]) } : {}),
     ...(config.ruleset ? { ruleset: config.ruleset } : {}),
     gameMode: config.gameMode,
@@ -166,6 +167,7 @@ export class GameSessionStore {
     const next: MatchConfiguration = {
       ...cloneMatchConfiguration(current),
       ...(patch.difficulty !== undefined ? { difficulty: patch.difficulty } : {}),
+      ...(current.careerHardAi && patch.difficulty && patch.difficulty !== 'hard' ? { careerHardAi: false } : {}),
       ...(patch.maxConsecutiveSixes !== undefined
         ? { maxConsecutiveSixes: patch.maxConsecutiveSixes }
         : {})

@@ -3,8 +3,8 @@ import { VALID_PLAYER_COLORS } from '../models/game.models';
 import type { PersistedGameV2 } from '../models/persistence.models';
 import { SEAT_METRICS, emptySeatMetrics, type CareerEdition, type SeatMetrics } from '../models/session.models';
 import {
-  ACHIEVEMENTS, MAX_HISTORY, MAX_PROFILES, MAX_RECEIPTS, levelFor,
-  type AchievementId, type CareerLedger, type CareerProfile, type CareerTotals, type CompletedMatch,
+  ACHIEVEMENTS, AVATARS, MAX_HISTORY, MAX_PROFILES, MAX_RECEIPTS, XP_POLICY_VERSION, levelFor,
+  type AchievementId, type CareerAvatar, type CareerLedger, type CareerProfile, type CareerTotals, type CompletedMatch,
   type ResultSeat
 } from './career.models';
 
@@ -37,8 +37,11 @@ function validEvents(v: unknown): v is SeatMetrics {
 
 function validTotals(v: unknown): boolean {
   if (!isObject(v)) return false;
-  return ['matches', 'wins', 'captures', 'finishes', 'trackedMatches'].every(k => count(v[k])) &&
-    Array.isArray(v['ranks']) && v['ranks'].length === 4 && v['ranks'].every(count) &&
+  const { matches, wins, ranks, trackedMatches } = v;
+  return count(matches) && count(wins) && count(trackedMatches) && trackedMatches <= matches &&
+    count(v['captures']) && count(v['finishes']) && Array.isArray(ranks) &&
+    ranks.length === 4 && ranks.every(count) && ranks[0] === wins &&
+    ranks.reduce((sum, rank) => sum + rank, 0) === matches &&
     validEvents(v['events']) && (v['fastestWinRolls'] === null || count(v['fastestWinRolls']));
 }
 
@@ -49,13 +52,19 @@ const validName = (v: unknown): v is string =>
   typeof v === 'string' && v === v.trim() && v.length >= 1 && v.length <= 40 && !/[\x00-\x1f\x7f]/.test(v);
 const allowedKeys = (v: object, fields: string[]) => Object.keys(v).every(k => fields.includes(k));
 
-function validProfile(v: unknown): v is CareerProfile {
-  if (!isObject(v) || !allowedKeys(v, ['id', 'name', 'createdAt', 'xp', 'achievements', 'totals', 'categories'])) return false;
+function validProfile(v: unknown, edition: CareerEdition): v is CareerProfile {
+  if (!isObject(v) || !allowedKeys(v, ['id', 'name', 'createdAt', 'avatar', 'xp', 'achievements', 'totals', 'categories', 'streak'])) return false;
+  const streak = v['streak'];
   return validProfileId(v['id']) && validName(v['name']) && count(v['createdAt']) && count(v['xp']) &&
+    (v['avatar'] === undefined || includes(AVATARS, v['avatar'])) &&
+    (streak === undefined || isObject(streak) && count(streak['current']) && count(streak['best']) &&
+      streak['current'] <= streak['best'] && typeof streak['partial'] === 'boolean' &&
+      isObject(v['totals']) && count(v['totals']['wins']) && streak['best'] <= v['totals']['wins']) &&
     Array.isArray(v['achievements']) && v['achievements'].every(validAchievement) &&
     new Set(v['achievements']).size === v['achievements'].length &&
     validTotals(v['totals']) && isObject(v['categories']) &&
-    Object.entries(v['categories']).every(([k, x]) => CATEGORY.has(k) && validTotals(x));
+    Object.entries(v['categories']).every(([k, x]) =>
+      CATEGORY.has(k) && (edition === 'personal' || k.includes('/classic/')) && validTotals(x));
 }
 
 function validResultSeat(v: unknown): v is ResultSeat {
@@ -65,11 +74,13 @@ function validResultSeat(v: unknown): v is ResultSeat {
     (v['profileId'] === null || (v['type'] === 'human' && validProfileId(v['profileId']))) &&
     count(v['captures']) && count(v['finishes']) && v['finishes'] <= 4 &&
     (v['events'] === undefined || validEvents(v['events'])) &&
-    count(v['xp']) && Array.isArray(v['unlocks']) && v['unlocks'].every(validAchievement);
+    count(v['xp']) && Array.isArray(v['unlocks']) && v['unlocks'].every(validAchievement) &&
+    new Set(v['unlocks']).size === v['unlocks'].length;
 }
 
 function validRecord(v: unknown, edition: CareerEdition): v is CompletedMatch {
-  if (!isObject(v) || !allowedKeys(v, ['id','completedAt','edition','ruleset','mode','opponents','probabilities','rolls','seats'])) return false;
+  if (!isObject(v) || !allowedKeys(v, ['id','completedAt','edition','ruleset','mode','opponents','probabilities','rolls','seats',
+    'rewardPolicy','hardAiEligible'])) return false;
   const id = v['id'];
   const mode = v['mode'];
   const seats = v['seats'];
@@ -78,6 +89,8 @@ function validRecord(v: unknown, edition: CareerEdition): v is CompletedMatch {
     v['completedAt'] <= 8_640_000_000_000_000 && v['edition'] === edition && isRulesetVersion(v['ruleset']) &&
     includes(MODES, mode) && (edition === 'personal' || mode === 'classic') && includes(OPPONENTS, v['opponents']) &&
     (v['rolls'] === null || count(v['rolls'])) &&
+    (v['rewardPolicy'] === undefined || v['rewardPolicy'] === XP_POLICY_VERSION) &&
+    (v['hardAiEligible'] === undefined || typeof v['hardAiEligible'] === 'boolean') &&
     (mode !== 'custom' ? probabilities === undefined : isObject(probabilities) &&
       allowedKeys(probabilities, ['blueGreenSixPercent','redYellowSixPercent']) &&
       ['blueGreenSixPercent', 'redYellowSixPercent'].every(k => typeof probabilities[k] === 'number' &&
@@ -98,7 +111,7 @@ export function decodeLedger(raw: string | null, edition: CareerEdition): Career
   if (!isObject(data) || data['edition'] !== edition) throw new Error('Statistics belong to another edition.');
   const profiles = data['profiles'];
   const history = data['history'];
-  if (!Array.isArray(profiles) || profiles.length > MAX_PROFILES || !profiles.every(validProfile) ||
+  if (!Array.isArray(profiles) || profiles.length > MAX_PROFILES || !profiles.every(profile => validProfile(profile, edition)) ||
       new Set(profiles.map(p => p.id)).size !== profiles.length ||
       !Array.isArray(history) || history.length > MAX_HISTORY || !history.every(m => validRecord(m, edition)) ||
       new Set(history.map(m => m.id)).size !== history.length) throw new Error('Invalid saved statistics.');
@@ -111,22 +124,33 @@ export function decodeLedger(raw: string | null, edition: CareerEdition): Career
   }
   const ids = new Set(receipts);
   if (ids.size !== receipts.length || history.some(m => !ids.has(m.id))) throw new Error('Invalid match receipts.');
-  return { version: 2, edition, profiles, history, receipts };
+  const cutoffs: Pick<CareerLedger, 'statisticsResetAt' | 'progressionResetAt' | 'historyClearedAt'> = {};
+  for (const key of ['statisticsResetAt', 'progressionResetAt', 'historyClearedAt'] as const) {
+    const value = data[key];
+    if (value === undefined) continue;
+    if (!count(value)) throw new Error('Invalid statistics reset marker.');
+    cutoffs[key] = value;
+  }
+  return { version: 2, edition, profiles, history, receipts, ...cutoffs };
 }
 
-export function createProfile(ledger: CareerLedger, id: string, name: string, now: number): void {
+export function createProfile(ledger: CareerLedger, id: string, name: string, now: number, avatar: CareerAvatar = 'red'): void {
   name = name.trim();
   if (!validName(name)) throw new Error('Use a name between 1 and 40 characters.');
   if (!validProfileId(id) || ledger.profiles.some(p => p.id === id) || ledger.profiles.length >= MAX_PROFILES) {
     throw new Error('The profile limit has been reached.');
   }
-  ledger.profiles.push({ id, name, createdAt: now, xp: 0, achievements: [], totals: emptyTotals(), categories: {} });
+  if (!includes(AVATARS, avatar)) throw new Error('Choose a local avatar.');
+  ledger.profiles.push({ id, name, createdAt: now, avatar, xp: 0, achievements: [], totals: emptyTotals(),
+    categories: {}, streak: { current: 0, best: 0, partial: false } });
 }
 
-export function renameProfile(ledger: CareerLedger, id: string, name: string): void {
+export function renameProfile(ledger: CareerLedger, id: string, name: string, avatar?: CareerAvatar): void {
   const profile = ledger.profiles.find(p => p.id === id);
   if (!profile || !validName(name.trim())) throw new Error('Choose a profile and enter a valid name.');
+  if (avatar !== undefined && !includes(AVATARS, avatar)) throw new Error('Choose a local avatar.');
   profile.name = name.trim();
+  if (avatar !== undefined) profile.avatar = avatar;
 }
 
 export function deleteProfile(ledger: CareerLedger, id: string): void {
@@ -141,12 +165,48 @@ export function deleteProfile(ledger: CareerLedger, id: string): void {
   }
 }
 
-export function resetLedger(ledger: CareerLedger): void {
+export function clearHistory(ledger: CareerLedger, now: number): void {
+  for (const profile of ledger.profiles) profile.streak ??= readStreak(ledger, profile);
+  ledger.historyClearedAt = Math.max(now, ledger.historyClearedAt ?? 0);
   ledger.history = [];
+}
+
+export function resetProgression(ledger: CareerLedger, now: number): void {
+  ledger.progressionResetAt = Math.max(now, ledger.progressionResetAt ?? 0);
   for (const profile of ledger.profiles) {
-    Object.assign(profile, { xp: 0, achievements: [], totals: emptyTotals(), categories: {} });
+    profile.xp = 0;
+    profile.achievements = [];
   }
-  // Preserve receipt IDs so an old GAME_OVER checkpoint cannot recreate deleted statistics.
+  for (const match of ledger.history) {
+    for (const seat of match.seats) {
+      seat.xp = 0;
+      seat.unlocks = [];
+    }
+  }
+}
+
+export function resetLedger(ledger: CareerLedger, now = Date.now(), clearProfiles = false): void {
+  ledger.statisticsResetAt = Math.max(now, ledger.statisticsResetAt ?? 0);
+  ledger.history = [];
+  resetProgression(ledger, now);
+  if (clearProfiles) ledger.profiles = [];
+  for (const profile of ledger.profiles) {
+    profile.totals = emptyTotals();
+    profile.categories = {};
+    profile.streak = { current: 0, best: 0, partial: false };
+  }
+}
+
+export function readStreak(ledger: CareerLedger, profile: CareerProfile): NonNullable<CareerProfile['streak']> {
+  if (profile.streak) return profile.streak;
+  const matches = ledger.history.flatMap(match => match.seats.filter(seat => seat.profileId === profile.id));
+  const streak = { current: 0, best: 0, partial: matches.length !== profile.totals.matches };
+  if (streak.partial) return streak;
+  for (const match of matches.reverse()) {
+    streak.current = match.rank === 1 ? streak.current + 1 : 0;
+    streak.best = Math.max(streak.best, streak.current);
+  }
+  return streak;
 }
 
 export function buildRecord(snapshot: PersistedGameV2, edition: CareerEdition): CompletedMatch {
@@ -160,6 +220,8 @@ export function buildRecord(snapshot: PersistedGameV2, edition: CareerEdition): 
     id: snapshot.sessionId, completedAt: metadata.completedAt, edition,
     ruleset: cfg.ruleset ?? LEGACY_RULESET, mode,
     opponents: engine.players.some(p => p.type === 'computer') ? cfg.difficulty : 'local',
+    rewardPolicy: XP_POLICY_VERSION,
+    hardAiEligible: cfg.careerHardAi === true,
     ...(mode === 'custom' && cfg.customProbabilities ? { probabilities: { ...cfg.customProbabilities } } : {}),
     rolls: engine.accounting?.reduce((total, seat) => total + seat.rolls, 0) ?? null,
     seats: engine.ranking.map((id, rank) => {
@@ -193,10 +255,18 @@ function accumulate(totals: CareerTotals, seat: ResultSeat, rolls: number | null
   }
 }
 
+export function xpFor(seat: Pick<ResultSeat, 'rank' | 'finishes' | 'captures'>): number {
+  return 20 + (seat.rank === 1 ? 30 : 0) + seat.finishes * 5 + Math.min(seat.captures, 10) * 2;
+}
+
 export function recordCompletion(ledger: CareerLedger, record: CompletedMatch): boolean {
   if (!validRecord(record, ledger.edition)) throw new Error('Invalid completed match.');
   if (ledger.receipts.includes(record.id)) return false;
   if (ledger.receipts.length >= MAX_RECEIPTS) throw new Error('The local match receipt limit has been reached.');
+  if (record.completedAt <= (ledger.statisticsResetAt ?? -1)) {
+    ledger.receipts.push(record.id);
+    return true;
+  }
   const category = [record.ruleset, record.mode, record.opponents].join('/');
   const latest = { ...record, seats: record.seats.map(seat => ({ ...seat, xp: 0, unlocks: [] as AchievementId[] })) };
   for (const seat of latest.seats) {
@@ -205,18 +275,27 @@ export function recordCompletion(ledger: CareerLedger, record: CompletedMatch): 
       seat.profileId = null;
       continue;
     }
-    const xp = 20 + (seat.rank === 1 ? 30 : 0) + seat.finishes * 5 + Math.min(seat.captures, 10) * 2;
-    profile.xp = add(profile.xp, xp);
-    seat.xp = xp;
+    const streak = profile.streak ??= readStreak(ledger, profile);
+    streak.current = seat.rank === 1 ? add(streak.current, 1) : 0;
+    streak.best = Math.max(streak.current, streak.best);
     accumulate(profile.totals, seat, record.rolls, false);
     accumulate(profile.categories[category] ??= emptyTotals(), seat, record.rolls, true);
+    if (record.completedAt <= (ledger.progressionResetAt ?? -1)) continue;
+    seat.xp = Math.min(xpFor(seat), Number.MAX_SAFE_INTEGER - profile.xp);
+    profile.xp += seat.xp;
+    const classicWin = seat.rank === 1 && record.mode === 'classic';
     const earned: [AchievementId, boolean][] = [
       ['first-match', true],
       ['first-victory', seat.rank === 1],
-      ['hard-classic', seat.rank === 1 && record.mode === 'classic' && record.opponents === 'hard'],
+      ['hard-classic', classicWin && record.hardAiEligible === true && record.opponents === 'hard' &&
+        record.seats.slice(1).every(opponent => opponent.type === 'computer')],
       ['capture-ten', profile.totals.captures >= 10],
       ['reach-level-five', levelFor(profile.xp) >= 5],
-      ['safe-victory', seat.rank === 1 && seat.events?.captured === 0]
+      ['safe-victory', seat.rank === 1 && seat.events?.captured === 0],
+      ['match-ten', profile.totals.matches >= 10],
+      ['finish-twenty', profile.totals.finishes >= 20],
+      ['win-three', streak.current >= 3],
+      ['four-human-win', classicWin && record.seats.length === 4 && record.opponents === 'local']
     ];
     for (const [id, granted] of earned) {
       if (!granted || profile.achievements.includes(id)) continue;
@@ -224,7 +303,9 @@ export function recordCompletion(ledger: CareerLedger, record: CompletedMatch): 
       seat.unlocks.push(id);
     }
   }
-  ledger.history = [...ledger.history, latest].sort((a, b) => b.completedAt - a.completedAt).slice(0, MAX_HISTORY);
+  if (record.completedAt > (ledger.historyClearedAt ?? -1)) {
+    ledger.history = [latest, ...ledger.history].sort((a, b) => b.completedAt - a.completedAt).slice(0, MAX_HISTORY);
+  }
   ledger.receipts.push(record.id);
   return true;
 }

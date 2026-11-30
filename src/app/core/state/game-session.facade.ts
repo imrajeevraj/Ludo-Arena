@@ -118,8 +118,7 @@ export class GameSessionFacade implements OnDestroy {
   private archive(snapshot: PersistedGameV2): void {
     void this.career.observeCompletion(snapshot, async () => {
       await this.persistence.flushPendingWrites();
-      const read = this.persistence.storage.getItem(SAVE_STORAGE_KEY);
-      return read.ok && read.durable && this.persistence.inspectStoredSnapshot().completedSnapshot?.sessionId === snapshot.sessionId;
+      return this.persistence.inspectStoredSnapshot(true).completedSnapshot;
     });
   }
 
@@ -159,9 +158,12 @@ export class GameSessionFacade implements OnDestroy {
       };
     }
 
+    const tracksCareer = this.career.supported && this.persistence.storageHealth().mode === 'persistent';
     const cleanConfig = cloneMatchConfiguration({
       ...config, ruleset: TRADITIONAL_RULESET, extraTurnOnCapture: true,
-      careerEdition: this.career.supported ? CURRENT_CAREER_EDITION : undefined
+      careerEdition: tracksCareer ? CURRENT_CAREER_EDITION : undefined,
+      careerHardAi: tracksCareer && config.difficulty === 'hard' &&
+        config.players.filter(player => player.type === 'human').length === 1 ? true : undefined
     });
     this.applyDiceConfiguration(cleanConfig);
 
@@ -271,7 +273,7 @@ export class GameSessionFacade implements OnDestroy {
     const cfg = cloneMatchConfiguration({
       ...snapshot.configuration,
       careerEdition: snapshot.configuration.careerEdition ??
-        (snapshot.engine.phase !== 'GAME_OVER' && this.career.supported ? CURRENT_CAREER_EDITION : undefined)
+        (snapshot.engine.phase !== 'GAME_OVER' && durable && this.career.supported ? CURRENT_CAREER_EDITION : undefined)
     });
     this.applyDiceConfiguration(cfg);
 
@@ -549,7 +551,12 @@ export class GameSessionFacade implements OnDestroy {
    * Explicit user-authorized takeover when another tab updated or discarded the match (`P02.8 §5`).
    */
   takeOverSession(diceDisplayByPlayer: ReadonlyMap<number, number>): SaveSessionResult {
+    this.refreshStoredSummaries();
     const inspected = this.persistence.inspectStoredSnapshot();
+    if (this.hasPendingCareerCompletion() || inspected.completedSnapshot?.sessionId === this.store.sessionId()) {
+      return { ok: false, reason: 'CONFLICT_DETECTED', detail: 'COMPLETED_CHECKPOINT_PROTECTED',
+        durable: false, mode: this.persistence.storageHealth().mode };
+    }
     const remoteRev = inspected.resumable?.revision ?? inspected.completedSnapshot?.revision ?? 0;
     if (remoteRev > this.store.revision()) {
       this.store.recordCommittedRevision({

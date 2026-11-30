@@ -4,7 +4,8 @@ import type { AdvantagePreset, CareerEdition, CustomDiceConfiguration, SeatMetri
 
 export type CareerMode = 'classic' | AdvantagePreset;
 export type Opponents = 'local' | Difficulty;
-export type AchievementId = 'first-match' | 'first-victory' | 'hard-classic' | 'capture-ten' | 'reach-level-five' | 'safe-victory';
+export const AVATARS = ['red', 'green', 'yellow', 'blue'] as const;
+export type CareerAvatar = (typeof AVATARS)[number];
 
 export interface CareerTotals {
   matches: number;
@@ -21,10 +22,12 @@ export interface CareerProfile {
   id: string;
   name: string;
   createdAt: number;
+  avatar?: CareerAvatar;
   xp: number;
   achievements: AchievementId[];
   totals: CareerTotals;
   categories: Record<string, CareerTotals>;
+  streak?: { current: number; best: number; partial: boolean };
 }
 
 export interface ResultSeat {
@@ -48,6 +51,8 @@ export interface CompletedMatch {
   opponents: Opponents;
   probabilities?: CustomDiceConfiguration;
   rolls: number | null;
+  rewardPolicy?: 1;
+  hardAiEligible?: boolean;
   seats: ResultSeat[];
 }
 
@@ -57,20 +62,30 @@ export interface CareerLedger {
   profiles: CareerProfile[];
   history: CompletedMatch[];
   receipts: string[];
+  statisticsResetAt?: number;
+  progressionResetAt?: number;
+  historyClearedAt?: number;
 }
 
 export const MAX_HISTORY = 100;
 export const MAX_PROFILES = 12;
 export const MAX_RECEIPTS = 20_000;
-export const ACHIEVEMENTS: Readonly<Record<AchievementId, string>> = {
+export const XP_POLICY_VERSION = 1 as const;
+export const ACHIEVEMENTS = {
   'first-match': 'First Match',
   'first-victory': 'First Victory',
   'hard-classic': 'Tactical Sweep',
   'capture-ten': 'Capture Ten',
   'reach-level-five': 'Level Five',
-  'safe-victory': 'Safe Journey'
-};
+  'safe-victory': 'Safe Journey',
+  'match-ten': 'Ten Matches',
+  'finish-twenty': 'Twenty Tokens Home',
+  'win-three': 'Three in a Row',
+  'four-human-win': 'Full Table Victory'
+} as const;
+export type AchievementId = keyof typeof ACHIEVEMENTS;
 
 export function levelFor(xp: number): number {
-  return 1 + Math.floor(Math.sqrt(xp / 100));
+  const base = Math.floor(Math.sqrt(xp / 100));
+  return 1 + base - Number(100 * base ** 2 > xp);
 }

@@ -142,22 +142,46 @@ describe('Edition career ledger', () => {
       return TestBed.inject(CareerService);
     };
     const snapshot = match();
-    await boot().observeCompletion(snapshot, async () => false);
+    await boot().observeCompletion(snapshot, async () => null);
     expect(decodeLedger(disk, 'personal').receipts).toHaveLength(0);
-    await boot().observeCompletion(snapshot, async () => true);
+    await boot().observeCompletion(snapshot, async () => snapshot);
     expect(decodeLedger(disk, 'personal').profiles[0].xp).toBe(0);
     fault = 'after';
-    await boot().observeCompletion(snapshot, async () => true);
+    await boot().observeCompletion(snapshot, async () => snapshot);
     const committed = disk;
     fault = null;
     const restored = boot();
-    await Promise.all([restored.observeCompletion(snapshot, async () => true),
-      restored.observeCompletion(snapshot, async () => true)]);
+    await Promise.all([restored.observeCompletion(snapshot, async () => snapshot),
+      restored.observeCompletion(snapshot, async () => snapshot)]);
     expect(disk).toBe(committed);
     const profile = decodeLedger(disk, 'personal').profiles[0];
     expect(profile.totals.matches).toBe(1);
     expect(profile.xp).toBe(70);
     expect(new Set(profile.achievements).size).toBe(profile.achievements.length);
+  });
+
+  it('refuses a stale checkpoint and records the validated durable revision on retry', async () => {
+    const ledger = emptyLedger('personal');
+    createProfile(ledger, PROFILE, 'Robin', 1);
+    let disk = JSON.stringify(ledger);
+    const backend = nativeCareerBackend('personal', {
+      backendName: 'test-device',
+      getItem: async () => disk,
+      setItem: async (_, value) => { disk = value; },
+      removeItem: async () => {}
+    });
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({ providers: [{ provide: CAREER_BACKEND, useValue: backend }] });
+    const career = TestBed.inject(CareerService);
+    const candidate = match();
+    await career.observeCompletion(candidate, async () => ({ ...candidate, revision: 1 }));
+    await career.observeCompletion(candidate, async () => match('sess-other-1'));
+    expect(decodeLedger(disk, 'personal').receipts).toHaveLength(0);
+    const durable = match();
+    durable.revision++;
+    durable.engine.players[0].captured = 2;
+    await career.observeCompletion(candidate, async () => durable);
+    expect(decodeLedger(disk, 'personal').profiles[0].xp).toBe(74);
   });
 });
 

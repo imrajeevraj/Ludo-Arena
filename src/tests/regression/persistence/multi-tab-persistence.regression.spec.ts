@@ -73,6 +73,29 @@ const MATCH_CFG: MatchConfiguration = {
 };
 
 describe('P02.8 §5 — Multi-Tab Persistence Conflict Detection, Discard Anti-Resurrection & Sync/Takeover', () => {
+  it('does not let a stale active tab take over a finalized checkpoint', () => {
+    localStorage.clear();
+    const tabA = createIsolatedTab(localStorage);
+    const tabB = createIsolatedTab(localStorage);
+    expect(tabA.facade.createAndStartSession(MATCH_CFG).ok).toBe(true);
+    expect(tabB.facade.restoreSessionFromStorage().status).toBe('SUCCESS');
+    const finish = tabA.engine.route.finish;
+    tabA.engine.players[0].tokens = [finish, finish, finish, finish - 1];
+    tabA.engine.players[0].finished = 3;
+    tabA.engine.evaluateRoll(1);
+    const move = tabA.engine.move(3, 1, 'automatic');
+    tabA.engine.resolveTurn(1, move.captures, move.finished);
+    expect(tabA.facade.saveCheckpoint(new Map()).ok).toBe(true);
+    const final = localStorage.getItem(SAVE_STORAGE_KEY);
+    expect(JSON.parse(final!).engine.phase).toBe('GAME_OVER');
+    expect(tabB.facade.takeOverSession(new Map())).toMatchObject({
+      ok: false, reason: 'CONFLICT_DETECTED', detail: 'COMPLETED_CHECKPOINT_PROTECTED'
+    });
+    expect(localStorage.getItem(SAVE_STORAGE_KEY)).toBe(final);
+    tabA.facade.ngOnDestroy();
+    tabB.facade.ngOnDestroy();
+  });
+
   it('blocks Tab B stale writes when Tab A saves a newer revision, and allows Sync Latest or explicit Takeover', () => {
     localStorage.clear();
     const tabA = createIsolatedTab(localStorage);

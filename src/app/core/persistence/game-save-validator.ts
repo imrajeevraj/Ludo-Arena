@@ -615,6 +615,11 @@ export function validatePersistedGameV2(value: unknown): SaveValidationResult<Pe
   if (edition === 'commercial' && cfg.gameMode !== 'classic') {
     return { valid: false, reason: 'COMMERCIAL_ADVANTAGE_NOT_ALLOWED' };
   }
+  const careerHardAi = cfg.careerHardAi;
+  if (careerHardAi !== undefined && (typeof careerHardAi !== 'boolean' ||
+      careerHardAi && (cfg.difficulty !== 'hard' || cleanDescriptors.filter(p => p.type === 'human').length !== 1))) {
+    return { valid: false, reason: 'INVALID_CAREER_AI_ELIGIBILITY' };
+  }
   const profileIds = cfg.profileIds;
   if (profileIds !== undefined && (!Array.isArray(profileIds) ||
       profileIds.length !== cleanDescriptors.length || profileIds.some((id, i) => id !== null &&
@@ -677,6 +682,7 @@ export function validatePersistedGameV2(value: unknown): SaveValidationResult<Pe
     configuration: {
       players: cleanDescriptors,
       ...(edition ? { careerEdition: edition } : {}),
+      ...(careerHardAi !== undefined ? { careerHardAi } : {}),
       ...(profileIds ? { profileIds: [...profileIds] } : {}),
       gameMode: cfg.gameMode,
       advantagePreset: cfg.advantagePreset,

@@ -256,13 +256,13 @@ export class GamePersistenceService {
    * Non-destructive inspection of the current stored snapshot (`hasResumableMatch` backing check).
    * Does not mutate storage or discard unsupported future saves.
    */
-  inspectStoredSnapshot(): {
+  inspectStoredSnapshot(durableOnly = false): {
     resumable: ResumableMatchSummary | null;
     completedSnapshot: PersistedGameV2 | null;
     unsupportedVersion: number | null;
   } {
     const readRes = this.storage.getItem(SAVE_STORAGE_KEY);
-    if (!readRes.ok || readRes.value === null) {
+    if (!readRes.ok || readRes.value === null || (durableOnly && !readRes.durable)) {
       return { resumable: null, completedSnapshot: null, unsupportedVersion: null };
     }
     let parsed: unknown;

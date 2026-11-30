@@ -5,7 +5,7 @@ import type { CareerEdition } from '../models/session.models';
 import { NATIVE_KV_DRIVER } from '../platform/platform.models';
 import { isNativeAndroidRuntime } from '../platform/platform.service';
 import type { CareerBackend } from './career-storage';
-import type { CareerLedger, CompletedMatch } from './career.models';
+import type { CareerAvatar, CareerLedger, CompletedMatch } from './career.models';
 
 export const CURRENT_CAREER_EDITION: CareerEdition = ALLOW_ADVANTAGE ? 'personal' : 'commercial';
 export const CAREER_BACKEND = new InjectionToken<CareerBackend>('Career archive transaction backend');
@@ -65,20 +65,25 @@ export class CareerService {
     if (this.supported) await this.update().catch(() => undefined);
   }
 
-  async addProfile(name: string): Promise<boolean> {
-    return this.mutate((ledger, logic) => logic.createProfile(ledger, 'profile-' + crypto.randomUUID(), name, Date.now()));
+  async addProfile(name: string, avatar?: CareerAvatar): Promise<boolean> {
+    return this.mutate((ledger, logic) => logic.createProfile(ledger, 'profile-' + crypto.randomUUID(), name, Date.now(), avatar));
   }
 
-  async renameProfile(id: string, name: string): Promise<boolean> {
-    return this.mutate((ledger, logic) => logic.renameProfile(ledger, id, name));
+  async renameProfile(id: string, name: string, avatar?: CareerAvatar): Promise<boolean> {
+    return this.mutate((ledger, logic) => logic.renameProfile(ledger, id, name, avatar));
   }
 
   async deleteProfile(id: string): Promise<boolean> {
     return this.mutate((ledger, logic) => logic.deleteProfile(ledger, id));
   }
 
-  async resetStatistics(): Promise<boolean> {
-    return this.mutate((ledger, logic) => logic.resetLedger(ledger));
+  async resetStatistics(scope: 'all' | 'history' | 'rewards' | 'clear' = 'all'): Promise<boolean> {
+    const now = Date.now();
+    return this.mutate((ledger, logic) => {
+      if (scope === 'history') logic.clearHistory(ledger, now);
+      else if (scope === 'rewards') logic.resetProgression(ledger, now);
+      else logic.resetLedger(ledger, now, scope === 'clear');
+    });
   }
 
   private async mutate(action: (ledger: CareerLedger, logic: typeof import('./career-ledger')) => void): Promise<boolean> {
@@ -97,17 +102,20 @@ export class CareerService {
       snapshot.configuration.careerEdition === CURRENT_CAREER_EDITION && !this.recorded.has(snapshot.sessionId);
   }
 
-  observeCompletion(snapshot: PersistedGameV2, verifyCheckpoint: () => Promise<boolean>): Promise<void> {
+  observeCompletion(snapshot: PersistedGameV2, readCheckpoint: () => Promise<PersistedGameV2 | null>): Promise<void> {
     if (!this.requiresCommit(snapshot)) return Promise.resolve();
     const id = snapshot.sessionId;
     const pending = this.recording.get(id);
     if (pending) return pending;
     const task = (async () => {
       try {
-        if (!await verifyCheckpoint()) throw new Error('The final match checkpoint is awaiting durable storage.');
+        const durable = await readCheckpoint();
+        if (!durable || durable.sessionId !== id || durable.revision < snapshot.revision) {
+          throw new Error('The final match checkpoint is awaiting durable storage.');
+        }
         await this.update((ledger, logic) => {
           if (ledger.receipts.includes(id)) return false;
-          return logic.recordCompletion(ledger, logic.buildRecord(snapshot, CURRENT_CAREER_EDITION));
+          return logic.recordCompletion(ledger, logic.buildRecord(durable, CURRENT_CAREER_EDITION));
         });
         this.recorded.add(id);
       } catch (error) {

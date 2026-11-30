@@ -47,6 +47,7 @@ export function emptySeatMetrics(): SeatMetrics {
 
 export interface MatchConfiguration {
   readonly careerEdition?: CareerEdition;
+  readonly careerHardAi?: boolean;
   readonly profileIds?: readonly (string | null)[];
   readonly ruleset?: RulesetVersion;
   readonly players: readonly PlayerDescriptor[];

@@ -13,7 +13,7 @@
   </nav>
 
   <label class="filter">Profile
-    <select [value]="selected()" (change)="selected.set($any($event.target).value)">
+    <select [value]="selected()" (change)="selectProfile($any($event.target).value)">
       <option value="" [selected]="!selected()">All players</option>
       @for (player of profiles(); track player.id) {
         <option [value]="player.id" [selected]="selected() === player.id">{{ player.name }}</option>
@@ -24,8 +24,13 @@
   @if (tab() === 'overview') {
     <div class="career-card">
       <h2>Create profile</h2>
-      <form (submit)="saveName($event, newName)">
+      <form (submit)="saveName($event, newName, newAvatar)">
         <label>Display name <input #newName maxlength="40" required autocomplete="off"></label>
+        <label>Avatar
+          <select #newAvatar>
+            @for (avatar of avatars; track avatar) { <option [value]="avatar">{{ label(avatar) }}</option> }
+          </select>
+        </label>
         <button type="submit" [disabled]="busy() || !career.supported">Create profile</button>
       </form>
     </div>
@@ -33,16 +38,29 @@
     @if (profile(); as player) {
       <section class="career-card" aria-labelledby="profile-title">
         <div class="profile-heading">
-          <img src="assets/effects/victory-trophy.svg" alt="" width="52" height="52">
-          <div><h2 id="profile-title">{{ player.name }}</h2><p>Level {{ levelFor(player.xp) }} · {{ player.xp }} XP</p></div>
+          <img [src]="'assets/avatars/avatar-' + (player.avatar ?? 'red') + '.svg'" alt="" width="52" height="52">
+          <div><h2 id="profile-title">{{ player.name }}</h2>
+            <p>{{ progressionTitle(levelFor(player.xp)) }} · Level {{ levelFor(player.xp) }} · {{ player.xp }} XP</p>
+          </div>
         </div>
         <progress [value]="xpProgress().value" [max]="xpProgress().max" aria-label="XP toward the next level"></progress>
         <dl class="career-totals">
           <div><dt>Matches</dt><dd>{{ player.totals.matches }}</dd></div>
           <div><dt>Wins</dt><dd>{{ player.totals.wins }}</dd></div>
+          @if (summary(); as stats) {
+            <div><dt>Non-wins</dt><dd>{{ stats.nonWins }}</dd></div>
+            <div><dt>Win rate</dt><dd>{{ stats.rate }}</dd></div>
+            <div><dt>Average rank</dt><dd>{{ stats.average }}</dd></div>
+            <div><dt>Rank counts from first to fourth</dt><dd>{{ player.totals.ranks.join(' / ') }}</dd></div>
+            <div><dt>Current win streak</dt><dd>{{ stats.streak.current }}</dd></div>
+            <div><dt>Best win streak</dt><dd>{{ stats.streak.best }}</dd></div>
+            <div><dt>Tracked rolls</dt><dd>{{ player.totals.events.rolls }}</dd></div>
+            <div><dt>Tracked moves</dt><dd>{{ stats.moves }}</dd></div>
+          }
           <div><dt>Captures</dt><dd>{{ player.totals.captures }}</dd></div>
           <div><dt>Tokens home</dt><dd>{{ player.totals.finishes }}</dd></div>
         </dl>
+        @if (summary()?.streak?.partial) { <p>Streak tracking began after the older match details were removed.</p> }
         <h3>Achievements</h3>
         <ul class="achievements">
           @for (id of player.achievements; track id) { <li>{{ achievements[id] }}</li> }
@@ -52,7 +70,7 @@
         @for (entry of breakdown(); track entry.key) {
           <details>
             <summary>{{ label(entry.mode) }} · {{ entry.ruleset === 'legacy-v1' ? 'Legacy' : 'Traditional' }} · {{ label(entry.opponents) }}</summary>
-            <p>{{ entry.totals.wins }} wins in {{ entry.totals.matches }} matches ({{ (100 * entry.totals.wins / entry.totals.matches).toFixed(1) }}%). Ranks {{ entry.totals.ranks.join(' / ') }}.</p>
+            <p>{{ entry.totals.wins }} wins in {{ entry.totals.matches }} matches. Ranks {{ entry.totals.ranks.join(' / ') }}.</p>
             @if (entry.totals.fastestWinRolls !== null) { <p>Fastest win {{ entry.totals.fastestWinRolls }} match rolls.</p> }
             @if (entry.totals.trackedMatches) {
               <p>{{ entry.totals.events.distance }} forward steps across {{ entry.totals.trackedMatches }} fully tracked matches.</p>
@@ -61,15 +79,29 @@
             }
           </details>
         } @empty { <p>Choose this profile at match setup to build its statistics.</p> }
-        <form (submit)="saveName($event, editName, true)">
+        <form (submit)="saveName($event, editName, editAvatar, true)">
           <label>Change display name <input #editName maxlength="40" required autocomplete="off"></label>
+          <label>Change avatar
+            <select #editAvatar>
+              @for (avatar of avatars; track avatar) {
+                <option [value]="avatar" [selected]="(player.avatar ?? 'red') === avatar">{{ label(avatar) }}</option>
+              }
+            </select>
+          </label>
           <button type="submit" [disabled]="busy()">Rename</button>
         </form>
         <button type="button" class="danger" (click)="confirm.set('delete')">Delete profile</button>
       </section>
     }
     @if (career.ledger()?.history?.length || profiles().length) {
-      <button type="button" class="danger" (click)="confirm.set('reset')">Reset statistics</button>
+      <div class="dialog-actions" aria-label="Career data management">
+        @if (career.ledger()?.history?.length) {
+          <button type="button" class="danger" (click)="confirm.set('history')">Clear match history</button>
+        }
+        <button type="button" class="danger" (click)="confirm.set('rewards')">Reset progression</button>
+        <button type="button" class="danger" (click)="confirm.set('all')">Reset statistics</button>
+        <button type="button" class="danger" (click)="confirm.set('clear')">Clear Career data</button>
+      </div>
     }
   } @else {
     <section class="career-card" aria-labelledby="history-title">
@@ -78,9 +110,25 @@
         <label>Mode
           <select (change)="mode.set($any($event.target).value)">
             <option value="">All modes</option><option value="classic">Classic</option>
-            @if (career.ledger()?.edition === 'personal') { <option value="advantage">Advantage</option> }
+            @if (career.ledger()?.edition === 'personal') {
+              <option value="advantage">Any advantage</option>
+              <option value="mild">Mild</option><option value="strong">Strong</option><option value="custom">Custom</option>
+            }
           </select>
         </label>
+        <label>Players
+          <select (change)="playerCount.set($any($event.target).value)">
+            <option value="">Any player count</option>
+            <option value="2">Two players</option><option value="3">Three players</option><option value="4">Four players</option>
+          </select>
+        </label>
+        @if (selected()) {
+          <label>Result
+            <select [value]="result()" (change)="result.set($any($event.target).value)">
+              <option value="">Any result</option><option value="win">Wins</option><option value="non-win">Non-wins</option>
+            </select>
+          </label>
+        }
         <label>Opponents
           <select (change)="opponents.set($any($event.target).value)">
             <option value="">Any opponents</option><option value="local">Pass and play</option>
@@ -98,7 +146,7 @@
       <ul class="match-list">
         @for (match of history(); track match.id) {
           <li><button type="button" (click)="selectedMatch.set(match)">
-            <span>{{ seatLabel(match.seats[0]) }} · {{ label(match.mode) }}</span>
+            <span>{{ seatLabel(match.seats[0]) }} · {{ label(match.mode) }} · {{ match.seats.length }} players</span>
             <time [attr.datetime]="dateAttribute(match.completedAt)">{{ matchDate(match.completedAt) }}</time>
           </button></li>
         } @empty { <li>No matches in this view.</li> }
@@ -138,12 +186,12 @@
   <div class="career-modal">
     <section class="career-card" role="dialog" aria-modal="true" appAccessibleDialog
       aria-labelledby="privacy-title" (requestClose)="confirm.set(null)">
-      <h2 id="privacy-title">{{ action === 'delete' ? 'Delete this profile?' : 'Reset local statistics?' }}</h2>
-      <p>{{ action === 'delete' ? 'This erases the profile, its XP and its achievements. Historical seats become guests.' : 'This clears match history, statistics, XP and achievements. Profile names and active matches remain available.' }}</p>
+      <h2 id="privacy-title">{{ privacy[action][0] }}?</h2>
+      <p>{{ privacy[action][1] }}</p>
       @if (career.error()) { <p role="alert">{{ career.error() }}</p> }
       <div class="dialog-actions">
         <button type="button" data-dialog-autofocus (click)="confirm.set(null)" [disabled]="busy()">Cancel</button>
-        <button type="button" class="danger" (click)="confirmAction()" [disabled]="busy()">{{ action === 'delete' ? 'Delete profile' : 'Reset statistics' }}</button>
+        <button type="button" class="danger" (click)="confirmAction()" [disabled]="busy()">{{ privacy[action][0] }}</button>
       </div>
     </section>
   </div>

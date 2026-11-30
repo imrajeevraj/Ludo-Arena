@@ -1,5 +1,7 @@
 # Phase 07 final report
 
+The self-contained Phase 07-R brief superseded the missing-master-prompt dependency after this report. Current qualification and artifact provenance are recorded in the [Phase 07-R final qualification report](qualification/14_PHASE_07_QUALIFICATION_FINAL_REPORT.md).
+
 **Status** · Conditional. Phase 06 remains conditional and public Android distribution remains NO GO.
 
 Phase 07 adds local profiles and guest play, profile assignment in setup, match history and detail views, lifetime totals, ruleset-aware analytics, XP, levels and achievements. Career follows the existing Midnight Arena and Ivory Arena themes. Profile deletion and statistics reset operate locally. There are no account, advertising, real-money or tracking integrations.

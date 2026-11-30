@@ -50,7 +50,8 @@ const ANGULAR_STUB_PLUGIN = {
 };
 
 const traditional = process.argv.includes('--traditional');
-const simOutDir = path.resolve(process.argv.includes('--phase07')
+const simOutDir = path.resolve(process.argv.includes('--phase07r')
+  ? 'audit/phase-07/qualification/evidence/simulations' : process.argv.includes('--phase07')
   ? 'audit/phase-07/evidence/simulations'
   : traditional ? 'audit/gameplay-refinement/evidence/simulations' : 'audit/phase-06/evidence/simulations');
 fs.mkdirSync(simOutDir, { recursive: true });

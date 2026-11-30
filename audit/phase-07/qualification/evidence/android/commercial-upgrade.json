@@ -1,0 +1,16 @@
+{
+  "edition": "commercial",
+  "fromSha256": "995959a3ba13de8c6faa2f5d68ef570637fe1b815f038499c57e2615ecc7e5eb",
+  "toSha256": "58d3458efc0731b0c323db3e9ce5b1b8b818bce9671ccb54203cd63e25e1bc6c",
+  "samePackageReplacement": true,
+  "profilesPreserved": true,
+  "statisticsPreserved": true,
+  "xp": 70,
+  "achievements": [
+    "first-match",
+    "first-victory",
+    "safe-victory"
+  ],
+  "duplicates": 0,
+  "airplaneMode": true
+}

@@ -1,0 +1,11 @@
+{
+  "detailedHistoryLimit": 100,
+  "diagnosticLimit": 250,
+  "receiptLimit": 20000,
+  "capExampleBytes": 617372,
+  "largestOrdinaryArchiveBytes": 139810,
+  "retentionScenarios": 1000,
+  "interruptedCompactionsWithQuotaFailure": 1000,
+  "receiptsSurvivePrivacyControls": true,
+  "overCapacity": "Protect the uncommitted terminal checkpoint and report the receipt limit"
+}

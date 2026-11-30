@@ -1,0 +1,22 @@
+{
+  "edition": "personal",
+  "applicationId": "com.smvmsoftware.ludoarena",
+  "installedSha256": "40a95fc44fb99f7ce2a6f7258245f9d8f43c10d14c8c984673150d1b7eb2b12e",
+  "airplaneMode": true,
+  "checkpointBeforeLedger": true,
+  "restartAfterBlockedLedgerWrite": true,
+  "restartAfterLedgerCommit": true,
+  "automaticMoves": 1,
+  "rolls": 1,
+  "xp": 70,
+  "duplicateRecords": 0,
+  "duplicateRewards": 0,
+  "replayCreatedNewSession": true,
+  "traditionalReplay": true,
+  "profileHistoryUi": true,
+  "careerRotation": true,
+  "achievementAfterRelaunch": true,
+  "confirmedProgressionReset": true,
+  "confirmedProfileDeletion": true,
+  "activeSaveSurvived": true
+}

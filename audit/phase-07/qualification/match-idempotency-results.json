@@ -1,0 +1,399 @@
+{
+  "duplicateAttempts": 10000,
+  "interruptionCounts": {
+    "beforeRecording": 910,
+    "duringPersistence": 909,
+    "afterHistoryInsertion": 909,
+    "beforeAggregates": 909,
+    "afterAggregates": 909,
+    "beforeXp": 909,
+    "afterXp": 909,
+    "duringAchievements": 909,
+    "beforeFinalization": 909,
+    "afterFinalization": 909,
+    "duringReplay": 909
+  },
+  "incorrectAggregates": 0,
+  "duplicateRecords": 0,
+  "duplicateXp": 0,
+  "duplicateAchievements": 0,
+  "browser": {
+    "personal": {
+      "edition": "personal",
+      "browser": "158.0.8127.37",
+      "testedViewport": [
+        390,
+        844
+      ],
+      "profileSetup": true,
+      "authoritativeRolls": 1,
+      "automaticMoves": 1,
+      "xp": 70,
+      "simultaneousCompletionTabs": true,
+      "duplicateRecords": 0,
+      "duplicateRewards": 0,
+      "replayNewIdentity": true,
+      "offlineServiceWorkerCareer": true,
+      "historyDetails": true,
+      "editionSpecificDatabase": true,
+      "deletionRedactedRecord": true,
+      "pageErrors": [],
+      "workflows": {
+        "createProfile": true,
+        "selectProfileDuringSetup": true,
+        "completeMatch": true,
+        "verifyXp": true,
+        "verifyAchievementUnlock": true,
+        "restoreCompletedMatchAfterReload": true,
+        "resumeAssociatedMatch": true,
+        "viewCompletedMatch": true,
+        "verifyLifetimeStatistics": true,
+        "editProfile": true,
+        "filterMatchHistory": true,
+        "switchProfiles": true,
+        "replayWithoutDuplicateRewards": true,
+        "keyboardOnly": true,
+        "resetStatisticsWithConfirmation": true,
+        "useCareerOffline": true,
+        "memoryOnlyOperation": true
+      },
+      "layouts": [
+        {
+          "width": 1440,
+          "height": 900,
+          "theme": "Midnight Arena",
+          "fitsLargeText": true,
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "minimumControlHeightCssPx": 73.78125
+        },
+        {
+          "width": 820,
+          "height": 1180,
+          "theme": "Midnight Arena",
+          "fitsLargeText": true,
+          "scrollWidth": 820,
+          "clientWidth": 820,
+          "minimumControlHeightCssPx": 73.78125
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "theme": "Midnight Arena",
+          "fitsLargeText": true,
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "minimumControlHeightCssPx": 73.78125
+        },
+        {
+          "width": 844,
+          "height": 390,
+          "theme": "Midnight Arena",
+          "fitsLargeText": true,
+          "scrollWidth": 844,
+          "clientWidth": 844,
+          "minimumControlHeightCssPx": 73.78125
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "theme": "Ivory Arena",
+          "fitsLargeText": true,
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "minimumControlHeightCssPx": 73.78125
+        },
+        {
+          "width": 820,
+          "height": 1180,
+          "theme": "Ivory Arena",
+          "fitsLargeText": true,
+          "scrollWidth": 820,
+          "clientWidth": 820,
+          "minimumControlHeightCssPx": 73.78125
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "theme": "Ivory Arena",
+          "fitsLargeText": true,
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "minimumControlHeightCssPx": 73.78125
+        },
+        {
+          "width": 844,
+          "height": 390,
+          "theme": "Ivory Arena",
+          "fitsLargeText": true,
+          "scrollWidth": 844,
+          "clientWidth": 844,
+          "minimumControlHeightCssPx": 73.78125
+        }
+      ],
+      "timings": {
+        "afterWriterReleaseToReadBackMs": 45.095400000000154,
+        "firstOfflineCareerReadyMs": 128.26609999999891,
+        "quotaRetryToReadBackMs": 136.44989999999962
+      },
+      "origin": "http://127.0.0.1:29669",
+      "reducedMotion": true,
+      "indexedDbQuotaRecovery": true
+    },
+    "commercial": {
+      "edition": "commercial",
+      "browser": "158.0.8127.37",
+      "testedViewport": [
+        390,
+        844
+      ],
+      "profileSetup": true,
+      "authoritativeRolls": 1,
+      "automaticMoves": 1,
+      "xp": 70,
+      "simultaneousCompletionTabs": true,
+      "duplicateRecords": 0,
+      "duplicateRewards": 0,
+      "replayNewIdentity": true,
+      "offlineServiceWorkerCareer": true,
+      "historyDetails": true,
+      "editionSpecificDatabase": true,
+      "deletionRedactedRecord": true,
+      "refusedTaggedAndUntaggedAsymmetricSave": true,
+      "pageErrors": [],
+      "workflows": {
+        "createProfile": true,
+        "selectProfileDuringSetup": true,
+        "completeMatch": true,
+        "verifyXp": true,
+        "verifyAchievementUnlock": true,
+        "restoreCompletedMatchAfterReload": true,
+        "resumeAssociatedMatch": true,
+        "viewCompletedMatch": true,
+        "verifyLifetimeStatistics": true,
+        "editProfile": true,
+        "filterMatchHistory": true,
+        "switchProfiles": true,
+        "replayWithoutDuplicateRewards": true,
+        "keyboardOnly": true,
+        "resetStatisticsWithConfirmation": true,
+        "useCareerOffline": true,
+        "memoryOnlyOperation": true
+      },
+      "layouts": [
+        {
+          "width": 1440,
+          "height": 900,
+          "theme": "Midnight Arena",
+          "fitsLargeText": true,
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "minimumControlHeightCssPx": 73.78125
+        },
+        {
+          "width": 820,
+          "height": 1180,
+          "theme": "Midnight Arena",
+          "fitsLargeText": true,
+          "scrollWidth": 820,
+          "clientWidth": 820,
+          "minimumControlHeightCssPx": 73.78125
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "theme": "Midnight Arena",
+          "fitsLargeText": true,
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "minimumControlHeightCssPx": 73.78125
+        },
+        {
+          "width": 844,
+          "height": 390,
+          "theme": "Midnight Arena",
+          "fitsLargeText": true,
+          "scrollWidth": 844,
+          "clientWidth": 844,
+          "minimumControlHeightCssPx": 73.78125
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "theme": "Ivory Arena",
+          "fitsLargeText": true,
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "minimumControlHeightCssPx": 73.78125
+        },
+        {
+          "width": 820,
+          "height": 1180,
+          "theme": "Ivory Arena",
+          "fitsLargeText": true,
+          "scrollWidth": 820,
+          "clientWidth": 820,
+          "minimumControlHeightCssPx": 73.78125
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "theme": "Ivory Arena",
+          "fitsLargeText": true,
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "minimumControlHeightCssPx": 73.78125
+        },
+        {
+          "width": 844,
+          "height": 390,
+          "theme": "Ivory Arena",
+          "fitsLargeText": true,
+          "scrollWidth": 844,
+          "clientWidth": 844,
+          "minimumControlHeightCssPx": 73.78125
+        }
+      ],
+      "timings": {
+        "afterWriterReleaseToReadBackMs": 173.89240000000063,
+        "firstOfflineCareerReadyMs": 125.08250000000044,
+        "quotaRetryToReadBackMs": 236.02019999999902
+      },
+      "origin": "http://127.0.0.1:16113",
+      "reducedMotion": true,
+      "indexedDbQuotaRecovery": true
+    }
+  },
+  "android": {
+    "personal": {
+      "complete": {
+        "edition": "personal",
+        "careerAndScopedGameplayPassedInOneInvocation": true,
+        "applicationId": "com.smvmsoftware.ludoarena",
+        "nativeEditionStorageVerified": true,
+        "scope": "Career, profiled terminal gameplay, isolation and in-place upgrade",
+        "debugSha256": "0d3ede15608b936978edc5a934087ff066b0b2e644393ab044ca994b0d902382"
+      },
+      "career": {
+        "edition": "personal",
+        "applicationId": "com.smvmsoftware.ludoarena",
+        "installedSha256": "0d3ede15608b936978edc5a934087ff066b0b2e644393ab044ca994b0d902382",
+        "airplaneMode": true,
+        "checkpointBeforeLedger": true,
+        "restartAfterBlockedLedgerWrite": true,
+        "restartAfterLedgerCommit": true,
+        "automaticMoves": 1,
+        "rolls": 1,
+        "xp": 70,
+        "duplicateRecords": 0,
+        "duplicateRewards": 0,
+        "replayCreatedNewSession": true,
+        "traditionalReplay": true,
+        "profileHistoryUi": true,
+        "careerRotation": true,
+        "achievementAfterRelaunch": true,
+        "confirmedProgressionReset": true,
+        "confirmedProfileDeletion": true,
+        "activeSaveSurvived": true
+      },
+      "upgrade": {
+        "edition": "personal",
+        "fromSha256": "457afee234e04b5c0eb59758324fbe56ea23285eab8024e7ef97357c913fc905",
+        "toSha256": "0d3ede15608b936978edc5a934087ff066b0b2e644393ab044ca994b0d902382",
+        "samePackageReplacement": true,
+        "profilesPreserved": true,
+        "statisticsPreserved": true,
+        "xp": 70,
+        "achievements": [
+          "first-match",
+          "first-victory",
+          "safe-victory"
+        ],
+        "duplicates": 0,
+        "airplaneMode": true
+      },
+      "priorPhase07ScopedEvidence": {
+        "edition": "personal",
+        "applicationId": "com.smvmsoftware.ludoarena",
+        "installedSha256": "457afee234e04b5c0eb59758324fbe56ea23285eab8024e7ef97357c913fc905",
+        "airplaneMode": true,
+        "checkpointBeforeLedger": true,
+        "restartAfterBlockedLedgerWrite": true,
+        "restartAfterLedgerCommit": true,
+        "automaticMoves": 1,
+        "rolls": 1,
+        "xp": 70,
+        "duplicateRecords": 0,
+        "duplicateRewards": 0,
+        "replayCreatedNewSession": true,
+        "traditionalReplay": true,
+        "profileHistoryUi": true
+      }
+    },
+    "commercial": {
+      "complete": {
+        "edition": "commercial",
+        "careerAndScopedGameplayPassedInOneInvocation": true,
+        "applicationId": "com.smvmsoftware.ludoarena.commercial",
+        "nativeEditionStorageVerified": true,
+        "scope": "Career, profiled terminal gameplay, isolation and in-place upgrade",
+        "debugSha256": "58d3458efc0731b0c323db3e9ce5b1b8b818bce9671ccb54203cd63e25e1bc6c"
+      },
+      "career": {
+        "edition": "commercial",
+        "applicationId": "com.smvmsoftware.ludoarena.commercial",
+        "installedSha256": "58d3458efc0731b0c323db3e9ce5b1b8b818bce9671ccb54203cd63e25e1bc6c",
+        "airplaneMode": true,
+        "checkpointBeforeLedger": true,
+        "restartAfterBlockedLedgerWrite": true,
+        "restartAfterLedgerCommit": true,
+        "automaticMoves": 1,
+        "rolls": 1,
+        "xp": 70,
+        "duplicateRecords": 0,
+        "duplicateRewards": 0,
+        "replayCreatedNewSession": true,
+        "traditionalReplay": true,
+        "profileHistoryUi": true,
+        "careerRotation": true,
+        "achievementAfterRelaunch": true,
+        "confirmedProgressionReset": true,
+        "confirmedProfileDeletion": true,
+        "activeSaveSurvived": true
+      },
+      "upgrade": {
+        "edition": "commercial",
+        "fromSha256": "995959a3ba13de8c6faa2f5d68ef570637fe1b815f038499c57e2615ecc7e5eb",
+        "toSha256": "58d3458efc0731b0c323db3e9ce5b1b8b818bce9671ccb54203cd63e25e1bc6c",
+        "samePackageReplacement": true,
+        "profilesPreserved": true,
+        "statisticsPreserved": true,
+        "xp": 70,
+        "achievements": [
+          "first-match",
+          "first-victory",
+          "safe-victory"
+        ],
+        "duplicates": 0,
+        "airplaneMode": true
+      },
+      "priorPhase07ScopedEvidence": {
+        "edition": "commercial",
+        "applicationId": "com.smvmsoftware.ludoarena.commercial",
+        "installedSha256": "995959a3ba13de8c6faa2f5d68ef570637fe1b815f038499c57e2615ecc7e5eb",
+        "airplaneMode": true,
+        "checkpointBeforeLedger": true,
+        "restartAfterBlockedLedgerWrite": true,
+        "restartAfterLedgerCommit": true,
+        "automaticMoves": 1,
+        "rolls": 1,
+        "xp": 70,
+        "duplicateRecords": 0,
+        "duplicateRewards": 0,
+        "replayCreatedNewSession": true,
+        "traditionalReplay": true,
+        "profileHistoryUi": true
+      }
+    }
+  }
+}

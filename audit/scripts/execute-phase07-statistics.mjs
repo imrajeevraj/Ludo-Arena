@@ -3,9 +3,10 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
 
 mkdirSync('dist', { recursive: true });
-const outfile = 'dist/phase07-statistical-simulation.mjs';
+const qualification = process.argv.includes('--qualification');
+const outfile = qualification ? 'dist/phase07-qualification-simulation.mjs' : 'dist/phase07-statistical-simulation.mjs';
 await build({
-  entryPoints: ['audit/scripts/run-phase07-statistics.ts'],
+  entryPoints: [qualification ? 'audit/scripts/run-phase07-qualification.ts' : 'audit/scripts/run-phase07-statistics.ts'],
   outfile, platform: 'node', format: 'esm', bundle: true, target: 'node20'
 });
-execFileSync(process.execPath, [outfile], { stdio: 'inherit' });
+execFileSync(process.execPath, ['--expose-gc', outfile], { stdio: 'inherit' });

@@ -1,0 +1,25 @@
+node.exe : npm error code EPERM
+At C:\nvm4w\nodejs\npm.ps1:16 char:5
++     & "$basedir/node$exe"  "$basedir/node_modules/npm/bin/npm-cli.js" ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm error code EPERM:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+npm error syscall unlink
+npm error path D:\Ludo\node_modules\@esbuild\win32-x64\esbuild.exe
+npm error errno -4048
+npm error [Error: EPERM: operation not permitted, unlink 'D:\Ludo\node_modules\@esbuild\win32-x64\esbuild.exe'] {
+npm error   errno: -4048,
+npm error   code: 'EPERM',
+npm error   syscall: 'unlink',
+npm error   path: 'D:\\Ludo\\node_modules\\@esbuild\\win32-x64\\esbuild.exe'
+npm error }
+npm error
+npm error The operation was rejected by your operating system.
+npm error It's possible that the file was already in use (by a text editor or antivirus), or that you lack permissions
+to access it.
+npm error
+npm error If you believe this might be a permissions issue, please double-check the permissions of the file and its
+containing directories, or try running the command again as root/Administrator.
+npm error A complete log of this run can be found in:
+C:\Users\rajee\AppData\Local\npm-cache\_logs\2026-11-30T18_05_10_312Z-debug-0.log

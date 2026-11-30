@@ -1,0 +1,123 @@
+{
+  "edition": "commercial",
+  "browser": "158.0.8127.37",
+  "testedViewport": [
+    390,
+    844
+  ],
+  "profileSetup": true,
+  "authoritativeRolls": 1,
+  "automaticMoves": 1,
+  "xp": 70,
+  "simultaneousCompletionTabs": true,
+  "duplicateRecords": 0,
+  "duplicateRewards": 0,
+  "replayNewIdentity": true,
+  "offlineServiceWorkerCareer": true,
+  "historyDetails": true,
+  "editionSpecificDatabase": true,
+  "deletionRedactedRecord": true,
+  "refusedTaggedAndUntaggedAsymmetricSave": true,
+  "pageErrors": [],
+  "workflows": {
+    "createProfile": true,
+    "selectProfileDuringSetup": true,
+    "completeMatch": true,
+    "verifyXp": true,
+    "verifyAchievementUnlock": true,
+    "restoreCompletedMatchAfterReload": true,
+    "resumeAssociatedMatch": true,
+    "viewCompletedMatch": true,
+    "verifyLifetimeStatistics": true,
+    "editProfile": true,
+    "filterMatchHistory": true,
+    "switchProfiles": true,
+    "replayWithoutDuplicateRewards": true,
+    "keyboardOnly": true,
+    "resetStatisticsWithConfirmation": true,
+    "useCareerOffline": true,
+    "memoryOnlyOperation": true
+  },
+  "layouts": [
+    {
+      "width": 1440,
+      "height": 900,
+      "theme": "Midnight Arena",
+      "fitsLargeText": true,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "minimumControlHeightCssPx": 73.78125
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "theme": "Midnight Arena",
+      "fitsLargeText": true,
+      "scrollWidth": 820,
+      "clientWidth": 820,
+      "minimumControlHeightCssPx": 73.78125
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "Midnight Arena",
+      "fitsLargeText": true,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "minimumControlHeightCssPx": 73.78125
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "theme": "Midnight Arena",
+      "fitsLargeText": true,
+      "scrollWidth": 844,
+      "clientWidth": 844,
+      "minimumControlHeightCssPx": 73.78125
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "theme": "Ivory Arena",
+      "fitsLargeText": true,
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "minimumControlHeightCssPx": 73.78125
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "theme": "Ivory Arena",
+      "fitsLargeText": true,
+      "scrollWidth": 820,
+      "clientWidth": 820,
+      "minimumControlHeightCssPx": 73.78125
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "Ivory Arena",
+      "fitsLargeText": true,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "minimumControlHeightCssPx": 73.78125
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "theme": "Ivory Arena",
+      "fitsLargeText": true,
+      "scrollWidth": 844,
+      "clientWidth": 844,
+      "minimumControlHeightCssPx": 73.78125
+    }
+  ],
+  "timings": {
+    "afterWriterReleaseToReadBackMs": 173.89240000000063,
+    "firstOfflineCareerReadyMs": 125.08250000000044,
+    "quotaRetryToReadBackMs": 236.02019999999902
+  },
+  "origin": "http://127.0.0.1:16113",
+  "reducedMotion": true,
+  "indexedDbQuotaRecovery": true
+}

@@ -1430,7 +1430,10 @@ function runPersistenceCheckpointSimulations() {
 // MAIN EXECUTION ENTRYPOINT
 // ============================================================================
 if (process.argv.includes('--traditional-tournament')) {
-  const output = path.resolve('audit/gameplay-refinement/evidence/simulations/ai-tournament-results.json');
+  const output = path.resolve(process.argv.includes('--phase07')
+    ? 'audit/phase-07/evidence/simulations/ai-tournament-results.json'
+    : 'audit/gameplay-refinement/evidence/simulations/ai-tournament-results.json');
+  fs.mkdirSync(path.dirname(output), { recursive: true });
   fs.writeFileSync(output, JSON.stringify(runDeterministicAITournaments(), null, 2));
   process.exit(0);
 }

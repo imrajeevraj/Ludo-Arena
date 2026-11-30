@@ -1,11 +1,17 @@
+import { ACHIEVEMENTS } from './core/career/career.models';
+import type { CareerComponent } from './features/career/career.component';
 import { ALLOW_ADVANTAGE } from './edition';
 import {
   ChangeDetectionStrategy,
   Component,
   OnDestroy,
   OnInit,
+  Type,
+  ViewContainerRef,
+  effect,
   inject,
-  signal
+  signal,
+  viewChild
 } from '@angular/core';
 import { LudoBoardComponent } from './features/game/ludo-board.component';
 import { PIP_PATTERNS } from './features/game/dice-3d.component';
@@ -89,10 +95,26 @@ export class App implements OnInit, OnDestroy {
   readonly sessionStore = inject(GameSessionStore);
   readonly sessionFacade = inject(GameSessionFacade);
   readonly engine = inject(GameEngineService);
+  readonly career = this.sessionFacade.career;
+  private readonly careerHost = viewChild('careerHost', { read: ViewContainerRef });
+  private readonly careerPanel = signal<Type<CareerComponent> | null>(null);
+  readonly careerLoadError = signal(false);
+
+  constructor() {
+    effect(() => {
+      const host = this.careerHost();
+      const panel = this.careerPanel();
+      if (!host || !panel) return;
+      const component = host.createComponent(panel);
+      const subscription = component.instance.close.subscribe(() => this.backHome());
+      component.onDestroy(() => subscription.unsubscribe());
+    });
+  }
+
   readonly revision = signal(0);
 
   readonly appVersion = '1.0.0-beta.1';
-  screen: 'home' | 'setup' | 'game' = 'home';
+  screen: 'home' | 'setup' | 'game' | 'career' = 'home';
   playerCount = 4;
   gameMode: GameMode = 'classic';
   readonly allowAdvantageModes = ALLOW_ADVANTAGE;
@@ -110,6 +132,7 @@ export class App implements OnInit, OnDestroy {
   pendingConfirmAction: 'discard-save' | 'restart-match' | 'save-and-exit' | null = null;
   winnerOverlayDismissed = false;
   isFullscreen = false;
+  profileIds: (string | null)[] = [null, null, null, null];
   playerNames: string[] = ['Red Player', 'Green Player', 'Yellow Player', 'Blue Player'];
   selectedColors: PlayerColor[] = ['red', 'green', 'yellow', 'blue'];
   types: PlayerType[] = ['human', 'human', 'human', 'human'];
@@ -242,6 +265,41 @@ export class App implements OnInit, OnDestroy {
     this.cancelAllAnimations();
   }
 
+  openCareer(): void {
+    this.screen = 'career';
+    this.careerLoadError.set(false);
+    if (!this.careerPanel()) {
+      void import('./features/career/career.component').then(
+        module => this.careerPanel.set(module.CareerComponent),
+        () => this.careerLoadError.set(true)
+      );
+    }
+    void this.career.refresh();
+    this.refresh();
+  }
+
+  hasPendingCareerCompletion(): boolean {
+    this.career.recordingCount();
+    return this.sessionFacade.hasPendingCareerCompletion();
+  }
+
+  careerRewards(): string {
+    const record = this.career.reward(this.sessionStore.sessionId());
+    return record?.seats.filter(seat => seat.xp > 0).map(seat => {
+      const profile = this.career.ledger()?.profiles.find(p => p.id === seat.profileId);
+      const unlocks = seat.unlocks.map(id => ACHIEVEMENTS[id]).join(', ');
+      return `${profile?.name ?? 'Player'} earned ${seat.xp} XP${unlocks ? ' ? ' + unlocks : ''}`;
+    }).join(' ? ') ?? '';
+  }
+
+  selectCareerProfile(seat: number, id: string): void {
+    const profile = this.career.ledger()?.profiles.find(p => p.id === id);
+    if (profile && this.profileIds.some((selected, index) => index !== seat && selected === id)) return;
+    this.profileIds[seat] = profile?.id ?? null;
+    if (profile) this.playerNames[seat] = profile.name;
+    this.refresh();
+  }
+
   openRules(): void {
     this.showSettings = false;
     this.showRules = true;
@@ -294,6 +352,8 @@ export class App implements OnInit, OnDestroy {
   }
 
   setup(opponents: number): void {
+    this.profileIds = [null, null, null, null];
+    void this.career.refresh();
     this.acceptedSharedRules = null;
     this.sessionInitiated = true;
     this.audio.warmUp();
@@ -476,6 +536,10 @@ export class App implements OnInit, OnDestroy {
   }
 
   requestStartGame(): void {
+    if (this.hasPendingCareerCompletion()) {
+      this.sessionFacade.retryCareerCompletion();
+      return;
+    }
     if (!this.canStartGame()) {
       this.refresh();
       return;
@@ -538,6 +602,10 @@ export class App implements OnInit, OnDestroy {
   }
 
   discardSavedMatch(): void {
+    if (this.hasPendingCareerCompletion()) {
+      this.sessionFacade.retryCareerCompletion();
+      return;
+    }
     this.cancelAllAnimations();
     this.sessionFacade.discardSession();
     this.showReplaceSaveConfirm = false;
@@ -547,6 +615,10 @@ export class App implements OnInit, OnDestroy {
   }
 
   startGame(options?: { allowOverwriteUnsupported?: boolean }): void {
+    if (this.hasPendingCareerCompletion()) {
+      this.sessionFacade.retryCareerCompletion();
+      return;
+    }
     this.sessionInitiated = true;
     this.audio.warmUp();
     this.showReplaceSaveConfirm = false;
@@ -581,6 +653,8 @@ export class App implements OnInit, OnDestroy {
     });
 
     const matchConfig: MatchConfiguration = {
+      ...(this.profileIds.some(Boolean) ? { profileIds: descriptors.map((p, i) =>
+        p.type === 'human' ? this.profileIds[i] ?? null : null) } : {}),
       players: descriptors,
       gameMode: this.gameMode,
       advantagePreset: this.advantagePreset,
@@ -594,6 +668,7 @@ export class App implements OnInit, OnDestroy {
     };
 
     const saveRes = this.sessionFacade.createAndStartSession(matchConfig, options);
+    if (!saveRes.ok && saveRes.detail === 'CAREER_CHECKPOINT_PENDING') return;
     if (!saveRes.ok && (saveRes.detail === 'UNSUPPORTED_FUTURE_VERSION_PRESENT' || saveRes.detail === 'EDITION_INCOMPATIBLE')) {
       this.showReplaceSaveConfirm = true;
       this.refresh();
@@ -888,7 +963,7 @@ export class App implements OnInit, OnDestroy {
     }
 
     this.engine.phase = 'SELECTING_TOKEN';
-    const outcome = this.engine.move(token, dice);
+    const outcome = this.engine.move(token, dice, automatic ? 'automatic' : origin);
     this.engine.resolveTurn(dice, outcome.captures, outcome.finished);
 
     if (outcome.captures > 0 && previewedCaptures.length > 0) {
@@ -1093,6 +1168,10 @@ export class App implements OnInit, OnDestroy {
   }
 
   restart(): void {
+    if (this.hasPendingCareerCompletion()) {
+      this.sessionFacade.retryCareerCompletion();
+      return;
+    }
     this.cancelAllAnimations();
     this.sessionFacade.discardSession();
     this.sessionFacade.enterConfiguring();
@@ -1103,6 +1182,10 @@ export class App implements OnInit, OnDestroy {
   }
 
   replayMatch(): void {
+    if (this.hasPendingCareerCompletion()) {
+      this.sessionFacade.retryCareerCompletion();
+      return;
+    }
     this.sessionInitiated = true;
     this.audio.warmUp();
     this.winnerOverlayDismissed = false;
@@ -1309,6 +1392,7 @@ export class App implements OnInit, OnDestroy {
 
   onPlayerTypeChange(index: number, value: string): void {
     this.types[index] = value as PlayerType;
+    if (this.types[index] === 'computer') this.profileIds[index] = null;
     this.refresh();
   }
 
@@ -1358,6 +1442,7 @@ export class App implements OnInit, OnDestroy {
   private syncComponentFieldsFromConfiguration(cfg: MatchConfiguration): void {
     this.playerCount = cfg.players.length;
     this.gameMode = cfg.gameMode;
+    this.profileIds = [...(cfg.profileIds ?? [null, null, null, null])];
     this.advantagePreset = cfg.advantagePreset;
     this.difficulty = cfg.difficulty;
     this.maxConsecutiveSixes = cfg.maxConsecutiveSixes;
@@ -1520,7 +1605,7 @@ export class App implements OnInit, OnDestroy {
           this.cancelPendingSessionAction();
         }
       },
-      getCurrentScreen: () => this.screen,
+      getCurrentScreen: () => this.screen === 'career' ? 'setup' : this.screen,
       isMatchCompleted: () => (this.engine.phase as string) === 'GAME_OVER',
       isAnimationInFlight: () => this.rolling || this.animatingMove,
       openSaveAndExitConfirmation: () => this.requestSaveAndExitMatch(),

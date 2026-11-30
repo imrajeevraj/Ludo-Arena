@@ -74,7 +74,7 @@
 
       @if (hasEditionIncompatibleSave()) {
         <div class="resume-card incompatible-card" role="alert">
-          <p class="resume-meta">This saved match uses unequal dice odds and needs Personal Edition.</p>
+          <p class="resume-meta">This saved match requires the edition that created it. Unequal dice odds need Personal Edition.</p>
         </div>
       }
 
@@ -163,10 +163,20 @@
       <nav class="home-links" aria-label="More options">
         <button type="button" (click)="openRules()">How to Play</button>
         <button type="button" (click)="openSettings()">Game Settings</button>
+        <button type="button" (click)="openCareer()">Career</button>
         @if (pwaInstall.showInstallAction()) {
           <button type="button" class="install-link-btn" (click)="installPwa()">Install App</button>
         }
       </nav>
+
+      @if (hasPendingCareerCompletion()) {
+        <div role="status">
+          {{ career.error() || 'Recording the completed match?' }}
+          @if (career.error()) {
+            <button type="button" class="secondary-button" (click)="sessionFacade.retryCareerCompletion()">Retry recording</button>
+          }
+        </div>
+      }
 
       <footer class="home-status-strip" aria-label="Application readiness">
         <span class="status-dot" [class.offline-dot]="!platform.isAndroidNative() && !pwaInstall.isOnline()"></span>
@@ -185,6 +195,15 @@
         }
       </footer>
     </section>
+  }
+
+  @if (screen === 'career') {
+    <ng-container #careerHost></ng-container>
+    @if (careerLoadError()) {
+      <p role="alert">Career could not open.</p>
+      <button type="button" (click)="openCareer()">Retry</button>
+      <button type="button" (click)="backHome()">Home</button>
+    }
   }
 
   @if (screen === 'setup') {
@@ -380,6 +399,19 @@
               <option value="human" [selected]="types[i] === 'human'">Human</option>
               <option value="computer" [selected]="types[i] === 'computer'">Computer</option>
             </select>
+            @if (types[i] === 'human' && (career.ledger()?.profiles?.length ?? 0) > 0) {
+              <label class="seat-profile" [for]="'player-profile-' + i">
+                Profile
+                <select [id]="'player-profile-' + i" [value]="profileIds[i] ?? ''"
+                  (change)="selectCareerProfile(i, onSelectValue($event))">
+                  <option value="" [selected]="!profileIds[i]">Guest</option>
+                  @for (profile of career.ledger()?.profiles; track profile.id) {
+                    <option [value]="profile.id" [selected]="profileIds[i] === profile.id"
+                      [disabled]="profileIds.includes(profile.id) && profileIds[i] !== profile.id">{{ profile.name }}</option>
+                  }
+                </select>
+              </label>
+            }
           </div>
         }
       </div>
@@ -500,6 +532,10 @@
           [ranking]="engine.ranking"
           [players]="engine.players"
           [stats]="engine.stats"
+          [careerStatus]="hasPendingCareerCompletion() ? (career.error() || 'Recording match rewards?') : careerRewards()"
+          [careerPending]="hasPendingCareerCompletion()"
+          [careerRetry]="hasPendingCareerCompletion() && !!career.error()"
+          (retryCareer)="sessionFacade.retryCareerCompletion()"
           (playAgain)="replayMatch()"
           (newSetup)="restart()"
           (returnHome)="backHome()"

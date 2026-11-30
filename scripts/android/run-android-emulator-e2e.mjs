@@ -4,6 +4,7 @@ import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
 import { WebSocket } from 'ws';
+import assert from 'node:assert/strict';
 
 /**
  * Real Android 16 (`API 36.1`) Emulator Installation, 30-Workflow E2E, Offline, Force-Stop,
@@ -16,7 +17,8 @@ const JAVA_HOME = process.env.JAVA_HOME || 'C:\\Program Files\\Java\\jdk-21.0.10
 const ADB = path.join(SDK, 'platform-tools', 'adb.exe');
 const EMULATOR = path.join(SDK, 'emulator', 'emulator.exe');
 const AVD_NAME = 'LudoArena_API36_Phone';
-const commercialRefinement = process.argv.includes('--gameplay-refinement') && process.argv.includes('--commercial');
+const phase07 = process.argv.includes('--phase07');
+const commercialRefinement = (phase07 || process.argv.includes('--gameplay-refinement')) && process.argv.includes('--commercial');
 const PKG = commercialRefinement ? 'com.smvmsoftware.ludoarena.commercial' : 'com.smvmsoftware.ludoarena';
 const ACTIVITY = `${PKG}/com.smvmsoftware.ludoarena.MainActivity`;
 const CDP_PORT = 9345;
@@ -131,7 +133,7 @@ async function createRawCdpPage(wsUrl) {
     return res?.result?.value;
   }
 
-  async function waitForSelector(selector, { timeout = 12000 } = {}) {
+  async function waitForSelector(selector, { timeout = phase07 ? 45_000 : 12_000 } = {}) {
     const deadline = Date.now() + timeout;
     while (Date.now() < deadline) {
       const found = await evaluate(sel => Boolean(document.querySelector(sel)), selector);
@@ -142,7 +144,7 @@ async function createRawCdpPage(wsUrl) {
   }
 
   async function click(selector, index = 0) {
-    const deadline = Date.now() + 10000;
+    const deadline = Date.now() + (phase07 ? 45_000 : 10_000);
     while (Date.now() < deadline) {
       const ok = await evaluate(
         (sel, idx) => {
@@ -245,7 +247,6 @@ async function connectWebViewCdp() {
     const pidRaw = adb(['shell', 'pidof', PKG], true).trim();
     if (/^\d+(?:\s+\d+)*$/.test(pidRaw)) {
       const pid = pidRaw.split(/\s+/)[0];
-      adb(['forward', '--remove', `tcp:${CDP_PORT}`], true);
       adb(['forward', `tcp:${CDP_PORT}`, `localabstract:webview_devtools_remote_${pid}`], true);
       try {
         const verRes = await fetch(`http://127.0.0.1:${CDP_PORT}/json/version`);
@@ -289,7 +290,7 @@ for (const sub of ['emulator', 'performance', 'logcat', 'screenshots']) {
 const serial = process.env.ANDROID_SERIAL || 'emulator-5554';
 if (!/^emulator-\d+$/.test(serial)) throw new Error('Use the dedicated Android emulator');
 env.ANDROID_SERIAL = serial;
-await waitForBootCompleted();
+await waitForBootCompleted(phase07 ? 360_000 : undefined);
 if (adb(['emu', 'avd', 'name']).split(/\r?\n/)[0].trim() !== AVD_NAME) {
   throw new Error('Expected the dedicated ' + AVD_NAME + ' emulator');
 }
@@ -335,12 +336,14 @@ if (process.argv.includes('--check-prepared-capture')) {
   process.exit(0);
 }
 
-if (process.argv.includes('--gameplay-refinement')) {
+if (phase07 || process.argv.includes('--gameplay-refinement')) {
   const edition = process.argv.includes('--commercial') ? 'commercial' : 'personal';
   const { verifyGameplay } = await import('./verify-gameplay-refinement.mjs');
-  const root = path.join(ROOT, 'audit/gameplay-refinement/evidence');
+  const root = path.join(ROOT, phase07 ? 'audit/phase-07/evidence' : 'audit/gameplay-refinement/evidence');
   for (const sub of ['android', 'screenshots', 'recordings']) fs.mkdirSync(path.join(root, sub), { recursive: true });
-  const packagePath = path.join(ROOT, 'dist/android-artifacts', edition, 'LudoArena-1.0.0-beta.1-debug.apk');
+  const artifactRoot = !phase07 ? 'android-artifacts'
+    : process.argv.includes('--final-artifacts') ? 'phase07-final-android-artifacts' : 'phase07-android-artifacts';
+  const packagePath = path.join(ROOT, 'dist', artifactRoot, edition, 'LudoArena-1.0.0-beta.1-debug.apk');
   const nativeDir = 'files/ludo-arena-checkpoints/';
   const saveKey = nativeDir + 'ludo-arena-save.json';
   const previousMode = adb(['shell', 'settings', 'get', 'global', 'airplane_mode_on']);
@@ -371,6 +374,71 @@ if (process.argv.includes('--gameplay-refinement')) {
     adb(['install', '-r', '-d', packagePath]);
     adb(['shell', 'pm', 'clear', PKG]);
     await session.restart();
+    if (phase07) {
+      const { createProfileMatch, prepareFinish, verifyHistoryUi, verifyRecorded, waitFor } =
+        await import('./verify-phase07-career.mjs');
+      const careerFile = nativeDir + 'ludo-arena-career-' + edition;
+      const ledger = () => JSON.parse(adb(['shell', 'run-as', PKG, 'cat', careerFile + '.json']));
+      const profile = await createProfileMatch(session.page);
+      const active = await waitFor(() => {
+        const raw = adb(['shell', 'run-as', PKG, 'cat', saveKey], true);
+        return raw.startsWith('{') ? JSON.parse(raw) : null;
+      }, snapshot => snapshot.configuration.profileIds?.[0] === profile);
+      adb(['shell', 'run-as', PKG, 'mkdir', careerFile + '.tmp']);
+      await boot(prepareFinish(active));
+      const terminal = await waitFor(read, snapshot => snapshot.engine.phase === 'GAME_OVER', 90_000);
+      await session.page.waitForSelector('.winner-card [role="status"]');
+      assert.equal(terminal.engine.accounting[0].rolls, 1);
+      assert.equal(terminal.engine.accounting[0].automatic, 1);
+      assert.equal(ledger().receipts.length, 0);
+      assert.ok(await session.page.evaluate(() =>
+        [...document.querySelectorAll('.winner-card button')].find(button => button.textContent.includes('Play Again')).disabled));
+      adb(['shell', 'am', 'force-stop', PKG]);
+      adb(['shell', 'run-as', PKG, 'rmdir', careerFile + '.tmp']);
+      await session.restart();
+      const committed = await waitFor(ledger, archive => archive.receipts.includes(active.sessionId), 90_000);
+      verifyRecorded(committed, active.sessionId, profile, edition);
+      await session.restart();
+      await session.page.waitForSelector('.winner-card');
+      assert.deepEqual(ledger(), committed);
+      const installedPath = adb(['shell', 'pm', 'path', PKG]).split(/\r?\n/)[0].replace('package:', '');
+      const installedSha256 = adb(['shell', 'sha256sum', installedPath]).split(/\s+/)[0];
+      assert.equal(installedSha256, createHash('sha256').update(fs.readFileSync(packagePath)).digest('hex'));
+      const careerProof = {
+        edition, applicationId: PKG, installedSha256, airplaneMode: true,
+        checkpointBeforeLedger: true, restartAfterBlockedLedgerWrite: true, restartAfterLedgerCommit: true,
+        automaticMoves: 1, rolls: 1, xp: 70, duplicateRecords: 0, duplicateRewards: 0,
+        replayCreatedNewSession: false, traditionalReplay: false, profileHistoryUi: false
+      };
+      const writeCareerProof = () => fs.writeFileSync(path.join(root, 'android', edition + '-career.json'),
+        JSON.stringify(careerProof, null, 2) + '\n');
+      writeCareerProof();
+      try {
+        await session.page.waitForSelector('.winner-card .primary-button:not([disabled])', { timeout: 90_000 });
+      } catch (error) {
+        const status = await session.page.textContent('.winner-card [role="status"]');
+        throw new Error('Replay did not unlock after process restart. Career status: ' + status, { cause: error });
+      }
+      await session.page.click('.winner-card .primary-button:not([disabled])');
+      const replay = await waitFor(read, snapshot => snapshot.sessionId !== active.sessionId);
+      assert.equal(replay.configuration.ruleset, 'traditional-v2');
+      assert.equal(replay.configuration.profileIds[0], profile);
+      assert.deepEqual(ledger(), committed);
+      Object.assign(careerProof, { replayCreatedNewSession: true, traditionalReplay: true });
+      writeCareerProof();
+      // Verify the durable profile and history in the normal home view after a second process restart.
+      adb(['shell', 'am', 'force-stop', PKG]);
+      adb(['shell', 'run-as', PKG, 'rm', saveKey]);
+      await session.restart();
+      await session.page.waitForSelector('.home-screen');
+      await session.page.click('.home-links button:nth-child(3)');
+      await session.page.waitForSelector('.career-screen');
+      await verifyHistoryUi(session.page);
+      careerProof.profileHistoryUi = true;
+      writeCareerProof();
+      await session.page.click('.career-header button');
+      console.log(edition + ' offline career recovery and replay passed.');
+    }
     await session.page.waitForSelector('.home-screen');
     await session.page.click('.home-actions button');
     await session.page.selectOption('select[name="playerCount"]', '4');
@@ -411,6 +479,18 @@ if (process.argv.includes('--gameplay-refinement')) {
       } : undefined,
       output: path.join(root, 'android', edition + '-runtime.json')
     });
+    if (phase07) {
+      const keys = adb(['shell', 'run-as', PKG, 'ls', nativeDir]).split(/\s+/);
+      const otherEdition = edition === 'personal' ? 'commercial' : 'personal';
+      assert.ok(keys.includes('ludo-arena-career-' + edition + '.json'));
+      assert.ok(!keys.includes('ludo-arena-career-' + otherEdition + '.json'));
+      fs.writeFileSync(path.join(root, 'android', edition + '-complete.json'), JSON.stringify({
+        edition, careerAndScopedGameplayPassedInOneInvocation: true, applicationId: PKG,
+        nativeEditionStorageVerified: true,
+        debugSha256: createHash('sha256').update(fs.readFileSync(packagePath)).digest('hex')
+      }, null, 2) + '\n');
+      console.log(edition + ' offline gameplay and edition isolation passed.');
+    }
   } finally {
     await session.client?.browser.close();
     adb(['forward', '--remove', 'tcp:' + CDP_PORT], true);

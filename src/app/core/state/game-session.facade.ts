@@ -1,3 +1,4 @@
+import { CareerService, CURRENT_CAREER_EDITION } from '../career/career.service';
 import { ALLOW_ADVANTAGE } from '../../edition';
 import { LEGACY_RULESET, TRADITIONAL_RULESET } from '../engine/board-routes';
 import { DestroyRef, Injectable, OnDestroy, Optional, inject } from '@angular/core';
@@ -65,6 +66,7 @@ export class GameSessionFacade implements OnDestroy {
   readonly diceService = inject(DiceProbabilityService);
   readonly persistence = inject(GamePersistenceService);
   readonly preferences = inject(PreferencesService);
+  readonly career = inject(CareerService);
 
   readonly tabId = generateId('tab');
   private readonly destroyRef = inject(DestroyRef, { optional: true });
@@ -87,12 +89,38 @@ export class GameSessionFacade implements OnDestroy {
    */
   refreshStoredSummaries(): void {
     const inspected = this.persistence.inspectStoredSnapshot();
-    const incompatible = !ALLOW_ADVANTAGE &&
-      (inspected.resumable?.gameMode === 'advantage' || inspected.completedSnapshot?.configuration.gameMode === 'advantage');
+    const edition = inspected.resumable?.careerEdition ?? inspected.completedSnapshot?.configuration.careerEdition;
+    const incompatible = (edition !== undefined && edition !== CURRENT_CAREER_EDITION) ||
+      (!ALLOW_ADVANTAGE &&
+       (inspected.resumable?.gameMode === 'advantage' || inspected.completedSnapshot?.configuration.gameMode === 'advantage'));
     this.store.hasEditionIncompatibleSave.set(incompatible);
     this.store.setStoredSummaries(incompatible
       ? { resumable: null, completedSnapshot: null, unsupportedVersion: null }
       : inspected);
+    if (!incompatible && inspected.completedSnapshot) this.archive(inspected.completedSnapshot);
+
+  }
+
+  hasPendingCareerCompletion(): boolean {
+    return this.career.requiresCommit(this.store.completedSnapshot());
+  }
+
+  retryCareerCompletion(): void {
+    const snapshot = this.store.completedSnapshot();
+    if (!snapshot) return;
+    if (!this.persistence.storage.getItem(SAVE_STORAGE_KEY).durable &&
+        this.engine.phase === 'GAME_OVER' && this.store.sessionId() === snapshot.sessionId) {
+      this.saveCheckpoint(new Map(snapshot.presentation.diceDisplayByPlayer));
+    }
+    this.archive(snapshot);
+  }
+
+  private archive(snapshot: PersistedGameV2): void {
+    void this.career.observeCompletion(snapshot, async () => {
+      await this.persistence.flushPendingWrites();
+      const read = this.persistence.storage.getItem(SAVE_STORAGE_KEY);
+      return read.ok && read.durable && this.persistence.inspectStoredSnapshot().completedSnapshot?.sessionId === snapshot.sessionId;
+    });
   }
 
   enterConfiguring(): void {
@@ -110,6 +138,10 @@ export class GameSessionFacade implements OnDestroy {
   ): SaveSessionResult {
     // Protect unsupported future-version saves unless user explicitly authorized overwrite/discard (P02.7 §7)
     this.refreshStoredSummaries();
+    if (this.hasPendingCareerCompletion()) {
+      return { ok: false, reason: 'CONFLICT_DETECTED', detail: 'CAREER_CHECKPOINT_PENDING',
+        durable: false, mode: this.persistence.storageHealth().mode };
+    }
     if ((!ALLOW_ADVANTAGE && config.gameMode !== 'classic') ||
         (!options?.allowOverwriteUnsupported && this.store.hasEditionIncompatibleSave())) {
       return {
@@ -127,7 +159,10 @@ export class GameSessionFacade implements OnDestroy {
       };
     }
 
-    const cleanConfig = cloneMatchConfiguration({ ...config, ruleset: TRADITIONAL_RULESET, extraTurnOnCapture: true });
+    const cleanConfig = cloneMatchConfiguration({
+      ...config, ruleset: TRADITIONAL_RULESET, extraTurnOnCapture: true,
+      careerEdition: this.career.supported ? CURRENT_CAREER_EDITION : undefined
+    });
     this.applyDiceConfiguration(cleanConfig);
 
     // REC-010: Explicitly clear both diagnostic ring buffers at new session start
@@ -174,6 +209,8 @@ export class GameSessionFacade implements OnDestroy {
    * and assigns a brand-new `sessionId`.
    */
   replaySession(): { started: boolean; configuration: MatchConfiguration | null; saveResult?: SaveSessionResult } {
+    this.refreshStoredSummaries();
+    if (this.hasPendingCareerCompletion()) return { started: false, configuration: null };
     const sourceConfig =
       this.store.configuration() ??
       (this.store.completedSnapshot()
@@ -231,7 +268,11 @@ export class GameSessionFacade implements OnDestroy {
     if (!ALLOW_ADVANTAGE && snapshot.configuration.gameMode !== 'classic') {
       throw new Error('This match requires Personal Edition.');
     }
-    const cfg = cloneMatchConfiguration(snapshot.configuration);
+    const cfg = cloneMatchConfiguration({
+      ...snapshot.configuration,
+      careerEdition: snapshot.configuration.careerEdition ??
+        (snapshot.engine.phase !== 'GAME_OVER' && this.career.supported ? CURRENT_CAREER_EDITION : undefined)
+    });
     this.applyDiceConfiguration(cfg);
 
     // Reset diagnostic dice roll buffer before restoring match turn history
@@ -260,6 +301,7 @@ export class GameSessionFacade implements OnDestroy {
     this.engine.maxConsecutiveSixes = cfg.maxConsecutiveSixes;
     this.engine.extraTurnOnCapture = cfg.extraTurnOnCapture;
     this.engine.ruleset = cfg.ruleset ?? LEGACY_RULESET;
+    this.engine.accounting = snapshot.engine.accounting?.map(seat => ({ ...seat })) ?? [];
     this.engine.stats = snapshot.engine.stats
       ? { ...snapshot.engine.stats }
       : {
@@ -331,7 +373,7 @@ export class GameSessionFacade implements OnDestroy {
       };
     }
 
-    if (options?.syncRuleOverrides) {
+    if (options?.syncRuleOverrides && lifecycle !== 'COMPLETED') {
       this.store.updateActiveConfiguration(options.syncRuleOverrides);
     }
 
@@ -383,7 +425,8 @@ export class GameSessionFacade implements OnDestroy {
         ranking: [...this.engine.ranking],
         history: this.engine.history,
         ...(pendingRoll ? { pendingRoll } : {}),
-        stats: { ...this.engine.stats }
+        stats: { ...this.engine.stats },
+        ...(this.engine.accounting.length ? { accounting: this.engine.accounting.map(seat => ({ ...seat })) } : {})
       },
       presentation: {
         diceDisplayByPlayer: [...diceDisplayByPlayer.entries()]
@@ -462,6 +505,8 @@ export class GameSessionFacade implements OnDestroy {
    * Explicitly discards any saved match or unsupported future save and resets histories (`P02.6 §2`).
    */
   discardSession(): void {
+    this.refreshStoredSummaries();
+    if (this.hasPendingCareerCompletion()) return;
     const prevSessionId = this.store.sessionId() ?? undefined;
     const clearRes = this.persistence.clear();
     this.diceService.resetHistory();
@@ -619,7 +664,8 @@ export class GameSessionFacade implements OnDestroy {
       ranking: [...this.engine.ranking],
       history: this.engine.history,
       pendingRoll: this.store.pendingRoll(),
-      stats: { ...this.engine.stats }
+      stats: { ...this.engine.stats },
+        ...(this.engine.accounting.length ? { accounting: this.engine.accounting.map(seat => ({ ...seat })) } : {})
     };
   }
 

@@ -32,6 +32,7 @@ export function buildResumableSummary(
           ? 'Custom Advantage'
           : 'Strong Advantage';
   return {
+    ...(cfg.careerEdition ? { careerEdition: cfg.careerEdition } : {}),
     sessionId: snapshot.sessionId,
     revision: snapshot.revision,
     playerCount: snapshot.engine.players.length,

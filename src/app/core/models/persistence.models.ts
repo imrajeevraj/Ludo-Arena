@@ -1,9 +1,8 @@
 import { Difficulty, GameMode, Player, TurnHistoryEntry } from './game.models';
 import {
   AdvantagePreset,
-  AggregateMatchStats,
+  GameEngineSnapshot,
   MatchConfiguration,
-  PendingRollCheckpoint,
   StableEnginePhase
 } from './session.models';
 import { StorageErrorCode, StorageMode } from './storage.models';
@@ -39,17 +38,7 @@ export interface PersistedGameV2 {
     completedAt?: number;
   };
   configuration: MatchConfiguration;
-  engine: {
-    players: Player[];
-    currentPlayerIndex: number;
-    phase: StableEnginePhase;
-    dice: number | null;
-    consecutiveSixes: number;
-    ranking: number[];
-    history: TurnHistoryEntry[];
-    pendingRoll?: PendingRollCheckpoint | null;
-    stats?: AggregateMatchStats;
-  };
+  engine: GameEngineSnapshot;
   presentation: {
     diceDisplayByPlayer: [number, number][];
   };

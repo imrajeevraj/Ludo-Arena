@@ -19,8 +19,12 @@ const ROOT = process.cwd();
 const ANDROID_DIR = path.join(ROOT, 'android');
 const action = process.argv[2] || 'sync';
 const edition = action === 'package-all' ? process.argv[3] : undefined;
+const artifactFolder = action === 'package-all' ? process.argv[4] ?? 'android-artifacts' : 'android-artifacts';
 if (edition && !['personal', 'commercial'].includes(edition)) {
   throw new Error('Expected the personal or commercial build edition');
+}
+if (!/^[a-z0-9][a-z0-9-]*$/.test(artifactFolder)) {
+  throw new Error('Expected an artifact folder name under dist');
 }
 
 function resolveJdk21() {
@@ -121,7 +125,7 @@ function sha256File(filePath) {
 }
 
 function exportDistributionArtifacts(buildTypes) {
-  const outDir = path.join(ROOT, 'dist', 'android-artifacts', ...(edition ? [edition] : []));
+  const outDir = path.join(ROOT, 'dist', artifactFolder, ...(edition ? [edition] : []));
   fs.mkdirSync(outDir, { recursive: true });
   const versionName = '1.0.0-beta.1';
   const hasReleaseSigning = Boolean(

@@ -1,8 +1,8 @@
 import { EnginePhase, Player, PlayerColor, TurnHistoryEntry, VALID_PLAYER_COLORS, ValidDiceValue } from '../models/game.models';
-import { AggregateMatchStats } from '../models/session.models';
+import { AggregateMatchStats, emptySeatMetrics, MoveOrigin, SeatMetrics } from '../models/session.models';
 import { BoundedRingBuffer, MAX_TURN_HISTORY } from './ring-buffer';
 
-import { boardRoute, earnsBonusRoll, LEGACY_RULESET, RulesetVersion, SAFE_SQUARES } from './board-routes';
+import { boardRoute, earnsBonusRoll, LEGACY_RULESET, TRADITIONAL_RULESET, RulesetVersion, SAFE_SQUARES } from './board-routes';
 export { COMMON_PATH, START_OFFSETS, SAFE_SQUARES } from './board-routes';
 
 const COLOR_SET = new Set<PlayerColor>(VALID_PLAYER_COLORS);
@@ -31,6 +31,7 @@ export class GameEngine {
   phase: EnginePhase = 'WAITING_FOR_ROLL';
   consecutiveSixes = 0;
   ranking: number[] = [];
+  accounting: SeatMetrics[] = [];
   stats: AggregateMatchStats = {
     totalRolls: 0,
     totalMoves: 0,
@@ -117,6 +118,7 @@ export class GameEngine {
     }
 
     this.players = validatedPlayers;
+    this.accounting = validatedPlayers.map(emptySeatMetrics);
     this.currentPlayerIndex = 0;
     this.dice = null;
     this.historyBuffer.clear();
@@ -256,6 +258,11 @@ export class GameEngine {
       return 'NO_LEGAL_MOVES';
     }
 
+    const metrics = this.accounting[this.currentPlayerIndex];
+    if (metrics) {
+      metrics.rolls++;
+      if (dice === 6) metrics.sixes++;
+    }
     this.dice = dice;
 
     if (this.wouldExceedConsecutiveSixes(dice)) {
@@ -278,7 +285,7 @@ export class GameEngine {
   /**
    * Atomically validates and executes a token move using the authoritative stored dice value (P01.1 / REC-002).
    */
-  move(tokenIndex: number, dice: number = this.dice as number): { captures: number; finished: boolean } {
+  move(tokenIndex: number, dice: number = this.dice as number, origin?: MoveOrigin): { captures: number; finished: boolean } {
     if (this.phase !== 'SELECTING_TOKEN') {
       throw new Error('A token cannot be moved now');
     }
@@ -307,6 +314,12 @@ export class GameEngine {
       throw new Error('Invalid destination coordinate');
     }
 
+    const source = origin ?? player.type;
+    if ((source === 'computer') !== (player.type === 'computer') ||
+        (source === 'automatic' && this.automaticToken() !== tokenIndex)) {
+      throw new Error('Invalid move origin');
+    }
+
     const captured = this.previewCaptures(tokenIndex, dice, player);
 
     // All preconditions verified â€” apply mutations atomically
@@ -319,6 +332,19 @@ export class GameEngine {
       opponent.tokens[target.tokenIndex] = -1;
     }
     player.captured += captures;
+    const metrics = this.accounting[this.currentPlayerIndex];
+    if (metrics) {
+      metrics[source === 'human' ? 'manual' : source]++;
+      if (old < 0) metrics.releases++;
+      else metrics.distance += next - old;
+      if (captures) metrics.captureMoves++;
+      metrics.captures += captures;
+      if (next === this.route.finish) metrics.finishes++;
+      for (const target of captured) {
+        const victim = this.accounting[this.players.findIndex(p => p.id === target.playerId)];
+        if (victim) victim.captured++;
+      }
+    }
 
     this.historyBuffer.push({ playerId: player.id, dice, captures, timestamp: Date.now() });
     this.stats.totalMoves = Math.min(Number.MAX_SAFE_INTEGER, this.stats.totalMoves + 1);
@@ -386,6 +412,12 @@ export class GameEngine {
 
     const extra = earnsBonusRoll(this.ruleset, dice, captures, reachedHome, this.extraTurnOnCapture);
     if (extra) {
+      const metrics = this.accounting[this.currentPlayerIndex];
+      if (metrics) {
+        if (captures > 0 && (this.extraTurnOnCapture || this.ruleset === TRADITIONAL_RULESET)) metrics.captureBonuses++;
+        else if (reachedHome && this.ruleset === TRADITIONAL_RULESET) metrics.homeBonuses++;
+        else metrics.sixBonuses++;
+      }
       this.phase = 'WAITING_FOR_ROLL';
       this.dice = null;
       return;

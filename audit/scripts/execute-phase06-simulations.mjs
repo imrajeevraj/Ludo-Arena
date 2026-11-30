@@ -50,9 +50,9 @@ const ANGULAR_STUB_PLUGIN = {
 };
 
 const traditional = process.argv.includes('--traditional');
-const simOutDir = path.resolve(traditional
-  ? 'audit/gameplay-refinement/evidence/simulations'
-  : 'audit/phase-06/evidence/simulations');
+const simOutDir = path.resolve(process.argv.includes('--phase07')
+  ? 'audit/phase-07/evidence/simulations'
+  : traditional ? 'audit/gameplay-refinement/evidence/simulations' : 'audit/phase-06/evidence/simulations');
 fs.mkdirSync(simOutDir, { recursive: true });
 
 // Write temporary sharded runner entry that imports exact engine/AI/dice/persistence services
@@ -298,7 +298,7 @@ if (task.startsWith('match70k:')) {
     { gameMode: 'advantage', preset: 'custom' }
   ];
   const diffs: Difficulty[] = ['easy', 'medium', 'hard'];
-  let matchesCompleted = 0, roundTripsPassed = 0, roundTripsFailed = 0;
+  let matchesCompleted = 0, roundTripsPassed = 0, roundTripsFailed = 0, accountingMismatches = 0;
 
   for (let m = 0; m < 10000; m++) {
     const pCount = ([2, 3, 4] as const)[m % 3];
@@ -342,7 +342,8 @@ if (task.startsWith('match70k:')) {
           ranking: [...engine.ranking],
           history: engine.history,
           ...(pendingRoll ? { pendingRoll } : {}),
-          stats: { ...engine.stats }
+          stats: { ...engine.stats },
+          accounting: engine.accounting.map(seat => ({ ...seat }))
         },
         presentation: { diceDisplayByPlayer: [[engine.currentPlayer.id, (engine.dice ?? pendingRoll?.dice ?? 1) as number]] }
       };
@@ -358,6 +359,8 @@ if (task.startsWith('match70k:')) {
       hyd.ranking = [...v2.engine.ranking];
       hyd.history = v2.engine.history;
       hyd.stats = { ...v2.engine.stats! };
+      hyd.accounting = v2.engine.accounting ?? [];
+      if (JSON.stringify(hyd.accounting) !== JSON.stringify(engine.accounting)) accountingMismatches++;
       roundTripsPassed++;
       engine = hyd;
     };
@@ -381,7 +384,7 @@ if (task.startsWith('match70k:')) {
     }
     if ((engine.phase as string) === 'GAME_OVER') { checkpoint('GAME_OVER'); matchesCompleted++; }
   }
-  fs.writeFileSync(outPath, JSON.stringify({ matchesAttempted: 10000, matchesCompleted, roundTripsPassed, roundTripsFailed }));
+  fs.writeFileSync(outPath, JSON.stringify({ matchesAttempted: 10000, matchesCompleted, roundTripsPassed, roundTripsFailed, accountingMismatches }));
 }
 `,
   'utf8'
@@ -504,7 +507,7 @@ try {
   );
   console.log('PHASE06_SIMULATIONS_SUMMARY=' + JSON.stringify(masterSummary));
   if (!animationPassed || !diffAndDice.dice1_8M.all16Pass || diffAndDice.differential.mismatches ||
-      persistence10k.roundTripsFailed || persistence10k.matchesCompleted !== 10_000 ||
+      persistence10k.roundTripsFailed || persistence10k.accountingMismatches || persistence10k.matchesCompleted !== 10_000 ||
       Object.entries(masterSummary.match70k).some(([key, count]) => count !== (key === 'completed' ? 70_000 : 0))) {
     process.exitCode = 1;
   }

@@ -11,6 +11,7 @@ import { GamePersistenceService } from '../../../app/core/services/game-persiste
 import { PreferencesService } from '../../../app/core/services/preferences.service';
 import { GameSessionFacade } from '../../../app/core/state/game-session.facade';
 import { GameSessionStore } from '../../../app/core/state/game-session.store';
+import { CareerService } from '../../../app/core/career/career.service';
 import { Injector } from '@angular/core';
 
 interface IsolatedTabContext {
@@ -45,6 +46,7 @@ function createIsolatedTab(sharedStorage: Storage): IsolatedTabContext {
       { provide: DiceProbabilityService, useClass: DiceProbabilityService },
       { provide: GameEngineService, useClass: GameEngineService },
       { provide: GameSessionStore, useClass: GameSessionStore },
+      { provide: CareerService, useClass: CareerService },
       { provide: GameSessionFacade, useClass: GameSessionFacade }
     ]
   });

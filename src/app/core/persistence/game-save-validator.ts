@@ -1,3 +1,4 @@
+import { SEAT_METRICS, SeatMetrics } from '../models/session.models';
 import { boardRoute, isRulesetVersion, RulesetVersion } from '../engine/board-routes';
 import { GameEngine, isValidDiceValue, isValidTokenPosition } from '../engine/game-engine';
 import { MAX_TURN_HISTORY } from '../engine/ring-buffer';
@@ -607,6 +608,31 @@ export function validatePersistedGameV2(value: unknown): SaveValidationResult<Pe
     return { valid: false, reason: 'INVALID_EXTRA_TURN_ON_CAPTURE' };
   }
 
+  const edition = cfg.careerEdition;
+  if (edition !== undefined && edition !== 'personal' && edition !== 'commercial') {
+    return { valid: false, reason: 'INVALID_CAREER_EDITION' };
+  }
+  if (edition === 'commercial' && cfg.gameMode !== 'classic') {
+    return { valid: false, reason: 'COMMERCIAL_ADVANTAGE_NOT_ALLOWED' };
+  }
+  const profileIds = cfg.profileIds;
+  if (profileIds !== undefined && (!Array.isArray(profileIds) ||
+      profileIds.length !== cleanDescriptors.length || profileIds.some((id, i) => id !== null &&
+      (typeof id !== 'string' || !/^profile-[a-f0-9-]{36}$/.test(id) ||
+        cleanDescriptors[i].type !== 'human' || profileIds.indexOf(id) !== i)))) {
+    return { valid: false, reason: 'INVALID_PROFILE_BINDINGS' };
+  }
+  let accounting: SeatMetrics[] | undefined;
+  if (raw.engine.accounting !== undefined) {
+    const seats = raw.engine.accounting;
+    if (!Array.isArray(seats) || seats.length !== cleanDescriptors.length || seats.some(seat =>
+        !seat || typeof seat !== 'object' || SEAT_METRICS.some(key =>
+          !Number.isSafeInteger(seat[key]) || seat[key] < 0 || seat[key] > 0xffffffff))) {
+      return { valid: false, reason: 'INVALID_MATCH_ACCOUNTING' };
+    }
+    accounting = seats.map(seat => Object.fromEntries(SEAT_METRICS.map(key => [key, seat[key]])) as SeatMetrics);
+  }
+
   let cleanCustomProbabilities: MatchConfiguration['customProbabilities'];
   if (cfg.customProbabilities !== undefined) {
     const cp = cfg.customProbabilities as {
@@ -650,6 +676,8 @@ export function validatePersistedGameV2(value: unknown): SaveValidationResult<Pe
     },
     configuration: {
       players: cleanDescriptors,
+      ...(edition ? { careerEdition: edition } : {}),
+      ...(profileIds ? { profileIds: [...profileIds] } : {}),
       gameMode: cfg.gameMode,
       advantagePreset: cfg.advantagePreset,
       difficulty: cfg.difficulty,
@@ -667,7 +695,8 @@ export function validatePersistedGameV2(value: unknown): SaveValidationResult<Pe
       ranking: core.state.ranking,
       history: hist.state,
       ...(cleanPendingRoll ? { pendingRoll: cleanPendingRoll } : {}),
-      ...(cleanStats ? { stats: cleanStats } : {})
+      ...(cleanStats ? { stats: cleanStats } : {}),
+      ...(accounting ? { accounting } : {})
     },
     presentation: {
       diceDisplayByPlayer: display.state

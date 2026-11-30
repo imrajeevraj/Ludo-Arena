@@ -38,6 +38,8 @@ export function cloneMatchConfiguration(config: MatchConfiguration): MatchConfig
     : undefined;
   return Object.freeze({
     players: frozenPlayers,
+    ...(config.careerEdition ? { careerEdition: config.careerEdition } : {}),
+    ...(config.profileIds ? { profileIds: Object.freeze([...config.profileIds]) } : {}),
     ...(config.ruleset ? { ruleset: config.ruleset } : {}),
     gameMode: config.gameMode,
     advantagePreset: config.advantagePreset,

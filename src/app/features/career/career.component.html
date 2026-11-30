@@ -1,0 +1,150 @@
+<section class="career-screen" aria-labelledby="career-title">
+  <header class="career-header">
+    <button type="button" (click)="close.emit()">← Home</button>
+    <h1 id="career-title" tabindex="-1">Career</h1>
+  </header>
+
+  @if (!career.supported) { <p role="status">Local statistics are unavailable in this browser.</p> }
+  @if (career.error()) { <p role="alert">{{ career.error() }} <button type="button" (click)="career.refresh()">Retry</button></p> }
+
+  <nav class="career-tabs" aria-label="Career views">
+    <button type="button" [attr.aria-pressed]="tab() === 'overview'" (click)="tab.set('overview')">Profiles</button>
+    <button type="button" [attr.aria-pressed]="tab() === 'history'" (click)="tab.set('history')">Match history</button>
+  </nav>
+
+  <label class="filter">Profile
+    <select [value]="selected()" (change)="selected.set($any($event.target).value)">
+      <option value="" [selected]="!selected()">All players</option>
+      @for (player of profiles(); track player.id) {
+        <option [value]="player.id" [selected]="selected() === player.id">{{ player.name }}</option>
+      }
+    </select>
+  </label>
+
+  @if (tab() === 'overview') {
+    <div class="career-card">
+      <h2>Create profile</h2>
+      <form (submit)="saveName($event, newName)">
+        <label>Display name <input #newName maxlength="40" required autocomplete="off"></label>
+        <button type="submit" [disabled]="busy() || !career.supported">Create profile</button>
+      </form>
+    </div>
+
+    @if (profile(); as player) {
+      <section class="career-card" aria-labelledby="profile-title">
+        <div class="profile-heading">
+          <img src="assets/effects/victory-trophy.svg" alt="" width="52" height="52">
+          <div><h2 id="profile-title">{{ player.name }}</h2><p>Level {{ levelFor(player.xp) }} · {{ player.xp }} XP</p></div>
+        </div>
+        <progress [value]="xpProgress().value" [max]="xpProgress().max" aria-label="XP toward the next level"></progress>
+        <dl class="career-totals">
+          <div><dt>Matches</dt><dd>{{ player.totals.matches }}</dd></div>
+          <div><dt>Wins</dt><dd>{{ player.totals.wins }}</dd></div>
+          <div><dt>Captures</dt><dd>{{ player.totals.captures }}</dd></div>
+          <div><dt>Tokens home</dt><dd>{{ player.totals.finishes }}</dd></div>
+        </dl>
+        <h3>Achievements</h3>
+        <ul class="achievements">
+          @for (id of player.achievements; track id) { <li>{{ achievements[id] }}</li> }
+          @empty { <li>Complete a match to begin earning achievements.</li> }
+        </ul>
+        <h3>Mode and ruleset analytics</h3>
+        @for (entry of breakdown(); track entry.key) {
+          <details>
+            <summary>{{ label(entry.mode) }} · {{ entry.ruleset === 'legacy-v1' ? 'Legacy' : 'Traditional' }} · {{ label(entry.opponents) }}</summary>
+            <p>{{ entry.totals.wins }} wins in {{ entry.totals.matches }} matches ({{ (100 * entry.totals.wins / entry.totals.matches).toFixed(1) }}%). Ranks {{ entry.totals.ranks.join(' / ') }}.</p>
+            @if (entry.totals.fastestWinRolls !== null) { <p>Fastest win {{ entry.totals.fastestWinRolls }} match rolls.</p> }
+            @if (entry.totals.trackedMatches) {
+              <p>{{ entry.totals.events.distance }} forward steps across {{ entry.totals.trackedMatches }} fully tracked matches.</p>
+              <p>{{ entry.totals.events.sixes }} sixes in {{ entry.totals.events.rolls }} tracked rolls.</p>
+              <p>{{ entry.totals.events.automatic }} automatic moves, {{ entry.totals.events.manual }} manual moves, {{ entry.totals.events.releases }} releases.</p>
+            }
+          </details>
+        } @empty { <p>Choose this profile at match setup to build its statistics.</p> }
+        <form (submit)="saveName($event, editName, true)">
+          <label>Change display name <input #editName maxlength="40" required autocomplete="off"></label>
+          <button type="submit" [disabled]="busy()">Rename</button>
+        </form>
+        <button type="button" class="danger" (click)="confirm.set('delete')">Delete profile</button>
+      </section>
+    }
+    @if (career.ledger()?.history?.length || profiles().length) {
+      <button type="button" class="danger" (click)="confirm.set('reset')">Reset statistics</button>
+    }
+  } @else {
+    <section class="career-card" aria-labelledby="history-title">
+      <h2 id="history-title">Recent matches</h2>
+      <div class="filters">
+        <label>Mode
+          <select (change)="mode.set($any($event.target).value)">
+            <option value="">All modes</option><option value="classic">Classic</option>
+            @if (career.ledger()?.edition === 'personal') { <option value="advantage">Advantage</option> }
+          </select>
+        </label>
+        <label>Opponents
+          <select (change)="opponents.set($any($event.target).value)">
+            <option value="">Any opponents</option><option value="local">Pass and play</option>
+            <option value="easy">Easy AI</option><option value="medium">Medium AI</option><option value="hard">Hard AI</option>
+          </select>
+        </label>
+        <label>Rules
+          <select (change)="route.set($any($event.target).value)">
+            <option value="">All rules</option><option value="legacy-v1">Legacy</option><option value="traditional-v2">Traditional</option>
+          </select>
+        </label>
+        <label>From <input type="date" (change)="since.set($any($event.target).value)"></label>
+        <label>Through <input type="date" (change)="until.set($any($event.target).value)"></label>
+      </div>
+      <ul class="match-list">
+        @for (match of history(); track match.id) {
+          <li><button type="button" (click)="selectedMatch.set(match)">
+            <span>{{ seatLabel(match.seats[0]) }} · {{ label(match.mode) }}</span>
+            <time [attr.datetime]="dateAttribute(match.completedAt)">{{ matchDate(match.completedAt) }}</time>
+          </button></li>
+        } @empty { <li>No matches in this view.</li> }
+      </ul>
+    </section>
+  }
+</section>
+
+@if (selectedMatch(); as match) {
+  <div class="career-modal">
+    <section class="career-card" role="dialog" aria-modal="true" appAccessibleDialog
+      aria-labelledby="match-detail-title" (requestClose)="selectedMatch.set(null)">
+      <h2 id="match-detail-title">Match details</h2>
+      <p>{{ label(match.edition) }} · {{ label(match.mode) }} · {{ match.ruleset === 'legacy-v1' ? 'Legacy rules' : 'Traditional rules' }}</p>
+      <p>{{ label(match.opponents) }} · {{ matchDate(match.completedAt) }} · {{ match.rolls ?? 'Unknown' }} rolls</p>
+      @if (match.probabilities; as odds) {
+        <p>Six chance {{ odds.blueGreenSixPercent }}% for Blue and Green, {{ odds.redYellowSixPercent }}% for Red and Yellow.</p>
+      }
+      <ol class="standings">
+        @for (seat of match.seats; track seat.color) {
+          <li>
+            <strong>{{ seatLabel(seat) }} · {{ label(seat.color) }}</strong>
+            <p>{{ seat.finishes }}/4 home · {{ seat.captures }} captures @if (seat.xp) { · {{ seat.xp }} XP }</p>
+            @if (seat.events; as ev) {
+              <p>{{ ev.rolls }} rolls · {{ ev.automatic }} automatic / {{ ev.manual }} manual / {{ ev.computer }} computer moves · {{ ev.distance }} steps</p>
+              <p>Bonus rolls earned {{ ev.captureBonuses }} capture, {{ ev.homeBonuses }} home, {{ ev.sixBonuses }} six</p>
+            }
+          </li>
+        }
+      </ol>
+      <button data-dialog-autofocus type="button" (click)="selectedMatch.set(null)">Close match details</button>
+    </section>
+  </div>
+}
+
+@if (confirm(); as action) {
+  <div class="career-modal">
+    <section class="career-card" role="dialog" aria-modal="true" appAccessibleDialog
+      aria-labelledby="privacy-title" (requestClose)="confirm.set(null)">
+      <h2 id="privacy-title">{{ action === 'delete' ? 'Delete this profile?' : 'Reset local statistics?' }}</h2>
+      <p>{{ action === 'delete' ? 'This erases the profile, its XP and its achievements. Historical seats become guests.' : 'This clears match history, statistics, XP and achievements. Profile names and active matches remain available.' }}</p>
+      @if (career.error()) { <p role="alert">{{ career.error() }}</p> }
+      <div class="dialog-actions">
+        <button type="button" data-dialog-autofocus (click)="confirm.set(null)" [disabled]="busy()">Cancel</button>
+        <button type="button" class="danger" (click)="confirmAction()" [disabled]="busy()">{{ action === 'delete' ? 'Delete profile' : 'Reset statistics' }}</button>
+      </div>
+    </section>
+  </div>
+}

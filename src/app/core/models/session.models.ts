@@ -32,7 +32,22 @@ export interface CustomDiceConfiguration {
   readonly redYellowSixPercent: number;
 }
 
+export type CareerEdition = 'personal' | 'commercial';
+export type MoveOrigin = PlayerType | 'automatic';
+
+export const SEAT_METRICS = [
+  'rolls', 'sixes', 'automatic', 'manual', 'computer', 'releases', 'distance',
+  'captureMoves', 'captures', 'captured', 'finishes', 'captureBonuses', 'homeBonuses', 'sixBonuses'
+] as const;
+export type SeatMetrics = Record<(typeof SEAT_METRICS)[number], number>;
+
+export function emptySeatMetrics(): SeatMetrics {
+  return Object.fromEntries(SEAT_METRICS.map(key => [key, 0])) as SeatMetrics;
+}
+
 export interface MatchConfiguration {
+  readonly careerEdition?: CareerEdition;
+  readonly profileIds?: readonly (string | null)[];
   readonly ruleset?: RulesetVersion;
   readonly players: readonly PlayerDescriptor[];
   readonly gameMode: GameMode;
@@ -70,6 +85,7 @@ export interface GameEngineSnapshot {
   history: TurnHistoryEntry[];
   pendingRoll?: PendingRollCheckpoint | null;
   stats?: AggregateMatchStats;
+  accounting?: SeatMetrics[];
 }
 
 export interface GameSessionState {
@@ -84,6 +100,7 @@ export interface GameSessionState {
 }
 
 export interface ResumableMatchSummary {
+  careerEdition?: CareerEdition;
   sessionId: string;
   revision: number;
   playerCount: number;

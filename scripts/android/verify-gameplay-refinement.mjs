@@ -31,10 +31,11 @@ function fixture(seed, name, position, roll, opponents = []) {
 
 export async function verifyGameplay({ platform, edition, boot, seed, read, reopen, rotate, screenshot, record, output, build }) {
   const proofs = { platform, edition, build, scenarios: {} };
+  const waitLimit = seed.engine.accounting && platform.startsWith('Android') ? 90_000 : 30_000;
   const saveProof = () => writeFileSync(output, JSON.stringify(proofs, null, 2) + '\n');
   const waitForRollButton = async () => {
     try {
-      await reopen.page.waitForSelector(die, { timeout: 30000 });
+      await reopen.page.waitForSelector(die, { timeout: waitLimit });
     } catch (error) {
       const surface = await reopen.page.evaluate(() => ({
         visibility: document.visibilityState,
@@ -53,7 +54,7 @@ export async function verifyGameplay({ platform, edition, boot, seed, read, reop
   saveProof();
 
   const latest = async predicate => {
-    const deadline = Date.now() + 30000;
+    const deadline = Date.now() + waitLimit;
     do {
       const snapshot = await read();
       if (snapshot && predicate(snapshot)) return snapshot;
@@ -130,6 +131,13 @@ export async function verifyGameplay({ platform, edition, boot, seed, read, reop
   assert.equal(capture.engine.stats.totalCaptures, 2);
   assert.equal(capture.engine.currentPlayerIndex, 0);
   assert.deepEqual(capture.engine.players[1].tokens, [-1, -1, -1, -1]);
+  if (capture.engine.accounting) {
+    assert.equal(capture.engine.accounting[0].manual, 1);
+    assert.equal(capture.engine.accounting[0].distance, 5);
+    assert.equal(capture.engine.accounting[0].captures, 2);
+    assert.equal(capture.engine.accounting[0].captureBonuses, 1);
+    assert.equal(capture.engine.accounting[1].captured, 2);
+  }
   await screenshot('reverse-capture');
   await recording;
   // Re-run without the recording overhead for a force-stop in the reverse phase.
@@ -142,9 +150,11 @@ export async function verifyGameplay({ platform, edition, boot, seed, read, reop
   await waitForRollButton();
   const recovered = await read();
   assert.deepEqual(recovered.engine.stats, capture.engine.stats);
+  assert.deepEqual(recovered.engine.accounting, capture.engine.accounting);
   assert.deepEqual(recovered.engine.players, capture.engine.players);
   assert.equal(recovered.engine.currentPlayerIndex, 0);
   proofs.scenarios.reverseCaptureAndRecovery = recovered.engine.stats;
+  if (recovered.engine.accounting) proofs.scenarios.reverseCaptureAccounting = recovered.engine.accounting;
   saveProof();
 
   const old = fixture(seed, 'legacy', [57, 57, 57, 56], 1);
@@ -160,10 +170,11 @@ export async function verifyGameplay({ platform, edition, boot, seed, read, reop
   const asymmetric = fixture(seed, 'asymmetric', [14, -1, -1, -1], null);
   asymmetric.configuration.gameMode = 'advantage';
   asymmetric.configuration.advantagePreset = 'strong';
+  if (asymmetric.configuration.careerEdition) asymmetric.configuration.careerEdition = 'personal';
   await boot(asymmetric);
   if (edition === 'commercial') {
     await reopen.page.waitForSelector('.incompatible-card');
-    assert.match(await reopen.page.textContent('.incompatible-card'), /needs Personal Edition/);
+    assert.match(await reopen.page.textContent('.incompatible-card'), /needs? Personal Edition/);
     assert.deepEqual(await read(), asymmetric);
     await reopen.page.click('.home-actions button');
     await reopen.page.waitForSelector('.mode-grid');

@@ -68,15 +68,23 @@ import { AccessibleDialogDirective } from '../../shared/directives/accessible-di
           }
         </ol>
 
+        @if (careerStatus()) {
+          <p role="status" class="career-status">{{ careerStatus() }}</p>
+        }
         <div class="winner-actions">
+          @if (careerRetry()) {
+            <button type="button" class="secondary-button" (click)="retryCareer.emit()">Retry recording</button>
+          }
           <button
             type="button"
             class="primary-button"
             data-dialog-autofocus
+            [disabled]="careerPending()"
             (click)="playAgain.emit()">Play Again</button>
           <button
             type="button"
             class="secondary-button"
+            [disabled]="careerPending()"
             (click)="newSetup.emit()">New Setup</button>
           <button
             type="button"
@@ -295,6 +303,10 @@ export class WinnerCelebrationComponent {
   returnHome = output<void>();
   dismissOverlay = output<void>();
 
+  readonly careerStatus = input('');
+  readonly careerPending = input(false);
+  readonly careerRetry = input(false);
+  readonly retryCareer = output<void>();
   readonly orderedStandings = computed(() => {
     const playersList = this.players();
     const rankedIds = this.ranking();

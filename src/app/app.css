@@ -296,3 +296,6 @@
   .fullscreen-btn { width: 28px; height: 28px; font-size: 12px; }
   .announcement { font-size: 11px; }
 }
+
+.seat-profile { grid-column: 2 / -1; display: flex; gap: 8px; align-items: center; }
+.seat-profile select { flex: 1; }

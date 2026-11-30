@@ -11,7 +11,7 @@ import { GamePersistenceService } from '../../../app/core/services/game-persiste
 import { PreferencesService } from '../../../app/core/services/preferences.service';
 import { GameSessionFacade } from '../../../app/core/state/game-session.facade';
 import { GameSessionStore } from '../../../app/core/state/game-session.store';
-import { CareerService } from '../../../app/core/career/career.service';
+import { CAREER_BACKEND, CareerService } from '../../../app/core/career/career.service';
 import { Injector } from '@angular/core';
 
 interface IsolatedTabContext {
@@ -22,7 +22,7 @@ interface IsolatedTabContext {
   persistence: GamePersistenceService;
 }
 
-function createIsolatedTab(sharedStorage: Storage): IsolatedTabContext {
+function createIsolatedTab(sharedStorage: Storage, careerAvailable = false): IsolatedTabContext {
   const injector = Injector.create({
     providers: [
       { provide: BrowserStorageAdapter, useFactory: () => new BrowserStorageAdapter(() => sharedStorage) },
@@ -46,6 +46,9 @@ function createIsolatedTab(sharedStorage: Storage): IsolatedTabContext {
       { provide: DiceProbabilityService, useClass: DiceProbabilityService },
       { provide: GameEngineService, useClass: GameEngineService },
       { provide: GameSessionStore, useClass: GameSessionStore },
+      ...(careerAvailable ? [{ provide: CAREER_BACKEND, useValue: { transact: () => {
+        throw new Error('A memory-only board should never write a Career result.');
+      } } }] : []),
       { provide: CareerService, useClass: CareerService },
       { provide: GameSessionFacade, useClass: GameSessionFacade }
     ]
@@ -73,6 +76,29 @@ const MATCH_CFG: MatchConfiguration = {
 };
 
 describe('P02.8 §5 — Multi-Tab Persistence Conflict Detection, Discard Anti-Resurrection & Sync/Takeover', () => {
+  it('lets a game complete and replay after the first checkpoint falls back to memory', () => {
+    const storage: Storage = {
+      length: 0, clear() {}, key: () => null, getItem: () => null,
+      setItem() { throw new DOMException('Simulated quota exhaustion', 'QuotaExceededError'); },
+      removeItem() {}
+    };
+    const tab = createIsolatedTab(storage, true);
+    expect(tab.facade.createAndStartSession(MATCH_CFG)).toMatchObject({ ok: true, mode: 'memory-only' });
+    expect(tab.store.configuration()?.careerEdition).toBeUndefined();
+    const finish = tab.engine.route.finish;
+    tab.engine.players[0].tokens = [finish, finish, finish, finish - 1];
+    tab.engine.players[0].finished = 3;
+    tab.engine.evaluateRoll(1);
+    const move = tab.engine.move(3, 1, 'automatic');
+    tab.engine.resolveTurn(1, move.captures, move.finished);
+    expect(tab.facade.saveCheckpoint(new Map()).ok).toBe(true);
+    expect(tab.facade.hasPendingCareerCompletion()).toBe(false);
+    const id = tab.store.sessionId();
+    expect(tab.facade.replaySession().started).toBe(true);
+    expect(tab.store.sessionId()).not.toBe(id);
+    tab.facade.ngOnDestroy();
+  });
+
   it('does not let a stale active tab take over a finalized checkpoint', () => {
     localStorage.clear();
     const tabA = createIsolatedTab(localStorage);

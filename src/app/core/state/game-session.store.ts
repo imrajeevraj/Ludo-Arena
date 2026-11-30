@@ -158,6 +158,13 @@ export class GameSessionStore {
     this.pendingRollSignal.set(checkpoint ? { ...checkpoint } : null);
   }
 
+  excludeFromCareer(): void {
+    const config = this.configurationSignal();
+    if (config) this.configurationSignal.set(cloneMatchConfiguration({
+      ...config, careerEdition: undefined, careerHardAi: undefined
+    }));
+  }
+
   updateActiveConfiguration(patch: {
     difficulty?: MatchConfiguration['difficulty'];
     maxConsecutiveSixes?: number;

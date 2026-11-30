@@ -200,7 +200,11 @@ export class GameSessionFacade implements OnDestroy {
       pendingRoll: null
     });
 
-    const saveRes = this.saveCheckpoint(new Map(), { allowOverwriteExternal: true });
+    let saveRes = this.saveCheckpoint(new Map(), { allowOverwriteExternal: true });
+    if (tracksCareer && saveRes.ok && saveRes.mode === 'memory-only') {
+      this.store.excludeFromCareer();
+      saveRes = this.saveCheckpoint(new Map(), { allowOverwriteExternal: true });
+    }
     this.refreshStoredSummaries();
     return saveRes;
   }

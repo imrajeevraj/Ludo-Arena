@@ -1,3 +1,4 @@
+import { boardRoute } from '../../engine/board-routes';
 import {
   DiceConfiguration,
   PlayerColor,
@@ -136,11 +137,12 @@ export class ThreatAnalyzer {
     position: number,
     playersView: readonly AIPlayerSnapshot[]
   ): PositionThreatAssessment {
+    const route = boardRoute(snapshot.ruleset);
     const isYard = position < 0;
-    const isFinished = position === 57;
-    const isHomeLane = position >= 52 && position < 57;
-    const coordinate = position >= 0 ? getCanonicalCoordinate(color, position) : null;
-    const isProtectedSquare = position >= 0 && position < 52 && isProtectedSafeSquare(color, position);
+    const isFinished = position === route.finish;
+    const isHomeLane = position >= route.homeStart && position < route.finish;
+    const coordinate = position >= 0 ? getCanonicalCoordinate(color, position, snapshot.ruleset) : null;
+    const isProtectedSquare = position >= 0 && position < route.homeStart && isProtectedSafeSquare(color, position, snapshot.ruleset);
 
     // Tokens in yard, home lane (52..56), finished (57), or on protected SAFE_SQUARES have 0 capture risk
     if (isYard || isFinished || isHomeLane || isProtectedSquare || !coordinate) {
@@ -189,10 +191,10 @@ export class ThreatAnalyzer {
       for (const face of VALID_DICE_FACES) {
         for (let t = 0; t < 4; t++) {
           const oppPos = opponent.tokens[t];
-          if (oppPos < 0 || oppPos >= 52) continue;
+          if (oppPos < 0 || oppPos >= route.homeStart) continue;
           const oppNext = oppPos + face;
-          if (oppNext >= 52) continue;
-          const oppDest = getCanonicalCoordinate(opponent.color, oppNext);
+          if (oppNext >= route.homeStart) continue;
+          const oppDest = getCanonicalCoordinate(opponent.color, oppNext, snapshot.ruleset);
           if (oppDest && oppDest[0] === targetRow && oppDest[1] === targetCol) {
             const bit = 1 << face;
             if ((faceBitmask & bit) === 0) {
@@ -215,13 +217,13 @@ export class ThreatAnalyzer {
       if (snapshot.maxConsecutiveSixes === 0 || snapshot.maxConsecutiveSixes >= 2) {
         for (let t = 0; t < 4; t++) {
           const oppPos = opponent.tokens[t];
-          if (oppPos < 0 || oppPos + 6 >= 52) continue;
+          if (oppPos < 0 || oppPos + 6 >= route.homeStart) continue;
           const intermediatePos = oppPos + 6;
           for (const d2 of VALID_DICE_FACES) {
             if (d2 === 6 && snapshot.maxConsecutiveSixes === 2) continue;
             const oppNext2 = intermediatePos + d2;
-            if (oppNext2 >= 52) continue;
-            const oppDest2 = getCanonicalCoordinate(opponent.color, oppNext2);
+            if (oppNext2 >= route.homeStart) continue;
+            const oppDest2 = getCanonicalCoordinate(opponent.color, oppNext2, snapshot.ruleset);
             if (oppDest2 && oppDest2[0] === targetRow && oppDest2[1] === targetCol) {
               const bit = 1 << d2;
               if ((bonusFacesBitmask & bit) === 0) {
@@ -245,7 +247,7 @@ export class ThreatAnalyzer {
         // later opponents in 3P/4P are slightly discounted for intervening board dynamics.
         const turnOrderWeight = offset === 1 ? 1.0 : offset === 2 ? 0.92 : 0.85;
         // Selection likelihood: tactical/human players strongly prefer legal captures (~0.95)
-        const activeOppTokens = opponent.tokens.filter(pos => pos >= 0 && pos < 57).length;
+        const activeOppTokens = opponent.tokens.filter(pos => pos >= 0 && pos < route.finish).length;
         const selectionLikelihood = activeOppTokens <= 1 ? 1.0 : 0.94;
 
         const combinedOpponentCapture = Math.min(1, directProb + (1 - directProb) * bonusRollProb * 0.75);

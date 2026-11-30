@@ -1,3 +1,4 @@
+import { ALLOW_ADVANTAGE } from '../../edition';
 import { Injectable } from '@angular/core';
 import { BoundedRingBuffer, MAX_DICE_HISTORY } from '../engine/ring-buffer';
 import { DiceConfiguration, PlayerColor, VALID_PLAYER_COLORS } from '../models/game.models';
@@ -9,19 +10,19 @@ export function isValidCustomSixPercent(value: unknown): value is number {
   return typeof value === 'number' && Number.isFinite(value) && value >= 1 && value <= 99;
 }
 
-@Injectable({ providedIn: 'root' })
-export class DiceProbabilityService {
-  private locked = false;
-  private randomSource: (() => number) | null = null;
-
-  readonly presets: Readonly<Record<'fair' | 'mild' | 'strong', DiceConfiguration>> = {
-    fair: {
+const FAIR: DiceConfiguration = {
       name: 'fair',
       advantage: false,
       blueGreen: { 1: 1 / 6, 2: 1 / 6, 3: 1 / 6, 4: 1 / 6, 5: 1 / 6, 6: 1 / 6 },
       redYellow: { 1: 1 / 6, 2: 1 / 6, 3: 1 / 6, 4: 1 / 6, 5: 1 / 6, 6: 1 / 6 },
       smartBoost: 0
-    },
+    };
+Object.freeze(FAIR.blueGreen);
+Object.freeze(FAIR.redYellow);
+Object.freeze(FAIR);
+
+const PRESETS: Readonly<Record<'fair' | 'mild' | 'strong', DiceConfiguration>> =
+  ALLOW_ADVANTAGE ? { fair: FAIR,
     mild: {
       name: 'mild',
       advantage: true,
@@ -36,8 +37,24 @@ export class DiceProbabilityService {
       redYellow: { 1: 0.184, 2: 0.184, 3: 0.184, 4: 0.184, 5: 0.184, 6: 0.08 },
       smartBoost: 0
     }
-  };
-  config: DiceConfiguration = this.cloneConfig(this.presets.strong);
+  } : { fair: FAIR, mild: FAIR, strong: FAIR };
+
+@Injectable({ providedIn: 'root' })
+export class DiceProbabilityService {
+  private locked = false;
+  private randomSource: (() => number) | null = null;
+
+  readonly presets = PRESETS;
+  private activeConfig = this.cloneConfig(ALLOW_ADVANTAGE ? PRESETS.strong : FAIR);
+
+  get config(): DiceConfiguration {
+    return ALLOW_ADVANTAGE ? this.activeConfig : FAIR;
+  }
+
+  set config(value: DiceConfiguration) {
+    if (ALLOW_ADVANTAGE) this.activeConfig = value;
+  }
+
   private readonly historyBuffer = new BoundedRingBuffer<number>(MAX_DICE_HISTORY);
   totalRolls = 0;
 
@@ -62,6 +79,7 @@ export class DiceProbabilityService {
   }
 
   setCustom(blueGreen: Record<number, number>, redYellow: Record<number, number>, smartBoost = 0): void {
+    if (!ALLOW_ADVANTAGE) return;
     if (typeof smartBoost !== 'number' || !Number.isFinite(smartBoost) || smartBoost < 0 || smartBoost > 1) {
       throw new RangeError('smartBoost must be a finite number between 0 and 1');
     }
@@ -77,6 +95,7 @@ export class DiceProbabilityService {
   }
 
   setCustomSixPercentages(blueGreenSixPct: number, redYellowSixPct: number, smartBoost = 0): void {
+    if (!ALLOW_ADVANTAGE) return;
     if (!isValidCustomSixPercent(blueGreenSixPct) || !isValidCustomSixPercent(redYellowSixPct)) {
       throw new RangeError('Custom six probabilities must be finite numbers between 1 and 99');
     }
@@ -110,7 +129,7 @@ export class DiceProbabilityService {
 
       // P01.5 / REC-012: Classic / non-advantage mode unconditionally uses exact 1/6 fair probabilities
       // and ignores color advantage, smartBoost, and optional strategicBonus inputs.
-      if (!this.config.advantage || this.config.name === 'fair') {
+      if (!ALLOW_ADVANTAGE || !this.config.advantage || this.config.name === 'fair') {
         probabilities = this.presets.fair.blueGreen;
       } else {
         const advantages = color === 'blue' || color === 'green';

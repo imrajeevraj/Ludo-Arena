@@ -55,20 +55,16 @@ describe('P05.10 — End-to-End Keyboard-Only Gameplay, Single/Multi Legal-Token
     fixture.detectChanges();
     expect(app.engine.players[0].tokens[0]).toBe(0);
 
-    // 3. Verify EVEN WHEN ONLY 1 LEGAL TOKEN EXISTS (e.g. small mobile <24px cells), .move-choice is rendered!
-    app.diceService.setRandomSource(() => 0.4); // Rolls 3
+    // 3. A non-six moves the sole active token without exposing manual controls.
+    app.diceService.setRandomSource(() => 0.4);
     await app.rollDice();
     fixture.detectChanges();
-    const singleChoice = host.querySelectorAll<HTMLButtonElement>('.move-choice');
-    expect(singleChoice).toHaveLength(1);
-    expect(singleChoice[0].textContent).toContain('Token 1');
-    await app.selectToken(0);
-    fixture.detectChanges();
+    expect(host.querySelectorAll('.move-choice')).toHaveLength(0);
     expect(app.engine.players[0].tokens[0]).toBe(3);
 
-    // 4. Advance final token to 56, roll 1, finish match, and verify WinnerCelebrationComponent stats & Return Home
+    // 4. Advance final token to 55, roll 1, finish match, and verify WinnerCelebrationComponent stats & Return Home
     app.engine.currentPlayerIndex = 0;
-    app.engine.players[0].tokens = [57, 57, 57, 56];
+    app.engine.players[0].tokens = [56, 56, 56, 55];
     app.engine.players[0].finished = 3;
     app.engine.dice = 1;
     app.engine.phase = 'SELECTING_TOKEN';

@@ -1,3 +1,5 @@
+import { ALLOW_ADVANTAGE } from '../../edition';
+import { LEGACY_RULESET, TRADITIONAL_RULESET } from '../engine/board-routes';
 import { DestroyRef, Injectable, OnDestroy, Optional, inject } from '@angular/core';
 import { Difficulty, Player } from '../models/game.models';
 import {
@@ -85,7 +87,12 @@ export class GameSessionFacade implements OnDestroy {
    */
   refreshStoredSummaries(): void {
     const inspected = this.persistence.inspectStoredSnapshot();
-    this.store.setStoredSummaries(inspected);
+    const incompatible = !ALLOW_ADVANTAGE &&
+      (inspected.resumable?.gameMode === 'advantage' || inspected.completedSnapshot?.configuration.gameMode === 'advantage');
+    this.store.hasEditionIncompatibleSave.set(incompatible);
+    this.store.setStoredSummaries(incompatible
+      ? { resumable: null, completedSnapshot: null, unsupportedVersion: null }
+      : inspected);
   }
 
   enterConfiguring(): void {
@@ -102,6 +109,14 @@ export class GameSessionFacade implements OnDestroy {
     options?: { allowOverwriteUnsupported?: boolean }
   ): SaveSessionResult {
     // Protect unsupported future-version saves unless user explicitly authorized overwrite/discard (P02.7 §7)
+    this.refreshStoredSummaries();
+    if ((!ALLOW_ADVANTAGE && config.gameMode !== 'classic') ||
+        (!options?.allowOverwriteUnsupported && this.store.hasEditionIncompatibleSave())) {
+      return {
+        ok: false, reason: 'CONFLICT_DETECTED', detail: 'EDITION_INCOMPATIBLE',
+        durable: false, mode: this.persistence.storageHealth().mode
+      };
+    }
     if (!options?.allowOverwriteUnsupported && this.store.unsupportedSaveVersion() !== null) {
       return {
         ok: false,
@@ -112,7 +127,7 @@ export class GameSessionFacade implements OnDestroy {
       };
     }
 
-    const cleanConfig = cloneMatchConfiguration(config);
+    const cleanConfig = cloneMatchConfiguration({ ...config, ruleset: TRADITIONAL_RULESET, extraTurnOnCapture: true });
     this.applyDiceConfiguration(cleanConfig);
 
     // REC-010: Explicitly clear both diagnostic ring buffers at new session start
@@ -131,6 +146,7 @@ export class GameSessionFacade implements OnDestroy {
 
     this.engine.maxConsecutiveSixes = cleanConfig.maxConsecutiveSixes;
     this.engine.extraTurnOnCapture = cleanConfig.extraTurnOnCapture;
+    this.engine.ruleset = TRADITIONAL_RULESET;
     this.engine.start(initialPlayers);
 
     const now = Date.now();
@@ -168,7 +184,7 @@ export class GameSessionFacade implements OnDestroy {
       return { started: false, configuration: null };
     }
 
-    const replayConfig = cloneMatchConfiguration(sourceConfig);
+    const replayConfig = cloneMatchConfiguration({ ...sourceConfig, ruleset: TRADITIONAL_RULESET, extraTurnOnCapture: true });
     const saveResult = this.createAndStartSession(replayConfig, { allowOverwriteUnsupported: true });
     return {
       started: true,
@@ -182,6 +198,11 @@ export class GameSessionFacade implements OnDestroy {
    * `GameEngineService`, `DiceProbabilityService`, and `GameSessionStore` (`P02.3` & `P02.7`).
    */
   restoreSessionFromStorage(): LoadSessionResult {
+    this.refreshStoredSummaries();
+    if (this.store.hasEditionIncompatibleSave()) {
+      const { mode } = this.persistence.storageHealth();
+      return { status: 'EDITION_INCOMPATIBLE', durable: mode === 'persistent', mode };
+    }
     const loadRes = this.persistence.loadValidatedSession({ persistMigratedV1: true });
 
     if (loadRes.status === 'UNSUPPORTED_VERSION') {
@@ -207,6 +228,9 @@ export class GameSessionFacade implements OnDestroy {
    * Atomically hydrates `engine`, `diceService`, and `store` from a validated `PersistedGameV2` snapshot.
    */
   hydrateValidatedSnapshot(snapshot: PersistedGameV2, durable: boolean): void {
+    if (!ALLOW_ADVANTAGE && snapshot.configuration.gameMode !== 'classic') {
+      throw new Error('This match requires Personal Edition.');
+    }
     const cfg = cloneMatchConfiguration(snapshot.configuration);
     this.applyDiceConfiguration(cfg);
 
@@ -235,6 +259,7 @@ export class GameSessionFacade implements OnDestroy {
     this.engine.consecutiveSixes = snapshot.engine.consecutiveSixes;
     this.engine.maxConsecutiveSixes = cfg.maxConsecutiveSixes;
     this.engine.extraTurnOnCapture = cfg.extraTurnOnCapture;
+    this.engine.ruleset = cfg.ruleset ?? LEGACY_RULESET;
     this.engine.stats = snapshot.engine.stats
       ? { ...snapshot.engine.stats }
       : {
@@ -566,7 +591,7 @@ export class GameSessionFacade implements OnDestroy {
   }
 
   applyDiceConfiguration(config: MatchConfiguration): void {
-    if (config.gameMode === 'classic') {
+    if (!ALLOW_ADVANTAGE || config.gameMode === 'classic') {
       this.diceService.setPreset('fair');
       return;
     }

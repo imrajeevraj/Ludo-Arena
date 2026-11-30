@@ -1,3 +1,4 @@
+import { LEGACY_RULESET, TRADITIONAL_RULESET } from '../../src/app/core/engine/board-routes';
 import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
@@ -34,7 +35,9 @@ function percentile(sorted: number[], p: number): number {
 function runBulkPathVerification() {
   const t0 = performance.now();
   const rng = createPresentationRng(20260413);
-  const engine = new GameEngine();
+  const ruleset = process.argv.includes('--traditional') ? TRADITIONAL_RULESET : LEGACY_RULESET;
+  const engine = new GameEngine(3, true, ruleset);
+  const { finish, homeStart } = engine.route;
   engine.start(
     CLOCKWISE_COLORS.map((color, idx) => ({
       id: idx + 1,
@@ -70,8 +73,8 @@ function runBulkPathVerification() {
       dice = 6;
       yardReleaseCases++;
     } else if (rollType === 1) {
-      fromPos = 51 + Math.floor(rng() * 6); // 51..56 -> exact finish
-      dice = Math.min(6, Math.max(1, 57 - fromPos)) as ValidDiceValue;
+      fromPos = finish - 6 + Math.floor(rng() * 6); // 51..56 -> exact finish
+      dice = Math.min(6, Math.max(1, finish - fromPos)) as ValidDiceValue;
       exactFinishCases++;
     } else if (rollType === 2) {
       // Corner transitions on COMMON_PATH
@@ -80,10 +83,10 @@ function runBulkPathVerification() {
       dice = (1 + Math.floor(rng() * 6)) as ValidDiceValue;
       cornerTransitionCases++;
     } else {
-      fromPos = Math.floor(rng() * 56);
-      const maxDice = Math.min(6, 57 - fromPos);
+      fromPos = Math.floor(rng() * finish);
+      const maxDice = Math.min(6, finish - fromPos);
       dice = (1 + Math.floor(rng() * maxDice)) as ValidDiceValue;
-      if (fromPos + dice >= 52) homeLaneCases++;
+      if (fromPos + dice >= homeStart) homeLaneCases++;
     }
 
     const expectedEngineSteps = engine.getStepCoordinates(color, fromPos, dice);
@@ -294,7 +297,7 @@ async function runMemoryStressBenchmark() {
     const yard = getPlayerYardSlotDisplayCoord('red', 'green', i % 4);
     const p = tokenAnim.animateCaptures({
       captures: [
-        { playerId: 2, tokenIndex: i % 4, color: 'green', fromDisplayCoord: [8, 4], toYardDisplayCoord: yard }
+        { playerId: 2, tokenIndex: i % 4, color: 'green', fromDisplayCoord: [8, 4], reversePath: [[8, 4], [8, 5], [9, 6], [10, 6], [11, 6], [12, 6], [13, 6]], toYardDisplayCoord: yard }
       ],
       attackerColor: 'red',
       effects

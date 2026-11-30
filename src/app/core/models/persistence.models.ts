@@ -87,7 +87,7 @@ export type MigrationResult =
 
 export type LoadSessionResult =
   | {
-      status: 'EMPTY';
+      status: 'EMPTY' | 'EDITION_INCOMPATIBLE';
       durable: boolean;
       mode: StorageMode;
     }

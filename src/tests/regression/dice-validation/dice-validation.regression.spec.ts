@@ -183,6 +183,7 @@ describe('Phase 00 Regression — Dice Validation & Configuration (REC-002, REC-
     app.customBlueSix = 40;
     app.customRedSix = 5;
     app.applyDicePreset();
+    app.acceptSharedRules(true);
     expect(app.canStartGame()).toBe(true);
     expect(app.activeBlueGreenSixPercent).toBe(40);
     expect(app.activeRedYellowSixPercent).toBe(5);

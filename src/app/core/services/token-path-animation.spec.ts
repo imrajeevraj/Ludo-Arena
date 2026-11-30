@@ -87,8 +87,8 @@ describe('P04.4 & P04.5 — Token Path Movement, Multi-Capture Return & Tracked 
 
     const capPromise = tokenAnim.animateCaptures({
       captures: [
-        { playerId: 2, tokenIndex: 0, color: 'green', fromDisplayCoord: impact, toYardDisplayCoord: yardA },
-        { playerId: 2, tokenIndex: 1, color: 'green', fromDisplayCoord: impact, toYardDisplayCoord: yardB }
+        { playerId: 2, tokenIndex: 0, color: 'green', fromDisplayCoord: impact, reversePath: [impact, toDisplayCoord('red', 6, 2), toDisplayCoord('red', 6, 1)], toYardDisplayCoord: yardA },
+        { playerId: 2, tokenIndex: 1, color: 'green', fromDisplayCoord: impact, reversePath: [impact, toDisplayCoord('red', 6, 2), toDisplayCoord('red', 6, 1)], toYardDisplayCoord: yardB }
       ],
       attackerColor: 'red',
       effects
@@ -103,7 +103,7 @@ describe('P04.4 & P04.5 — Token Path Movement, Multi-Capture Return & Tracked 
     expect(tokenAnim.capturedMotions()[0].phase).toBe('REACTING');
 
     // Mid-return phase
-    clock.advance(200);
+    clock.advance(100);
     expect(tokenAnim.capturedMotions()[0].phase).toBe('RETURNING');
 
     clock.flushAll(60, 2000);
@@ -160,7 +160,7 @@ describe('P04.4 & P04.5 — Token Path Movement, Multi-Capture Return & Tracked 
 
     await tokenAnim.animateCaptures({
       captures: [
-        { playerId: 2, tokenIndex: 0, color: 'green', fromDisplayCoord: [6, 3], toYardDisplayCoord: yardA }
+        { playerId: 2, tokenIndex: 0, color: 'green', fromDisplayCoord: [6, 3], reversePath: [[6, 3], [6, 2], [6, 1]], toYardDisplayCoord: yardA }
       ],
       attackerColor: 'red',
       reducedMotion: true

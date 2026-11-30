@@ -1,3 +1,4 @@
+import { boardRoute } from '../../engine/board-routes';
 import {
   GameEngine,
   isValidDiceValue,
@@ -86,6 +87,7 @@ export function createAIStateSnapshot(source: {
   ranking: readonly number[];
   maxConsecutiveSixes?: number;
   extraTurnOnCapture?: boolean;
+  ruleset?: AIStateSnapshot['ruleset'];
 }): AIStateSnapshot {
   if (!source || typeof source !== 'object') {
     throw new TypeError('Cannot create AIStateSnapshot from null or non-object source');
@@ -108,6 +110,7 @@ export function createAIStateSnapshot(source: {
     throw new RangeError(`Invalid dice value in AIStateSnapshot: ${String(source.dice)}`);
   }
 
+  const { finish } = boardRoute(source.ruleset);
   const frozenPlayers: AIPlayerSnapshot[] = source.players.map(p => {
     if (!p || typeof p !== 'object' || !VALID_COLOR_SET.has(p.color)) {
       throw new TypeError('Invalid player in AIStateSnapshot');
@@ -115,7 +118,7 @@ export function createAIStateSnapshot(source: {
     if (
       !Array.isArray(p.tokens) ||
       p.tokens.length !== 4 ||
-      p.tokens.some((pos: unknown) => !isValidTokenPosition(pos))
+      p.tokens.some((pos: unknown) => !isValidTokenPosition(pos, finish))
     ) {
       throw new RangeError(`Invalid token positions for player ${String(p.id)}`);
     }
@@ -125,7 +128,7 @@ export function createAIStateSnapshot(source: {
       p.tokens[2],
       p.tokens[3]
     ] as [number, number, number, number]);
-    const finishedCount = tokensTuple.filter(pos => pos === 57).length;
+    const finishedCount = tokensTuple.filter(pos => pos === finish).length;
     return Object.freeze({
       id: p.id,
       name: p.name,
@@ -161,7 +164,8 @@ export function createAIStateSnapshot(source: {
     consecutiveSixes,
     ranking: frozenRanking,
     maxConsecutiveSixes,
-    extraTurnOnCapture
+    extraTurnOnCapture,
+    ...(source.ruleset ? { ruleset: source.ruleset } : {})
   });
 }
 
@@ -187,7 +191,8 @@ export function cloneAIStateSnapshot(
     consecutiveSixes: overrides?.consecutiveSixes ?? snapshot.consecutiveSixes,
     ranking: overrides?.ranking ?? snapshot.ranking,
     maxConsecutiveSixes: snapshot.maxConsecutiveSixes,
-    extraTurnOnCapture: snapshot.extraTurnOnCapture
+    extraTurnOnCapture: snapshot.extraTurnOnCapture,
+    ...(snapshot.ruleset ? { ruleset: snapshot.ruleset } : {})
   };
 }
 
@@ -196,7 +201,7 @@ export function cloneAIStateSnapshot(
  * for differential parity testing (`P03.2`).
  */
 export function hydrateDetachedEngineFromSnapshot(snapshot: AIStateSnapshot): GameEngine {
-  const engine = new GameEngine(snapshot.maxConsecutiveSixes, snapshot.extraTurnOnCapture);
+  const engine = new GameEngine(snapshot.maxConsecutiveSixes, snapshot.extraTurnOnCapture, snapshot.ruleset);
   engine.players = snapshot.players.map(p => ({
     id: p.id,
     name: p.name,

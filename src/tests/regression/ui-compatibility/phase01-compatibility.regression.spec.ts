@@ -152,7 +152,7 @@ describe('Phase 01 UI Compatibility, Engine Edge Paths & Audio/Celebration Verif
     fixture.detectChanges();
 
     // Trigger GAME_OVER and click WinnerCelebrationComponent New Setup button
-    app.engine.players[0].tokens = [57, 57, 57, 57];
+    app.engine.players[0].tokens = Array(4).fill(app.engine.route.finish);
     app.engine.resolveTurn(1, 0, true);
     app.revision.update(v => v + 1);
     fixture.detectChanges();
@@ -174,7 +174,7 @@ describe('Phase 01 UI Compatibility, Engine Edge Paths & Audio/Celebration Verif
     app.startGame();
 
     // Move final token to finish match -> GAME_OVER renders WinnerCelebrationComponent
-    app.engine.players[0].tokens = [57, 57, 57, 56];
+    app.engine.players[0].tokens = [56, 56, 56, 55];
     app.engine.players[0].finished = 3;
     app.engine.dice = 1;
     app.engine.phase = 'SELECTING_TOKEN';
@@ -197,7 +197,7 @@ describe('Phase 01 UI Compatibility, Engine Edge Paths & Audio/Celebration Verif
     expect(host.querySelector('app-winner-celebration')).toBeNull();
 
     // Save in SELECTING_TOKEN and verify fresh App instance restores SELECTING_TOKEN + diceDisplayByPlayer cleanly
-    app.engine.players[0].tokens = [5, -1, -1, -1];
+    app.engine.players[0].tokens = [5, 55, -1, -1];
     app.engine.dice = 3;
     app.engine.phase = 'SELECTING_TOKEN';
     app.diceDisplayByPlayer.set(1, 3);

@@ -23,7 +23,9 @@ android {
     }
 
     defaultConfig {
-        applicationId "com.smvmsoftware.ludoarena"
+        applicationId (project.findProperty('ludoCommercialEdition') == 'true'
+            ? 'com.smvmsoftware.ludoarena.commercial'
+            : 'com.smvmsoftware.ludoarena')
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode resolvedVersionCode

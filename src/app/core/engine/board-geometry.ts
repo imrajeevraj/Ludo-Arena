@@ -1,3 +1,4 @@
+import { boardRoute, RulesetVersion } from './board-routes';
 import { BoardBounds, CellCenter } from '../models/animation.models';
 import { PlayerColor } from '../models/game.models';
 
@@ -207,30 +208,27 @@ export interface HomeEntryDisplayDescriptor {
   readonly targetLaneRow: number;
   readonly targetLaneCol: number;
   readonly directionClass:
+    | 'arrow-dir-down' | 'arrow-dir-up' | 'arrow-dir-left' | 'arrow-dir-right'
     | 'arrow-dir-down-right'
     | 'arrow-dir-down-left'
     | 'arrow-dir-up-left'
     | 'arrow-dir-up-right';
 }
 
-/**
- * Canonical home-lane entry cells (`pos = 51` -> `pos = 52`) in display coordinates (`REC-030`).
- * Aligns visual board entry arrows 1:1 with the exact outer-perimeter cell (`pos = 51`) from which
- * tokens step inward into their colored home lane (`pos = 52`), preserving `57` as finishing position.
- */
+/** Projects the actual last shared cell and first home cell for the active ruleset. */
 export function getHomeEntryDisplayCells(
-  bottomLeftColor: PlayerColor
+  bottomLeftColor: PlayerColor, ruleset?: RulesetVersion
 ): readonly HomeEntryDisplayDescriptor[] {
-  const tl = getColorAtClockwiseOffset(bottomLeftColor, 1);
-  const tr = getColorAtClockwiseOffset(bottomLeftColor, 2);
-  const br = getColorAtClockwiseOffset(bottomLeftColor, 3);
-  const bl = bottomLeftColor;
-  return [
-    { color: tl, row: 6, col: 0, targetLaneRow: 7, targetLaneCol: 1, directionClass: 'arrow-dir-down-right' },
-    { color: tr, row: 0, col: 8, targetLaneRow: 1, targetLaneCol: 7, directionClass: 'arrow-dir-down-left' },
-    { color: br, row: 8, col: 14, targetLaneRow: 7, targetLaneCol: 13, directionClass: 'arrow-dir-up-left' },
-    { color: bl, row: 14, col: 6, targetLaneRow: 13, targetLaneCol: 7, directionClass: 'arrow-dir-up-right' }
-  ];
+  const route = boardRoute(ruleset);
+  return CLOCKWISE_COLORS.map(color => {
+    const [row, col] = toDisplayCoord(bottomLeftColor, ...route.coordinates[color][route.homeStart - 1]);
+    const [targetLaneRow, targetLaneCol] = toDisplayCoord(bottomLeftColor, ...route.coordinates[color][route.homeStart]);
+    const vertical = targetLaneRow > row ? 'down' : targetLaneRow < row ? 'up' : '';
+    const horizontal = targetLaneCol > col ? 'right' : targetLaneCol < col ? 'left' : '';
+    const direction = vertical && horizontal ? `${vertical}-${horizontal}` as const : vertical || horizontal;
+    return { color, row, col, targetLaneRow, targetLaneCol,
+      directionClass: `arrow-dir-${direction}` as HomeEntryDisplayDescriptor['directionClass'] };
+  });
 }
 
 export function isDisplayHomeLaneCell(row: number, col: number): boolean {

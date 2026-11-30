@@ -4,7 +4,7 @@ import * as path from 'node:path';
 import { chromium } from 'playwright-core';
 
 const ROOT = process.cwd();
-const DIST_DIR = path.join(ROOT, 'dist/ludo-arena/browser');
+const DIST_DIR = path.join(ROOT, process.env.LUDO_WEB_DIST || 'dist/ludo-arena/browser');
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -127,7 +127,7 @@ try {
     const raw = localStorage.getItem('ludo-arena-save');
     const snap = JSON.parse(raw);
     snap.revision += 5;
-    snap.engine.players[0].tokens = [57, 57, 57, 57];
+    snap.engine.players[0].tokens = Array(4).fill(snap.configuration.ruleset === 'traditional-v2' ? 56 : 57);
     snap.engine.players[0].finished = 4;
     snap.engine.ranking = snap.engine.players.map(p => p.id);
     snap.engine.phase = 'GAME_OVER';
@@ -155,7 +155,7 @@ try {
     consoleErrors
   };
 
-  const outPath = path.join(ROOT, 'audit/phase-06/evidence/tests/web-pwa-compatibility-after.json');
+  const outPath = path.join(ROOT, process.env.LUDO_PWA_OUTPUT || 'audit/phase-06/evidence/tests/web-pwa-compatibility-after.json');
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
   fs.writeFileSync(outPath, JSON.stringify(report, null, 2));
   console.log('WEB_PWA_OK=' + JSON.stringify(report));

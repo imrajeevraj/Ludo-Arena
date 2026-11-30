@@ -1,3 +1,4 @@
+import type { RulesetVersion } from '../../engine/board-routes';
 import {
   DiceConfiguration,
   Difficulty,
@@ -47,6 +48,7 @@ export interface AIPlayerSnapshot {
  * Deeply immutable game-state snapshot for side-effect-free AI analysis and lookahead search (P03.2).
  */
 export interface AIStateSnapshot {
+  readonly ruleset?: RulesetVersion;
   readonly players: readonly AIPlayerSnapshot[];
   readonly currentPlayerIndex: number;
   readonly phase: EnginePhase;

@@ -104,7 +104,7 @@ describe('P05.5 — Canonical Board Geometry, 8 Safe Squares (REC-017) & Home-En
     app.setup(0);
     app.setPlayerCount(2);
     app.startGame();
-    app.engine.players[0].tokens = [51, -1, -1, -1];
+    app.engine.players[0].tokens = [50, -1, -1, -1];
     app.engine.dice = 1;
     app.engine.phase = 'SELECTING_TOKEN';
     app.validTokens = [0];
@@ -115,7 +115,7 @@ describe('P05.5 — Canonical Board Geometry, 8 Safe Squares (REC-017) & Home-En
     expect(host.querySelectorAll('.entry-arrow')).toHaveLength(4);
     const boardComp = fixture.debugElement.query(By.directive(LudoBoardComponent))
       .componentInstance as LudoBoardComponent;
-    expect(boardComp.cellLabel(6, 0)).toContain('Home-lane entry square');
+    expect(boardComp.cellLabel(7, 0)).toContain('Home-lane entry square');
     expect(boardComp.legalMoveOptions()[0].shortLabel).toContain('Home Lane');
   });
 });

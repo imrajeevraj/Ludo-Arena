@@ -15,8 +15,9 @@ const JAVA_HOME = process.env.JAVA_HOME || 'C:\\Program Files\\Java\\jdk-21.0.10
 const ADB = path.join(SDK, 'platform-tools', 'adb.exe');
 const EMULATOR = path.join(SDK, 'emulator', 'emulator.exe');
 const AVD_NAME = 'LudoArena_API36_Phone';
-const PKG = 'com.smvmsoftware.ludoarena';
-const ACTIVITY = `${PKG}/.MainActivity`;
+const commercialRefinement = process.argv.includes('--gameplay-refinement') && process.argv.includes('--commercial');
+const PKG = commercialRefinement ? 'com.smvmsoftware.ludoarena.commercial' : 'com.smvmsoftware.ludoarena';
+const ACTIVITY = `${PKG}/com.smvmsoftware.ludoarena.MainActivity`;
 const CDP_PORT = 9345;
 
 const env = {
@@ -290,6 +291,81 @@ env.ANDROID_SERIAL = serial;
 await waitForBootCompleted();
 if (adb(['emu', 'avd', 'name']).split(/\r?\n/)[0].trim() !== AVD_NAME) {
   throw new Error('Expected the dedicated ' + AVD_NAME + ' emulator');
+}
+
+if (process.argv.includes('--gameplay-refinement')) {
+  const edition = process.argv.includes('--commercial') ? 'commercial' : 'personal';
+  const { verifyGameplay } = await import('./verify-gameplay-refinement.mjs');
+  const root = path.join(ROOT, 'audit/gameplay-refinement/evidence');
+  for (const sub of ['android', 'screenshots', 'recordings']) fs.mkdirSync(path.join(root, sub), { recursive: true });
+  const packagePath = path.join(ROOT, 'dist/android-artifacts', edition, 'LudoArena-1.0.0-beta.1-debug.apk');
+  const nativeDir = 'files/ludo-arena-checkpoints/';
+  const saveKey = nativeDir + 'ludo-arena-save.json';
+  const previousMode = adb(['shell', 'settings', 'get', 'global', 'airplane_mode_on']);
+  const previousRotation = adb(['shell', 'wm', 'user-rotation']);
+  const session = {
+    page: null,
+    client: null,
+    async restart() {
+      await session.client?.browser.close();
+      adb(['shell', 'am', 'force-stop', PKG]);
+      adb(['shell', 'am', 'start', '-W', '-n', ACTIVITY]);
+      session.client = await connectWebViewCdp();
+      session.page = session.client.page;
+    }
+  };
+  const read = () => JSON.parse(adb(['shell', 'run-as', PKG, 'cat', saveKey]));
+  async function boot(snapshot) {
+    adb(['shell', 'am', 'force-stop', PKG]);
+    execFileSync(ADB, ['shell', '-T', 'run-as', PKG, 'tee', saveKey], { env, input: JSON.stringify(snapshot) });
+    await session.restart();
+  }
+  try {
+    adb(['shell', 'input', 'keyevent', 'KEYCODE_WAKEUP']);
+    adb(['shell', 'wm', 'dismiss-keyguard']);
+    adb(['shell', 'wm', 'user-rotation', 'lock', '0']);
+    adb(['shell', 'cmd', 'connectivity', 'airplane-mode', 'enable']);
+    if (adb(['shell', 'settings', 'get', 'global', 'airplane_mode_on']) !== '1') throw new Error('Airplane mode did not enable');
+    adb(['install', '-r', '-d', packagePath]);
+    adb(['shell', 'pm', 'clear', PKG]);
+    await session.restart();
+    await session.page.waitForSelector('.home-screen');
+    await session.page.click('.home-actions button');
+    await session.page.selectOption('select[name="playerCount"]', '4');
+    await session.page.click('.start-game-btn');
+    await session.page.waitForSelector('.game-screen');
+    await sleep(700);
+    await session.page.click('button[aria-label="Game settings"]');
+    await session.page.selectOption('select[name="visualQuality"]', 'HIGH');
+    await session.page.click('.modal-close');
+    await sleep(500);
+    const seed = read();
+    await verifyGameplay({
+      platform: 'Android emulator (airplane mode)', edition, boot, seed, read, reopen: session,
+      rotate: async landscape => {
+        adb(['shell', 'wm', 'user-rotation', 'lock', landscape ? '1' : '0']);
+        await sleep(1200);
+        const width = await session.page.evaluate(() => [innerWidth, innerHeight]);
+        if (landscape !== (width[0] > width[1])) throw new Error('Android did not rotate to the requested orientation');
+      },
+      screenshot: name => adbScreencap(path.join(root, 'screenshots', 'android-' + edition + '-' + name + '.png')),
+      record: edition === 'personal' ? async name => {
+        const capturePath = '/data/local/tmp/ludo-refinement-capture.mp4';
+        await new Promise((resolve, reject) => {
+          execFile(ADB, ['shell', 'screenrecord', '--size', '540x1200', '--time-limit', '7', capturePath],
+            { env }, error => error ? reject(error) : resolve());
+        });
+        adb(['pull', capturePath, path.join(root, 'recordings', 'android-' + edition + '-' + name + '.mp4')]);
+      } : undefined,
+      output: path.join(root, 'android', edition + '-runtime.json')
+    });
+  } finally {
+    await session.client?.browser.close();
+    adb(['forward', '--remove', 'tcp:' + CDP_PORT], true);
+    adb(['shell', 'wm', 'user-rotation', ...(previousRotation.startsWith('lock') ? previousRotation.split(/\s+/) : ['free'])], true);
+    adb(['shell', 'cmd', 'connectivity', 'airplane-mode', previousMode === '1' ? 'enable' : 'disable']);
+  }
+  process.exit(0);
 }
 
 if (process.argv.includes('--edge-back')) {

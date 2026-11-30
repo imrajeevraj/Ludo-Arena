@@ -29,8 +29,8 @@ if (!primaryExecutable) {
   process.exit(2);
 }
 
-const distDir = path.resolve('dist/ludo-arena/browser');
-const outRoot = path.resolve('audit/phase-05');
+const distDir = path.resolve(process.env.LUDO_WEB_DIST || 'dist/ludo-arena/browser');
+const outRoot = path.resolve(process.env.LUDO_VERIFICATION_OUTPUT || 'audit/phase-05');
 const evDir = path.join(outRoot, 'evidence');
 const shotsDir = path.join(evDir, 'screenshots');
 
@@ -50,6 +50,12 @@ for (const sub of [
   'traces'
 ]) {
   fs.mkdirSync(path.join(evDir, sub), { recursive: true });
+}
+
+async function startCurrentSetup(page) {
+  const consent = page.getByRole('checkbox', { name: /all players accept/i });
+  if (await consent.count()) await consent.check();
+  await page.click('.start-game-btn');
 }
 
 const MIME_TYPES = {
@@ -250,7 +256,7 @@ try {
 
   // Start 4P match and seed mid-game tokens for 14-viewport responsive & CLS verification
   await page.click('.mode-grid button >> nth=0');
-  await page.click('.start-game-btn');
+  await startCurrentSetup(page);
   await page.waitForSelector('app-ludo-board');
 
   await page.evaluate(() => {
@@ -258,7 +264,7 @@ try {
     raw.revision += 1;
     raw.engine.players[0].tokens = [0, 14, 53, -1];
     raw.engine.players[0].captured = 2;
-    raw.engine.players[1].tokens = [8, 22, -1, 57];
+    raw.engine.players[1].tokens = [8, 22, -1, 56];
     raw.engine.players[1].finished = 1;
     raw.engine.players[2].tokens = [-1, 3, -1, -1];
     raw.engine.players[3].tokens = [19, -1, -1, -1];
@@ -370,17 +376,17 @@ try {
     raw.revision += 1;
     raw.lifecycle = 'ACTIVE';
     raw.engine.currentPlayerIndex = 0;
-    raw.engine.players[0].tokens = [57, 57, 57, 56];
+    raw.engine.players[0].tokens = [56, 56, 56, 50];
     raw.engine.players[0].finished = 3;
     raw.engine.players[0].captured = 3;
-    raw.engine.players[1].tokens = [57, 57, 57, 57];
+    raw.engine.players[1].tokens = [56, 56, 56, 56];
     raw.engine.players[1].finished = 4;
-    raw.engine.players[2].tokens = [57, 57, 57, 57];
+    raw.engine.players[2].tokens = [56, 56, 56, 56];
     raw.engine.players[2].finished = 4;
     raw.engine.players[3].tokens = [19, -1, -1, -1];
     raw.engine.ranking = [2, 3];
     raw.engine.stats = { totalRolls: 64, totalMoves: 48, totalCaptures: 5, totalSixes: 14 };
-    raw.engine.dice = 1;
+    raw.engine.dice = 6;
     raw.engine.phase = 'SELECTING_TOKEN';
     localStorage.setItem('ludo-arena-save', JSON.stringify(raw));
   });
@@ -503,7 +509,7 @@ try {
   const cdpA11y = await ctx.newCDPSession(page);
   await page.setViewportSize({ width: 1366, height: 768 });
   await page.click('.home-actions button >> nth=0');
-  await page.click('.start-game-btn');
+  await startCurrentSetup(page);
   await page.waitForSelector('app-ludo-board');
   const visionDeficiencies = [];
   for (const type of ['protanopia', 'deuteranopia', 'tritanopia', 'achromatopsia']) {
@@ -540,7 +546,7 @@ try {
     await page.reload({ waitUntil: 'networkidle' });
     await page.click('.home-actions button >> nth=0');
     await page.selectOption('select[name="playerCount"]', '2');
-    await page.click('.start-game-btn');
+    await startCurrentSetup(page);
     await page.waitForSelector('app-ludo-board');
     return { podCount: await page.locator('app-player-panel').count() };
   });
@@ -551,7 +557,7 @@ try {
     await page.click('.home-actions button >> nth=0');
     await page.selectOption('select[name="playerCount"]', '3');
     await page.selectOption('#player-type-1', 'computer');
-    await page.click('.start-game-btn');
+    await startCurrentSetup(page);
     await page.waitForSelector('.confirm-modal');
     await page.click('.confirm-modal .primary-button');
     await page.waitForSelector('app-ludo-board');
@@ -562,7 +568,7 @@ try {
   await recordWf(3, 'Home to four-player match', async () => {
     await page.click('.game-topbar > .game-icon-btn');
     await page.click('.home-mode-pair button >> nth=0'); // Play with Friends
-    await page.click('.start-game-btn');
+    await startCurrentSetup(page);
     await page.click('.confirm-modal .primary-button');
     await page.waitForSelector('app-ludo-board');
     return { podCount: await page.locator('app-player-panel').count() };
@@ -575,7 +581,7 @@ try {
       await page.reload({ waitUntil: 'networkidle' });
       await page.click('.home-mode-pair button >> nth=1'); // Play vs Computer
       await page.selectOption('select[name="setupDifficulty"]', diff);
-      await page.click('.start-game-btn');
+      await startCurrentSetup(page);
       await page.waitForSelector('app-ludo-board');
       // Seed Computer turn (Player 2) with a ready roll so AI executes live in browser
       await page.evaluate(() => {
@@ -606,8 +612,9 @@ try {
     const summaryText = await page.textContent('.prob-summary');
     await page.click('.reset-prob-btn');
     const resetVal = await page.inputValue('input[name="blueSix"]');
-    await page.click('.start-game-btn');
-    await page.waitForSelector('.advantage-tag');
+    await startCurrentSetup(page);
+    await page.waitForSelector('.game-screen');
+    if (await page.locator('.advantage-tag').count()) throw new Error('Persistent gameplay badge unexpectedly visible');
     return { customApplied: summaryText.includes('42%'), resetVal };
   });
 
@@ -638,14 +645,14 @@ try {
       raw.revision += 1;
       raw.lifecycle = 'ACTIVE';
       raw.engine.currentPlayerIndex = 0;
-      raw.engine.players[0].tokens = [57, 57, 57, 56];
+      raw.engine.players[0].tokens = [56, 56, 56, 50];
       raw.engine.players[0].finished = 3;
-      raw.engine.players[1].tokens = [57, 57, 57, 57];
+      raw.engine.players[1].tokens = [56, 56, 56, 56];
       raw.engine.players[1].finished = 4;
-      raw.engine.players[2].tokens = [57, 57, 57, 57];
+      raw.engine.players[2].tokens = [56, 56, 56, 56];
       raw.engine.players[2].finished = 4;
       raw.engine.ranking = [2, 3];
-      raw.engine.dice = 1;
+      raw.engine.dice = 6;
       raw.engine.phase = 'SELECTING_TOKEN';
       localStorage.setItem('ludo-arena-save', JSON.stringify(raw));
     });
@@ -653,7 +660,8 @@ try {
     await page.click('.move-choice >> nth=0');
     await page.waitForSelector('.winner-card');
     await page.click('app-winner-celebration .primary-button'); // Play Again
-    await page.waitForSelector('.advantage-tag');
+    await page.waitForFunction(() => JSON.parse(localStorage.getItem('ludo-arena-save'))?.configuration?.gameMode === 'advantage');
+    if (await page.locator('.advantage-tag').count()) throw new Error('Replay exposed a persistent gameplay badge');
     return { advantagePreservedOnReplay: true };
   });
 
@@ -678,7 +686,7 @@ try {
 
   await recordWf(14, 'Settings during gameplay', async () => {
     await page.click('.home-actions button >> nth=0');
-    await page.click('.start-game-btn');
+    await startCurrentSetup(page);
     await page.click('.topbar-actions .game-icon-btn >> nth=3');
     await page.waitForSelector('.settings-modal');
     await page.selectOption('select[name="visualQuality"]', 'HIGH');
@@ -720,7 +728,7 @@ try {
     await page.reload({ waitUntil: 'networkidle' });
     await page.click('.home-actions button >> nth=0');
     await page.selectOption('select[name="playerCount"]', '2');
-    await page.click('.start-game-btn');
+    await startCurrentSetup(page);
     await page.waitForSelector('app-ludo-board');
   }
 
@@ -732,9 +740,9 @@ try {
       raw.revision += 1;
       raw.lifecycle = 'ACTIVE';
       raw.engine.currentPlayerIndex = 0;
-      raw.engine.players[0].tokens = [57, 57, 57, 56];
+      raw.engine.players[0].tokens = [56, 56, 56, 50];
       raw.engine.players[0].finished = 3;
-      raw.engine.dice = 1;
+      raw.engine.dice = 6;
       raw.engine.phase = 'SELECTING_TOKEN';
       localStorage.setItem('ludo-arena-save', JSON.stringify(raw));
     });
@@ -884,9 +892,9 @@ try {
       raw.revision += 1;
       raw.lifecycle = 'ACTIVE';
       raw.engine.currentPlayerIndex = 0;
-      raw.engine.players[0].tokens = [57, 57, 57, 56];
+      raw.engine.players[0].tokens = [56, 56, 56, 50];
       raw.engine.players[0].finished = 3;
-      raw.engine.dice = 1;
+      raw.engine.dice = 6;
       raw.engine.phase = 'SELECTING_TOKEN';
       localStorage.setItem('ludo-arena-save', JSON.stringify(raw));
     });

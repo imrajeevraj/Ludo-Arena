@@ -1,3 +1,4 @@
+import { LEGACY_RULESET, TRADITIONAL_RULESET } from '../../src/app/core/engine/board-routes';
 import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
@@ -538,7 +539,7 @@ function runDeterministicAITournaments() {
         };
       });
 
-      const engine = new GameEngine(3, true);
+      const engine = new GameEngine(3, true, process.argv.includes('--traditional-tournament') ? TRADITIONAL_RULESET : LEGACY_RULESET);
       engine.start(players);
 
       let turnsInMatch = 0;
@@ -1428,6 +1429,12 @@ function runPersistenceCheckpointSimulations() {
 // ============================================================================
 // MAIN EXECUTION ENTRYPOINT
 // ============================================================================
+if (process.argv.includes('--traditional-tournament')) {
+  const output = path.resolve('audit/gameplay-refinement/evidence/simulations/ai-tournament-results.json');
+  fs.writeFileSync(output, JSON.stringify(runDeterministicAITournaments(), null, 2));
+  process.exit(0);
+}
+
 const rootDir = process.cwd();
 const onlyPerf = process.argv.includes('--only=perf');
 const phase04Integrity = process.argv.includes('--phase04-integrity');

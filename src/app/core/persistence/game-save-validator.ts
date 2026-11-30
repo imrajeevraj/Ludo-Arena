@@ -1,3 +1,4 @@
+import { boardRoute, isRulesetVersion, RulesetVersion } from '../engine/board-routes';
 import { GameEngine, isValidDiceValue, isValidTokenPosition } from '../engine/game-engine';
 import { MAX_TURN_HISTORY } from '../engine/ring-buffer';
 import {
@@ -72,12 +73,14 @@ function validatePlayersAndCrossFieldInvariants(
   rawPhase: unknown,
   rawRanking: unknown,
   rawDice: unknown,
-  rawConsecutiveSixes: unknown
+  rawConsecutiveSixes: unknown,
+  ruleset?: RulesetVersion
 ): SaveValidationResult<CoreEngineValidationContext> {
   if (!Array.isArray(rawPlayers) || rawPlayers.length < 2 || rawPlayers.length > 4) {
     return { valid: false, reason: 'INVALID_PLAYER_COUNT' };
   }
 
+  const { finish } = boardRoute(ruleset);
   const playerIds = new Set<number>();
   const playerColors = new Set<PlayerColor>();
   const playersById = new Map<number, Player>();
@@ -109,14 +112,14 @@ function validatePlayersAndCrossFieldInvariants(
     if (
       !Array.isArray(p.tokens) ||
       p.tokens.length !== 4 ||
-      p.tokens.some(position => !isValidTokenPosition(position))
+      p.tokens.some(position => !isValidTokenPosition(position, finish))
     ) {
       return { valid: false, reason: 'INVALID_PLAYER_TOKENS' };
     }
     if (typeof p.finished !== 'number' || !Number.isInteger(p.finished) || p.finished < 0 || p.finished > 4) {
       return { valid: false, reason: 'INVALID_FINISHED_COUNTER' };
     }
-    const tokensAtFinish = p.tokens.filter(pos => pos === 57).length;
+    const tokensAtFinish = p.tokens.filter(pos => pos === finish).length;
     if (p.finished !== tokensAtFinish) {
       return { valid: false, reason: 'FINISHED_COUNT_MISMATCH' };
     }
@@ -218,7 +221,7 @@ function validatePlayersAndCrossFieldInvariants(
     if (!isValidDiceValue(rawDice)) {
       return { valid: false, reason: 'SELECTING_TOKEN_MISSING_DICE' };
     }
-    const probeEngine = new GameEngine();
+    const probeEngine = new GameEngine(3, true, ruleset);
     probeEngine.players = sanitizedPlayers.map(p => ({ ...p, tokens: [...p.tokens] }));
     probeEngine.currentPlayerIndex = rawCurrentPlayerIndex;
     probeEngine.ranking = [...ranking];
@@ -478,13 +481,19 @@ export function validatePersistedGameV2(value: unknown): SaveValidationResult<Pe
     return { valid: false, reason: 'INVALID_ENGINE_CONTAINER' };
   }
 
+  const ruleset = raw.configuration?.ruleset;
+  if (ruleset !== undefined && !isRulesetVersion(ruleset)) {
+    return { valid: false, reason: 'INVALID_RULESET' };
+  }
+
   const core = validatePlayersAndCrossFieldInvariants(
     raw.engine.players,
     raw.engine.currentPlayerIndex,
     raw.engine.phase,
     raw.engine.ranking,
     raw.engine.dice,
-    raw.engine.consecutiveSixes
+    raw.engine.consecutiveSixes,
+    ruleset
   );
   if (!core.valid) {
     return core;
@@ -646,6 +655,7 @@ export function validatePersistedGameV2(value: unknown): SaveValidationResult<Pe
       difficulty: cfg.difficulty,
       maxConsecutiveSixes: cfg.maxConsecutiveSixes,
       extraTurnOnCapture: cfg.extraTurnOnCapture,
+      ...(ruleset !== undefined ? { ruleset } : {}),
       ...(cleanCustomProbabilities ? { customProbabilities: cleanCustomProbabilities } : {})
     },
     engine: {

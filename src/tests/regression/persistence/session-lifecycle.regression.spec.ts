@@ -27,7 +27,7 @@ describe('P02.3 & P02.5 — Session Lifecycle, Continue Game, Replacement Policy
     app.startGame();
 
     // Advance state to SELECTING_TOKEN with dice=4 and Ruby token at pos 8
-    app.engine.players[0].tokens = [8, -1, -1, -1];
+    app.engine.players[0].tokens = [8, 55, -1, -1];
     app.engine.dice = 4;
     app.engine.phase = 'SELECTING_TOKEN';
     app.diceDisplayByPlayer.set(1, 4);
@@ -135,6 +135,7 @@ describe('P02.3 & P02.5 — Session Lifecycle, Continue Game, Replacement Policy
     app1.customBlueSix = 44;
     app1.customRedSix = 11;
     app1.applyDicePreset();
+    app1.acceptSharedRules(true);
     app1.difficulty = 'hard';
     app1.maxConsecutiveSixes = 0;
     app1.startGame();
@@ -142,9 +143,9 @@ describe('P02.3 & P02.5 — Session Lifecycle, Continue Game, Replacement Policy
     const firstSessionId = app1.sessionStore.sessionId();
 
     // Complete match -> GAME_OVER persisted
-    app1.engine.players[0].tokens = [57, 57, 57, 57];
+    app1.engine.players[0].tokens = Array(4).fill(app1.engine.route.finish);
     app1.engine.players[0].finished = 4;
-    app1.engine.players[1].tokens = [57, 57, 57, 57];
+    app1.engine.players[1].tokens = Array(4).fill(app1.engine.route.finish);
     app1.engine.players[1].finished = 4;
     app1.engine.players[2].tokens = [22, -1, -1, -1];
     app1.engine.ranking = [1, 2, 3];

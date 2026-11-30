@@ -1,3 +1,4 @@
+import type { RulesetVersion } from '../engine/board-routes';
 import {
   Difficulty,
   GameMode,
@@ -32,6 +33,7 @@ export interface CustomDiceConfiguration {
 }
 
 export interface MatchConfiguration {
+  readonly ruleset?: RulesetVersion;
   readonly players: readonly PlayerDescriptor[];
   readonly gameMode: GameMode;
   readonly advantagePreset: AdvantagePreset;

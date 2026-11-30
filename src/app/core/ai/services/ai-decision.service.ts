@@ -1,3 +1,4 @@
+import { ENABLE_EXPERIMENTAL_AI } from '../../../experimental-ai';
 import { DestroyRef, Injectable, OnDestroy, Optional, signal } from '@angular/core';
 import { GameEngine, isValidDiceValue } from '../../engine/game-engine';
 import { DiceConfiguration } from '../../models/game.models';
@@ -86,6 +87,7 @@ export class AIDecisionService implements OnDestroy {
    * Until loaded, `expert` requests deterministically fall back to Hard with an explicit reason.
    */
   async loadExpertStrategy(): Promise<void> {
+    if (!ENABLE_EXPERIMENTAL_AI) return;
     await this.loadAdvancedSearch();
     if (isExpertStrategyRegistered()) return;
     const mod = await import('../strategies/expert.strategy');
@@ -159,6 +161,7 @@ export class AIDecisionService implements OnDestroy {
       consecutiveSixes: gameEngine.consecutiveSixes,
       ranking: gameEngine.ranking,
       maxConsecutiveSixes: gameEngine.maxConsecutiveSixes,
+      ruleset: gameEngine.ruleset,
       extraTurnOnCapture: gameEngine.extraTurnOnCapture
     });
 

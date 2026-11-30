@@ -1,3 +1,4 @@
+import { boardRoute } from '../../engine/board-routes';
 import { VALID_DICE_FACES, ValidDiceValue } from '../../models/game.models';
 import {
   DEFAULT_STRATEGIC_WEIGHTS,
@@ -40,6 +41,7 @@ export class MoveEvaluator {
     probabilityAnalyzer: ProbabilityAnalyzer,
     playerIndex: number = snapshot.currentPlayerIndex
   ): MoveEvaluationBreakdown[] {
+    const route = boardRoute(snapshot.ruleset);
     if (candidates.length === 0) return [];
 
     const playerSummary = BoardAnalyzer.summarizePlayer(snapshot, playerIndex);
@@ -64,7 +66,7 @@ export class MoveEvaluator {
       if (escapeDelta > maxPeerEscapeThreat) {
         maxPeerEscapeThreat = escapeDelta;
       }
-      if (c.fromPosition < 52 && !c.toOpponentOccupiedSafeSquare) {
+      if (c.fromPosition < route.homeStart && !c.toOpponentOccupiedSafeSquare) {
         peerHasOuterTrackOrReleaseMove = true;
       }
     }
@@ -99,6 +101,7 @@ export class MoveEvaluator {
       peerHasOuterTrackOrReleaseMove: boolean;
     }
   ): MoveEvaluationBreakdown {
+    const route = boardRoute(snapshot.ruleset);
     const w = this.weights;
     const player = snapshot.players[playerIndex];
 
@@ -156,7 +159,7 @@ export class MoveEvaluator {
         // Co-occupying a safe square with an opponent yields 0 captures and places an opponent at distance 0 behind us
         safeSquareBonus = beforeRisk > 0.15 ? w.reachProtectedSquare * 0.35 : 0;
       } else {
-        const trackProgressScale = 0.65 + (candidate.toPosition / 52) * 0.6;
+        const trackProgressScale = 0.65 + (candidate.toPosition / route.homeStart) * 0.6;
         safeSquareBonus = w.reachProtectedSquare * trackProgressScale;
       }
     }
@@ -172,12 +175,12 @@ export class MoveEvaluator {
     let mobilityBonus = 0;
     if (candidate.isReleaseMove && playerSummary.activeCommonPathCount < 3) {
       mobilityBonus += w.improveMobility;
-    } else if (candidate.fromPosition >= 0 && candidate.toPosition <= 51) {
+    } else if (candidate.fromPosition >= 0 && candidate.toPosition <= (route.homeStart - 1)) {
       // Tokens in 0..51 can be moved by all 6 dice faces next turn
       mobilityBonus += w.improveMobility * 0.45;
     } else if (candidate.entersHomeLane) {
       // Entering home lane at 52..55 leaves 2..5 exact finishing/advancing faces
-      const stepsToFinish = 57 - candidate.toPosition;
+      const stepsToFinish = route.finish - candidate.toPosition;
       const finishFaceProb =
         stepsToFinish >= 1 && stepsToFinish <= 6
           ? probabilityAnalyzer.getFaceProbability(player.color, stepsToFinish as ValidDiceValue)
@@ -194,7 +197,7 @@ export class MoveEvaluator {
     const baseStepScore = candidate.progressGained * w.advancePerStep;
     const destinationStageScore =
       candidate.toPosition > 0
-        ? (candidate.toPosition / 52) * (w.advancePerStep * 5.2 * w.lateTrackProgressMultiplier)
+        ? (candidate.toPosition / route.homeStart) * (w.advancePerStep * 5.2 * w.lateTrackProgressMultiplier)
         : 0;
     const progressBonus = baseStepScore + destinationStageScore;
 
@@ -203,11 +206,11 @@ export class MoveEvaluator {
     if (candidate.grantsBonusTurn) {
       tacticalFollowUpBonus += w.followUpOpportunity * 0.75;
     }
-    if (candidate.toPosition >= 51 && candidate.toPosition <= 56) {
-      const neededFace = (57 - candidate.toPosition) as ValidDiceValue;
+    if (candidate.toPosition >= (route.homeStart - 1) && candidate.toPosition < route.finish) {
+      const neededFace = (route.finish - candidate.toPosition) as ValidDiceValue;
       const pFinishNext = probabilityAnalyzer.getFaceProbability(player.color, neededFace);
       tacticalFollowUpBonus += w.followUpOpportunity * (0.6 + pFinishNext * 2.2);
-    } else if (candidate.toPosition >= 0 && candidate.toPosition < 51) {
+    } else if (candidate.toPosition >= 0 && candidate.toPosition < (route.homeStart - 1)) {
       const offensiveHuntProb = this.computeOffensiveHuntProbability(
         snapshot,
         playerIndex,
@@ -230,7 +233,7 @@ export class MoveEvaluator {
       candidate.friendlyStackCountAtDestination > 0 &&
       !candidate.toSafeSquare &&
       candidate.toPosition >= 0 &&
-      candidate.toPosition < 52
+      candidate.toPosition < route.homeStart
     ) {
       threatExposurePenalty +=
         w.friendlyStackExposurePenalty *
@@ -309,15 +312,16 @@ export class MoveEvaluator {
     fromPos: number,
     probabilityAnalyzer: ProbabilityAnalyzer
   ): number {
+    const route = boardRoute(snapshot.ruleset);
     const player = snapshot.players[playerIndex];
     const huntFaces: ValidDiceValue[] = [];
 
     for (const face of VALID_DICE_FACES) {
       const targetPos = fromPos + face;
-      if (targetPos >= 52 || isProtectedSafeSquare(player.color, targetPos)) {
+      if (targetPos >= route.homeStart || isProtectedSafeSquare(player.color, targetPos, snapshot.ruleset)) {
         continue;
       }
-      const targetCoord = getCanonicalCoordinate(player.color, targetPos);
+      const targetCoord = getCanonicalCoordinate(player.color, targetPos, snapshot.ruleset);
       if (!targetCoord) continue;
       const [tr, tc] = targetCoord;
 
@@ -326,8 +330,8 @@ export class MoveEvaluator {
         if (opp.id === player.id) continue;
         for (let t = 0; t < 4; t++) {
           const oppPos = opp.tokens[t];
-          if (oppPos < 0 || oppPos >= 52) continue;
-          const oppCoord = getCanonicalCoordinate(opp.color, oppPos);
+          if (oppPos < 0 || oppPos >= route.homeStart) continue;
+          const oppCoord = getCanonicalCoordinate(opp.color, oppPos, snapshot.ruleset);
           if (oppCoord && oppCoord[0] === tr && oppCoord[1] === tc) {
             hasPrey = true;
             break;

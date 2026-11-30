@@ -1,3 +1,4 @@
+import { boardRoute, SHARED_TRACK_LENGTH } from '../../engine/board-routes';
 import { START_OFFSETS } from '../../engine/game-engine';
 import { VALID_DICE_FACES, ValidDiceValue } from '../../models/game.models';
 import {
@@ -73,6 +74,7 @@ export class RolloutPolicy {
     playerIndex: number,
     player: AIPlayerSnapshot
   ): number {
+    const route = boardRoute(snapshot.ruleset);
     if (player.finished === 4) {
       return 3500;
     }
@@ -87,21 +89,21 @@ export class RolloutPolicy {
 
     for (let t = 0; t < 4; t++) {
       const pos = player.tokens[t];
-      if (pos < 0 || pos === 57) {
+      if (pos < 0 || pos === route.finish) {
         continue;
       }
-      if (pos >= 52) {
+      if (pos >= route.homeStart) {
         homeLaneCount++;
-        const distFromHome = 57 - pos;
+        const distFromHome = route.finish - pos;
         const stagingFlexibility = distFromHome >= 2 && distFromHome <= 5 ? 12 : 4;
-        score += 178 + (pos - 52) * 4.5 + stagingFlexibility;
+        score += 178 + (pos - route.homeStart) * 4.5 + stagingFlexibility;
         continue;
       }
 
       activeCommonCount++;
-      const progressRatio = pos / 52;
+      const progressRatio = pos / route.homeStart;
       const progressScore = pos * 2.25 + progressRatio * progressRatio * 42;
-      const isSafe = isProtectedSafeSquare(player.color, pos);
+      const isSafe = isProtectedSafeSquare(player.color, pos, snapshot.ruleset);
 
       if (isSafe) {
         score += 68 + progressScore + 20;
@@ -109,7 +111,7 @@ export class RolloutPolicy {
       }
 
       // Fast O(1) incoming threat check along the 52-square circular track
-      const globalSquare = (playerOffset + pos) % 52;
+      const globalSquare = (playerOffset + pos) % SHARED_TRACK_LENGTH;
       let threateningFacesCount = 0;
 
       for (let oppIdx = 0; oppIdx < snapshot.players.length; oppIdx++) {
@@ -119,10 +121,10 @@ export class RolloutPolicy {
         const oppOffset = START_OFFSETS[opp.color];
         for (let ot = 0; ot < 4; ot++) {
           const oppPos = opp.tokens[ot];
-          if (oppPos < 0 || oppPos >= 52) continue;
-          const oppGlobal = (oppOffset + oppPos) % 52;
-          const dist = (globalSquare - oppGlobal + 52) % 52;
-          if (dist >= 1 && dist <= 6 && oppPos + dist < 52) {
+          if (oppPos < 0 || oppPos >= route.homeStart) continue;
+          const oppGlobal = (oppOffset + oppPos) % SHARED_TRACK_LENGTH;
+          const dist = (globalSquare - oppGlobal + SHARED_TRACK_LENGTH) % SHARED_TRACK_LENGTH;
+          if (dist >= 1 && dist <= 6 && oppPos + dist < route.homeStart) {
             threateningFacesCount++;
           }
         }
@@ -152,6 +154,7 @@ export class RolloutPolicy {
     _probabilityAnalyzer: ProbabilityAnalyzer,
     isolatedRng: () => number
   ): number {
+    const route = boardRoute(snapshot.ruleset);
     const playerIndex = snapshot.currentPlayerIndex;
     const legalMoves = SimulationEngine.legalMoves(snapshot, dice, playerIndex);
     if (legalMoves.length === 0) return -1;
@@ -170,7 +173,7 @@ export class RolloutPolicy {
       for (const tokenIndex of legalMoves) {
         const pos = player.tokens[tokenIndex];
         const next = pos < 0 ? 0 : pos + dice;
-        let score = next + (next === 57 ? 100 : 0);
+        let score = next + (next === route.finish ? 100 : 0);
         const captures = SimulationEngine.previewCaptures(snapshot, tokenIndex, dice, playerIndex);
         if (captures.length > 0) {
           score += captures.length * 60;
@@ -185,14 +188,14 @@ export class RolloutPolicy {
 
     let bestMove = legalMoves[0];
     let bestScore = -Infinity;
-    const activeBoardCount = player.tokens.filter(p => p >= 0 && p < 57).length;
+    const activeBoardCount = player.tokens.filter(p => p >= 0 && p < route.finish).length;
 
     for (const tokenIndex of legalMoves) {
       const pos = player.tokens[tokenIndex];
       const next = pos < 0 ? 0 : pos + dice;
       let score = 0;
 
-      if (next === 57) {
+      if (next === route.finish) {
         score += player.finished === 3 ? 3000 : 165;
       }
       const captures = SimulationEngine.previewCaptures(snapshot, tokenIndex, dice, playerIndex);
@@ -203,14 +206,14 @@ export class RolloutPolicy {
       }
       if (pos < 0 && next === 0) {
         score += activeBoardCount === 0 ? 115 : activeBoardCount === 1 ? 88 : 55;
-      } else if (pos < 52 && next >= 52 && next < 57) {
+      } else if (pos < route.homeStart && next >= route.homeStart && next < route.finish) {
         score += 85 + pos * 1.2;
-      } else if (pos >= 52 && next < 57) {
+      } else if (pos >= route.homeStart && next < route.finish) {
         score += 4;
       } else {
-        score += dice * 2.8 + (next / 52) * 32;
-        if (isProtectedSafeSquare(player.color, next)) {
-          const coord = getCanonicalCoordinate(player.color, next);
+        score += dice * 2.8 + (next / route.homeStart) * 32;
+        if (isProtectedSafeSquare(player.color, next, snapshot.ruleset)) {
+          const coord = getCanonicalCoordinate(player.color, next, snapshot.ruleset);
           const coOccupied =
             coord !== null &&
             BoardAnalyzer.isSafeSquareCoOccupiedByOpponent(snapshot, player.id, coord);
@@ -219,11 +222,11 @@ export class RolloutPolicy {
       }
 
       if (policy === 'threat_aware') {
-        if (pos >= 0 && pos < 52 && !isProtectedSafeSquare(player.color, pos)) {
+        if (pos >= 0 && pos < route.homeStart && !isProtectedSafeSquare(player.color, pos, snapshot.ruleset)) {
           const beforeRisk = RolloutPolicy.estimateFastTrackRisk(snapshot, playerIndex, player.color, pos);
           score += beforeRisk * (45 + pos * 1.8);
         }
-        if (next >= 0 && next < 52 && !isProtectedSafeSquare(player.color, next)) {
+        if (next >= 0 && next < route.homeStart && !isProtectedSafeSquare(player.color, next, snapshot.ruleset)) {
           const afterRisk = RolloutPolicy.estimateFastTrackRisk(snapshot, playerIndex, player.color, next);
           score -= afterRisk * (48 + next * 1.9);
         }
@@ -244,7 +247,8 @@ export class RolloutPolicy {
     color: AIPlayerSnapshot['color'],
     pos: number
   ): number {
-    const globalSquare = (START_OFFSETS[color] + pos) % 52;
+    const route = boardRoute(snapshot.ruleset);
+    const globalSquare = (START_OFFSETS[color] + pos) % SHARED_TRACK_LENGTH;
     let count = 0;
     for (let oppIdx = 0; oppIdx < snapshot.players.length; oppIdx++) {
       if (oppIdx === playerIndex) continue;
@@ -253,9 +257,9 @@ export class RolloutPolicy {
       const oppOffset = START_OFFSETS[opp.color];
       for (let ot = 0; ot < 4; ot++) {
         const oppPos = opp.tokens[ot];
-        if (oppPos < 0 || oppPos >= 52) continue;
-        const dist = (globalSquare - ((oppOffset + oppPos) % 52) + 52) % 52;
-        if (dist >= 1 && dist <= 6 && oppPos + dist < 52) {
+        if (oppPos < 0 || oppPos >= route.homeStart) continue;
+        const dist = (globalSquare - ((oppOffset + oppPos) % SHARED_TRACK_LENGTH) + SHARED_TRACK_LENGTH) % SHARED_TRACK_LENGTH;
+        if (dist >= 1 && dist <= 6 && oppPos + dist < route.homeStart) {
           count++;
         }
       }
@@ -268,6 +272,7 @@ export class RolloutPolicy {
     rootPlayerIndex: number,
     probabilityAnalyzer: ProbabilityAnalyzer
   ): number {
+    const route = boardRoute(snapshot.ruleset);
     const player = snapshot.players[rootPlayerIndex];
     if (!player || player.finished >= 4) return 0;
 
@@ -277,15 +282,15 @@ export class RolloutPolicy {
       let bestFaceGain = 0;
       for (let t = 0; t < 4; t++) {
         const fromPos = player.tokens[t];
-        if (fromPos === 57) continue;
+        if (fromPos === route.finish) continue;
         if (fromPos < 0 && face !== 6) continue;
         const toPos = fromPos < 0 ? 0 : fromPos + face;
-        if (toPos > 57) continue;
+        if (toPos > route.finish) continue;
 
         let gain = 0;
-        if (toPos === 57) {
+        if (toPos === route.finish) {
           gain = player.finished === 3 ? 240 : 65;
-        } else if (fromPos < 52 && toPos >= 52) {
+        } else if (fromPos < route.homeStart && toPos >= route.homeStart) {
           gain = 42;
         } else if (fromPos < 0 && toPos === 0) {
           gain = 32;

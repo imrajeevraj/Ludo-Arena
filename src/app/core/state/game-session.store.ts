@@ -38,6 +38,7 @@ export function cloneMatchConfiguration(config: MatchConfiguration): MatchConfig
     : undefined;
   return Object.freeze({
     players: frozenPlayers,
+    ...(config.ruleset ? { ruleset: config.ruleset } : {}),
     gameMode: config.gameMode,
     advantagePreset: config.advantagePreset,
     difficulty: config.difficulty,
@@ -68,6 +69,7 @@ export class GameSessionStore {
   private readonly hadDurableWriteSignal = signal<boolean>(false);
   private readonly resumableSummarySignal = signal<ResumableMatchSummary | null>(null);
   private readonly completedSnapshotSignal = signal<PersistedGameV2 | null>(null);
+  readonly hasEditionIncompatibleSave = signal(false);
   private readonly unsupportedSaveVersionSignal = signal<number | null>(null);
   private readonly multiTabConflictSignal = signal<MultiTabConflict | null>(null);
   private readonly saveStatusSignal = signal<SaveStatusSnapshot | null>(null);

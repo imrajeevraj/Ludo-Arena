@@ -72,6 +72,12 @@
         <p class="subtitle">Tactical board gameplay for pass-and-play friends and offline AI rivals.</p>
       </div>
 
+      @if (hasEditionIncompatibleSave()) {
+        <div class="resume-card incompatible-card" role="alert">
+          <p class="resume-meta">This saved match uses unequal dice odds and needs Personal Edition.</p>
+        </div>
+      }
+
       @if (unsupportedSaveVersion(); as badVersion) {
         <div class="resume-card incompatible-card" role="alert">
           <p class="resume-meta">
@@ -243,6 +249,7 @@
           <b>Classic</b>
           <small>All players receive the same dice probabilities (16.67%).</small>
         </button>
+        @if (allowAdvantageModes) {
         <button
           type="button"
           [class.selected]="gameMode === 'advantage'"
@@ -252,9 +259,10 @@
           <b>Blue &amp; Green Advantage</b>
           <small>Blue &amp; Green receive higher six-roll odds under selected preset.</small>
         </button>
+        }
       </div>
 
-      @if (gameMode === 'advantage') {
+      @if (allowAdvantageModes && gameMode === 'advantage') {
         <div class="advantage-settings">
           <div class="advantage-top-row">
             <label class="field-label">Advantage preset
@@ -262,7 +270,7 @@
                 [value]="advantagePreset"
                 name="advantagePreset"
                 (change)="setAdvantagePreset($any(onSelectValue($event)))">
-                <option value="mild" [selected]="advantagePreset === 'mild'">Mild (25% vs 12%)</option>
+                <option value="mild" [selected]="advantagePreset === 'mild'">Mild (25% vs 10%)</option>
                 <option value="strong" [selected]="advantagePreset === 'strong'">Strong (35% vs 8%)</option>
                 <option value="custom" [selected]="advantagePreset === 'custom'">Custom Percentages</option>
               </select>
@@ -393,6 +401,14 @@
         }
       </div>
 
+      @if (needsSharedRulesConsent()) {
+        <label class="field-label">
+          <input type="checkbox" [checked]="sharedRulesAccepted()"
+            (change)="acceptSharedRules($any($event.target).checked)" />
+          All players accept the unequal six-roll odds shown above.
+        </label>
+      }
+
       <button
         class="primary-button start-game-btn"
         type="button"
@@ -415,11 +431,6 @@
 
         <div class="topbar-center">
           <span class="topbar-wordmark">LUDO ARENA</span>
-          @if (diceService.config.advantage) {
-            <span class="mode-tag advantage-tag">BLUE &amp; GREEN ADVANTAGE</span>
-          } @else {
-            <span class="mode-tag classic-tag">CLASSIC FAIR</span>
-          }
         </div>
 
         <div class="topbar-actions">
@@ -453,6 +464,7 @@
       <div class="board-stage">
         <app-ludo-board
           [engine]="engine"
+          [ruleset]="engine.ruleset"
           [validTokens]="validTokens"
           [revision]="revision()"
           [rolling]="rolling"
@@ -606,7 +618,7 @@
             </div>
             <div class="legend-chip">
               <img src="assets/game-modes/mode-classic.svg" alt="" width="24" height="24" />
-              <span>Exact Roll to Finish (Step 57)</span>
+              <span>Exact roll to finish</span>
             </div>
           </div>
 
@@ -616,7 +628,7 @@
             <li><b>Protected Safe Squares:</b> Both the <b>4 white star squares</b> and all <b>4 colored start squares</b> (marked with shield stars) are safe — tokens on safe squares cannot be captured and may stack together.</li>
             <li><b>Captures &amp; Bonus Rolls:</b> Land on an opponent on any non-safe square to send their token back to their yard. Rolling a 6, capturing an opponent, or finishing a token grants a bonus roll.</li>
             <li><b>Consecutive Sixes:</b> Rolling three consecutive 6s ends your turn immediately (configurable in Game Settings).</li>
-            <li><b>Exact Finish &amp; Fair Modes:</b> Reach the central Home triangle (step 57) by exact roll; first to bring all 4 tokens home wins. Classic mode uses equal 16.67% dice faces, while Blue &amp; Green Advantage mode is always explicitly badged.</li>
+            <li><b>Exact Finish &amp; Fair Modes:</b> Reach final Home by exact roll. Captures and final-home arrivals earn one extra roll in a new match. A player who finishes all four tokens takes no further turns.</li>
           </ul>
         } @else {
           <p class="eyebrow">PREFERENCES &amp; SESSION</p>

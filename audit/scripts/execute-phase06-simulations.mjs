@@ -49,7 +49,10 @@ const ANGULAR_STUB_PLUGIN = {
   }
 };
 
-const simOutDir = path.resolve('audit/phase-06/evidence/simulations');
+const traditional = process.argv.includes('--traditional');
+const simOutDir = path.resolve(traditional
+  ? 'audit/gameplay-refinement/evidence/simulations'
+  : 'audit/phase-06/evidence/simulations');
 fs.mkdirSync(simOutDir, { recursive: true });
 
 // Write temporary sharded runner entry that imports exact engine/AI/dice/persistence services
@@ -58,6 +61,7 @@ fs.writeFileSync(
   shardRunnerTs,
   `
 import * as fs from 'node:fs';
+import { LEGACY_RULESET, TRADITIONAL_RULESET } from '../../src/app/core/engine/board-routes';
 import { GameEngine, SAFE_SQUARES, isValidDiceValue } from '../../src/app/core/engine/game-engine';
 import { MAX_TURN_HISTORY } from '../../src/app/core/engine/ring-buffer';
 import { Difficulty, GameMode, Player, PlayerColor, ValidDiceValue } from '../../src/app/core/models/game.models';
@@ -114,6 +118,7 @@ const CONFIGS_70K = [
   { id: 'cfg-7-2p-hard-mirror', seed: 1007, matches: 10000, playerCount: 2, mode: 'classic' as const, preset: 'fair' as const, diffs: ['hard', 'hard'] as Difficulty[] }
 ];
 
+const RULESET = ${traditional} ? TRADITIONAL_RULESET : LEGACY_RULESET;
 const task = process.argv[2];
 const outPath = process.argv[3];
 
@@ -143,7 +148,7 @@ if (task.startsWith('match70k:')) {
       id: s + 1, name: \`\${color}-\${s + 1}\`, color, type: 'computer', tokens: [-1, -1, -1, -1], finished: 0, captured: 0
     }));
 
-    const engine = new GameEngine(3, true);
+    const engine = new GameEngine(3, true, RULESET);
     engine.start(players);
     let rolls = 0;
     while ((engine.phase as string) !== 'GAME_OVER' && rolls < 3000) {
@@ -163,7 +168,7 @@ if (task.startsWith('match70k:')) {
         if (diff === 'hard' && legal.length > 1) {
           const pos = activePlayer.tokens[chosen];
           const next = pos < 0 ? 0 : pos + rolled;
-          if (next < 52) {
+          if (next < engine.route.homeStart) {
             const coord = engine.getCoordinate(activePlayer.color, next);
             if (coord && SAFE_SQUARES.has(\`\${coord[0]},\${coord[1]}\`)) {
               if (engine.previewCaptures(chosen, rolled, activePlayer).length > 0) falseSafeSquareChoices++;
@@ -230,7 +235,7 @@ if (task.startsWith('match70k:')) {
   while (statesChecked < 52079) {
     const pCount = ([2, 3, 4] as const)[mIdx % 3];
     mIdx++;
-    const eng = new GameEngine(mIdx % 4 === 0 ? 0 : 3, true);
+    const eng = new GameEngine(mIdx % 4 === 0 ? 0 : 3, true, RULESET);
     eng.start(Array.from({ length: pCount }, (_, s) => ({
       id: s + 1, name: \`P\${s + 1}\`, color: ALL_COLORS[(mIdx + s) % 4], type: 'computer', tokens: [-1, -1, -1, -1], finished: 0, captured: 0
     })));
@@ -242,7 +247,7 @@ if (task.startsWith('match70k:')) {
       for (let face = 1; face <= 6; face++) {
         diceChecks++;
         const d = face as ValidDiceValue;
-        const clone = new GameEngine(eng.maxConsecutiveSixes, eng.extraTurnOnCapture);
+        const clone = new GameEngine(eng.maxConsecutiveSixes, eng.extraTurnOnCapture, RULESET);
         clone.players = eng.players.map(p => ({ ...p, tokens: [...p.tokens] }));
         clone.currentPlayerIndex = eng.currentPlayerIndex;
         clone.phase = eng.phase;
@@ -256,6 +261,15 @@ if (task.startsWith('match70k:')) {
           const authLegal = clone.legalMoves(d);
           const simLegal = SimulationEngine.legalMoves(simEval.state, d);
           if (JSON.stringify(authLegal) !== JSON.stringify(simLegal)) mismatches++;
+          if (authLegal.length && simLegal.includes(authLegal[0])) {
+            const moved = clone.move(authLegal[0], d);
+            clone.resolveTurn(d, moved.captures, moved.finished);
+            const sim = SimulationEngine.applyMoveAndResolveTurn(simEval.state, authLegal[0], d);
+            if (moved.captures !== sim.captures || moved.finished !== sim.finished ||
+                JSON.stringify(createAIStateSnapshot(clone)) !== JSON.stringify(sim.state)) mismatches++;
+          }
+        } else if (JSON.stringify(createAIStateSnapshot(clone)) !== JSON.stringify(simEval.state)) {
+          mismatches++;
         }
       }
       const r = (1 + Math.floor(dRng() * 6)) as ValidDiceValue;
@@ -306,9 +320,10 @@ if (task.startsWith('match70k:')) {
       difficulty: diff,
       maxConsecutiveSixes: m % 5 === 0 ? 0 : 3,
       extraTurnOnCapture: true,
+      ruleset: RULESET,
       ...(modeSpec.preset === 'custom' ? { customProbabilities: { blueGreenSixPercent: 42, redYellowSixPercent: 11 } } : {})
     };
-    let engine = new GameEngine(config.maxConsecutiveSixes, true);
+    let engine = new GameEngine(config.maxConsecutiveSixes, true, RULESET);
     engine.start(players);
     let rev = 1, turn = 0, nextCp = 1 + Math.floor(rng() * 14);
     const checkpoint = (phase: StableEnginePhase, pendingRoll?: { playerId: number; dice: ValidDiceValue }) => {
@@ -334,7 +349,7 @@ if (task.startsWith('match70k:')) {
       const val = validatePersistedGameV2(JSON.parse(JSON.stringify(snap)));
       if (!val.valid) { roundTripsFailed++; return; }
       const v2 = val.state;
-      const hyd = new GameEngine(v2.configuration.maxConsecutiveSixes, v2.configuration.extraTurnOnCapture);
+      const hyd = new GameEngine(v2.configuration.maxConsecutiveSixes, v2.configuration.extraTurnOnCapture, v2.configuration.ruleset);
       hyd.players = v2.engine.players.map(p => ({ ...p, tokens: [...p.tokens] }));
       hyd.currentPlayerIndex = v2.engine.currentPlayerIndex;
       hyd.phase = v2.engine.phase;
@@ -416,7 +431,7 @@ try {
     {
       name: 'anim50k',
       out: path.join(simOutDir, 'animation-50k-and-36-dice.txt'),
-      cmd: [compiledAnim]
+      cmd: [compiledAnim, ...(traditional ? ['--traditional'] : [])]
     }
   ];
 
@@ -462,6 +477,7 @@ try {
   );
 
   const masterSummary = {
+    ruleset: traditional ? 'traditional-v2' : 'legacy-v1',
     dice1_8M: diffAndDice.dice1_8M,
     differential: diffAndDice.differential,
     match70k: {

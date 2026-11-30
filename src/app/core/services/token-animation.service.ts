@@ -34,7 +34,7 @@ export interface TokenMotionSettings {
   releaseDurationMs: number;
   settleDurationMs: number;
   captureReactMs: number;
-  captureReturnMs: number;
+  captureCellMs: number;
   hopHeightCells: number;
   releaseHopHeightCells: number;
   midairScale: number;
@@ -48,14 +48,14 @@ export interface TokenMotionSettings {
  * - Normal cell hop: 135ms (110-150ms range)
  * - Yard release arc: 215ms (180-250ms range)
  * - Final landing settle: 85ms (70-120ms range)
- * - Capture total: 135ms react + 315ms return = 450ms (350-600ms range)
+ * - Capture return: 95ms reaction, 26ms per reversed cell, 110ms to land in the yard
  */
 export const DEFAULT_TOKEN_MOTION_SETTINGS: TokenMotionSettings = {
   stepDurationMs: 135,
   releaseDurationMs: 215,
   settleDurationMs: 85,
-  captureReactMs: 135,
-  captureReturnMs: 315,
+  captureReactMs: 95,
+  captureCellMs: 26,
   hopHeightCells: 0.40,
   releaseHopHeightCells: 0.54,
   midairScale: 1.07,
@@ -430,8 +430,7 @@ export class TokenAnimationService {
   }
 
   /**
-   * Animates captured opponent token(s) reacting at the impact square and returning smoothly
-   * along an elevated arc to their exact respective home yard slots (`P04.5`).
+   * Retraces each captured token?s track independently on the shared frame scheduler.
    */
   async animateCaptures(params: {
     captures: {
@@ -439,6 +438,7 @@ export class TokenAnimationService {
       tokenIndex: number;
       color: PlayerColor;
       fromDisplayCoord: [number, number];
+      reversePath: readonly [number, number][];
       toYardDisplayCoord: [number, number];
     }[];
     attackerColor: PlayerColor;
@@ -446,6 +446,8 @@ export class TokenAnimationService {
     audio?: GameAudioService;
     reducedMotion?: boolean;
     settings?: TokenMotionSettings;
+    checkpoint?: Promise<unknown>;
+    shouldSettle?: () => boolean;
   }): Promise<void> {
     const {
       captures,
@@ -461,25 +463,31 @@ export class TokenAnimationService {
     const effectiveReduced = reducedMotion || (this.quality?.isReducedMotion() ?? false);
 
     try {
-      const impactCell = captures[0].fromDisplayCoord;
-      effects?.spawnCaptureBurst(
-        Math.round(impactCell[0]),
-        Math.round(impactCell[1]),
-        attackerColor,
-        captures[0].color,
-        440
-      );
-      audio?.play('capture');
+      if (!effectiveReduced && this.timeScale > 0) {
+        this.capturedTokenKeys.set(new Set(captures.map(c => `${c.playerId}-${c.tokenIndex}`)));
+      }
+      if (params.checkpoint) await params.checkpoint;
+      if (this.activeRunId !== runId) return;
 
-      if (effectiveReduced || this.timeScale <= 0) {
+      if (params.shouldSettle?.()) {
         this.capturedMotions.set([]);
         this.capturedTokenKeys.set(new Set());
         this.lastOutcome.set('COMPLETED');
         return;
       }
+      const impactCell = captures[0].fromDisplayCoord;
+      effects?.spawnCaptureBurst(
+        Math.round(impactCell[0]), Math.round(impactCell[1]), attackerColor, captures[0].color, 440
+      );
+      audio?.play('capture');
 
-      const keySet = new Set(captures.map(c => `${c.playerId}-${c.tokenIndex}`));
-      this.capturedTokenKeys.set(keySet);
+      if (effectiveReduced || this.timeScale <= 0) {
+        this.lastOutcome.set('COMPLETED');
+        return;
+      }
+      const landingMs = 110;
+      const paths = captures.map(token => [...token.reversePath, token.toYardDisplayCoord]);
+      const duration = Math.max(...paths.map(path => (path.length - 2) * settings.captureCellMs + landingMs));
 
       let capturedError: unknown = null;
       let hadError = false;
@@ -514,24 +522,33 @@ export class TokenAnimationService {
             {
               name: 'capture-yard-return',
               stage: 'ACTIVE_MOTION',
-              durationMs: settings.captureReturnMs,
-              onUpdate: t => {
-                const ease = easeOutCubic(t);
-                const lift = parabolicHop(t, 0.65);
-                this.capturedMotions.set(
-                  captures.map(c => ({
-                    key: `${c.playerId}-${c.tokenIndex}`,
-                    playerId: c.playerId,
-                    tokenIndex: c.tokenIndex,
-                    color: c.color,
-                    displayRow: lerp(c.fromDisplayCoord[0], c.toYardDisplayCoord[0], ease),
-                    displayCol: lerp(c.fromDisplayCoord[1], c.toYardDisplayCoord[1], ease),
-                    liftCells: lift,
-                    scale: lerp(1.14, 1.0, ease),
-                    rotationDeg: (1 - ease) * 12,
+              durationMs: duration,
+              onUpdate: progress => {
+                const elapsed = progress * duration;
+                this.capturedMotions.set(captures.map((token, index) => {
+                  const path = paths[index];
+                  const boardSegments = path.length - 2;
+                  const boardDuration = boardSegments * settings.captureCellMs;
+                  const landing = elapsed >= boardDuration;
+                  const segment = landing ? boardSegments : Math.floor(elapsed / settings.captureCellMs);
+                  const fraction = landing ? Math.min(1, (elapsed - boardDuration) / landingMs)
+                    : (elapsed / settings.captureCellMs) - segment;
+                  const from = path[segment];
+                  const to = path[segment + 1];
+                  const blend = landing ? easeOutCubic(fraction) : fraction;
+                  return {
+                    key: `${token.playerId}-${token.tokenIndex}`,
+                    playerId: token.playerId,
+                    tokenIndex: token.tokenIndex,
+                    color: token.color,
+                    displayRow: lerp(from[0], to[0], blend),
+                    displayCol: lerp(from[1], to[1], blend),
+                    liftCells: parabolicHop(fraction, landing ? 0.36 : 0.13),
+                    scale: 1 + Math.sin(fraction * Math.PI) * 0.08,
+                    rotationDeg: 0,
                     phase: 'RETURNING'
-                  }))
-                );
+                  };
+                }));
               }
             }
           ],

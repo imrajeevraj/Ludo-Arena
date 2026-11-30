@@ -1,3 +1,4 @@
+import { ALLOW_ADVANTAGE } from './edition';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -94,6 +95,8 @@ export class App implements OnInit, OnDestroy {
   screen: 'home' | 'setup' | 'game' = 'home';
   playerCount = 4;
   gameMode: GameMode = 'classic';
+  readonly allowAdvantageModes = ALLOW_ADVANTAGE;
+  private acceptedSharedRules: string | null = null;
   advantagePreset: AdvantagePreset = 'strong';
   difficulty: Difficulty = this.preferences.defaultDifficulty();
   maxConsecutiveSixes = this.preferences.defaultMaxConsecutiveSixes();
@@ -291,6 +294,7 @@ export class App implements OnInit, OnDestroy {
   }
 
   setup(opponents: number): void {
+    this.acceptedSharedRules = null;
     this.sessionInitiated = true;
     this.audio.warmUp();
     this.showReplaceSaveConfirm = false;
@@ -355,12 +359,13 @@ export class App implements OnInit, OnDestroy {
   }
 
   setMode(mode: GameMode): void {
-    this.gameMode = mode;
+    this.gameMode = ALLOW_ADVANTAGE ? mode : 'classic';
     this.applyDicePreset();
     this.refresh();
   }
 
   setAdvantagePreset(preset: AdvantagePreset): void {
+    if (!ALLOW_ADVANTAGE) return;
     this.advantagePreset = preset;
     this.applyDicePreset();
     this.refresh();
@@ -369,7 +374,7 @@ export class App implements OnInit, OnDestroy {
   applyDicePreset(): void {
     this.customProbabilityError = null;
     this.customProbabilityNotice = null;
-    if (this.gameMode === 'classic') {
+    if (!ALLOW_ADVANTAGE || this.gameMode === 'classic') {
       this.diceService.setPreset('fair');
       return;
     }
@@ -413,7 +418,31 @@ export class App implements OnInit, OnDestroy {
     return Math.round(this.diceService.config.redYellow[1] * 1000) / 10;
   }
 
+  hasEditionIncompatibleSave(): boolean {
+    return this.sessionStore.hasEditionIncompatibleSave();
+  }
+
+  needsSharedRulesConsent(): boolean {
+    return ALLOW_ADVANTAGE && this.gameMode === 'advantage' && this.humanSeatCount > 1;
+  }
+
+  private sharedRulesKey(): string {
+    return JSON.stringify([this.playerCount, this.setupColors, this.playerNames, this.types,
+      this.advantagePreset, this.activeBlueGreenSixPercent, this.activeRedYellowSixPercent]);
+  }
+
+  sharedRulesAccepted(): boolean {
+    return this.acceptedSharedRules !== null && this.acceptedSharedRules === this.sharedRulesKey();
+  }
+
+  acceptSharedRules(accepted: boolean): void {
+    this.acceptedSharedRules = accepted ? this.sharedRulesKey() : null;
+    this.refresh();
+  }
+
   canStartGame(): boolean {
+    if (!ALLOW_ADVANTAGE && this.gameMode !== 'classic') return false;
+    if (this.needsSharedRulesConsent() && !this.sharedRulesAccepted()) return false;
     if (this.playerCount < 2 || this.playerCount > 4) return false;
     if (new Set(this.setupColors).size !== this.playerCount) return false;
     if (this.gameMode === 'advantage' && this.advantagePreset === 'custom') {
@@ -452,7 +481,7 @@ export class App implements OnInit, OnDestroy {
       return;
     }
     this.sessionFacade.refreshStoredSummaries();
-    if (this.hasResumableMatch() || this.unsupportedSaveVersion() !== null) {
+    if (this.hasResumableMatch() || this.hasEditionIncompatibleSave() || this.unsupportedSaveVersion() !== null) {
       this.showReplaceSaveConfirm = true;
       this.refresh();
       return;
@@ -565,7 +594,7 @@ export class App implements OnInit, OnDestroy {
     };
 
     const saveRes = this.sessionFacade.createAndStartSession(matchConfig, options);
-    if (!saveRes.ok && saveRes.detail === 'UNSUPPORTED_FUTURE_VERSION_PRESENT') {
+    if (!saveRes.ok && (saveRes.detail === 'UNSUPPORTED_FUTURE_VERSION_PRESENT' || saveRes.detail === 'EDITION_INCOMPATIBLE')) {
       this.showReplaceSaveConfirm = true;
       this.refresh();
       return;
@@ -674,12 +703,12 @@ export class App implements OnInit, OnDestroy {
     this.diceDisplayByPlayer.set(playerIdAtStart, result);
     this.rolling = false;
     this.diceService.releaseLock();
-    this.resolveRoll(result, epoch);
+    await this.resolveRoll(result, epoch);
     this.backNavigation.flushQueuedBackRequestIfIdle();
     this.refresh();
   }
 
-  resolveRoll(result: number, epoch?: number): void {
+  resolveRoll(result: number, epoch?: number): Promise<void> | void {
     this.sessionFacade.clearPendingRoll();
     this.engine.maxConsecutiveSixes = this.maxConsecutiveSixes;
     const rollingPlayer = this.engine.currentPlayer;
@@ -745,14 +774,24 @@ export class App implements OnInit, OnDestroy {
       this.announcement = `Rolled ${result}. ${count} legal token${count > 1 ? 's' : ''} available — choose a highlighted token`;
     }
     this.save();
+    const automaticMove = this.moveSingleHumanToken();
+    if (automaticMove) return automaticMove;
     this.backNavigation.flushQueuedBackRequestIfIdle();
     this.refresh();
     this.scheduleComputerTurn();
   }
 
-  async selectToken(token: number, origin: ActionOrigin = 'human'): Promise<void> {
+  private moveSingleHumanToken(): Promise<void> | undefined {
+    const token = this.engine.automaticToken();
+    if (token === undefined || this.sessionStore.multiTabConflict()) return undefined;
+    this.validTokens = [];
+    return this.selectToken(token, 'human', true);
+  }
+
+  async selectToken(token: number, origin: ActionOrigin = 'human', automatic = false): Promise<void> {
     if (
       this.screen !== 'game' ||
+      this.sessionStore.multiTabConflict() !== null ||
       this.rolling ||
       this.animatingMove ||
       this.engine.phase !== 'SELECTING_TOKEN'
@@ -772,7 +811,7 @@ export class App implements OnInit, OnDestroy {
     if (
       !isValidDiceValue(dice) ||
       !isValidTokenIndex(token) ||
-      !this.validTokens.includes(token) ||
+      (automatic ? this.engine.automaticToken() !== token : !this.validTokens.includes(token)) ||
       !this.engine.legalMoves(dice, player).includes(token)
     ) {
       return;
@@ -799,7 +838,8 @@ export class App implements OnInit, OnDestroy {
     this.engine.phase = 'MOVING';
     this.animatingMove = true;
     this.validTokens = [];
-    this.announcement = `${player.name} moving token ${token + 1}...`;
+    this.announcement = automatic ? `${player.name} moves the single active token automatically.`
+      : `${player.name} moving token ${token + 1}...`;
     this.coordinator.markTokenMoving(epoch);
     this.refresh();
 
@@ -849,20 +889,25 @@ export class App implements OnInit, OnDestroy {
 
     this.engine.phase = 'SELECTING_TOKEN';
     const outcome = this.engine.move(token, dice);
+    this.engine.resolveTurn(dice, outcome.captures, outcome.finished);
 
     if (outcome.captures > 0 && previewedCaptures.length > 0) {
       try {
+        this.save();
         await this.tokenAnimation.animateCaptures({
           captures: previewedCaptures.map(c => ({
             playerId: c.playerId,
             tokenIndex: c.tokenIndex,
             color: c.color,
+            reversePath: this.engine.getReverseTrack(c.color, c.position).map(coord => this.toDisplayCoord(coord)),
             fromDisplayCoord: this.toDisplayCoord(c.coordinate),
             toYardDisplayCoord: this.getYardSlotDisplayCoord(c.color, c.tokenIndex)
           })),
           attackerColor: player.color,
           effects: this.visualEffects,
           audio: this.audio,
+          checkpoint: this.platform.isAndroidNative() ? this.persistence.flushPendingWrites() : undefined,
+          shouldSettle: () => !this.androidLifecycle.isActive() || document.hidden,
           reducedMotion: this.isReducedMotion()
         });
       } catch (error) {
@@ -894,7 +939,6 @@ export class App implements OnInit, OnDestroy {
     this.animatingMove = false;
 
     const previousPlayerId = player.id;
-    this.engine.resolveTurn(dice, outcome.captures, outcome.finished);
     const phaseAfterTurn = this.engine.phase as string;
 
     if (phaseAfterTurn === 'GAME_OVER') {
@@ -907,7 +951,7 @@ export class App implements OnInit, OnDestroy {
       this.announcement = outcome.captures
         ? `Captured ${outcome.captures} token${outcome.captures > 1 ? 's' : ''}! Bonus roll for ${player.name}`
         : outcome.finished
-          ? `Rolled a 6! Token reached home — bonus roll for ${player.name}`
+          ? `Token reached home! — bonus roll for ${player.name}`
           : `Rolled a 6! Bonus roll for ${player.name}`;
     } else {
       this.announcement = outcome.finished
@@ -923,7 +967,7 @@ export class App implements OnInit, OnDestroy {
       this.engine.currentPlayer.id,
       this.engine.currentPlayer.color
     );
-    this.save();
+    if (outcome.captures === 0) this.save();
     this.backNavigation.flushQueuedBackRequestIfIdle();
     this.refresh();
     this.scheduleComputerTurn();
@@ -1306,6 +1350,7 @@ export class App implements OnInit, OnDestroy {
 
     this.turnSequence++;
     this.turnManager.syncActivePlayer(this.engine.currentPlayer.id, this.engine.currentPlayer.color);
+    if (this.moveSingleHumanToken()) return;
     this.refresh();
     this.scheduleComputerTurn();
   }

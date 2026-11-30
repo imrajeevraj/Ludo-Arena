@@ -43,8 +43,18 @@
                   "maximumError": "12kB"
                 }
               ],
+              "fileReplacements": [
+                { "replace": "src/app/experimental-ai.ts", "with": "src/app/experimental-ai.production.ts" }
+              ],
               "outputHashing": "all",
               "serviceWorker": "ngsw-config.json"
+            },
+            "personal": {},
+            "commercial": {
+              "fileReplacements": [
+                { "replace": "src/app/experimental-ai.ts", "with": "src/app/experimental-ai.production.ts" },
+                { "replace": "src/app/edition.ts", "with": "src/app/edition.commercial.ts" }
+              ]
             },
             "development": {
               "optimization": false,

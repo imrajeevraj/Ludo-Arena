@@ -1,3 +1,4 @@
+import { boardRoute, earnsBonusRoll, LEGACY_RULESET } from '../../engine/board-routes';
 import {
   SAFE_SQUARES,
   isValidDiceValue,
@@ -103,6 +104,7 @@ export class SimulationEngine {
     tokenIndex: number,
     dice: number = snapshot.dice as number
   ): SimulationMoveResult {
+    const route = boardRoute(snapshot.ruleset);
     if (snapshot.phase !== 'SELECTING_TOKEN') {
       throw new Error('A token cannot be moved now');
     }
@@ -127,9 +129,9 @@ export class SimulationEngine {
 
     const oldPos = player.tokens[tokenIndex];
     const nextPos = oldPos < 0 ? 0 : oldPos + dice;
-    const destCoord = getCanonicalCoordinate(player.color, nextPos)!;
+    const destCoord = getCanonicalCoordinate(player.color, nextPos, snapshot.ruleset)!;
     const [row, col] = destCoord;
-    const canCaptureAtDest = nextPos < 52 && !SAFE_SQUARES.has(`${row},${col}`);
+    const canCaptureAtDest = nextPos < route.homeStart && !SAFE_SQUARES.has(`${row},${col}`);
     let captures = 0;
 
     const nextPlayers: AIPlayerSnapshot[] = snapshot.players.map((p, idx) => {
@@ -145,8 +147,8 @@ export class SimulationEngine {
       ];
       for (let i = 0; i < 4; i++) {
         const oppPos = oppTokens[i];
-        if (!isValidTokenPosition(oppPos) || oppPos < 0 || oppPos >= 52) continue;
-        const oppCoord = getCanonicalCoordinate(p.color, oppPos);
+        if (!isValidTokenPosition(oppPos) || oppPos < 0 || oppPos >= route.homeStart) continue;
+        const oppCoord = getCanonicalCoordinate(p.color, oppPos, snapshot.ruleset);
         if (oppCoord && oppCoord[0] === row && oppCoord[1] === col) {
           oppTokens[i] = -1;
           captures++;
@@ -163,7 +165,7 @@ export class SimulationEngine {
       player.tokens[3]
     ];
     movedTokens[tokenIndex] = nextPos;
-    const newFinished = movedTokens.filter(pos => pos === 57).length;
+    const newFinished = movedTokens.filter(pos => pos === route.finish).length;
 
     nextPlayers[playerIndex] = {
       ...player,
@@ -184,7 +186,7 @@ export class SimulationEngine {
         phase: 'RESOLVING_TURN'
       }),
       captures,
-      finished: nextPos === 57
+      finished: nextPos === route.finish
     };
   }
 
@@ -192,7 +194,7 @@ export class SimulationEngine {
     snapshot: AIStateSnapshot,
     dice: number,
     captures: number,
-    _reachedHome = false
+    reachedHome = false
   ): AIStateSnapshot {
     if (snapshot.phase === 'GAME_OVER') {
       return cloneAIStateSnapshot(snapshot, { dice: null });
@@ -221,7 +223,7 @@ export class SimulationEngine {
       return SimulationEngine.nextTurn(cloneAIStateSnapshot(snapshot, { consecutiveSixes: 0 }));
     }
 
-    if (dice === 6 || (snapshot.extraTurnOnCapture && captures > 0)) {
+    if (earnsBonusRoll(snapshot.ruleset ?? LEGACY_RULESET, dice, captures, reachedHome, snapshot.extraTurnOnCapture)) {
       return cloneAIStateSnapshot(snapshot, {
         consecutiveSixes: nextConsecutiveSixes,
         phase: 'WAITING_FOR_ROLL',

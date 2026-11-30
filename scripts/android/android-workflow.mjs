@@ -17,6 +17,11 @@ import * as path from 'node:path';
 
 const ROOT = process.cwd();
 const ANDROID_DIR = path.join(ROOT, 'android');
+const action = process.argv[2] || 'sync';
+const edition = action === 'package-all' ? process.argv[3] : undefined;
+if (edition && !['personal', 'commercial'].includes(edition)) {
+  throw new Error('Expected the personal or commercial build edition');
+}
 
 function resolveJdk21() {
   if (process.env.JAVA_HOME && fs.existsSync(path.join(process.env.JAVA_HOME, 'bin'))) {
@@ -98,14 +103,15 @@ function runCmd(cmd, args, cwd = ROOT, env = buildEnv()) {
 
 function runAngularBuildAndCapSync(env) {
   console.log('[1/2] Building fresh Angular production bundle (dist/ludo-arena/browser)...');
-  runCmd('npm', ['run', 'build'], ROOT, env);
+  runCmd('npm', ['run', edition ? 'build:' + edition : 'build'], ROOT, env);
   console.log('[2/2] Synchronizing production web assets & Capacitor plugins to Android...');
   runCmd('npx', ['cap', 'sync', 'android'], ROOT, env);
 }
 
 function runGradle(tasks, env) {
   const gradlew = process.platform === 'win32' ? 'gradlew.bat' : './gradlew';
-  runCmd(gradlew, tasks, ANDROID_DIR, env);
+  const editionProperty = edition === 'commercial' ? ['-PludoCommercialEdition=true'] : [];
+  runCmd(gradlew, [...tasks, ...editionProperty], ANDROID_DIR, env);
 }
 
 function sha256File(filePath) {
@@ -115,7 +121,7 @@ function sha256File(filePath) {
 }
 
 function exportDistributionArtifacts(buildTypes) {
-  const outDir = path.join(ROOT, 'dist', 'android-artifacts');
+  const outDir = path.join(ROOT, 'dist', 'android-artifacts', ...(edition ? [edition] : []));
   fs.mkdirSync(outDir, { recursive: true });
   const versionName = '1.0.0-beta.1';
   const hasReleaseSigning = Boolean(
@@ -186,7 +192,7 @@ function exportDistributionArtifacts(buildTypes) {
     const sumsContent = checksumLines.join('\n') + '\n';
     fs.writeFileSync(path.join(outDir, 'SHA256SUMS.txt'), sumsContent, 'utf8');
     const auditBuildDir = path.join(ROOT, 'audit/phase-06/evidence/android-build');
-    if (fs.existsSync(auditBuildDir)) {
+    if (!edition && fs.existsSync(auditBuildDir)) {
       fs.writeFileSync(path.join(auditBuildDir, 'SHA256SUMS.txt'), sumsContent, 'utf8');
     }
   }
@@ -194,7 +200,6 @@ function exportDistributionArtifacts(buildTypes) {
   return exported;
 }
 
-const action = process.argv[2] || 'sync';
 const env = buildEnv();
 
 switch (action) {

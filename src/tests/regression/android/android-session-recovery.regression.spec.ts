@@ -85,7 +85,7 @@ describe('P06.4 — Android Process-Death & Lifecycle Recovery Matrix (0 Duplica
     const boot1 = await bootNativeInstance();
     boot1.app.setup(1); // Human Red vs Computer Yellow
     boot1.app.startGame();
-    boot1.app.engine.players[0].tokens = [0, -1, -1, -1]; // Red at [6,1]
+    boot1.app.engine.players[0].tokens = [0, 55, -1, -1]; // Red at [6,1]
     boot1.app.engine.players[1].tokens = [27, -1, -1, -1]; // Yellow at [6,2] (Red pos 1!)
     boot1.app.save();
     await boot1.app.persistence.flushPendingWrites();
@@ -129,11 +129,10 @@ describe('P06.4 — Android Process-Death & Lifecycle Recovery Matrix (0 Duplica
     await boot3.app.persistence.flushPendingWrites();
 
     expect(boot3.app.continueGame()).toBe(true);
-    boot3.app.engine.players[0].tokens = [57, 57, 57, 56];
+    boot3.app.engine.players[0].tokens = [56, 56, 56, 55];
     boot3.app.engine.players[0].finished = 3;
     boot3.app.diceService.setRandomSource(() => 0.01); // rolls 1 -> finishes 4th token!
     await boot3.app.rollDice();
-    await boot3.app.selectToken(3);
     await boot3.app.persistence.flushPendingWrites();
     expect(boot3.app.engine.phase).toBe('GAME_OVER');
     boot3.fixture.destroy();

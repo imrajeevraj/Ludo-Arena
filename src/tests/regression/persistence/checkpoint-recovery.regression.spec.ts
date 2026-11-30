@@ -23,7 +23,7 @@ describe('P02.3 §5 & P02.8 — Interrupted Roll Recovery, Lifecycle Checkpoints
     app1.setPlayerCount(2);
     app1.startGame();
     // Place token at 5 so rolling a 2 is a legal move (cannot be forfeited)
-    app1.engine.players[0].tokens = [5, -1, -1, -1];
+    app1.engine.players[0].tokens = [5, 55, -1, -1];
     app1.save();
 
     // Force authoritative roll = 2 and stall animateRoll indefinitely to simulate page close mid-animation!

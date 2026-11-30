@@ -2,24 +2,10 @@ import { EnginePhase, Player, PlayerColor, TurnHistoryEntry, VALID_PLAYER_COLORS
 import { AggregateMatchStats } from '../models/session.models';
 import { BoundedRingBuffer, MAX_TURN_HISTORY } from './ring-buffer';
 
-export const COMMON_PATH: [number, number][] = [
-  [6, 1], [6, 2], [6, 3], [6, 4], [6, 5], [5, 6], [4, 6], [3, 6], [2, 6], [1, 6], [0, 6], [0, 7], [0, 8],
-  [1, 8], [2, 8], [3, 8], [4, 8], [5, 8], [6, 9], [6, 10], [6, 11], [6, 12], [6, 13], [6, 14], [7, 14],
-  [8, 14], [8, 13], [8, 12], [8, 11], [8, 10], [8, 9], [9, 8], [10, 8], [11, 8], [12, 8], [13, 8], [14, 8],
-  [14, 7], [14, 6], [13, 6], [12, 6], [11, 6], [10, 6], [9, 6], [8, 5], [8, 4], [8, 3], [8, 2], [8, 1], [8, 0],
-  [7, 0], [6, 0]
-];
-
-export const START_OFFSETS: Record<PlayerColor, number> = { red: 0, green: 13, yellow: 26, blue: 39 };
-export const SAFE_SQUARES = new Set(['6,1', '2,6', '1,8', '6,12', '8,13', '12,8', '13,6', '8,2']);
+import { boardRoute, earnsBonusRoll, LEGACY_RULESET, RulesetVersion, SAFE_SQUARES } from './board-routes';
+export { COMMON_PATH, START_OFFSETS, SAFE_SQUARES } from './board-routes';
 
 const COLOR_SET = new Set<PlayerColor>(VALID_PLAYER_COLORS);
-const HOME_PATHS: Record<PlayerColor, [number, number][]> = {
-  red: [[7, 1], [7, 2], [7, 3], [7, 4], [7, 5], [7, 6]],
-  green: [[1, 7], [2, 7], [3, 7], [4, 7], [5, 7], [6, 7]],
-  yellow: [[7, 13], [7, 12], [7, 11], [7, 10], [7, 9], [7, 8]],
-  blue: [[13, 7], [12, 7], [11, 7], [10, 7], [9, 7], [8, 7]]
-};
 
 /**
  * Centralized authoritative dice validator (P01.1 / REC-002).
@@ -29,8 +15,8 @@ export function isValidDiceValue(value: unknown): value is ValidDiceValue {
   return typeof value === 'number' && Number.isInteger(value) && value >= 1 && value <= 6;
 }
 
-export function isValidTokenPosition(position: unknown): position is number {
-  return typeof position === 'number' && Number.isInteger(position) && position >= -1 && position <= 57;
+export function isValidTokenPosition(position: unknown, finish = boardRoute().finish): position is number {
+  return typeof position === 'number' && Number.isInteger(position) && position >= -1 && position <= finish;
 }
 
 export function isValidTokenIndex(index: unknown): index is number {
@@ -52,7 +38,24 @@ export class GameEngine {
     totalSixes: 0
   };
 
-  constructor(public maxConsecutiveSixes = 3, public extraTurnOnCapture = true) {}
+  constructor(
+    public maxConsecutiveSixes = 3,
+    public extraTurnOnCapture = true,
+    public ruleset: RulesetVersion = LEGACY_RULESET
+  ) {}
+
+  get route() {
+    return boardRoute(this.ruleset);
+  }
+
+  automaticToken(): number | undefined {
+    if (this.ruleset === LEGACY_RULESET || this.phase !== 'SELECTING_TOKEN' ||
+        !isValidDiceValue(this.dice) || this.dice === 6 ||
+        this.currentPlayer?.type !== 'human') return undefined;
+    const active = this.currentPlayer.tokens.flatMap((position, index) =>
+      position >= 0 && position < this.route.finish ? [index] : []);
+    return active.length === 1 && this.legalMoves().includes(active[0]) ? active[0] : undefined;
+  }
 
   get history(): TurnHistoryEntry[] {
     return this.historyBuffer.toArray();
@@ -145,22 +148,18 @@ export class GameEngine {
   }
 
   getCoordinate(color: PlayerColor, position: number): [number, number] | null {
-    if (!COLOR_SET.has(color) || !isValidTokenPosition(position) || position < 0) return null;
-    if (position >= 52) {
-      const homeOffset = position - 52;
-      return HOME_PATHS[color][homeOffset] ?? null;
-    }
-    return COMMON_PATH[(START_OFFSETS[color] + position) % 52] ?? null;
+    if (!COLOR_SET.has(color) || !isValidTokenPosition(position, this.route.finish)) return null;
+    return this.route.coordinates[color][position] ?? null;
   }
 
   getStepPositions(fromPosition: number, dice: number): number[] {
-    if (!isValidDiceValue(dice) || !isValidTokenPosition(fromPosition) || fromPosition === 57) {
+    if (!isValidDiceValue(dice) || !isValidTokenPosition(fromPosition, this.route.finish) || fromPosition === this.route.finish) {
       return [];
     }
     if (fromPosition < 0) {
       return dice === 6 ? [0] : [];
     }
-    if (fromPosition + dice > 57) return [];
+    if (fromPosition + dice > this.route.finish) return [];
     const steps: number[] = [];
     for (let step = 1; step <= dice; step++) {
       steps.push(fromPosition + step);
@@ -174,6 +173,11 @@ export class GameEngine {
       .filter((coord): coord is [number, number] => coord !== null);
   }
 
+  getReverseTrack(color: PlayerColor, position: number): [number, number][] {
+    if (!isValidTokenPosition(position, this.route.homeStart - 1) || position < 0) return [];
+    return this.route.coordinates[color].slice(0, position + 1).reverse();
+  }
+
   previewCaptures(
     tokenIndex: number,
     dice: number = this.dice ?? Number.NaN,
@@ -183,7 +187,7 @@ export class GameEngine {
     if (!this.legalMoves(dice, player).includes(tokenIndex)) return [];
     const old = player.tokens[tokenIndex];
     const next = old < 0 ? 0 : old + dice;
-    if (next >= 52) return [];
+    if (next >= this.route.homeStart) return [];
     const coord = this.getCoordinate(player.color, next);
     if (!coord) return [];
     const [row, col] = coord;
@@ -199,7 +203,7 @@ export class GameEngine {
       if (opponent.id === player.id) continue;
       for (let i = 0; i < opponent.tokens.length; i++) {
         const oppPos = opponent.tokens[i];
-        if (!isValidTokenPosition(oppPos) || oppPos < 0 || oppPos >= 52) continue;
+        if (!isValidTokenPosition(oppPos) || oppPos < 0 || oppPos >= this.route.homeStart) continue;
         const oppCell = this.getCoordinate(opponent.color, oppPos);
         if (oppCell && oppCell[0] === row && oppCell[1] === col) {
           captured.push({
@@ -225,10 +229,10 @@ export class GameEngine {
     const legal: number[] = [];
     for (let tokenIndex = 0; tokenIndex < 4; tokenIndex++) {
       const position = player.tokens[tokenIndex];
-      if (!isValidTokenPosition(position) || position === 57) continue;
+      if (!isValidTokenPosition(position, this.route.finish) || position === this.route.finish) continue;
       if (position < 0) {
         if (dice === 6) legal.push(tokenIndex);
-      } else if (position + dice <= 57) {
+      } else if (position + dice <= this.route.finish) {
         legal.push(tokenIndex);
       }
     }
@@ -303,29 +307,18 @@ export class GameEngine {
       throw new Error('Invalid destination coordinate');
     }
 
-    // All preconditions verified — apply mutations atomically
-    player.tokens[tokenIndex] = next;
-    player.finished = player.tokens.filter(pos => pos === 57).length;
+    const captured = this.previewCaptures(tokenIndex, dice, player);
 
-    let captures = 0;
-    if (next < 52) {
-      const [row, col] = destinationCoord;
-      if (!SAFE_SQUARES.has(`${row},${col}`)) {
-        for (const opponent of this.players) {
-          if (opponent.id === player.id) continue;
-          for (let i = 0; i < opponent.tokens.length; i++) {
-            const oppPos = opponent.tokens[i];
-            if (!isValidTokenPosition(oppPos) || oppPos < 0 || oppPos >= 52) continue;
-            const opponentCell = this.getCoordinate(opponent.color, oppPos);
-            if (opponentCell && opponentCell[0] === row && opponentCell[1] === col) {
-              opponent.tokens[i] = -1;
-              captures++;
-            }
-          }
-        }
-        player.captured += captures;
-      }
+    // All preconditions verified â€” apply mutations atomically
+    player.tokens[tokenIndex] = next;
+    player.finished = player.tokens.filter(pos => pos === this.route.finish).length;
+
+    const captures = captured.length;
+    for (const target of captured) {
+      const opponent = this.players.find(p => p.id === target.playerId)!;
+      opponent.tokens[target.tokenIndex] = -1;
     }
+    player.captured += captures;
 
     this.historyBuffer.push({ playerId: player.id, dice, captures, timestamp: Date.now() });
     this.stats.totalMoves = Math.min(Number.MAX_SAFE_INTEGER, this.stats.totalMoves + 1);
@@ -334,7 +327,7 @@ export class GameEngine {
       this.ranking.push(player.id);
     }
     this.phase = 'RESOLVING_TURN';
-    return { captures, finished: next === 57 };
+    return { captures, finished: next === this.route.finish };
   }
 
   /**
@@ -347,7 +340,7 @@ export class GameEngine {
    * 6. Evaluate eligible bonus turn (rolling 6 or capture)
    * 7. Advance to next eligible player
    */
-  resolveTurn(dice: number, captures: number, _reachedHome: boolean): void {
+  resolveTurn(dice: number, captures: number, reachedHome: boolean): void {
     if (this.phase === 'GAME_OVER') {
       this.dice = null;
       return;
@@ -366,7 +359,7 @@ export class GameEngine {
 
     const player = this.currentPlayer;
     if (player) {
-      player.finished = player.tokens.filter(pos => pos === 57).length;
+      player.finished = player.tokens.filter(pos => pos === this.route.finish).length;
       if (player.finished === 4 && !this.ranking.includes(player.id)) {
         this.ranking.push(player.id);
       }
@@ -391,7 +384,7 @@ export class GameEngine {
       return;
     }
 
-    const extra = dice === 6 || (this.extraTurnOnCapture && captures > 0);
+    const extra = earnsBonusRoll(this.ruleset, dice, captures, reachedHome, this.extraTurnOnCapture);
     if (extra) {
       this.phase = 'WAITING_FOR_ROLL';
       this.dice = null;
@@ -419,7 +412,7 @@ export class GameEngine {
       }
     }
     for (const p of this.players) {
-      p.finished = p.tokens.filter(pos => pos === 57).length;
+      p.finished = p.tokens.filter(pos => pos === this.route.finish).length;
       if (p.finished === 4 && !dedupedRanking.includes(p.id)) {
         dedupedRanking.push(p.id);
       }

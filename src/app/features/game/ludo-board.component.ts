@@ -1,3 +1,4 @@
+import type { RulesetVersion } from '../../core/engine/board-routes';
 import {
   AfterViewInit,
   ChangeDetectionStrategy,
@@ -292,6 +293,7 @@ export class LudoBoardComponent implements AfterViewInit, OnDestroy {
   engine = input.required<GameEngine>();
   validTokens = input<number[]>([]);
   revision = input(0);
+  ruleset = input<RulesetVersion>();
   rolling = input(false);
   animatingMove = input(false);
   difficulty = input<Difficulty>('medium');
@@ -334,7 +336,7 @@ export class LudoBoardComponent implements AfterViewInit, OnDestroy {
     const tr = this.topRightColor();
     const br = this.bottomRightColor();
     const bl = this.bottomLeftColor();
-    const homeEntries = getHomeEntryDisplayCells(bl);
+    const homeEntries = getHomeEntryDisplayCells(bl, this.ruleset() ?? this.engine().ruleset);
 
     return Array.from({ length: 225 }, (_, key) => {
       const row = Math.floor(key / 15);
@@ -494,20 +496,20 @@ export class LudoBoardComponent implements AfterViewInit, OnDestroy {
       const captures = eng.previewCaptures(tokenIndex, dice, player);
       const nextCoord = eng.getCoordinate(player.color, nextPos);
       const landsSafe =
-        nextPos < 52 && nextCoord !== null && SAFE_SQUARES.has(`${nextCoord[0]},${nextCoord[1]}`);
+        nextPos < eng.route.homeStart && nextCoord !== null && SAFE_SQUARES.has(`${nextCoord[0]},${nextCoord[1]}`);
 
       let shortTag = `Step +${dice}`;
       let detailDesc = `advance ${dice} step${dice > 1 ? 's' : ''} to square ${nextPos}`;
       if (fromPos < 0) {
         shortTag = 'Exit Yard ★';
         detailDesc = 'release from yard onto protected start square';
-      } else if (nextPos === 57) {
+      } else if (nextPos === eng.route.finish) {
         shortTag = 'Finish Home!';
         detailDesc = 'enter final Home triangle and finish token';
       } else if (captures.length > 0) {
         shortTag = 'Capture!';
         detailDesc = `capture ${captures.length} opponent token${captures.length > 1 ? 's' : ''} and earn bonus roll`;
-      } else if (nextPos >= 52) {
+      } else if (nextPos >= eng.route.homeStart) {
         shortTag = 'Home Lane';
         detailDesc = `advance into protected ${player.color} home lane`;
       } else if (landsSafe) {
@@ -625,8 +627,8 @@ export class LudoBoardComponent implements AfterViewInit, OnDestroy {
       return 'SELECTABLE';
     }
     if (token.position < 0) return 'HOME';
-    if (token.position === 57) return 'FINISHED';
-    if (token.position >= 52) return 'ENTERING_HOME';
+    if (token.position === this.engine().route.finish) return 'FINISHED';
+    if (token.position >= this.engine().route.homeStart) return 'ENTERING_HOME';
     if (stackCount > 1) return 'STACKED';
     return 'IDLE';
   }

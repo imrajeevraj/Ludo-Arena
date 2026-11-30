@@ -19,12 +19,14 @@
 }
 .career-screen {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
   max-width: 58rem;
   margin: auto;
   padding: calc(1rem + var(--safe-top, 0px)) max(1rem, var(--safe-right, 0px)) calc(1rem + var(--safe-bottom, 0px)) max(1rem, var(--safe-left, 0px));
   color: var(--career-text);
   background: var(--career-bg);
+  overflow-wrap: anywhere;
 }
 .career-header, .career-tabs, .profile-heading, .dialog-actions {
   display: flex;
@@ -46,6 +48,7 @@ h2 { font-size: 1.35rem; }
 }
 button, input, select {
   min-height: 44px;
+  min-width: 0;
   max-width: 100%;
   padding: .45rem .7rem;
   font: inherit;
@@ -54,7 +57,7 @@ button, input, select {
   border: 1px solid var(--career-border);
   border-radius: .5rem;
 }
-button { cursor: pointer; font-weight: 700; }
+button { cursor: pointer; font-weight: 700; overflow-wrap: anywhere; }
 button[aria-pressed="true"], button:hover { background: var(--career-active); }
 button.danger { color: var(--career-danger); }
 button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid var(--career-accent); outline-offset: 2px; }

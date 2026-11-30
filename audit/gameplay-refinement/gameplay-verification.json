@@ -1,0 +1,274 @@
+{
+  "runtime": {
+    "android": {
+      "personal": {
+        "platform": "Android emulator (airplane mode)",
+        "edition": "personal",
+        "build": {
+          "applicationId": "com.smvmsoftware.ludoarena",
+          "debugSha256": "2b7ff0485a2daaab1f0970d50383f721eccf540c510010f046344adbb59e3512",
+          "androidVersion": "16",
+          "webview": "Chrome/134.0.6998.135"
+        },
+        "scenarios": {
+          "initialMatch": true
+        }
+      },
+      "commercial": {
+        "platform": "Android emulator (airplane mode)",
+        "edition": "commercial",
+        "build": {
+          "applicationId": "com.smvmsoftware.ludoarena.commercial",
+          "debugSha256": "8c58a6633be3c73b6864f843c87ea0ce0d10292a7ee5076a518ff6e39fbf6b04",
+          "androidVersion": "16",
+          "webview": "Chrome/134.0.6998.135"
+        },
+        "scenarios": {
+          "initialMatch": true,
+          "manualSix": true,
+          "automaticHomeEntry": {
+            "totalRolls": 1,
+            "totalMoves": 1,
+            "totalCaptures": 0,
+            "totalSixes": 0
+          },
+          "portraitAndLandscape": true,
+          "homeBonus": {
+            "totalRolls": 1,
+            "totalMoves": 1,
+            "totalCaptures": 0,
+            "totalSixes": 0
+          },
+          "reverseCaptureAndRecovery": {
+            "totalRolls": 1,
+            "totalMoves": 1,
+            "totalCaptures": 2,
+            "totalSixes": 0
+          },
+          "legacyRouteRetained": true,
+          "asymmetricSavePreserved": true
+        },
+        "complete": true
+      },
+      "personalDirectChecks": {
+        "edition": "personal",
+        "debugSha256": "2b7ff0485a2daaab1f0970d50383f721eccf540c510010f046344adbb59e3512",
+        "applicationId": "com.smvmsoftware.ludoarena",
+        "method": "ADB package hash, Android UI hierarchy and native checkpoint files",
+        "inAirplaneMode": true,
+        "launch": "Starting: Intent { cmp=com.smvmsoftware.ludoarena/.MainActivity }\r\nStatus: ok\r\nLaunchState: COLD\r\nActivity: com.smvmsoftware.ludoarena/.MainActivity\r\nTotalTime: 3769\r\nWaitTime: 3784\r\nComplete",
+        "manualSix": true,
+        "entry": {
+          "endPosition": 51,
+          "nextPlayerIndex": 1,
+          "moves": 1
+        },
+        "finish": {
+          "endPosition": 56,
+          "nextPlayerIndex": 0,
+          "moves": 1
+        }
+      },
+      "personalCaptureProbe": {
+        "installedSha256": "2b7ff0485a2daaab1f0970d50383f721eccf540c510010f046344adbb59e3512",
+        "observedReverseTraveler": true,
+        "restored": {
+          "totalRolls": 1,
+          "totalMoves": 1,
+          "totalCaptures": 2,
+          "totalSixes": 0
+        },
+        "nextPlayerIndex": 0
+      }
+    },
+    "chromium": {
+      "personal": {
+        "platform": "Chromium production build",
+        "edition": "personal",
+        "scenarios": {
+          "manualSix": true,
+          "automaticHomeEntry": {
+            "totalRolls": 1,
+            "totalMoves": 1,
+            "totalCaptures": 0,
+            "totalSixes": 0
+          },
+          "homeBonus": {
+            "totalRolls": 1,
+            "totalMoves": 1,
+            "totalCaptures": 0,
+            "totalSixes": 0
+          },
+          "reverseCaptureAndRecovery": {
+            "totalRolls": 1,
+            "totalMoves": 1,
+            "totalCaptures": 2,
+            "totalSixes": 0
+          },
+          "legacyRouteRetained": true,
+          "advantagePreserved": true,
+          "fourHardBots": {
+            "elapsedMs": 31823,
+            "totalRolls": 12,
+            "totalMoves": 12,
+            "totalCaptures": 5,
+            "totalSixes": 1
+          }
+        },
+        "complete": true
+      },
+      "commercial": {
+        "platform": "Chromium production build",
+        "edition": "commercial",
+        "scenarios": {
+          "manualSix": true,
+          "automaticHomeEntry": {
+            "totalRolls": 1,
+            "totalMoves": 1,
+            "totalCaptures": 0,
+            "totalSixes": 0
+          },
+          "homeBonus": {
+            "totalRolls": 1,
+            "totalMoves": 1,
+            "totalCaptures": 0,
+            "totalSixes": 0
+          },
+          "reverseCaptureAndRecovery": {
+            "totalRolls": 1,
+            "totalMoves": 1,
+            "totalCaptures": 2,
+            "totalSixes": 0
+          },
+          "legacyRouteRetained": true,
+          "asymmetricSavePreserved": true
+        },
+        "complete": true
+      }
+    }
+  },
+  "finalAndroidHashesMatched": {
+    "personal": true,
+    "commercial": true
+  },
+  "historicalBrowser": {
+    "pageErrorsCount": 0,
+    "all14MandatoryViewportsPassed": true,
+    "allIntermediateViewportsPassed": true,
+    "clsBoardTopDeltaPx": 0,
+    "allContrastsPassed": true,
+    "modalAccessibility": {
+      "initialFocusInsideModal": true,
+      "focusTrappedAfterTabs": true,
+      "rulesModalClosesOnEscape": true,
+      "focusRestoredToTrigger": true,
+      "winnerFitsLandscape": true
+    },
+    "all27WorkflowsPassed": true,
+    "failedWorkflows": [],
+    "failedViewports": [],
+    "warmHopCaptureFrameStats": {
+      "samples": 233,
+      "medianFps": 144.93,
+      "p50Ms": 6.9,
+      "p95Ms": 7,
+      "p99Ms": 13.8,
+      "maxMs": 20.9,
+      "droppedFrameRatioPct": 0
+    },
+    "edgeStatus": "VERIFIED"
+  },
+  "pwa": {
+    "verifiedAt": "2026-11-30T08:15:16.316Z",
+    "platformDetectedAsWeb": true,
+    "serviceWorkerRegisteredOnWeb": true,
+    "browserLocalStorageSaveVerified": true,
+    "darkThemeSwitchVerified": true,
+    "offlinePwaReloadVerified": true,
+    "winnerAndReplayVerified": true,
+    "responsiveViewports": [
+      {
+        "viewport": "390x844",
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      {
+        "viewport": "844x390",
+        "overflowX": 0,
+        "overflowY": 0
+      },
+      {
+        "viewport": "1920x1080",
+        "overflowX": 0,
+        "overflowY": 0
+      }
+    ],
+    "allViewportsZeroOverflow": true,
+    "consoleErrorsCount": 0,
+    "consoleErrors": []
+  },
+  "regression": {
+    "suites": 68,
+    "passingTests": 221,
+    "coveragePct": {
+      "lines": 95.98,
+      "statements": 94.8,
+      "functions": 94.82,
+      "branches": 90.25,
+      "branchesTrue": 100
+    },
+    "browserWorkflows": 27,
+    "androidFinalPackageVerified": {
+      "personal": true,
+      "commercial": true
+    },
+    "regressionMatches": 70000,
+    "persistenceRoundTrips": 182712,
+    "initialBundleKB": {
+      "personal": 477.66,
+      "commercial": 477.25
+    }
+  },
+  "simulation": {
+    "ruleset": "traditional-v2",
+    "dice1_8M": {
+      "totalRolls": 1800000,
+      "all16Pass": true,
+      "maxHistoryObserved": 250
+    },
+    "differential": {
+      "statesChecked": 52079,
+      "diceChecks": 312474,
+      "mismatches": 0
+    },
+    "match70k": {
+      "completed": 70000,
+      "stalled": 0,
+      "illegalMoves": 0,
+      "phantomTurns": 0,
+      "falseSafeSquareChoices": 0,
+      "invariantViolations": 0
+    },
+    "persistence10k": {
+      "matchesAttempted": 10000,
+      "matchesCompleted": 10000,
+      "roundTripsPassed": 182712,
+      "roundTripsFailed": 0
+    },
+    "animation50kAnd36Dice": "PASS",
+    "workersCompleted": 10
+  },
+  "tournament": {
+    "completed": 70000,
+    "invalidMoves": 0,
+    "wins": {
+      "2p_classic_medium_vs_easy": 84.77,
+      "2p_classic_hard_vs_medium": 62.55,
+      "2p_classic_hard_vs_original_hard": 83.05,
+      "2p_classic_expert_vs_hard": 47.59,
+      "3p_classic_mixed_difficulty": 59.73,
+      "4p_classic_mixed_all_tiers": 36.07,
+      "4p_asymmetric_advantage_mixed": 60.33
+    }
+  }
+}

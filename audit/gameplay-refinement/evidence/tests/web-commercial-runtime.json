@@ -1,0 +1,28 @@
+{
+  "platform": "Chromium production build",
+  "edition": "commercial",
+  "scenarios": {
+    "manualSix": true,
+    "automaticHomeEntry": {
+      "totalRolls": 1,
+      "totalMoves": 1,
+      "totalCaptures": 0,
+      "totalSixes": 0
+    },
+    "homeBonus": {
+      "totalRolls": 1,
+      "totalMoves": 1,
+      "totalCaptures": 0,
+      "totalSixes": 0
+    },
+    "reverseCaptureAndRecovery": {
+      "totalRolls": 1,
+      "totalMoves": 1,
+      "totalCaptures": 2,
+      "totalSixes": 0
+    },
+    "legacyRouteRetained": true,
+    "asymmetricSavePreserved": true
+  },
+  "complete": true
+}

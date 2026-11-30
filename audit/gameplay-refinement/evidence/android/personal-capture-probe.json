@@ -1,0 +1,11 @@
+{
+  "installedSha256": "2b7ff0485a2daaab1f0970d50383f721eccf540c510010f046344adbb59e3512",
+  "observedReverseTraveler": true,
+  "restored": {
+    "totalRolls": 1,
+    "totalMoves": 1,
+    "totalCaptures": 2,
+    "totalSixes": 0
+  },
+  "nextPlayerIndex": 0
+}

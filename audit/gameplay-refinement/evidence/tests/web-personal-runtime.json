@@ -1,0 +1,35 @@
+{
+  "platform": "Chromium production build",
+  "edition": "personal",
+  "scenarios": {
+    "manualSix": true,
+    "automaticHomeEntry": {
+      "totalRolls": 1,
+      "totalMoves": 1,
+      "totalCaptures": 0,
+      "totalSixes": 0
+    },
+    "homeBonus": {
+      "totalRolls": 1,
+      "totalMoves": 1,
+      "totalCaptures": 0,
+      "totalSixes": 0
+    },
+    "reverseCaptureAndRecovery": {
+      "totalRolls": 1,
+      "totalMoves": 1,
+      "totalCaptures": 2,
+      "totalSixes": 0
+    },
+    "legacyRouteRetained": true,
+    "advantagePreserved": true,
+    "fourHardBots": {
+      "elapsedMs": 31823,
+      "totalRolls": 12,
+      "totalMoves": 12,
+      "totalCaptures": 5,
+      "totalSixes": 1
+    }
+  },
+  "complete": true
+}

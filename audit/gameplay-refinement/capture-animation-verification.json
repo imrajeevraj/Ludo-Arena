@@ -1,0 +1,29 @@
+{
+  "reverseTimeline": {
+    "cases": 64,
+    "simultaneousTokensPerCase": 2,
+    "positions": [
+      0,
+      5,
+      25,
+      50
+    ],
+    "minDurationMs": 212,
+    "maxDurationMs": 1512,
+    "sampledSchedulerWorkP95Ms": 0.0024
+  },
+  "normalHopMsPerCell": 135,
+  "reverseMsPerCell": 26,
+  "durableCapture": {
+    "moves": 1,
+    "captures": 2,
+    "extraTurnCount": 1
+  },
+  "legacyBaselineRecording": "evidence/recordings/web-before-direct-capture.mp4",
+  "androidRecording": "evidence/recordings/android-personal-reverse-capture.mp4",
+  "recoveredOnExactApk": {
+    "personal": true,
+    "commercial": true
+  },
+  "animationTests": "evidence/tests/final-angular.txt"
+}

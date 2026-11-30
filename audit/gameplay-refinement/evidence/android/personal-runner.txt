@@ -1,0 +1,17 @@
+node : adb.exe: error: listener 'tcp:9345' not found
+At line:4 char:1
++ node scripts/android/run-android-emulator-e2e.mjs --gameplay-refineme ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (adb.exe: error:...9345' not found:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+file:///D:/Ludo/scripts/android/run-android-emulator-e2e.mjs:141
+    throw new Error(`Timeout waiting for selector: ${selector}`);
+          ^
+
+Error: Timeout waiting for selector: .move-choice:not([disabled])
+    at Object.waitForSelector (file:///D:/Ludo/scripts/android/run-android-emulator-e2e.mjs:141:11)
+    at async verifyGameplay (file:///D:/Ludo/scripts/android/verify-gameplay-refinement.mjs:83:3)
+    at async file:///D:/Ludo/scripts/android/run-android-emulator-e2e.mjs:344:5
+
+Node.js v20.20.0

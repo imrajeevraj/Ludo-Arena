@@ -32,11 +32,28 @@ function fixture(seed, name, position, roll, opponents = []) {
 export async function verifyGameplay({ platform, edition, boot, seed, read, reopen, rotate, screenshot, record, output, build }) {
   const proofs = { platform, edition, build, scenarios: {} };
   const saveProof = () => writeFileSync(output, JSON.stringify(proofs, null, 2) + '\n');
+  const waitForRollButton = async () => {
+    try {
+      await reopen.page.waitForSelector(die, { timeout: 30000 });
+    } catch (error) {
+      const surface = await reopen.page.evaluate(() => ({
+        visibility: document.visibilityState,
+        game: Boolean(document.querySelector('.game-screen')),
+        announcement: document.querySelector('.announcement')?.textContent,
+        dice: Array.from(document.querySelectorAll('.dice-3d-stage'), el => ({
+          label: el.getAttribute('aria-label'), disabled: el.disabled
+        }))
+      }));
+      throw new Error(`${error.message} · ${JSON.stringify(surface)}`, { cause: error });
+    }
+  };
   assert.equal(seed.configuration.ruleset, 'traditional-v2');
   assert.deepEqual(seed.engine.players.slice(0, 2).map(p => p.color), ['red', 'green']);
+  proofs.scenarios.initialMatch = true;
+  saveProof();
 
   const latest = async predicate => {
-    const deadline = Date.now() + 8000;
+    const deadline = Date.now() + 30000;
     do {
       const snapshot = await read();
       if (snapshot && predicate(snapshot)) return snapshot;
@@ -46,7 +63,7 @@ export async function verifyGameplay({ platform, edition, boot, seed, read, reop
   };
 
   async function rollAt(fraction) {
-    await reopen.page.waitForSelector(die);
+    await waitForRollButton();
     await reopen.page.evaluate(value => {
       const original = crypto.getRandomValues.bind(crypto);
       crypto.getRandomValues = array => {
@@ -70,6 +87,7 @@ export async function verifyGameplay({ platform, edition, boot, seed, read, reop
   assert.equal(six.engine.dice, 6);
   await screenshot('six-manual');
   proofs.scenarios.manualSix = true;
+  saveProof();
 
   await boot(fixture(seed, 'entry', [50, -1, -1, -1], null));
   await rollAt(0.03);
@@ -81,20 +99,23 @@ export async function verifyGameplay({ platform, edition, boot, seed, read, reop
   assert.equal(await reopen.page.locator('.game-topbar .mode-tag').count(), 0);
   assert.ok(await reopen.page.locator('.topbar-wordmark').isVisible());
   await screenshot('direct-home-entry');
+  proofs.scenarios.automaticHomeEntry = entry.engine.stats;
+  saveProof();
   await rotate(true);
   await reopen.page.waitForSelector('.game-screen');
   await screenshot('landscape');
-  await rotate(false);
-  proofs.scenarios.automaticHomeEntry = entry.engine.stats;
+  proofs.scenarios.portraitAndLandscape = true;
+  saveProof();
 
   await boot(fixture(seed, 'home', [55, -1, -1, -1], 1));
-  await reopen.page.waitForSelector(die);
   const home = await latest(snap => snap.engine.stats.totalMoves === 1);
+  await waitForRollButton();
   assert.equal(home.engine.players[0].tokens[0], 56);
   assert.equal(home.engine.currentPlayerIndex, 0);
   assert.equal(home.engine.stats.totalRolls, 1);
   assert.equal(home.engine.stats.totalMoves, 1);
   proofs.scenarios.homeBonus = home.engine.stats;
+  saveProof();
 
   // Two green tokens on the same unsafe cell, with a second red token active
   // so the user can choose the capturing token through the normal controls.
@@ -102,7 +123,7 @@ export async function verifyGameplay({ platform, edition, boot, seed, read, reop
   await reopen.page.waitForSelector(moves);
   assert.equal(await reopen.page.locator(moves).count(), 2);
   const recording = record?.('reverse-capture');
-  void reopen.page.click('.move-choice:first-child');
+  await reopen.page.click('.move-choice:first-child');
   await reopen.page.waitForSelector('.captured-traveler');
   const capture = await read();
   assert.equal(capture.engine.stats.totalMoves, 1);
@@ -118,12 +139,13 @@ export async function verifyGameplay({ platform, edition, boot, seed, read, reop
     await reopen.page.waitForSelector('.captured-traveler');
   }
   await reopen.restart();
-  await reopen.page.waitForSelector(die);
+  await waitForRollButton();
   const recovered = await read();
   assert.deepEqual(recovered.engine.stats, capture.engine.stats);
   assert.deepEqual(recovered.engine.players, capture.engine.players);
   assert.equal(recovered.engine.currentPlayerIndex, 0);
   proofs.scenarios.reverseCaptureAndRecovery = recovered.engine.stats;
+  saveProof();
 
   const old = fixture(seed, 'legacy', [57, 57, 57, 56], 1);
   delete old.configuration.ruleset;

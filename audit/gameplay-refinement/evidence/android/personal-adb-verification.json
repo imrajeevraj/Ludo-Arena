@@ -1,0 +1,19 @@
+{
+  "edition": "personal",
+  "debugSha256": "2b7ff0485a2daaab1f0970d50383f721eccf540c510010f046344adbb59e3512",
+  "applicationId": "com.smvmsoftware.ludoarena",
+  "method": "ADB package hash, Android UI hierarchy and native checkpoint files",
+  "inAirplaneMode": true,
+  "launch": "Starting: Intent { cmp=com.smvmsoftware.ludoarena/.MainActivity }\r\nStatus: ok\r\nLaunchState: COLD\r\nActivity: com.smvmsoftware.ludoarena/.MainActivity\r\nTotalTime: 3769\r\nWaitTime: 3784\r\nComplete",
+  "manualSix": true,
+  "entry": {
+    "endPosition": 51,
+    "nextPlayerIndex": 1,
+    "moves": 1
+  },
+  "finish": {
+    "endPosition": 56,
+    "nextPlayerIndex": 0,
+    "moves": 1
+  }
+}

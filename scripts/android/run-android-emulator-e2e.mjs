@@ -294,6 +294,47 @@ if (adb(['emu', 'avd', 'name']).split(/\r?\n/)[0].trim() !== AVD_NAME) {
   throw new Error('Expected the dedicated ' + AVD_NAME + ' emulator');
 }
 
+if (process.argv.includes('--check-prepared-capture')) {
+  const read = () => JSON.parse(adb(['shell', 'run-as', PKG, 'cat', 'files/ludo-arena-checkpoints/ludo-arena-save.json']));
+  const started = read();
+  if (started.engine.phase !== 'SELECTING_TOKEN' || started.engine.dice !== 5) {
+    throw new Error('The prepared capture checkpoint must have an unresolved five');
+  }
+  const priorNetwork = adb(['shell', 'settings', 'get', 'global', 'airplane_mode_on']);
+  let cdp;
+  try {
+    adb(['shell', 'cmd', 'connectivity', 'airplane-mode', 'enable']);
+    adb(['shell', 'am', 'force-stop', PKG]);
+    adb(['shell', 'am', 'start', '-W', '-n', ACTIVITY]);
+    cdp = await connectWebViewCdp();
+    await cdp.page.click('.move-choice:first-child');
+    await cdp.page.waitForSelector('.captured-traveler');
+    const committed = read();
+    adb(['shell', 'am', 'force-stop', PKG]);
+    await cdp.browser.close();
+    adb(['shell', 'am', 'start', '-W', '-n', ACTIVITY]);
+    cdp = await connectWebViewCdp();
+    await cdp.page.waitForSelector('.dice-3d-stage:not([disabled])', { timeout: 30000 });
+    const recovered = read();
+    if (recovered.sessionId !== started.sessionId || recovered.engine.stats.totalMoves !== 1 ||
+      recovered.engine.stats.totalCaptures !== 2 || recovered.engine.currentPlayerIndex !== 0 ||
+      recovered.engine.players[1].tokens.some(position => position !== -1) ||
+      JSON.stringify(committed.engine.stats) !== JSON.stringify(recovered.engine.stats)) {
+      throw new Error('Prepared capture did not restore exactly once');
+    }
+    const installedPath = adb(['shell', 'pm', 'path', PKG]).split(/\r?\n/)[0].replace('package:', '');
+    const installedSha256 = adb(['shell', 'sha256sum', installedPath]).split(/\s+/)[0];
+    fs.writeFileSync(path.join(ROOT, 'audit/gameplay-refinement/evidence/android/personal-capture-probe.json'),
+      JSON.stringify({ installedSha256, observedReverseTraveler: true, restored: recovered.engine.stats,
+        nextPlayerIndex: recovered.engine.currentPlayerIndex }, null, 2));
+  } finally {
+    await cdp?.browser.close();
+    adb(['forward', '--remove', 'tcp:' + CDP_PORT], true);
+    adb(['shell', 'cmd', 'connectivity', 'airplane-mode', priorNetwork === '1' ? 'enable' : 'disable'], true);
+  }
+  process.exit(0);
+}
+
 if (process.argv.includes('--gameplay-refinement')) {
   const edition = process.argv.includes('--commercial') ? 'commercial' : 'personal';
   const { verifyGameplay } = await import('./verify-gameplay-refinement.mjs');
@@ -351,12 +392,16 @@ if (process.argv.includes('--gameplay-refinement')) {
       },
       rotate: async landscape => {
         adb(['shell', 'wm', 'user-rotation', 'lock', landscape ? '1' : '0']);
-        await sleep(1200);
-        const width = await session.page.evaluate(() => [innerWidth, innerHeight]);
-        if (landscape !== (width[0] > width[1])) throw new Error('Android did not rotate to the requested orientation');
+        const deadline = Date.now() + 15000;
+        do {
+          const [width, height] = await session.page.evaluate(() => [innerWidth, innerHeight]);
+          if (landscape === (width > height)) return;
+          await sleep(250);
+        } while (Date.now() < deadline);
+        throw new Error('Android did not rotate to the requested orientation');
       },
       screenshot: name => adbScreencap(path.join(root, 'screenshots', 'android-' + edition + '-' + name + '.png')),
-      record: edition === 'personal' ? async name => {
+      record: process.argv.includes('--record-capture') ? async name => {
         const capturePath = '/data/local/tmp/ludo-refinement-capture.mp4';
         await new Promise((resolve, reject) => {
           execFile(ADB, ['shell', 'screenrecord', '--size', '540x1200', '--time-limit', '7', capturePath],

@@ -1,14 +1,10 @@
-import { ENABLE_EXPERIMENTAL_AI } from '../../../experimental-ai';
+import { loadExperimentalStrategy } from '../../../experimental-ai';
 import { DestroyRef, Injectable, OnDestroy, Optional, signal } from '@angular/core';
 import { GameEngine, isValidDiceValue } from '../../engine/game-engine';
 import { DiceConfiguration } from '../../models/game.models';
 import { DiceProbabilityService } from '../../services/dice.service';
 import { GameSessionStore } from '../../state/game-session.store';
-import {
-  AIDecisionEngine,
-  isExpertStrategyRegistered,
-  registerExpertStrategy
-} from '../engine/ai-decision-engine';
+import { AIDecisionEngine } from '../engine/ai-decision-engine';
 import {
   createAIStateSnapshot,
   deriveDeterministicTurnSeed
@@ -83,15 +79,11 @@ export class AIDecisionService implements OnDestroy {
   }
 
   /**
-   * Lazily loads the optional Expert strategy chunk (kept out of the initial bundle, P03.11).
-   * Until loaded, `expert` requests deterministically fall back to Hard with an explicit reason.
+   * Registers Expert for the experimental environment. Production resolves Expert requests to Hard.
    */
   async loadExpertStrategy(): Promise<void> {
-    if (!ENABLE_EXPERIMENTAL_AI) return;
     await this.loadAdvancedSearch();
-    if (isExpertStrategyRegistered()) return;
-    const mod = await import('../strategies/expert.strategy');
-    registerExpertStrategy(new mod.ExpertStrategy());
+    await loadExperimentalStrategy();
   }
 
   setDeterministicSeed(seed: number | null): void {

@@ -1,1 +1,1 @@
-export const ENABLE_EXPERIMENTAL_AI = false;
+export async function loadExperimentalStrategy(): Promise<void> {}

@@ -45,15 +45,34 @@ export async function verifyGameplay({ platform, edition, boot, seed, read, reop
     throw new Error('Expected checkpoint did not reach storage');
   };
 
-  await boot(fixture(seed, 'six', [56, 56, 56, 50], 6));
+  async function rollAt(fraction) {
+    await reopen.page.waitForSelector(die);
+    await reopen.page.evaluate(value => {
+      const original = crypto.getRandomValues.bind(crypto);
+      crypto.getRandomValues = array => {
+        if (array instanceof Uint32Array && array.length === 1) {
+          crypto.getRandomValues = original;
+          array[0] = Math.floor(value * 0x100000000);
+          return array;
+        }
+        return original(array);
+      };
+    }, fraction);
+    await reopen.page.click(die);
+  }
+
+  await boot(fixture(seed, 'six', [56, 56, 56, 50], null));
+  await rollAt(0.98);
   await reopen.page.waitForSelector(moves);
   assert.equal(await reopen.page.locator(moves).count(), 1);
-  assert.equal((await read()).engine.stats.totalMoves, 0);
+  const six = await latest(snap => snap.engine.phase === 'SELECTING_TOKEN');
+  assert.equal(six.engine.stats.totalMoves, 0);
+  assert.equal(six.engine.dice, 6);
   await screenshot('six-manual');
   proofs.scenarios.manualSix = true;
 
-  await boot(fixture(seed, 'entry', [50, -1, -1, -1], 1));
-  await reopen.page.waitForSelector(die);
+  await boot(fixture(seed, 'entry', [50, -1, -1, -1], null));
+  await rollAt(0.03);
   const entry = await latest(snap => snap.engine.stats.totalMoves === 1);
   assert.equal(entry.engine.players[0].tokens[0], 51);
   assert.equal(entry.engine.currentPlayerIndex, 1);

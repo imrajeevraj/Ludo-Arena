@@ -1,0 +1,17 @@
+{
+  "edition": "commercial",
+  "applicationId": "com.smvmsoftware.ludoarena.commercial",
+  "installedSha256": "785492e57fc335594264fe22dcc3b65680c55b3c81d02400fd47944eb0e9ca79",
+  "airplaneMode": true,
+  "checkpointBeforeLedger": true,
+  "restartAfterBlockedLedgerWrite": true,
+  "restartAfterLedgerCommit": true,
+  "automaticMoves": 1,
+  "rolls": 1,
+  "xp": 70,
+  "duplicateRecords": 0,
+  "duplicateRewards": 0,
+  "replayCreatedNewSession": true,
+  "traditionalReplay": true,
+  "profileHistoryUi": true
+}

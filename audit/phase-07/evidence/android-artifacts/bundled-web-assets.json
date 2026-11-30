@@ -1,0 +1,32 @@
+﻿[
+    {
+        "edition":  "personal",
+        "artifact":  "LudoArena-1.0.0-beta.1-debug.apk",
+        "productionJavaScriptAndCssFilesMatched":  30
+    },
+    {
+        "edition":  "personal",
+        "artifact":  "LudoArena-1.0.0-beta.1-release-unsigned.apk",
+        "productionJavaScriptAndCssFilesMatched":  30
+    },
+    {
+        "edition":  "personal",
+        "artifact":  "LudoArena-1.0.0-beta.1-release.aab",
+        "productionJavaScriptAndCssFilesMatched":  30
+    },
+    {
+        "edition":  "commercial",
+        "artifact":  "LudoArena-1.0.0-beta.1-debug.apk",
+        "productionJavaScriptAndCssFilesMatched":  30
+    },
+    {
+        "edition":  "commercial",
+        "artifact":  "LudoArena-1.0.0-beta.1-release-unsigned.apk",
+        "productionJavaScriptAndCssFilesMatched":  30
+    },
+    {
+        "edition":  "commercial",
+        "artifact":  "LudoArena-1.0.0-beta.1-release.aab",
+        "productionJavaScriptAndCssFilesMatched":  30
+    }
+]

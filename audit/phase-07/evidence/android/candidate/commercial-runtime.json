@@ -1,0 +1,14 @@
+{
+  "platform": "Android emulator (airplane mode)",
+  "edition": "commercial",
+  "build": {
+    "applicationId": "com.smvmsoftware.ludoarena.commercial",
+    "debugSha256": "785492e57fc335594264fe22dcc3b65680c55b3c81d02400fd47944eb0e9ca79",
+    "androidVersion": "16",
+    "webview": "Chrome/134.0.6998.135"
+  },
+  "scenarios": {
+    "initialMatch": true,
+    "manualSix": true
+  }
+}

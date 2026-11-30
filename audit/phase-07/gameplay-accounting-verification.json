@@ -1,0 +1,99 @@
+{
+  "baseline": "bb0ab33fc402fbf1e35a3506469e1cddf9b51f0c",
+  "unit": "evidence/tests/automated-tests.txt",
+  "unitGate": true,
+  "canonicalRouteSource": "src/app/core/engine/board-routes.ts",
+  "unitCoverage": [
+    "manual six",
+    "automatic move and distance",
+    "yard release",
+    "single home bonus",
+    "multi-token capture and single bonus",
+    "terminal home without a bonus"
+  ],
+  "reverseAnimationAccounting": "No mutation callback. Capture accounting is applied once before presentation.",
+  "allFourRoutesVerified": "evidence/simulations/reverse-routes.json",
+  "trackedAccountingRoundTrips": 182712,
+  "accountingRoundTripMismatches": 0,
+  "browser": {
+    "personal": {
+      "edition": "personal",
+      "browser": "158.0.8127.37",
+      "testedViewport": [
+        390,
+        844
+      ],
+      "profileSetup": true,
+      "authoritativeRolls": 1,
+      "automaticMoves": 1,
+      "xp": 70,
+      "simultaneousCompletionTabs": true,
+      "duplicateRecords": 0,
+      "duplicateRewards": 0,
+      "replayNewIdentity": true,
+      "offlineServiceWorkerCareer": true,
+      "historyDetails": true,
+      "editionSpecificDatabase": true,
+      "deletionRedactedRecord": true,
+      "pageErrors": []
+    },
+    "commercial": {
+      "edition": "commercial",
+      "browser": "158.0.8127.37",
+      "testedViewport": [
+        390,
+        844
+      ],
+      "profileSetup": true,
+      "authoritativeRolls": 1,
+      "automaticMoves": 1,
+      "xp": 70,
+      "simultaneousCompletionTabs": true,
+      "duplicateRecords": 0,
+      "duplicateRewards": 0,
+      "replayNewIdentity": true,
+      "offlineServiceWorkerCareer": true,
+      "historyDetails": true,
+      "editionSpecificDatabase": true,
+      "deletionRedactedRecord": true,
+      "refusedTaggedAndUntaggedAsymmetricSave": true,
+      "pageErrors": []
+    }
+  },
+  "native": {
+    "personal": {
+      "edition": "personal",
+      "applicationId": "com.smvmsoftware.ludoarena",
+      "installedSha256": "457afee234e04b5c0eb59758324fbe56ea23285eab8024e7ef97357c913fc905",
+      "airplaneMode": true,
+      "checkpointBeforeLedger": true,
+      "restartAfterBlockedLedgerWrite": true,
+      "restartAfterLedgerCommit": true,
+      "automaticMoves": 1,
+      "rolls": 1,
+      "xp": 70,
+      "duplicateRecords": 0,
+      "duplicateRewards": 0,
+      "replayCreatedNewSession": true,
+      "traditionalReplay": true,
+      "profileHistoryUi": true
+    },
+    "commercial": {
+      "edition": "commercial",
+      "applicationId": "com.smvmsoftware.ludoarena.commercial",
+      "installedSha256": "995959a3ba13de8c6faa2f5d68ef570637fe1b815f038499c57e2615ecc7e5eb",
+      "airplaneMode": true,
+      "checkpointBeforeLedger": true,
+      "restartAfterBlockedLedgerWrite": true,
+      "restartAfterLedgerCommit": true,
+      "automaticMoves": 1,
+      "rolls": 1,
+      "xp": 70,
+      "duplicateRecords": 0,
+      "duplicateRewards": 0,
+      "replayCreatedNewSession": true,
+      "traditionalReplay": true,
+      "profileHistoryUi": true
+    }
+  }
+}

@@ -1,0 +1,18 @@
+node : cmd: Can't find service: package
+At line:2 char:1
++ node scripts/android/run-android-emulator-e2e.mjs --phase07 --final-a ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (cmd: Can't find service: package:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+cmd: Can't find service: package
+cmd: Can't find service: package
+cmd: Can't find service: package
+cmd: Can't find service: package
+cmd: Can't find service: package
+cmd: Can't find service: package
+cmd: Can't find service: package
+cmd: Can't find service: package
+cmd: Can't find service: package
+personal offline career recovery and replay passed.
+personal offline gameplay and edition isolation passed.

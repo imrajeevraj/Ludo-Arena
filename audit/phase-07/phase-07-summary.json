@@ -1,0 +1,357 @@
+{
+  "phase": 7,
+  "status": "CONDITIONAL",
+  "baseline": "bb0ab33fc402fbf1e35a3506469e1cddf9b51f0c",
+  "branch": "feature/phase-07-local-progression",
+  "completionEstimatePercent": 95.2,
+  "automatedTestsPassed": 228,
+  "historicalBrowserWorkflowsPassed": 27,
+  "historicalRegressions": {
+    "ruleset": "traditional-v2",
+    "dice1_8M": {
+      "totalRolls": 1800000,
+      "all16Pass": true,
+      "maxHistoryObserved": 250
+    },
+    "differential": {
+      "statesChecked": 52079,
+      "diceChecks": 312474,
+      "mismatches": 0
+    },
+    "match70k": {
+      "completed": 70000,
+      "stalled": 0,
+      "illegalMoves": 0,
+      "phantomTurns": 0,
+      "falseSafeSquareChoices": 0,
+      "invariantViolations": 0
+    },
+    "persistence10k": {
+      "matchesAttempted": 10000,
+      "matchesCompleted": 10000,
+      "roundTripsPassed": 182712,
+      "roundTripsFailed": 0,
+      "accountingMismatches": 0
+    },
+    "animation50kAnd36Dice": "PASS",
+    "workersCompleted": 10,
+    "finalCounterReadBackVerified": true
+  },
+  "phase07StatisticalSimulationPassed": true,
+  "masterPromptAvailable": false,
+  "aiTournamentEvidence": "evidence/simulations/ai-tournament-results.json",
+  "expertShipped": false,
+  "webInitialBundleKB": {
+    "personal": 496.23,
+    "commercial": 495.82
+  },
+  "browserCareer": {
+    "personal": {
+      "edition": "personal",
+      "browser": "158.0.8127.37",
+      "testedViewport": [
+        390,
+        844
+      ],
+      "profileSetup": true,
+      "authoritativeRolls": 1,
+      "automaticMoves": 1,
+      "xp": 70,
+      "simultaneousCompletionTabs": true,
+      "duplicateRecords": 0,
+      "duplicateRewards": 0,
+      "replayNewIdentity": true,
+      "offlineServiceWorkerCareer": true,
+      "historyDetails": true,
+      "editionSpecificDatabase": true,
+      "deletionRedactedRecord": true,
+      "pageErrors": []
+    },
+    "commercial": {
+      "edition": "commercial",
+      "browser": "158.0.8127.37",
+      "testedViewport": [
+        390,
+        844
+      ],
+      "profileSetup": true,
+      "authoritativeRolls": 1,
+      "automaticMoves": 1,
+      "xp": 70,
+      "simultaneousCompletionTabs": true,
+      "duplicateRecords": 0,
+      "duplicateRewards": 0,
+      "replayNewIdentity": true,
+      "offlineServiceWorkerCareer": true,
+      "historyDetails": true,
+      "editionSpecificDatabase": true,
+      "deletionRedactedRecord": true,
+      "refusedTaggedAndUntaggedAsymmetricSave": true,
+      "pageErrors": []
+    }
+  },
+  "androidArtifacts": {
+    "personal": {
+      "applicationId": "com.smvmsoftware.ludoarena",
+      "files": [
+        {
+          "path": "dist/phase07-final-android-artifacts/personal/LudoArena-1.0.0-beta.1-debug.apk",
+          "sha256": "457afee234e04b5c0eb59758324fbe56ea23285eab8024e7ef97357c913fc905",
+          "bytes": 4329736,
+          "badging": "evidence/android-artifacts/personal-LudoArena-1.0.0-beta.1-debug-badging.txt",
+          "signature": "evidence/android-artifacts/personal-LudoArena-1.0.0-beta.1-debug-signature.txt",
+          "signing": "debug-signed"
+        },
+        {
+          "path": "dist/phase07-final-android-artifacts/personal/LudoArena-1.0.0-beta.1-release-unsigned.apk",
+          "sha256": "fa1c632ac8db626f36a0612030e07f3796c3d18f8db28a3394124d147c05bd8a",
+          "bytes": 3374570,
+          "badging": "evidence/android-artifacts/personal-LudoArena-1.0.0-beta.1-release-unsigned-badging.txt",
+          "signature": "evidence/android-artifacts/personal-LudoArena-1.0.0-beta.1-release-unsigned-signature.txt",
+          "signing": "unsigned"
+        },
+        {
+          "path": "dist/phase07-final-android-artifacts/personal/LudoArena-1.0.0-beta.1-release.aab",
+          "sha256": "4c6ad59183999d75aa7007239c29427711baed594659468eefdfc0f5ab08e402",
+          "bytes": 3246839,
+          "manifest": "evidence/android-artifacts/personal-aab-manifest.json",
+          "signing": "unsigned"
+        }
+      ]
+    },
+    "commercial": {
+      "applicationId": "com.smvmsoftware.ludoarena.commercial",
+      "files": [
+        {
+          "path": "dist/phase07-final-android-artifacts/commercial/LudoArena-1.0.0-beta.1-debug.apk",
+          "sha256": "995959a3ba13de8c6faa2f5d68ef570637fe1b815f038499c57e2615ecc7e5eb",
+          "bytes": 4329612,
+          "badging": "evidence/android-artifacts/commercial-LudoArena-1.0.0-beta.1-debug-badging.txt",
+          "signature": "evidence/android-artifacts/commercial-LudoArena-1.0.0-beta.1-debug-signature.txt",
+          "signing": "debug-signed"
+        },
+        {
+          "path": "dist/phase07-final-android-artifacts/commercial/LudoArena-1.0.0-beta.1-release-unsigned.apk",
+          "sha256": "decbfeb9566f7d3576c3b628cd7715012e02b591ec57c0137baf39eba7d36b05",
+          "bytes": 3374486,
+          "badging": "evidence/android-artifacts/commercial-LudoArena-1.0.0-beta.1-release-unsigned-badging.txt",
+          "signature": "evidence/android-artifacts/commercial-LudoArena-1.0.0-beta.1-release-unsigned-signature.txt",
+          "signing": "unsigned"
+        },
+        {
+          "path": "dist/phase07-final-android-artifacts/commercial/LudoArena-1.0.0-beta.1-release.aab",
+          "sha256": "80642cf1b384a7f32369173d3ef582640ec9e934b60d21a6f2a756089cc19518",
+          "bytes": 3246753,
+          "manifest": "evidence/android-artifacts/commercial-aab-manifest.json",
+          "signing": "unsigned"
+        }
+      ]
+    }
+  },
+  "uninterruptedScopedEmulatorQualification": true,
+  "scopedEmulatorEvidence": {
+    "personal": "evidence/android/personal-complete.json",
+    "commercial": "evidence/android/commercial-complete.json"
+  },
+  "partialEmulatorScenarios": {
+    "personal": {
+      "initialMatch": true,
+      "manualSix": true,
+      "automaticHomeEntry": {
+        "totalRolls": 1,
+        "totalMoves": 1,
+        "totalCaptures": 0,
+        "totalSixes": 0
+      },
+      "portraitAndLandscape": true,
+      "homeBonus": {
+        "totalRolls": 1,
+        "totalMoves": 1,
+        "totalCaptures": 0,
+        "totalSixes": 0
+      },
+      "reverseCaptureAndRecovery": {
+        "totalRolls": 1,
+        "totalMoves": 1,
+        "totalCaptures": 2,
+        "totalSixes": 0
+      },
+      "reverseCaptureAccounting": [
+        {
+          "rolls": 0,
+          "sixes": 0,
+          "automatic": 0,
+          "manual": 1,
+          "computer": 0,
+          "releases": 0,
+          "distance": 5,
+          "captureMoves": 1,
+          "captures": 2,
+          "captured": 0,
+          "finishes": 0,
+          "captureBonuses": 1,
+          "homeBonuses": 0,
+          "sixBonuses": 0
+        },
+        {
+          "rolls": 0,
+          "sixes": 0,
+          "automatic": 0,
+          "manual": 0,
+          "computer": 0,
+          "releases": 0,
+          "distance": 0,
+          "captureMoves": 0,
+          "captures": 0,
+          "captured": 2,
+          "finishes": 0,
+          "captureBonuses": 0,
+          "homeBonuses": 0,
+          "sixBonuses": 0
+        },
+        {
+          "rolls": 0,
+          "sixes": 0,
+          "automatic": 0,
+          "manual": 0,
+          "computer": 0,
+          "releases": 0,
+          "distance": 0,
+          "captureMoves": 0,
+          "captures": 0,
+          "captured": 0,
+          "finishes": 0,
+          "captureBonuses": 0,
+          "homeBonuses": 0,
+          "sixBonuses": 0
+        },
+        {
+          "rolls": 0,
+          "sixes": 0,
+          "automatic": 0,
+          "manual": 0,
+          "computer": 0,
+          "releases": 0,
+          "distance": 0,
+          "captureMoves": 0,
+          "captures": 0,
+          "captured": 0,
+          "finishes": 0,
+          "captureBonuses": 0,
+          "homeBonuses": 0,
+          "sixBonuses": 0
+        }
+      ],
+      "legacyRouteRetained": true,
+      "advantagePreserved": true
+    },
+    "commercial": {
+      "initialMatch": true,
+      "manualSix": true,
+      "automaticHomeEntry": {
+        "totalRolls": 1,
+        "totalMoves": 1,
+        "totalCaptures": 0,
+        "totalSixes": 0
+      },
+      "portraitAndLandscape": true,
+      "homeBonus": {
+        "totalRolls": 1,
+        "totalMoves": 1,
+        "totalCaptures": 0,
+        "totalSixes": 0
+      },
+      "reverseCaptureAndRecovery": {
+        "totalRolls": 1,
+        "totalMoves": 1,
+        "totalCaptures": 2,
+        "totalSixes": 0
+      },
+      "reverseCaptureAccounting": [
+        {
+          "rolls": 0,
+          "sixes": 0,
+          "automatic": 0,
+          "manual": 1,
+          "computer": 0,
+          "releases": 0,
+          "distance": 5,
+          "captureMoves": 1,
+          "captures": 2,
+          "captured": 0,
+          "finishes": 0,
+          "captureBonuses": 1,
+          "homeBonuses": 0,
+          "sixBonuses": 0
+        },
+        {
+          "rolls": 0,
+          "sixes": 0,
+          "automatic": 0,
+          "manual": 0,
+          "computer": 0,
+          "releases": 0,
+          "distance": 0,
+          "captureMoves": 0,
+          "captures": 0,
+          "captured": 2,
+          "finishes": 0,
+          "captureBonuses": 0,
+          "homeBonuses": 0,
+          "sixBonuses": 0
+        },
+        {
+          "rolls": 0,
+          "sixes": 0,
+          "automatic": 0,
+          "manual": 0,
+          "computer": 0,
+          "releases": 0,
+          "distance": 0,
+          "captureMoves": 0,
+          "captures": 0,
+          "captured": 0,
+          "finishes": 0,
+          "captureBonuses": 0,
+          "homeBonuses": 0,
+          "sixBonuses": 0
+        },
+        {
+          "rolls": 0,
+          "sixes": 0,
+          "automatic": 0,
+          "manual": 0,
+          "computer": 0,
+          "releases": 0,
+          "distance": 0,
+          "captureMoves": 0,
+          "captures": 0,
+          "captured": 0,
+          "finishes": 0,
+          "captureBonuses": 0,
+          "homeBonuses": 0,
+          "sixBonuses": 0
+        }
+      ],
+      "legacyRouteRetained": true,
+      "asymmetricSavePreserved": true
+    }
+  },
+  "earlierCandidateRuns": {
+    "personal": "evidence/android/candidate/personal-runtime.json",
+    "commercial": "evidence/android/candidate/commercial-runner.txt"
+  },
+  "phase06Status": "CONDITIONAL",
+  "publicAndroidDistribution": "NO_GO",
+  "phase08Started": false,
+  "open": [
+    "Original Phase 07 master prompt and its separate acceptance gates",
+    "Physical Android handset testing",
+    "Human TalkBack walkthrough",
+    "Native animation performance",
+    "Release signing",
+    "P06-PERF-01",
+    "REC-028",
+    "REC-031"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "platform": "Android emulator (airplane mode)",
+  "edition": "personal",
+  "build": {
+    "applicationId": "com.smvmsoftware.ludoarena",
+    "debugSha256": "618b83af98dad6126caad6d79286d8045e9a00f688e25975dc3d74d3b9b34eaf",
+    "androidVersion": "16",
+    "webview": "Chrome/134.0.6998.135"
+  },
+  "scenarios": {
+    "initialMatch": true,
+    "manualSix": true,
+    "automaticHomeEntry": {
+      "totalRolls": 1,
+      "totalMoves": 1,
+      "totalCaptures": 0,
+      "totalSixes": 0
+    },
+    "portraitAndLandscape": true,
+    "homeBonus": {
+      "totalRolls": 1,
+      "totalMoves": 1,
+      "totalCaptures": 0,
+      "totalSixes": 0
+    },
+    "reverseCaptureAndRecovery": {
+      "totalRolls": 1,
+      "totalMoves": 1,
+      "totalCaptures": 2,
+      "totalSixes": 0
+    },
+    "legacyRouteRetained": true,
+    "advantagePreserved": true
+  },
+  "complete": true
+}

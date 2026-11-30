@@ -1,0 +1,27 @@
+{
+  "pageErrorsCount": 0,
+  "all14MandatoryViewportsPassed": true,
+  "allIntermediateViewportsPassed": true,
+  "clsBoardTopDeltaPx": 0,
+  "allContrastsPassed": true,
+  "modalAccessibility": {
+    "initialFocusInsideModal": true,
+    "focusTrappedAfterTabs": true,
+    "rulesModalClosesOnEscape": true,
+    "focusRestoredToTrigger": true,
+    "winnerFitsLandscape": true
+  },
+  "all27WorkflowsPassed": true,
+  "failedWorkflows": [],
+  "failedViewports": [],
+  "warmHopCaptureFrameStats": {
+    "samples": 100,
+    "medianFps": 59.88,
+    "p50Ms": 16.7,
+    "p95Ms": 17,
+    "p99Ms": 17.1,
+    "maxMs": 17.3,
+    "droppedFrameRatioPct": 0
+  },
+  "edgeStatus": "VERIFIED"
+}

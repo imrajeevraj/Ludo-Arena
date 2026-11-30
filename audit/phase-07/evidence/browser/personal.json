@@ -1,0 +1,21 @@
+{
+  "edition": "personal",
+  "browser": "158.0.8127.37",
+  "testedViewport": [
+    390,
+    844
+  ],
+  "profileSetup": true,
+  "authoritativeRolls": 1,
+  "automaticMoves": 1,
+  "xp": 70,
+  "simultaneousCompletionTabs": true,
+  "duplicateRecords": 0,
+  "duplicateRewards": 0,
+  "replayNewIdentity": true,
+  "offlineServiceWorkerCareer": true,
+  "historyDetails": true,
+  "editionSpecificDatabase": true,
+  "deletionRedactedRecord": true,
+  "pageErrors": []
+}

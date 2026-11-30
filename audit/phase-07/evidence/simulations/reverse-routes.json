@@ -1,0 +1,13 @@
+{
+  "cases": 64,
+  "simultaneousTokensPerCase": 2,
+  "positions": [
+    0,
+    5,
+    25,
+    50
+  ],
+  "minDurationMs": 212,
+  "maxDurationMs": 1512,
+  "sampledSchedulerWorkP95Ms": 0.0024
+}

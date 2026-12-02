@@ -543,7 +543,7 @@ export class WinnerCelebrationComponent {
         seatIndex,
         descriptor,
         rolls: seatAcc ? seatAcc.rolls : null,
-        moves: seatAcc ? seatAcc.manual + seatAcc.automatic : null,
+        moves: seatAcc ? seatAcc.manual + seatAcc.automatic + seatAcc.computer : null,
         sixes: seatAcc ? seatAcc.sixes : null,
         xp: careerSeat?.xp ?? 0,
         unlockTitles

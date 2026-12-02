@@ -240,8 +240,8 @@ export class TokenAnimationService {
         const finalCoord = stepDisplayCoords[stepDisplayCoords.length - 1];
         if (isFinalHomeCell?.(finalCoord[0], finalCoord[1])) {
           effects?.spawnHomeCompletion(
-            Math.round(finalCoord[0]),
-            Math.round(finalCoord[1]),
+            finalCoord[0],
+            finalCoord[1],
             color,
             playerId,
             tokenIndex,
@@ -312,7 +312,7 @@ export class TokenAnimationService {
           onEnter: () => {
             audio?.play('token-takeoff');
             if (!isFirstRelease) {
-              effects?.spawnTrail(Math.round(from[0]), Math.round(from[1]), color, 220);
+              effects?.spawnTrail(from[0], from[1], color, 220);
             }
           },
           onUpdate: (t: number) => {
@@ -373,8 +373,7 @@ export class TokenAnimationService {
           },
           onExit: () => {
             this.visitedDisplaySteps.update(visited => [...visited, target]);
-            const tr = Math.round(target[0]);
-            const tc = Math.round(target[1]);
+            const [tr, tc] = target;
             if (isLastStep && isFinalHomeCell?.(tr, tc)) {
               const homeCelebMs = settings.homeCelebrationMs ?? 720;
               effects?.spawnLandingPulse(tr, tc, color, 'finish', Math.min(620, homeCelebMs));
@@ -570,7 +569,7 @@ export class TokenAnimationService {
       }
       const impactCell = captures[0].fromDisplayCoord;
       effects?.spawnCaptureBurst(
-        Math.round(impactCell[0]), Math.round(impactCell[1]), attackerColor, captures[0].color, 520
+        impactCell[0], impactCell[1], attackerColor, captures[0].color, 520
       );
       audio?.play('capture');
 

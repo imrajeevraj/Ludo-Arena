@@ -3,6 +3,7 @@ import { ManualFrameClock } from '../animation/animation-clock';
 import { AnimationQualityService } from '../animation/animation-quality.service';
 import { AnimationScheduler } from '../animation/animation-scheduler';
 import { GameEngine } from '../engine/game-engine';
+import { HEXAGONAL_ARENA_BOARD, pointToOverlayCoord } from '../engine/board-definitions';
 import {
   getPlayerYardSlotDisplayCoord,
   isDisplayCenterCell,
@@ -14,6 +15,25 @@ import { TokenAnimationService } from './token-animation.service';
 import { VisualEffectsService } from './visual-effects.service';
 
 describe('P04.4 & P04.5 — Token Path Movement, Multi-Capture Return & Tracked Visual Effects', () => {
+  it.each([false, true])('centers the radial Home effect on its fractional cell with reduced motion %s', async reducedMotion => {
+    const clock = new ManualFrameClock(0);
+    const scheduler = new AnimationScheduler(clock);
+    const effects = new VisualEffectsService(scheduler);
+    const animation = new TokenAnimationService(scheduler);
+    const seat = HEXAGONAL_ARENA_BOARD.seats[0];
+    const finish = pointToOverlayCoord(seat.finishCell.point);
+    const completion = animation.animateTokenHops({
+      playerId: 1, tokenIndex: 3, color: seat.color, isHomeRelease: false, finishedCount: 4,
+      startDisplayCoord: pointToOverlayCoord(seat.homeLane.at(-1)!.point),
+      stepDisplayCoords: [finish], isFinalHomeCell: (row, col) => row === finish[0] && col === finish[1],
+      effects, reducedMotion
+    });
+    if (!reducedMotion) clock.stepFrames(20, 60);
+    await completion;
+    expect(effects.homeCompletions()).toHaveLength(1);
+    expect(effects.homeCompletions()[0]).toMatchObject({ row: finish[0], col: finish[1], finishedCount: 4 });
+  });
+
   it('animates yard release, safe-star, home-lane, and finish pop with tracked finish timers cleared cleanly on cancel (REC-020)', async () => {
     const clock = new ManualFrameClock(0);
     const scheduler = new AnimationScheduler(clock);

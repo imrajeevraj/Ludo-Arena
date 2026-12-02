@@ -1,6 +1,20 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  OnDestroy,
+  computed,
+  effect,
+  inject,
+  input,
+  output,
+  signal
+} from '@angular/core';
 import { Dice3DRotation } from '../../core/models/animation.models';
 import { Difficulty, EnginePhase, Player } from '../../core/models/game.models';
+import {
+  PlayerRankDescriptor,
+  colorSymbolFor
+} from '../../core/models/rank-emblem.models';
 import { DiceAnimationService } from '../../core/services/dice-animation.service';
 import { Dice3DComponent } from './dice-3d.component';
 import { TurnIndicatorComponent } from './turn-indicator.component';
@@ -13,8 +27,9 @@ import { TurnIndicatorComponent } from './turn-indicator.component';
     <div
       class="pod-wrap"
       [class.side-right]="side() === 'right'"
+      [class.is-compact]="compact()"
       [class.is-active]="active()"
-      [class.is-finished]="finished() >= 4">
+      [class.is-finished]="finished() >= 4 || rankDescriptor() !== null">
       <div class="pod-card" [class]="'pod-accent-' + player().color">
         <div class="pod-identity">
           <div class="avatar-frame" aria-hidden="true">
@@ -29,6 +44,7 @@ import { TurnIndicatorComponent } from './turn-indicator.component';
 
           <div class="pod-meta">
             <div class="pod-name-row">
+              <span class="color-symbol" aria-hidden="true">{{ colorSymbol() }}</span>
               <span class="pod-name" [title]="player().name">{{ player().name }}</span>
               <span class="role-badge">{{ roleLabel() }}</span>
             </div>
@@ -36,6 +52,7 @@ import { TurnIndicatorComponent } from './turn-indicator.component';
             <div class="pod-stats-row">
               <span
                 class="stat-pill finished-pill"
+                [class.counter-pop]="counterPopping()"
                 [attr.aria-label]="'Tokens finished: ' + finished() + ' / 4'">
                 <span class="sr-only">Tokens finished: </span>{{ finished() }} / 4 Home
               </span>
@@ -54,28 +71,44 @@ import { TurnIndicatorComponent } from './turn-indicator.component';
           </div>
         </div>
 
-        <div
-          class="dice-box"
-          [class.dice-ready]="canRoll()"
-          [class.dice-disabled]="!canRoll() && !isPlayerDiceAnimating()"
-          [class.dice-rolling]="isPlayerDiceAnimating()">
-          <app-dice-3d
-            [value]="effectiveDiceValue()"
-            [label]="'Roll dice for ' + player().name"
-            [disabled]="!canRoll()"
-            [rolling]="isPlayerDiceAnimating()"
-            [rotation]="effectiveRotation()"
-            [scale]="effectiveScale()"
-            [liftPx]="effectiveLiftPx()"
-            [shadowScale]="effectiveShadowScale()"
-            [shadowBlurPx]="effectiveShadowBlurPx()"
-            [shadowOpacity]="effectiveShadowOpacity()"
-            (roll)="roll.emit(player().id)" />
-        </div>
+        @if (rankDescriptor(); as rank) {
+          <div
+            class="rank-emblem-box"
+            [class]="'rank-box-' + rank.status.toLowerCase()"
+            [attr.aria-label]="rank.ariaDescription">
+            <img [src]="rank.iconSrc" alt="" class="panel-rank-icon" aria-hidden="true" />
+            <span class="panel-rank-badge">{{ rank.ordinal }}</span>
+            <span class="panel-rank-lbl">{{ rank.isDefeated ? 'DEFEATED' : rank.yardLabel }}</span>
+          </div>
+        } @else if (finished() >= 4) {
+          <div class="rank-emblem-box rank-box-finisher" aria-label="All 4 tokens home">
+            <img src="assets/effects/rank-finisher.svg" alt="" class="panel-rank-icon" aria-hidden="true" />
+            <span class="panel-rank-lbl">HOME ✓</span>
+          </div>
+        } @else {
+          <div
+            class="dice-box"
+            [class.dice-ready]="canRoll()"
+            [class.dice-disabled]="!canRoll() && !isPlayerDiceAnimating()"
+            [class.dice-rolling]="isPlayerDiceAnimating()">
+            <app-dice-3d
+              [value]="effectiveDiceValue()"
+              [label]="'Roll dice for ' + player().name"
+              [disabled]="!canRoll()"
+              [rolling]="isPlayerDiceAnimating()"
+              [rotation]="effectiveRotation()"
+              [scale]="effectiveScale()"
+              [liftPx]="effectiveLiftPx()"
+              [shadowScale]="effectiveShadowScale()"
+              [shadowBlurPx]="effectiveShadowBlurPx()"
+              [shadowOpacity]="effectiveShadowOpacity()"
+              (roll)="roll.emit(player().id)" />
+          </div>
+        }
       </div>
 
       <app-turn-indicator
-        [active]="active()"
+        [active]="active() && finished() < 4 && rankDescriptor() === null"
         [side]="side()"
         [color]="player().color"
         [promptRoll]="canRoll()" />
@@ -85,15 +118,17 @@ import { TurnIndicatorComponent } from './turn-indicator.component';
   host: {
     role: 'region',
     '[attr.aria-label]':
-      'player().name + " (" + player().color + " " + roleLabel() + "), Tokens finished: " + finished() + " / 4, Captures: " + captured() + (active() ? ", active turn" : "")'
+      'player().name + " (" + player().color + " " + roleLabel() + "), Tokens finished: " + finished() + " / 4, Captures: " + captured() + (rankDescriptor() ? ", " + rankDescriptor()!.ariaDescription : active() ? ", active turn" : "")'
   }
 })
-export class PlayerPanelComponent {
+export class PlayerPanelComponent implements OnDestroy {
   private readonly diceAnim = inject(DiceAnimationService);
 
   player = input.required<Player>();
   finishedCount = input<number | null>(null);
   capturedCount = input<number | null>(null);
+  rankDescriptor = input<PlayerRankDescriptor | null>(null);
+  compact = input(false);
   side = input<'left' | 'right'>('left');
   active = input(false);
   diceValue = input(1);
@@ -106,6 +141,42 @@ export class PlayerPanelComponent {
 
   readonly finished = computed(() => this.finishedCount() ?? this.player().finished);
   readonly captured = computed(() => this.capturedCount() ?? this.player().captured);
+  readonly colorSymbol = computed(() => colorSymbolFor(this.player().color));
+  readonly counterPopping = signal(false);
+
+  private lastSeenFinished: number | null = null;
+  private lastPlayerId: number | null = null;
+  private popTimer: ReturnType<typeof setTimeout> | null = null;
+
+  constructor() {
+    effect(() => {
+      const pid = this.player().id;
+      const fin = this.finished();
+      if (this.lastPlayerId !== pid) {
+        this.lastPlayerId = pid;
+        this.lastSeenFinished = fin;
+        return;
+      }
+      if (this.lastSeenFinished !== null && fin > this.lastSeenFinished) {
+        this.lastSeenFinished = fin;
+        this.counterPopping.set(true);
+        if (this.popTimer) clearTimeout(this.popTimer);
+        this.popTimer = setTimeout(() => {
+          this.popTimer = null;
+          this.counterPopping.set(false);
+        }, 550);
+      } else {
+        this.lastSeenFinished = fin;
+      }
+    });
+  }
+
+  ngOnDestroy(): void {
+    if (this.popTimer) {
+      clearTimeout(this.popTimer);
+      this.popTimer = null;
+    }
+  }
 
   readonly roleLabel = computed(() => {
     if (this.player().type === 'human') return 'HUMAN';
@@ -114,7 +185,11 @@ export class PlayerPanelComponent {
   });
 
   readonly turnStatusText = computed<string | null>(() => {
-    if (this.finished() >= 4) return 'FINISHED ✓';
+    const rank = this.rankDescriptor();
+    if (rank?.isDefeated) return 'DEFEATED';
+    if (this.finished() >= 4) {
+      return rank ? `${rank.panelBadge} · FINISHED ✓` : 'FINISHED ✓';
+    }
     if (!this.active()) return null;
     const isBot = this.player().type === 'computer';
     const phase = this.enginePhase();

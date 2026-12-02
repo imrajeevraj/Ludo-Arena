@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <circle cx="32" cy="32" r="29" fill="#321608" stroke="#F3C56C" stroke-width="2.5"/>
+  <circle cx="32" cy="32" r="24" fill="#EA580C"/>
+  <!-- 8-Ray Sunburst Crest (color-independent shape: Octagram Sun for Orange) -->
+  <circle cx="32" cy="32" r="16" fill="#FFF7ED" stroke="#1E293B" stroke-width="2"/>
+  <polygon points="32,19 35.2,26.8 43,23 39.2,30.8 45,32 39.2,33.2 43,41 35.2,37.2 32,45 28.8,37.2 21,41 24.8,33.2 19,32 24.8,30.8 21,23 28.8,26.8" fill="#C2410C"/>
+  <circle cx="32" cy="32" r="5" fill="#FED7AA"/>
+</svg>

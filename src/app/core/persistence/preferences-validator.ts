@@ -1,4 +1,5 @@
 import type { VisualQualityMode } from '../animation/animation-quality.service';
+import type { AnimationSpeed } from '../animation/animation-speed.service';
 import type { UserPreferences } from '../models/preferences.models';
 import { hasDangerousPrototypeKeys } from './game-save-validator';
 
@@ -10,12 +11,21 @@ export const VALID_QUALITY_MODES = new Set<VisualQualityMode>([
   'REDUCED_MOTION'
 ]);
 
+export const VALID_ANIMATION_SPEEDS = new Set<AnimationSpeed>([
+  'fast',
+  'normal',
+  'relaxed',
+  'cinematic'
+]);
+
 export function isValidPreferencesObject(value: unknown): value is UserPreferences {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
   if (hasDangerousPrototypeKeys(value)) return false;
   const p = value as Partial<UserPreferences>;
   const validOptionalQuality =
     p.visualQuality === undefined || VALID_QUALITY_MODES.has(p.visualQuality);
+  const validOptionalSpeed =
+    p.animationSpeed === undefined || VALID_ANIMATION_SPEEDS.has(p.animationSpeed);
   const validOptionalVolume =
     p.volume === undefined ||
     (typeof p.volume === 'number' && Number.isFinite(p.volume) && p.volume >= 0 && p.volume <= 1);
@@ -33,6 +43,7 @@ export function isValidPreferencesObject(value: unknown): value is UserPreferenc
     p.defaultMaxConsecutiveSixes >= 0 &&
     p.defaultMaxConsecutiveSixes <= 6 &&
     validOptionalQuality &&
+    validOptionalSpeed &&
     validOptionalVolume &&
     validOptionalHaptics
   );

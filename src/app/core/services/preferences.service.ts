@@ -1,5 +1,6 @@
 import { Injectable, Optional, computed, signal } from '@angular/core';
 import { VisualQualityMode } from '../animation/animation-quality.service';
+import type { AnimationSpeed } from '../animation/animation-speed.service';
 import { Difficulty } from '../models/game.models';
 import {
   DEFAULT_USER_PREFERENCES,
@@ -9,7 +10,11 @@ import {
   ThemePreference,
   UserPreferences
 } from '../models/preferences.models';
-import { isValidPreferencesObject, VALID_QUALITY_MODES } from '../persistence/preferences-validator';
+import {
+  isValidPreferencesObject,
+  VALID_ANIMATION_SPEEDS,
+  VALID_QUALITY_MODES
+} from '../persistence/preferences-validator';
 import { ResilientStorageAdapter } from '../persistence/resilient-storage.adapter';
 
 function sanitizeCleanPrefs(parsed: UserPreferences): UserPreferences {
@@ -22,6 +27,9 @@ function sanitizeCleanPrefs(parsed: UserPreferences): UserPreferences {
   };
   if (parsed.visualQuality !== undefined && VALID_QUALITY_MODES.has(parsed.visualQuality)) {
     clean.visualQuality = parsed.visualQuality;
+  }
+  if (parsed.animationSpeed !== undefined && VALID_ANIMATION_SPEEDS.has(parsed.animationSpeed)) {
+    clean.animationSpeed = parsed.animationSpeed;
   }
   if (typeof parsed.volume === 'number' && Number.isFinite(parsed.volume)) {
     clean.volume = Math.min(1, Math.max(0, Number(parsed.volume.toFixed(2))));
@@ -47,6 +55,9 @@ export class PreferencesService {
   );
   readonly visualQuality = computed<VisualQualityMode>(
     () => this.prefsState().visualQuality ?? 'AUTO'
+  );
+  readonly animationSpeed = computed<AnimationSpeed>(
+    () => this.prefsState().animationSpeed ?? 'relaxed'
   );
   readonly volume = computed<number>(() => this.prefsState().volume ?? 0.8);
   readonly hapticsEnabled = computed<boolean>(() => this.prefsState().hapticsEnabled ?? true);
@@ -139,6 +150,13 @@ export class PreferencesService {
   updateVisualQuality(mode: VisualQualityMode): void {
     if (!VALID_QUALITY_MODES.has(mode)) return;
     const next: UserPreferences = { ...this.prefsState(), visualQuality: mode };
+    this.prefsState.set(next);
+    this.persistCurrent(next);
+  }
+
+  updateAnimationSpeed(speed: AnimationSpeed): void {
+    if (!VALID_ANIMATION_SPEEDS.has(speed)) return;
+    const next: UserPreferences = { ...this.prefsState(), animationSpeed: speed };
     this.prefsState.set(next);
     this.persistCurrent(next);
   }

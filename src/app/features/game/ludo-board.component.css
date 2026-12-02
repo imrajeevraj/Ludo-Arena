@@ -164,6 +164,70 @@
 .yard-circle-red    { background: #DC2626; }
 .yard-circle-blue   { background: #0284C7; }
 
+.yard-box.yard-rank-emblem {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 4%;
+  text-align: center;
+  background: linear-gradient(180deg, #0F172A 0%, #1E293B 100%);
+  border: 2px solid #F3C56C;
+  color: #F8FAFC;
+}
+.yard-rank-emblem.yard-emblem-silver   { border-color: #E2E8F0; }
+.yard-rank-emblem.yard-emblem-bronze   { border-color: #FB923C; }
+.yard-rank-emblem.yard-emblem-finisher { border-color: #60A5FA; }
+.yard-rank-emblem.yard-emblem-defeated { border-color: #64748B; opacity: 0.94; }
+
+.yard-emblem-crown {
+  width: 24%;
+  height: auto;
+  margin-bottom: -3%;
+}
+.yard-emblem-icon {
+  width: 40%;
+  height: 40%;
+  object-fit: contain;
+}
+.yard-emblem-rank {
+  font-size: clamp(9px, 2vw, 13px);
+  font-weight: 900;
+  color: #FDE047;
+  line-height: 1;
+}
+.yard-emblem-label {
+  font-size: clamp(7.5px, 1.6vw, 10.5px);
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  line-height: 1.05;
+  color: #FFFFFF;
+}
+.yard-emblem-sub {
+  font-size: clamp(6.5px, 1.3vw, 9px);
+  font-weight: 800;
+  color: #CBD5E1;
+  line-height: 1.05;
+}
+
+.home-finished-badge {
+  position: absolute;
+  padding: 0 3px;
+  border-radius: 999px;
+  background: rgba(12, 21, 40, 0.88);
+  border: 1px solid #FDE047;
+  color: #FEF08A;
+  font-size: clamp(7px, 1.4vw, 10px);
+  font-weight: 900;
+  line-height: 1.2;
+}
+.pos-home-left   { left: 6%;  top: 50%; transform: translateY(-50%); }
+.pos-home-top    { top: 6%;   left: 50%; transform: translateX(-50%); }
+.pos-home-right  { right: 6%; top: 50%; transform: translateY(-50%); }
+.pos-home-bottom { bottom: 6%; left: 50%; transform: translateX(-50%); }
+
 .center-home {
   position: absolute;
   z-index: 2;

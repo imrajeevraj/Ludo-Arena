@@ -1,4 +1,5 @@
 import { VisualQualityMode } from '../animation/animation-quality.service';
+import type { AnimationSpeed } from '../animation/animation-speed.service';
 import { Difficulty } from './game.models';
 
 export const PREFS_STORAGE_KEY = 'ludo-arena-prefs';
@@ -14,6 +15,7 @@ export interface UserPreferences {
   defaultDifficulty: Difficulty;
   defaultMaxConsecutiveSixes: number;
   visualQuality?: VisualQualityMode;
+  animationSpeed?: AnimationSpeed;
   volume?: number;
   hapticsEnabled?: boolean;
 }

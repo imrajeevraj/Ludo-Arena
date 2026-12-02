@@ -78,6 +78,10 @@ import { TokenComponent } from './token.component';
     .burst-green  { color: #22c55e; }
     .burst-yellow { color: #facc15; }
     .burst-blue   { color: #38bdf8; }
+    .burst-purple { color: #a855f7; }
+    .burst-orange { color: #fb923c; }
+    .burst-pink   { color: #f472b6; }
+    .burst-teal   { color: #2dd4bf; }
 
     .captured-traveler {
       position: absolute;

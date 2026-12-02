@@ -66,6 +66,7 @@ export interface CellCenter {
 }
 
 export type TokenHopPhase =
+  | 'ANTICIPATING'
   | 'TAKEOFF'
   | 'MIDAIR'
   | 'LANDING'
@@ -137,4 +138,15 @@ export interface UnderGlowEffect {
   col: number;
   color: PlayerColor;
   intensity: number;
+}
+
+export interface HomeCompletionEffect {
+  id: number;
+  row: number;
+  col: number;
+  color: PlayerColor;
+  playerId: number;
+  tokenIndex: number;
+  finishedCount: number;
+  durationMs: number;
 }

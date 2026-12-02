@@ -1,6 +1,10 @@
 import { Injectable, Optional, signal } from '@angular/core';
 import { AnimationQualityService } from '../animation/animation-quality.service';
 import {
+  AnimationSpeedService,
+  computeAdaptiveCaptureBoardDurationMs
+} from '../animation/animation-speed.service';
+import {
   AnimationHandle,
   AnimationScheduler,
   AnimationTerminalOutcome,
@@ -30,11 +34,15 @@ import { GameAudioService } from './game-audio.service';
 import { VisualEffectsService } from './visual-effects.service';
 
 export interface TokenMotionSettings {
+  anticipationMs?: number;
   stepDurationMs: number;
   releaseDurationMs: number;
   settleDurationMs: number;
   captureReactMs: number;
   captureCellMs: number;
+  yardLandingMs?: number;
+  maxCaptureReturnMs?: number;
+  homeCelebrationMs?: number;
   hopHeightCells: number;
   releaseHopHeightCells: number;
   midairScale: number;
@@ -68,6 +76,7 @@ export const DEFAULT_TOKEN_MOTION_SETTINGS: TokenMotionSettings = {
 export class TokenAnimationService {
   private readonly scheduler: AnimationScheduler;
   private readonly quality: AnimationQualityService | null;
+  private readonly speedPolicy: AnimationSpeedService | null;
 
   /** High-frequency 60/144Hz motion state consumed ONLY by isolated `ActiveMotionOverlayComponent` (`REC-026`). */
   readonly activeMotion = signal<ActiveTokenMotion | null>(null);
@@ -75,6 +84,7 @@ export class TokenAnimationService {
   readonly finishingTokens = signal<Set<string>>(new Set());
   readonly visitedDisplaySteps = signal<[number, number][]>([]);
   readonly lastOutcome = signal<AnimationTerminalOutcome>('COMPLETED');
+  readonly lastCapturedSettings = signal<TokenMotionSettings>({ ...DEFAULT_TOKEN_MOTION_SETTINGS });
 
   /**
    * Low-frequency transient identity signals (emit ONLY when a move/capture starts or ends, NOT per frame).
@@ -93,10 +103,12 @@ export class TokenAnimationService {
 
   constructor(
     @Optional() scheduler?: AnimationScheduler,
-    @Optional() quality?: AnimationQualityService
+    @Optional() quality?: AnimationQualityService,
+    @Optional() speedPolicy?: AnimationSpeedService
   ) {
     this.scheduler = scheduler ?? new AnimationScheduler();
     this.quality = quality ?? null;
+    this.speedPolicy = speedPolicy ?? null;
   }
 
   getCellCenter(row: number, column: number, boardBounds: BoardBounds = { width: 540, height: 540 }): CellCenter {
@@ -173,6 +185,7 @@ export class TokenAnimationService {
     startDisplayCoord: [number, number];
     stepDisplayCoords: [number, number][];
     isHomeRelease: boolean;
+    finishedCount?: number;
     isSafeStarCell?: (row: number, col: number) => boolean;
     isHomeLaneCell?: (row: number, col: number) => boolean;
     isFinalHomeCell?: (row: number, col: number) => boolean;
@@ -188,19 +201,34 @@ export class TokenAnimationService {
       startDisplayCoord,
       stepDisplayCoords,
       isHomeRelease,
+      finishedCount,
       isSafeStarCell,
       isHomeLaneCell,
       isFinalHomeCell,
       effects,
       audio,
       reducedMotion = false,
-      settings = DEFAULT_TOKEN_MOTION_SETTINGS
+      settings: explicitSettings
     } = params;
 
     if (!stepDisplayCoords.length) return;
     const runId = ++this.activeRunId;
     const tokenKey = `${playerId}-${tokenIndex}`;
     const effectiveReduced = reducedMotion || (this.quality?.isReducedMotion() ?? false);
+    const speedSnap = this.speedPolicy?.captureSnapshot(effectiveReduced);
+    const settings: TokenMotionSettings = explicitSettings
+      ? { ...explicitSettings }
+      : speedSnap
+        ? {
+            ...DEFAULT_TOKEN_MOTION_SETTINGS,
+            anticipationMs: speedSnap.token.anticipationMs,
+            stepDurationMs: speedSnap.token.stepDurationMs,
+            releaseDurationMs: speedSnap.token.releaseDurationMs,
+            settleDurationMs: speedSnap.token.settleDurationMs,
+            homeCelebrationMs: speedSnap.celebration.homeTokenMs
+          }
+        : { ...DEFAULT_TOKEN_MOTION_SETTINGS };
+    this.lastCapturedSettings.set(settings);
     const qualityProfile = this.quality?.profile();
     const enableBounce = qualityProfile?.enableBounce ?? true;
 
@@ -211,6 +239,15 @@ export class TokenAnimationService {
         this.visitedDisplaySteps.set([...stepDisplayCoords]);
         const finalCoord = stepDisplayCoords[stepDisplayCoords.length - 1];
         if (isFinalHomeCell?.(finalCoord[0], finalCoord[1])) {
+          effects?.spawnHomeCompletion(
+            Math.round(finalCoord[0]),
+            Math.round(finalCoord[1]),
+            color,
+            playerId,
+            tokenIndex,
+            finishedCount ?? 1,
+            180
+          );
           audio?.play('home');
         } else {
           audio?.play('token-land');
@@ -224,6 +261,39 @@ export class TokenAnimationService {
       const totalSteps = stepDisplayCoords.length;
       const segments: TimelineSegmentSpec[] = [];
       let prevCoord: [number, number] = startDisplayCoord;
+
+      const anticipationMs = settings.anticipationMs ?? 0;
+      if (anticipationMs > 0) {
+        segments.push({
+          name: 'hop-anticipation',
+          stage: 'ANTICIPATION',
+          durationMs: anticipationMs,
+          onUpdate: (t: number) => {
+            const crouch = Math.sin(t * Math.PI * 0.5);
+            this.activeMotion.set({
+              playerId,
+              tokenIndex,
+              color,
+              fromRow: startDisplayCoord[0],
+              fromCol: startDisplayCoord[1],
+              toRow: stepDisplayCoords[0][0],
+              toCol: stepDisplayCoords[0][1],
+              displayRow: startDisplayCoord[0],
+              displayCol: startDisplayCoord[1],
+              liftCells: 0,
+              scaleX: lerp(1, 1.06, crouch),
+              scaleY: lerp(1, 0.92, crouch),
+              shadowScale: 1,
+              shadowOpacity: 0.44,
+              phase: 'ANTICIPATING',
+              stepIndex: 0,
+              totalSteps,
+              isHomeRelease,
+              isEnteringHomeLane: false
+            });
+          }
+        });
+      }
 
       for (let stepIndex = 0; stepIndex < totalSteps; stepIndex++) {
         const from = prevCoord;
@@ -306,9 +376,19 @@ export class TokenAnimationService {
             const tr = Math.round(target[0]);
             const tc = Math.round(target[1]);
             if (isLastStep && isFinalHomeCell?.(tr, tc)) {
-              effects?.spawnLandingPulse(tr, tc, color, 'finish', 420);
+              const homeCelebMs = settings.homeCelebrationMs ?? 720;
+              effects?.spawnLandingPulse(tr, tc, color, 'finish', Math.min(620, homeCelebMs));
+              effects?.spawnHomeCompletion(
+                tr,
+                tc,
+                color,
+                playerId,
+                tokenIndex,
+                finishedCount ?? 1,
+                homeCelebMs
+              );
               audio?.play('home');
-              this.triggerFinishPop(tokenKey);
+              this.triggerFinishPop(tokenKey, homeCelebMs);
             } else if (isLastStep && isSafeStarCell?.(tr, tc)) {
               effects?.spawnLandingPulse(tr, tc, color, 'safe-star', 320);
               audio?.play('safe-star');
@@ -455,12 +535,25 @@ export class TokenAnimationService {
       effects,
       audio,
       reducedMotion = false,
-      settings = DEFAULT_TOKEN_MOTION_SETTINGS
+      settings: explicitSettings
     } = params;
 
     if (!captures.length) return;
     const runId = ++this.activeRunId;
     const effectiveReduced = reducedMotion || (this.quality?.isReducedMotion() ?? false);
+    const speedSnap = this.speedPolicy?.captureSnapshot(effectiveReduced);
+    const settings: TokenMotionSettings = explicitSettings
+      ? { ...explicitSettings }
+      : speedSnap
+        ? {
+            ...DEFAULT_TOKEN_MOTION_SETTINGS,
+            captureReactMs: speedSnap.capture.reactMs,
+            captureCellMs: speedSnap.capture.perCellMs,
+            yardLandingMs: speedSnap.capture.yardLandingMs,
+            maxCaptureReturnMs: speedSnap.capture.maxTotalReturnMs
+          }
+        : { ...DEFAULT_TOKEN_MOTION_SETTINGS };
+    this.lastCapturedSettings.set(settings);
 
     try {
       if (!effectiveReduced && this.timeScale > 0) {
@@ -477,17 +570,34 @@ export class TokenAnimationService {
       }
       const impactCell = captures[0].fromDisplayCoord;
       effects?.spawnCaptureBurst(
-        Math.round(impactCell[0]), Math.round(impactCell[1]), attackerColor, captures[0].color, 440
+        Math.round(impactCell[0]), Math.round(impactCell[1]), attackerColor, captures[0].color, 520
       );
       audio?.play('capture');
 
       if (effectiveReduced || this.timeScale <= 0) {
+        this.capturedMotions.set([]);
+        this.capturedTokenKeys.set(new Set());
         this.lastOutcome.set('COMPLETED');
         return;
       }
-      const landingMs = 110;
+      const landingMs = settings.yardLandingMs ?? 110;
+      const maxReturnCapMs = settings.maxCaptureReturnMs ?? 999_999;
       const paths = captures.map(token => [...token.reversePath, token.toYardDisplayCoord]);
-      const duration = Math.max(...paths.map(path => (path.length - 2) * settings.captureCellMs + landingMs));
+      const perTokenTimings = paths.map(path => {
+        const boardSegments = Math.max(0, path.length - 2);
+        const boardDuration = computeAdaptiveCaptureBoardDurationMs(
+          boardSegments,
+          settings.captureCellMs,
+          landingMs,
+          maxReturnCapMs
+        );
+        return {
+          boardSegments,
+          boardDuration,
+          totalDuration: boardDuration + landingMs
+        };
+      });
+      const duration = Math.max(landingMs, ...perTokenTimings.map(t => t.totalDuration));
 
       let capturedError: unknown = null;
       let hadError = false;
@@ -527,24 +637,60 @@ export class TokenAnimationService {
                 const elapsed = progress * duration;
                 this.capturedMotions.set(captures.map((token, index) => {
                   const path = paths[index];
-                  const boardSegments = path.length - 2;
-                  const boardDuration = boardSegments * settings.captureCellMs;
-                  const landing = elapsed >= boardDuration;
-                  const segment = landing ? boardSegments : Math.floor(elapsed / settings.captureCellMs);
-                  const fraction = landing ? Math.min(1, (elapsed - boardDuration) / landingMs)
-                    : (elapsed / settings.captureCellMs) - segment;
-                  const from = path[segment];
-                  const to = path[segment + 1];
-                  const blend = landing ? easeOutCubic(fraction) : fraction;
+                  const timingInfo = perTokenTimings[index];
+                  const { boardSegments, boardDuration } = timingInfo;
+                  const landing = elapsed >= boardDuration || boardSegments <= 0;
+                  if (!landing) {
+                    const boardProgress = (elapsed / boardDuration) * boardSegments;
+                    const segment = Math.min(boardSegments - 1, Math.floor(boardProgress));
+                    const fraction = boardProgress - segment;
+                    const from = path[segment];
+                    const to = path[segment + 1];
+                    return {
+                      key: `${token.playerId}-${token.tokenIndex}`,
+                      playerId: token.playerId,
+                      tokenIndex: token.tokenIndex,
+                      color: token.color,
+                      displayRow: lerp(from[0], to[0], fraction),
+                      displayCol: lerp(from[1], to[1], fraction),
+                      liftCells: parabolicHop(fraction, 0.14),
+                      scale: 1 + Math.sin(fraction * Math.PI) * 0.08,
+                      rotationDeg: 0,
+                      phase: 'RETURNING'
+                    };
+                  }
+                  const landingProgress = landingMs > 0
+                    ? Math.min(1, Math.max(0, (elapsed - boardDuration) / landingMs))
+                    : 1;
+                  const fromRelease = path[boardSegments];
+                  const toYard = path[boardSegments + 1];
+                  if (landingProgress < 0.75) {
+                    const arcT = landingProgress / 0.75;
+                    const blend = easeOutCubic(arcT);
+                    return {
+                      key: `${token.playerId}-${token.tokenIndex}`,
+                      playerId: token.playerId,
+                      tokenIndex: token.tokenIndex,
+                      color: token.color,
+                      displayRow: lerp(fromRelease[0], toYard[0], blend),
+                      displayCol: lerp(fromRelease[1], toYard[1], blend),
+                      liftCells: parabolicHop(arcT, 0.36),
+                      scale: 1 + Math.sin(arcT * Math.PI) * 0.1,
+                      rotationDeg: 0,
+                      phase: 'RETURNING'
+                    };
+                  }
+                  const settleT = (landingProgress - 0.75) / 0.25;
+                  const spring = dampedSpring(settleT, 6, 10);
                   return {
                     key: `${token.playerId}-${token.tokenIndex}`,
                     playerId: token.playerId,
                     tokenIndex: token.tokenIndex,
                     color: token.color,
-                    displayRow: lerp(from[0], to[0], blend),
-                    displayCol: lerp(from[1], to[1], blend),
-                    liftCells: parabolicHop(fraction, landing ? 0.36 : 0.13),
-                    scale: 1 + Math.sin(fraction * Math.PI) * 0.08,
+                    displayRow: toYard[0],
+                    displayCol: toYard[1],
+                    liftCells: 0,
+                    scale: lerp(0.91, 1.0, spring),
                     rotationDeg: 0,
                     phase: 'RETURNING'
                   };
@@ -600,14 +746,14 @@ export class TokenAnimationService {
     }
   }
 
-  private triggerFinishPop(tokenKey: string): void {
+  private triggerFinishPop(tokenKey: string, durationMs = 650): void {
     this.finishingTokens.update(set => {
       const next = new Set(set);
       next.add(tokenKey);
       return next;
     });
     const handle = this.scheduler.scheduleDelayed(
-      Math.max(16, 650 * Math.max(0.05, this.timeScale)),
+      Math.max(16, durationMs * Math.max(0.05, this.timeScale)),
       () => {
         this.finishPopHandles.delete(handle);
         this.finishingTokens.update(set => {

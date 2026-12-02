@@ -30,6 +30,10 @@ import {
   TokenVisualState
 } from '../../core/models/animation.models';
 import { Difficulty, Player, PlayerColor } from '../../core/models/game.models';
+import {
+  PlayerRankDescriptor,
+  resolvePlayerRankDescriptor
+} from '../../core/models/rank-emblem.models';
 import { AnimationCoordinatorService } from '../../core/services/animation-coordinator.service';
 import { TokenAnimationService } from '../../core/services/token-animation.service';
 import { ActiveMotionOverlayComponent, LegacyMovingToken } from './active-motion-overlay.component';
@@ -97,6 +101,7 @@ const EMPTY_CELL_STATE: MemoizedCellRenderState = {
             [player]="topLeftPlayer"
             [finishedCount]="topLeftPlayer.finished"
             [capturedCount]="topLeftPlayer.captured"
+            [rankDescriptor]="yardRankForPlayer(topLeftPlayer)"
             [active]="engine().currentPlayer.id === topLeftPlayer.id"
             [diceValue]="diceValueForPlayer(topLeftPlayer.id)"
             [canRoll]="canRoll(topLeftPlayer)"
@@ -117,6 +122,7 @@ const EMPTY_CELL_STATE: MemoizedCellRenderState = {
             [player]="topRightPlayer"
             [finishedCount]="topRightPlayer.finished"
             [capturedCount]="topRightPlayer.captured"
+            [rankDescriptor]="yardRankForPlayer(topRightPlayer)"
             [active]="engine().currentPlayer.id === topRightPlayer.id"
             [diceValue]="diceValueForPlayer(topRightPlayer.id)"
             [canRoll]="canRoll(topRightPlayer)"
@@ -171,28 +177,44 @@ const EMPTY_CELL_STATE: MemoizedCellRenderState = {
               </div>
             }
 
-            <div class="yard-box">
-              @for (slotIndex of yardIndices; track slotIndex) {
-                @let yardToken = yardTokenAt(quad.color, slotIndex);
-                <button
-                  type="button"
-                  class="yard-slot-btn"
-                  [class.can-select]="yardToken !== null && isCurrentToken(yardToken.playerId, yardToken.token)"
-                  [disabled]="yardToken === null || !isCurrentToken(yardToken.playerId, yardToken.token)"
-                  [attr.aria-label]="yardSlotLabel(quad.color, slotIndex, yardToken)"
-                  (click)="selectYardToken(yardToken)">
-                  <span class="yard-circle" [class]="'yard-circle-' + quad.color"></span>
-                  @if (yardToken) {
-                    <app-token
-                      [color]="yardToken.color"
-                      [tokenNumber]="yardToken.token + 1"
-                      [state]="tokenStateFor(yardToken, 1)"
-                      [inYard]="true"
-                      [zIndex]="isCurrentToken(yardToken.playerId, yardToken.token) ? 7 : 5" />
-                  }
-                </button>
-              }
-            </div>
+            @if (yardRankFor(quad.color); as rankEmblem) {
+              <div
+                class="yard-box yard-rank-emblem"
+                [class]="'yard-emblem-' + rankEmblem.status.toLowerCase()"
+                role="img"
+                [attr.aria-label]="rankEmblem.ariaDescription">
+                @if (rankEmblem.crownSrc; as crown) {
+                  <img [src]="crown" alt="" class="yard-emblem-crown" aria-hidden="true" />
+                }
+                <img [src]="rankEmblem.iconSrc" alt="" class="yard-emblem-icon" aria-hidden="true" />
+                <span class="yard-emblem-rank">#{{ rankEmblem.rank }}</span>
+                <strong class="yard-emblem-label">{{ rankEmblem.yardLabel }}</strong>
+                <span class="yard-emblem-sub">{{ rankEmblem.yardSubLabel }}</span>
+              </div>
+            } @else {
+              <div class="yard-box">
+                @for (slotIndex of yardIndices; track slotIndex) {
+                  @let yardToken = yardTokenAt(quad.color, slotIndex);
+                  <button
+                    type="button"
+                    class="yard-slot-btn"
+                    [class.can-select]="yardToken !== null && isCurrentToken(yardToken.playerId, yardToken.token)"
+                    [disabled]="yardToken === null || !isCurrentToken(yardToken.playerId, yardToken.token)"
+                    [attr.aria-label]="yardSlotLabel(quad.color, slotIndex, yardToken)"
+                    (click)="selectYardToken(yardToken)">
+                    <span class="yard-circle" [class]="'yard-circle-' + quad.color"></span>
+                    @if (yardToken) {
+                      <app-token
+                        [color]="yardToken.color"
+                        [tokenNumber]="yardToken.token + 1"
+                        [state]="tokenStateFor(yardToken, 1)"
+                        [inYard]="true"
+                        [zIndex]="isCurrentToken(yardToken.playerId, yardToken.token) ? 7 : 5" />
+                    }
+                  </button>
+                }
+              </div>
+            }
 
             @if (quad.slot === 'bottom-left' || quad.slot === 'bottom-right') {
               <div class="quadrant-label label-bottom">
@@ -214,6 +236,18 @@ const EMPTY_CELL_STATE: MemoizedCellRenderState = {
             <polygon points="50,40 52.8,46.4 59.8,47 54.4,51.6 56,58.4 50,54.8 44,58.4 45.6,51.6 40.2,47 47.2,46.4" fill="#F3C56C"/>
             <rect x="0.8" y="0.8" width="98.4" height="98.4" fill="none" stroke="#0F172A" stroke-width="1.6"/>
           </svg>
+          @if (finishedCountFor(topLeftColor()) > 0) {
+            <span class="home-finished-badge pos-home-left" aria-hidden="true">{{ finishedCountFor(topLeftColor()) }}★</span>
+          }
+          @if (finishedCountFor(topRightColor()) > 0) {
+            <span class="home-finished-badge pos-home-top" aria-hidden="true">{{ finishedCountFor(topRightColor()) }}★</span>
+          }
+          @if (finishedCountFor(bottomRightColor()) > 0) {
+            <span class="home-finished-badge pos-home-right" aria-hidden="true">{{ finishedCountFor(bottomRightColor()) }}★</span>
+          }
+          @if (finishedCountFor(bottomLeftColor()) > 0) {
+            <span class="home-finished-badge pos-home-bottom" aria-hidden="true">{{ finishedCountFor(bottomLeftColor()) }}★</span>
+          }
         </div>
 
         <!-- Isolated OnPush high-frequency overlay: 0 board CD during 60/144Hz token/capture motion (REC-026) -->
@@ -231,6 +265,7 @@ const EMPTY_CELL_STATE: MemoizedCellRenderState = {
             [player]="bottomLeftPlayer"
             [finishedCount]="bottomLeftPlayer.finished"
             [capturedCount]="bottomLeftPlayer.captured"
+            [rankDescriptor]="yardRankForPlayer(bottomLeftPlayer)"
             [active]="engine().currentPlayer.id === bottomLeftPlayer.id"
             [diceValue]="diceValueForPlayer(bottomLeftPlayer.id)"
             [canRoll]="canRoll(bottomLeftPlayer)"
@@ -251,6 +286,7 @@ const EMPTY_CELL_STATE: MemoizedCellRenderState = {
             [player]="bottomRightPlayer"
             [finishedCount]="bottomRightPlayer.finished"
             [capturedCount]="bottomRightPlayer.captured"
+            [rankDescriptor]="yardRankForPlayer(bottomRightPlayer)"
             [active]="engine().currentPlayer.id === bottomRightPlayer.id"
             [diceValue]="diceValueForPlayer(bottomRightPlayer.id)"
             [canRoll]="canRoll(bottomRightPlayer)"
@@ -582,6 +618,26 @@ export class LudoBoardComponent implements AfterViewInit, OnDestroy {
 
   getPlayer(color: PlayerColor): Player | undefined {
     return this.engine().players.find(player => player.color === color);
+  }
+
+  yardRankForPlayer(player: Player | undefined): PlayerRankDescriptor | null {
+    this.revision();
+    const eng = this.engine();
+    return resolvePlayerRankDescriptor(
+      player,
+      eng.ranking,
+      eng.phase === 'GAME_OVER',
+      eng.players.length
+    );
+  }
+
+  yardRankFor(color: PlayerColor): PlayerRankDescriptor | null {
+    return this.yardRankForPlayer(this.getPlayer(color));
+  }
+
+  finishedCountFor(color: PlayerColor): number {
+    this.revision();
+    return this.getPlayer(color)?.finished ?? 0;
   }
 
   yardTokenAt(color: PlayerColor, slotIndex: number): RenderToken | null {

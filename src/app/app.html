@@ -527,11 +527,18 @@
         </button>
       </footer>
 
+      <app-rank-announcement-banner
+        [celebration]="activeRankBanner()"
+        (dismiss)="dismissRankBanner()" />
+
       @if (engine.phase === 'GAME_OVER' && !winnerOverlayDismissed) {
         <app-winner-celebration
           [ranking]="engine.ranking"
           [players]="engine.players"
           [stats]="engine.stats"
+          [accounting]="engine.accounting"
+          [careerRecord]="activeCareerRecord()"
+          [durationMs]="matchDurationMs()"
           [careerStatus]="hasPendingCareerCompletion() ? (career.error() || 'Recording match rewards?') : careerRewards()"
           [careerPending]="hasPendingCareerCompletion()"
           [careerRetry]="hasPendingCareerCompletion() && !!career.error()"
@@ -676,6 +683,17 @@
               <button type="button" class="setting-choice" (click)="toggleTheme()">
                 {{ darkTheme ? 'Dark' : 'Light' }} theme · Change
               </button>
+            </label>
+            <label class="setting-row">Animation speed
+              <select
+                [value]="animationSpeed"
+                name="animationSpeed"
+                (change)="onAnimationSpeedChange($any(onSelectValue($event)))">
+                <option value="fast" [selected]="animationSpeed === 'fast'">Fast (0.8×)</option>
+                <option value="normal" [selected]="animationSpeed === 'normal'">Normal (1.0×)</option>
+                <option value="relaxed" [selected]="animationSpeed === 'relaxed'">Relaxed (1.5× — Default)</option>
+                <option value="cinematic" [selected]="animationSpeed === 'cinematic'">Cinematic (2.0×)</option>
+              </select>
             </label>
             <label class="setting-row">Animation quality
               <select

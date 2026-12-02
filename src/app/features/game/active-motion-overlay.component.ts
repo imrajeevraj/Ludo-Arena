@@ -30,6 +30,7 @@ export interface LegacyMovingToken {
     <app-movement-effects
       [trails]="visualEffects.trails()"
       [landingPulses]="visualEffects.landingPulses()"
+      [homeCompletions]="visualEffects.homeCompletions()"
       [underGlow]="visualEffects.underGlow()" />
 
     <app-capture-effects

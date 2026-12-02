@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <circle cx="32" cy="32" r="29" fill="#23103A" stroke="#F3C56C" stroke-width="2.5"/>
+  <circle cx="32" cy="32" r="24" fill="#9333EA"/>
+  <!-- Hexagon Gem Crest (color-independent shape: Hexagon for Purple) -->
+  <circle cx="32" cy="32" r="16" fill="#FAF5FF" stroke="#1E293B" stroke-width="2"/>
+  <polygon points="32,20 42.4,26 42.4,38 32,44 21.6,38 21.6,26" fill="#7E22CE" stroke="#581C87" stroke-width="1.4"/>
+  <circle cx="32" cy="32" r="4" fill="#F3E8FF"/>
+</svg>

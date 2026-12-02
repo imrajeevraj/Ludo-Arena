@@ -1,5 +1,6 @@
 import { Injectable, Optional, signal } from '@angular/core';
 import { AnimationQualityService } from '../animation/animation-quality.service';
+import { AnimationSpeedService } from '../animation/animation-speed.service';
 import {
   AnimationHandle,
   AnimationScheduler,
@@ -57,6 +58,7 @@ export const DEFAULT_DICE_TIMING: DiceTimingProfile = {
 export class DiceAnimationService {
   private readonly scheduler: AnimationScheduler;
   private readonly quality: AnimationQualityService | null;
+  private readonly speedPolicy: AnimationSpeedService | null;
 
   readonly snapshot = signal<DiceAnimationSnapshot>({
     playerId: null,
@@ -74,6 +76,7 @@ export class DiceAnimationService {
   readonly faceByPlayer = signal<Record<number, number>>({});
   readonly rotationByPlayer = signal<Record<number, Dice3DRotation>>({});
   readonly lastOutcome = signal<AnimationTerminalOutcome>('COMPLETED');
+  readonly lastCapturedTiming = signal<DiceTimingProfile>({ ...DEFAULT_DICE_TIMING });
 
   private activeHandle: AnimationHandle | null = null;
   private pendingResolve: ((value: number) => void) | null = null;
@@ -86,10 +89,12 @@ export class DiceAnimationService {
 
   constructor(
     @Optional() scheduler?: AnimationScheduler,
-    @Optional() quality?: AnimationQualityService
+    @Optional() quality?: AnimationQualityService,
+    @Optional() speedPolicy?: AnimationSpeedService
   ) {
     this.scheduler = scheduler ?? new AnimationScheduler();
     this.quality = quality ?? null;
+    this.speedPolicy = speedPolicy ?? null;
   }
 
   /**
@@ -200,7 +205,7 @@ export class DiceAnimationService {
     finalResult: number,
     audio?: GameAudioService,
     reducedMotion = false,
-    timing: DiceTimingProfile = DEFAULT_DICE_TIMING
+    explicitTiming?: DiceTimingProfile
   ): Promise<number> {
     if (this.rollingLock) {
       return Promise.reject(new Error('Dice animation is already in progress'));
@@ -216,6 +221,19 @@ export class DiceAnimationService {
     const startRot = DICE_FACE_ROTATIONS[startFace] ?? DICE_FACE_ROTATIONS[1];
     const targetBaseRot = DICE_FACE_ROTATIONS[storedResult];
     const effectiveReduced = reducedMotion || (this.quality?.isReducedMotion() ?? false);
+    const capturedSpeedSnap = this.speedPolicy?.captureSnapshot(effectiveReduced);
+    const timing: DiceTimingProfile = explicitTiming
+      ? { ...explicitTiming }
+      : capturedSpeedSnap
+        ? {
+            pressMs: capturedSpeedSnap.dice.pressMs,
+            liftMs: capturedSpeedSnap.dice.liftMs,
+            tumbleMs: capturedSpeedSnap.dice.tumbleMs,
+            alignMs: capturedSpeedSnap.dice.alignMs,
+            settleMs: capturedSpeedSnap.dice.settleMs
+          }
+        : { ...DEFAULT_DICE_TIMING };
+    this.lastCapturedTiming.set(timing);
     const qualityProfile = this.quality?.profile();
     const enableBounce = qualityProfile?.enableBounce ?? true;
 

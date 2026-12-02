@@ -4,6 +4,7 @@ import { ALLOW_ADVANTAGE } from './edition';
 import {
   ChangeDetectionStrategy,
   Component,
+  ComponentRef,
   OnDestroy,
   OnInit,
   Type,
@@ -15,11 +16,23 @@ import {
 } from '@angular/core';
 import { LudoBoardComponent } from './features/game/ludo-board.component';
 import { PIP_PATTERNS } from './features/game/dice-3d.component';
+import {
+  ActiveRankCelebration,
+  RankAnnouncementBannerComponent
+} from './features/game/rank-announcement-banner.component';
 import { WinnerCelebrationComponent } from './features/game/winner-celebration.component';
 import {
   AnimationQualityService,
   VisualQualityMode
 } from './core/animation/animation-quality.service';
+import {
+  AnimationHandle,
+  AnimationScheduler
+} from './core/animation/animation-scheduler';
+import {
+  AnimationSpeed,
+  AnimationSpeedService
+} from './core/animation/animation-speed.service';
 import {
   CLOCKWISE_COLORS,
   getPlayerYardSlotDisplayCoord,
@@ -47,10 +60,12 @@ import {
   ActionOrigin,
   Difficulty,
   GameMode,
+  Player,
   PlayerColor,
   PlayerType,
   ValidDiceValue
 } from './core/models/game.models';
+import { resolvePlayerRankDescriptor } from './core/models/rank-emblem.models';
 import { PersistedGameV2 } from './core/models/persistence.models';
 import {
   AdvantagePreset,
@@ -70,7 +85,12 @@ import { AccessibleDialogDirective } from './shared/directives/accessible-dialog
 @Component({
   selector: 'app-root',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [LudoBoardComponent, WinnerCelebrationComponent, AccessibleDialogDirective],
+  imports: [
+    LudoBoardComponent,
+    RankAnnouncementBannerComponent,
+    WinnerCelebrationComponent,
+    AccessibleDialogDirective
+  ],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
@@ -81,6 +101,8 @@ export class App implements OnInit, OnDestroy {
   readonly visualEffects = inject(VisualEffectsService);
   readonly coordinator = inject(AnimationCoordinatorService);
   readonly animationQuality = inject(AnimationQualityService);
+  readonly animationSpeedService = inject(AnimationSpeedService);
+  private readonly scheduler = inject(AnimationScheduler);
   readonly turnManager = inject(TurnManagerService);
   readonly audio = inject(GameAudioService);
   readonly botPlayer = inject(BotPlayerService);
@@ -105,6 +127,7 @@ export class App implements OnInit, OnDestroy {
       const host = this.careerHost();
       const panel = this.careerPanel();
       if (!host || !panel) return;
+      host.clear();
       const component = host.createComponent(panel);
       const subscription = component.instance.close.subscribe(() => this.backHome());
       component.onDestroy(() => subscription.unsubscribe());
@@ -144,8 +167,12 @@ export class App implements OnInit, OnDestroy {
   displayDice = 1;
   announcement = 'Welcome to Ludo Arena';
   readonly diceDisplayByPlayer = new Map<number, number>();
+  readonly activeRankBanner = signal<ActiveRankCelebration | null>(null);
 
   private turnSequence = 0;
+  private rankBannerId = 0;
+  private rankBannerHandle: AnimationHandle | null = null;
+  private announcedRankPlayerIds = new Set<number>();
   private sessionInitiated = false;
   private visibilityListener: (() => void) | null = null;
   private pageHideListener: (() => void) | null = null;
@@ -170,6 +197,10 @@ export class App implements OnInit, OnDestroy {
 
   get visualQuality(): VisualQualityMode {
     return this.preferences.visualQuality();
+  }
+
+  get animationSpeed(): AnimationSpeed {
+    return this.preferences.animationSpeed();
   }
 
   get audioVolumePercent(): number {
@@ -287,9 +318,25 @@ export class App implements OnInit, OnDestroy {
     const record = this.career.reward(this.sessionStore.sessionId());
     return record?.seats.filter(seat => seat.xp > 0).map(seat => {
       const profile = this.career.ledger()?.profiles.find(p => p.id === seat.profileId);
-      const unlocks = seat.unlocks.map(id => ACHIEVEMENTS[id]).join(', ');
-      return `${profile?.name ?? 'Player'} earned ${seat.xp} XP${unlocks ? ' ? ' + unlocks : ''}`;
-    }).join(' ? ') ?? '';
+      const unlocks = seat.unlocks.map(id => ACHIEVEMENTS[id] ?? id).join(', ');
+      return `${profile?.name ?? 'Player'} earned ${seat.xp} XP${unlocks ? ' · ' + unlocks : ''}`;
+    }).join(' · ') ?? '';
+  }
+
+  activeCareerRecord() {
+    return this.career.reward(this.sessionStore.sessionId()) ?? null;
+  }
+
+  matchDurationMs(): number | null {
+    const start = this.sessionStore.createdAt();
+    const end = this.sessionStore.completedAt() ?? this.sessionStore.updatedAt();
+    return start > 0 && end >= start ? end - start : null;
+  }
+
+  dismissRankBanner(): void {
+    this.rankBannerHandle?.cancel();
+    this.rankBannerHandle = null;
+    this.activeRankBanner.set(null);
   }
 
   selectCareerProfile(seat: number, id: string): void {
@@ -677,6 +724,7 @@ export class App implements OnInit, OnDestroy {
 
     this.screen = 'game';
     this.validTokens = [];
+    this.announcedRankPlayerIds.clear();
     this.diceDisplayByPlayer.clear();
     this.diceAnimation.reset();
     this.turnSequence++;
@@ -742,6 +790,7 @@ export class App implements OnInit, OnDestroy {
       }
     }
 
+    this.haptics.trigger('DICE_ROLL');
     try {
       await this.diceAnimation.animateRoll(
         activePlayer.id,
@@ -749,6 +798,7 @@ export class App implements OnInit, OnDestroy {
         this.audio,
         this.isReducedMotion()
       );
+      this.haptics.trigger('DICE_LANDING');
     } catch (error) {
       if (
         !this.coordinator.isEpochValid(epoch) ||
@@ -919,6 +969,9 @@ export class App implements OnInit, OnDestroy {
     this.refresh();
 
     try {
+      const targetPos = isHomeRelease ? 0 : initialPosition + dice;
+      const nextFinishedCount =
+        targetPos === this.engine.route.finish ? player.finished + 1 : player.finished;
       await this.tokenAnimation.animateTokenHops({
         playerId: player.id,
         tokenIndex: token,
@@ -926,6 +979,7 @@ export class App implements OnInit, OnDestroy {
         startDisplayCoord,
         stepDisplayCoords,
         isHomeRelease,
+        finishedCount: nextFinishedCount,
         isSafeStarCell: isDisplayStarCell,
         isHomeLaneCell: isDisplayHomeLaneCell,
         isFinalHomeCell: isDisplayCenterCell,
@@ -967,6 +1021,7 @@ export class App implements OnInit, OnDestroy {
     this.engine.resolveTurn(dice, outcome.captures, outcome.finished);
 
     if (outcome.captures > 0 && previewedCaptures.length > 0) {
+      this.haptics.trigger('CAPTURE');
       try {
         this.save();
         await this.tokenAnimation.animateCaptures({
@@ -1015,12 +1070,31 @@ export class App implements OnInit, OnDestroy {
 
     const previousPlayerId = player.id;
     const phaseAfterTurn = this.engine.phase as string;
+    const justCompletedPlayerRank =
+      player.finished >= 4 &&
+      this.engine.ranking.includes(player.id) &&
+      !this.announcedRankPlayerIds.has(player.id);
+
+    if (justCompletedPlayerRank) {
+      this.announcedRankPlayerIds.add(player.id);
+      this.triggerPlayerRankCelebration(player, phaseAfterTurn === 'GAME_OVER');
+    } else if (outcome.finished) {
+      this.haptics.trigger('TOKEN_FINISH');
+    }
 
     if (phaseAfterTurn === 'GAME_OVER') {
       this.turnManager.cancelBotSchedule();
       this.winnerOverlayDismissed = false;
+      this.announcedRankPlayerIds = new Set(this.engine.ranking);
       this.safePlaySound('victory');
+      this.haptics.trigger('VICTORY');
       this.announcement = `${this.playerNameFor(this.engine.ranking[0])} wins the match!`;
+    } else if (justCompletedPlayerRank) {
+      const rankNum = this.engine.ranking.indexOf(player.id) + 1;
+      this.announcement =
+        rankNum === 1
+          ? `${player.name} finishes 1st Place! ${this.engine.currentPlayer.name}'s turn`
+          : `${player.name} finishes #${rankNum}! ${this.engine.currentPlayer.name}'s turn`;
     } else if (this.engine.currentPlayer.id === previousPlayerId) {
       this.safePlaySound('extra-turn');
       this.announcement = outcome.captures
@@ -1199,6 +1273,7 @@ export class App implements OnInit, OnDestroy {
     this.syncComponentFieldsFromConfiguration(replayed.configuration);
     this.screen = 'game';
     this.validTokens = [];
+    this.announcedRankPlayerIds.clear();
     this.diceDisplayByPlayer.clear();
     this.diceAnimation.reset();
     this.turnSequence++;
@@ -1272,6 +1347,11 @@ export class App implements OnInit, OnDestroy {
   onVisualQualityChange(mode: VisualQualityMode): void {
     this.preferences.updateVisualQuality(mode);
     this.animationQuality.setMode(mode);
+    this.refresh();
+  }
+
+  onAnimationSpeedChange(speed: AnimationSpeed): void {
+    this.preferences.updateAnimationSpeed(speed);
     this.refresh();
   }
 
@@ -1399,6 +1479,7 @@ export class App implements OnInit, OnDestroy {
   private enterHydratedSession(snapshot: PersistedGameV2): void {
     this.syncComponentFieldsFromConfiguration(snapshot.configuration);
     this.winnerOverlayDismissed = false;
+    this.announcedRankPlayerIds = new Set(snapshot.engine.ranking);
     this.validTokens =
       snapshot.engine.phase === 'SELECTING_TOKEN' && snapshot.engine.dice !== null
         ? this.engine.legalMoves(snapshot.engine.dice)
@@ -1539,6 +1620,7 @@ export class App implements OnInit, OnDestroy {
 
   private cancelAllAnimations(): void {
     this.turnSequence++;
+    this.dismissRankBanner();
     this.turnManager.cancelBotSchedule();
     this.botPlayer.aiDecisionService.cancelActiveSearch('ANIMATIONS_CANCELLED');
     this.coordinator.cancelAll();
@@ -1546,6 +1628,46 @@ export class App implements OnInit, OnDestroy {
     this.animatingMove = false;
     this.movingToken = null;
     this.diceService.releaseLock();
+  }
+
+  private triggerPlayerRankCelebration(player: Player, isMatchGameOver: boolean): void {
+    const descriptor = resolvePlayerRankDescriptor(
+      player,
+      this.engine.ranking,
+      isMatchGameOver,
+      this.engine.players.length
+    );
+    if (!descriptor) return;
+
+    this.haptics.trigger(descriptor.rank === 1 ? 'VICTORY' : 'TOKEN_FINISH');
+    if (!isMatchGameOver) {
+      this.safePlaySound(descriptor.rank === 1 ? 'victory' : 'home');
+      const snap = this.animationSpeedService.captureSnapshot(this.isReducedMotion());
+      const durationMs = Math.max(
+        180,
+        snap.celebration.playerRankMs * Math.max(0.05, this.tokenAnimation.timeScale)
+      );
+      this.rankBannerHandle?.cancel();
+      const id = ++this.rankBannerId;
+      this.activeRankBanner.set({
+        id,
+        playerId: player.id,
+        playerName: player.name,
+        color: player.color,
+        descriptor
+      });
+      this.rankBannerHandle = this.scheduler.scheduleDelayed(
+        durationMs,
+        () => {
+          this.rankBannerHandle = null;
+          if (this.activeRankBanner()?.id === id) {
+            this.activeRankBanner.set(null);
+            this.refresh();
+          }
+        },
+        `rank-banner-${id}`
+      );
+    }
   }
 
   private safePlaySound(sound: Parameters<GameAudioService['play']>[0]): void {

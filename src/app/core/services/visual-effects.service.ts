@@ -3,6 +3,7 @@ import { AnimationQualityService } from '../animation/animation-quality.service'
 import { AnimationHandle, AnimationScheduler } from '../animation/animation-scheduler';
 import {
   CaptureBurstEffect,
+  HomeCompletionEffect,
   LandingPulseEffect,
   TrailEffect,
   UnderGlowEffect
@@ -21,6 +22,7 @@ export class VisualEffectsService {
   readonly trails = signal<TrailEffect[]>([]);
   readonly landingPulses = signal<LandingPulseEffect[]>([]);
   readonly captureBursts = signal<CaptureBurstEffect[]>([]);
+  readonly homeCompletions = signal<HomeCompletionEffect[]>([]);
   readonly underGlow = signal<UnderGlowEffect | null>(null);
 
   private nextId = 1;
@@ -98,6 +100,38 @@ export class VisualEffectsService {
     }, durationMs, `vfx-burst-${id}`);
   }
 
+  spawnHomeCompletion(
+    row: number,
+    col: number,
+    color: PlayerColor,
+    playerId: number,
+    tokenIndex: number,
+    finishedCount: number,
+    durationMs = 750
+  ): void {
+    const maxHomeFx = this.quality?.isReducedMotion() ? 1 : 3;
+    const effectiveDuration = this.quality?.isReducedMotion()
+      ? Math.min(220, durationMs)
+      : Math.max(120, durationMs);
+    const id = this.nextId++;
+    const entry: HomeCompletionEffect = {
+      id,
+      row,
+      col,
+      color,
+      playerId,
+      tokenIndex,
+      finishedCount,
+      durationMs: effectiveDuration
+    };
+    this.homeCompletions.update(list =>
+      maxHomeFx <= 1 ? [entry] : [...list.slice(-(maxHomeFx - 1)), entry]
+    );
+    this.scheduleCleanup(() => {
+      this.homeCompletions.update(list => list.filter(item => item.id !== id));
+    }, effectiveDuration, `vfx-home-${id}`);
+  }
+
   clearAll(): void {
     for (const handle of [...this.activeHandles]) {
       handle.cancel();
@@ -106,6 +140,7 @@ export class VisualEffectsService {
     this.trails.set([]);
     this.landingPulses.set([]);
     this.captureBursts.set([]);
+    this.homeCompletions.set([]);
     this.underGlow.set(null);
   }
 

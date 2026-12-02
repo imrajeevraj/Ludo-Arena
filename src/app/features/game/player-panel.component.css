@@ -51,6 +51,10 @@
 .pod-accent-green  { border-left: 3.5px solid #38AE76; }
 .pod-accent-yellow { border-left: 3.5px solid #E2B949; }
 .pod-accent-blue   { border-left: 3.5px solid #408BE5; }
+.pod-accent-purple { border-left: 3.5px solid #A855F7; }
+.pod-accent-orange { border-left: 3.5px solid #FB923C; }
+.pod-accent-pink   { border-left: 3.5px solid #EC4899; }
+.pod-accent-teal   { border-left: 3.5px solid #14B8A6; }
 
 .pod-wrap.side-right .pod-card {
   border-left-width: 1.5px;
@@ -59,6 +63,10 @@
 .pod-wrap.side-right .pod-accent-green  { border-right: 3.5px solid #38AE76; }
 .pod-wrap.side-right .pod-accent-yellow { border-right: 3.5px solid #E2B949; }
 .pod-wrap.side-right .pod-accent-blue   { border-right: 3.5px solid #408BE5; }
+.pod-wrap.side-right .pod-accent-purple { border-right: 3.5px solid #A855F7; }
+.pod-wrap.side-right .pod-accent-orange { border-right: 3.5px solid #FB923C; }
+.pod-wrap.side-right .pod-accent-pink   { border-right: 3.5px solid #EC4899; }
+.pod-wrap.side-right .pod-accent-teal   { border-right: 3.5px solid #14B8A6; }
 
 .pod-wrap.is-active .pod-card {
   border-color: #F3C56C;
@@ -184,6 +192,79 @@
 .turn-status-pill.status-bot {
   background: #93C5FD;
   color: #0C1528;
+}
+
+.color-symbol {
+  font-size: 10px;
+  line-height: 1;
+  color: #FDE68A;
+  flex: none;
+}
+
+.finished-pill.counter-pop {
+  border-color: #FDE047;
+  background: rgba(250, 204, 21, 0.25);
+  color: #FEF08A;
+  animation: counter-bump 480ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rank-emblem-box {
+  flex: none;
+  width: var(--pod-dice-box);
+  height: var(--pod-dice-box);
+  padding: 2px;
+  border-radius: 11px;
+  border: 1.5px solid #F3C56C;
+  background: linear-gradient(180deg, #1E293B 0%, #0F172A 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  text-align: center;
+}
+.rank-emblem-box.rank-box-silver   { border-color: #E2E8F0; }
+.rank-emblem-box.rank-box-bronze   { border-color: #FB923C; }
+.rank-emblem-box.rank-box-finisher { border-color: #60A5FA; }
+.rank-emblem-box.rank-box-defeated { border-color: #64748B; opacity: 0.88; }
+
+.panel-rank-icon {
+  width: 50%;
+  height: 50%;
+  object-fit: contain;
+}
+.panel-rank-badge {
+  font-size: 8.5px;
+  font-weight: 900;
+  color: #FDE047;
+  line-height: 1;
+}
+.panel-rank-lbl {
+  font-size: 6.5px;
+  font-weight: 900;
+  color: #E2E8F0;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pod-wrap.is-compact {
+  --pod-dice-box: 44px;
+  --pod-cube-size: 31px;
+  --pod-avatar: 24px;
+}
+.pod-wrap.is-compact .pod-card {
+  padding: 3px 5px;
+  gap: 5px;
+}
+
+@keyframes counter-bump {
+  0%   { transform: scale(1); }
+  45%  { transform: scale(1.18); }
+  100% { transform: scale(1); }
 }
 
 .dice-box {

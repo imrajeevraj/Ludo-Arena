@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.0.0",
+  "environment": {
+    "nodeVersion": "v20.20.0",
+    "platform": "win32",
+    "arch": "x64",
+    "cpuModel": "13th Gen Intel(R) Core(TM) i5-13420H",
+    "logicalCores": 12
+  },
+  "dice36Transitions": {
+    "totalTested": 36,
+    "allPassed": true,
+    "maxAngleErrorDeg": 0,
+    "nominalDurationMs": 735
+  },
+  "refreshRateEquivalence": {
+    "30Hz": {
+      "elapsedMs": 766.67,
+      "frames": 23,
+      "passed": true
+    },
+    "60Hz": {
+      "elapsedMs": 750,
+      "frames": 45,
+      "passed": true
+    },
+    "90Hz": {
+      "elapsedMs": 744.44,
+      "frames": 67,
+      "passed": true
+    },
+    "120Hz": {
+      "elapsedMs": 741.67,
+      "frames": 89,
+      "passed": true
+    },
+    "144Hz": {
+      "elapsedMs": 736.11,
+      "frames": 106,
+      "passed": true
+    }
+  },
+  "schedulerFrameWorkMs": {
+    "samples": 1600,
+    "p50Ms": 0.0045,
+    "p95Ms": 0.0168,
+    "p99Ms": 0.1009,
+    "maxMs": 41.7746,
+    "targetP95Ms": 4,
+    "meetsTarget": true
+  },
+  "idleTracksAfterCompletion": 0,
+  "idleFrameLoopRunning": false,
+  "executionDurationMs": 426.64
+}

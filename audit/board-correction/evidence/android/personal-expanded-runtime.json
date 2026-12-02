@@ -1,0 +1,103 @@
+{
+  "edition": "personal",
+  "applicationId": "com.smvmsoftware.ludoarena",
+  "status": "passed",
+  "completed": [
+    {
+      "count": 4,
+      "board": "classic-square",
+      "offlineLaunch": true,
+      "portrait": true,
+      "landscape": true,
+      "nativeRestore": true,
+      "observedHomeCelebration": true,
+      "replay": true,
+      "careerExactlyOnce": true,
+      "samples": {},
+      "ranking": [
+        2,
+        3,
+        1,
+        4
+      ],
+      "scenario": "Game set up in UI and completed from a prepared final checkpoint",
+      "recording": "personal-4-finish.mp4"
+    },
+    {
+      "count": 6,
+      "board": "hexagonal-arena",
+      "offlineLaunch": true,
+      "portrait": true,
+      "landscape": true,
+      "nativeRestore": true,
+      "observedHomeCelebration": true,
+      "replay": true,
+      "careerExactlyOnce": true,
+      "samples": {
+        "diceMs": 1572.5,
+        "sixStepMs": 1439,
+        "forwardRecording": "personal-six-step-forward.mp4",
+        "reverseMs": 1948.5999999996275,
+        "captureRecovery": true,
+        "reverseRecording": "personal-reverse-capture-and-recovery.mp4",
+        "podiumAnnouncements": [
+          {
+            "rank": 1,
+            "label": "Arena QA, 1st place winner, all 4 tokens home",
+            "stoppedDuringRankBanner": true,
+            "recording": "personal-rank-1.mp4"
+          },
+          {
+            "rank": 2,
+            "label": "Arena QA, 2nd place silver medalist, all 4 tokens home",
+            "stoppedDuringRankBanner": true,
+            "recording": "personal-rank-2.mp4"
+          },
+          {
+            "rank": 3,
+            "label": "Arena QA, 3rd place bronze medalist, all 4 tokens home",
+            "stoppedDuringRankBanner": true,
+            "recording": "personal-rank-3.mp4"
+          }
+        ]
+      },
+      "ranking": [
+        2,
+        3,
+        4,
+        5,
+        1,
+        6
+      ],
+      "scenario": "Game set up in UI and completed from a prepared final checkpoint",
+      "recording": "personal-6-finish.mp4"
+    },
+    {
+      "count": 8,
+      "board": "octagonal-arena",
+      "offlineLaunch": true,
+      "portrait": true,
+      "landscape": true,
+      "nativeRestore": true,
+      "observedHomeCelebration": true,
+      "replay": true,
+      "careerExactlyOnce": true,
+      "samples": {},
+      "ranking": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        1,
+        8
+      ],
+      "scenario": "Game set up in UI and completed from a prepared final checkpoint",
+      "recording": "personal-8-finish.mp4"
+    }
+  ],
+  "errors": [],
+  "airplaneMode": true,
+  "installedSha256": "303cd0b11fd23af717af4539c2bddcd53db20ceeb9c972530253f5451f3d63f4"
+}

@@ -11,12 +11,13 @@ import {
   StorageOperationResult
 } from '../../models/storage.models';
 import { migratePersistedGame } from '../../persistence/game-save-migrator';
+import { MAX_STORED_MATCH_CHARACTERS, parseBoundedJson } from '../../persistence/bounded-json';
 import { NATIVE_KV_DRIVER, NativeKeyValueDriver } from '../platform.models';
-import { createCapacitorKeyValueDriver } from './capacitor-kv.driver';
+import { createCapacitorKeyValueDriver, NATIVE_WEBVIEW_MIGRATION_MARKER } from './capacitor-kv.driver';
 
 import { isValidPreferencesObject } from '../../persistence/preferences-validator';
 
-export const NATIVE_WEBVIEW_MIGRATION_MARKER = 'ludo-arena-native-migrated-v1';
+export { NATIVE_WEBVIEW_MIGRATION_MARKER } from './capacitor-kv.driver';
 
 const PRELOADED_KEYS = [
   PREFS_STORAGE_KEY,
@@ -44,7 +45,7 @@ interface RevisionMeta {
 
 function extractSessionRevision(raw: string): RevisionMeta | null {
   try {
-    const parsed = JSON.parse(raw) as { sessionId?: unknown; revision?: unknown };
+    const parsed = parseBoundedJson(raw, MAX_STORED_MATCH_CHARACTERS) as { sessionId?: unknown; revision?: unknown };
     if (
       parsed &&
       typeof parsed === 'object' &&

@@ -35,7 +35,7 @@
                 {
                   "type": "initial",
                   "maximumWarning": "500kB",
-                  "maximumError": "1MB"
+                  "maximumError": "500kB"
                 },
                 {
                   "type": "anyComponentStyle",
@@ -47,6 +47,18 @@
                 { "replace": "src/app/experimental-ai.ts", "with": "src/app/experimental-ai.production.ts" },
                 { "replace": "src/app/features/game/classic-board-renderer.ts", "with": "src/app/features/game/classic-board-renderer.production.ts" }
               ],
+              "index": {
+                "input": "src/index.prod.html",
+                "output": "index.html"
+              },
+              "optimization": {
+                "scripts": true,
+                "styles": {
+                  "minify": true,
+                  "inlineCritical": false
+                },
+                "fonts": true
+              },
               "outputHashing": "all",
               "serviceWorker": "ngsw-config.json"
             },
@@ -56,7 +68,8 @@
                 { "replace": "src/app/experimental-ai.ts", "with": "src/app/experimental-ai.production.ts" },
                 { "replace": "src/app/features/game/classic-board-renderer.ts", "with": "src/app/features/game/classic-board-renderer.production.ts" },
                 { "replace": "src/app/edition.ts", "with": "src/app/edition.commercial.ts" }
-              ]
+              ],
+              "serviceWorker": "ngsw-config.commercial.json"
             },
             "development": {
               "optimization": false,

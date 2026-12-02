@@ -1,12 +1,12 @@
 import { Capacitor } from '@capacitor/core';
 import { describe, expect, it, vi } from 'vitest';
 import { SAVE_STORAGE_KEY } from '../../models/persistence.models';
-import { PREFS_STORAGE_KEY } from '../../models/preferences.models';
+import { LEGACY_MUTED_KEY, LEGACY_THEME_KEY, PREFS_STORAGE_KEY } from '../../models/preferences.models';
 import { MemoryStorageAdapter } from '../../persistence/memory-storage.adapter';
 import { ResilientStorageAdapter } from '../../persistence/resilient-storage.adapter';
 import { NativeKeyValueDriver } from '../platform.models';
 import { createCapacitorKeyValueDriver } from './capacitor-kv.driver';
-import { NativeStorageAdapter } from './native-storage.adapter';
+import { NATIVE_WEBVIEW_MIGRATION_MARKER, NativeStorageAdapter } from './native-storage.adapter';
 
 function createMemoryNativeDriver(options?: {
   failWrite?: boolean;
@@ -153,10 +153,17 @@ describe('P06.3 — NativeStorageAdapter Read/Write/Remove, Barrier & Failure De
     // Verify default Capacitor fallback driver structure on Web & DurableCheckpoint native branch
     const capDriver = createCapacitorKeyValueDriver();
     expect(capDriver.backendName).toBe('capacitor-preferences');
-    await capDriver.setItem('cap-test-key', 'hello');
-    expect(await capDriver.getItem('cap-test-key')).toBe('hello');
-    await capDriver.removeItem('cap-test-key');
-    expect(await capDriver.getItem('cap-test-key')).toBeNull();
+    await capDriver.setItem(PREFS_STORAGE_KEY, 'hello');
+    expect(await capDriver.getItem(PREFS_STORAGE_KEY)).toBe('hello');
+    await capDriver.removeItem(PREFS_STORAGE_KEY);
+    expect(await capDriver.getItem(PREFS_STORAGE_KEY)).toBeNull();
+    await expect(capDriver.setItem('cap-test-key', 'hello')).rejects.toThrow(RangeError);
+    await expect(capDriver.getItem('ludo-arena-career-commercial')).rejects.toThrow(RangeError);
+    expect((await new NativeStorageAdapter(capDriver).initialize(null)).initialized).toBe(true);
+    for (const key of [LEGACY_THEME_KEY, LEGACY_MUTED_KEY, NATIVE_WEBVIEW_MIGRATION_MARKER]) {
+      await expect(capDriver.getItem(key)).resolves.toBeNull();
+      await expect(capDriver.setItem(key, 'x'.repeat(17))).rejects.toThrow(RangeError);
+    }
 
     vi.spyOn(Capacitor, 'isNativePlatform').mockReturnValue(true);
     vi.spyOn(Capacitor, 'isPluginAvailable').mockReturnValue(true);

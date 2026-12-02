@@ -25,42 +25,17 @@ import {
   StableEnginePhase
 } from '../models/session.models';
 import { isValidCustomSixPercent } from '../services/dice.service';
+import { hasDangerousPrototypeKeys } from './bounded-json';
+
+export { hasDangerousPrototypeKeys } from './bounded-json';
 
 export type SaveValidationResult<T> =
   | { valid: true; state: T }
   | { valid: false; reason: string };
 
 const PERSISTED_PHASES = new Set<string>(['WAITING_FOR_ROLL', 'SELECTING_TOKEN', 'GAME_OVER']);
-const DANGEROUS_KEYS = new Set<string>(['__proto__', 'constructor', 'prototype']);
 const MAX_LEGACY_MIGRATION_HISTORY_SCAN = 100_000;
 const SESSION_ID_PATTERN = /^[A-Za-z0-9._:-]{1,128}$/;
-
-/**
- * Recursively inspects untrusted parsed JSON objects/arrays for own enumerable prototype-pollution keys
- * or excessive nesting depth (Section 8 Security & Data Integrity).
- */
-export function hasDangerousPrototypeKeys(value: unknown, maxDepth = 12): boolean {
-  if (maxDepth < 0) return true;
-  if (!value || typeof value !== 'object') return false;
-  if (Array.isArray(value)) {
-    for (const item of value) {
-      if (item && typeof item === 'object' && hasDangerousPrototypeKeys(item, maxDepth - 1)) {
-        return true;
-      }
-    }
-    return false;
-  }
-  for (const key of Object.keys(value)) {
-    if (DANGEROUS_KEYS.has(key)) {
-      return true;
-    }
-    const child = (value as Record<string, unknown>)[key];
-    if (child && typeof child === 'object' && hasDangerousPrototypeKeys(child, maxDepth - 1)) {
-      return true;
-    }
-  }
-  return false;
-}
 
 interface CoreEngineValidationContext {
   players: Player[];

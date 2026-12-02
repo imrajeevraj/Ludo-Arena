@@ -3,6 +3,7 @@ import { isBoardVersion } from '../engine/board-definitions';
 import { boardTypeForPlayerCount, colorsForBoardType, isSupportedPlayerCount, OCTAGONAL_PLAYER_COLORS } from '../models/game.models';
 import type { PersistedGameV2 } from '../models/persistence.models';
 import { SEAT_METRICS, emptySeatMetrics, type CareerEdition, type SeatMetrics } from '../models/session.models';
+import { hasDangerousPrototypeKeys, parseBoundedJson } from '../persistence/bounded-json';
 import {
   ACHIEVEMENTS, AVATARS, MAX_HISTORY, MAX_PROFILES, MAX_RECEIPTS, XP_POLICY_VERSION, levelFor,
   type AchievementId, type CareerAvatar, type CareerLedger, type CareerProfile, type CareerTotals, type CompletedMatch,
@@ -108,11 +109,8 @@ function validRecord(v: unknown, edition: CareerEdition): v is CompletedMatch {
 
 export function decodeLedger(raw: string | null, edition: CareerEdition): CareerLedger {
   if (raw === null) return emptyLedger(edition);
-  if (typeof raw !== 'string' || raw.length > 4_000_000) throw new Error('Statistics payload is too large or invalid.');
-  const data: unknown = JSON.parse(raw, (key, value: unknown) => {
-    if (key === '__proto__' || key === 'prototype' || key === 'constructor') throw new Error('Invalid statistics data.');
-    return value;
-  });
+  const data = parseBoundedJson(raw, 4_000_000);
+  if (hasDangerousPrototypeKeys(data)) throw new Error('Invalid statistics data.');
   if (!isObject(data) || data['edition'] !== edition) throw new Error('Statistics belong to another edition.');
   const profiles = data['profiles'];
   const history = data['history'];

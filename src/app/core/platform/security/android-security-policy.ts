@@ -1,18 +1,39 @@
 /**
- * Native Android Manifest, WebView & Permission Security Validator (`P06.11`).
+ * Native Android Manifest, WebView & Permission Security Validator (`P06.11`, `P08.06`, `P08.07`).
  *
  * Enforces Ludo Arena's zero-telemetry, zero-dangerous-permission, local-only `https://localhost`
- * trust boundary across both automated unit tests and build-time manifest verification.
+ * trust boundary across both Personal (`com.smvmsoftware.ludoarena`) and Commercial
+ * (`com.smvmsoftware.ludoarena.commercial`) editions.
  */
 
 export const EXPECTED_ANDROID_APP_ID = 'com.smvmsoftware.ludoarena';
+export const EXPECTED_COMMERCIAL_ANDROID_APP_ID = 'com.smvmsoftware.ludoarena.commercial';
+export const SUPPORTED_ANDROID_APP_IDS = new Set<string>([
+  EXPECTED_ANDROID_APP_ID,
+  EXPECTED_COMMERCIAL_ANDROID_APP_ID
+]);
+
 export const EXPECTED_MIN_SDK = 26;
 export const EXPECTED_TARGET_SDK = 36;
 
 export const ALLOWED_NORMAL_PERMISSIONS = new Set<string>([
   'android.permission.VIBRATE',
-  'com.smvmsoftware.ludoarena.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+  'com.smvmsoftware.ludoarena.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION',
+  'com.smvmsoftware.ludoarena.commercial.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
 ]);
+
+export function allowedPermissionsForAppId(appId: string): ReadonlySet<string> {
+  if (appId === EXPECTED_COMMERCIAL_ANDROID_APP_ID) {
+    return new Set<string>([
+      'android.permission.VIBRATE',
+      'com.smvmsoftware.ludoarena.commercial.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+    ]);
+  }
+  return new Set<string>([
+    'android.permission.VIBRATE',
+    'com.smvmsoftware.ludoarena.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+  ]);
+}
 
 export const FORBIDDEN_PERMISSIONS = [
   'android.permission.CAMERA',
@@ -42,6 +63,12 @@ export interface AndroidSecurityCheckInput {
   readonly webContentsDebuggingEnabledInRelease: boolean;
   readonly allowNavigationHosts: readonly string[];
   readonly requestedPermissions: readonly string[];
+  readonly allowFileAccess?: boolean;
+  readonly allowContentAccess?: boolean;
+  readonly allowFileAccessFromFileURLs?: boolean;
+  readonly allowUniversalAccessFromFileURLs?: boolean;
+  readonly supportMultipleWindows?: boolean;
+  readonly javaScriptCanOpenWindowsAutomatically?: boolean;
 }
 
 export interface AndroidSecurityValidationResult {
@@ -54,7 +81,7 @@ export function validateAndroidSecurityConfiguration(
 ): AndroidSecurityValidationResult {
   const violations: string[] = [];
 
-  if (input.appId !== EXPECTED_ANDROID_APP_ID) {
+  if (!SUPPORTED_ANDROID_APP_IDS.has(input.appId)) {
     violations.push(`Unexpected applicationId: ${input.appId}`);
   }
   if (input.minSdk < EXPECTED_MIN_SDK) {
@@ -80,15 +107,33 @@ export function validateAndroidSecurityConfiguration(
   if (input.webContentsDebuggingEnabledInRelease) {
     violations.push('WebView debugging must be disabled in release builds');
   }
+  if (input.allowFileAccess) {
+    violations.push('WebView allowFileAccess must be disabled');
+  }
+  if (input.allowContentAccess) {
+    violations.push('WebView allowContentAccess must be disabled');
+  }
+  if (input.allowFileAccessFromFileURLs) {
+    violations.push('WebView allowFileAccessFromFileURLs must be disabled');
+  }
+  if (input.allowUniversalAccessFromFileURLs) {
+    violations.push('WebView allowUniversalAccessFromFileURLs must be disabled');
+  }
+  if (input.supportMultipleWindows || input.javaScriptCanOpenWindowsAutomatically) {
+    violations.push('WebView popup/multi-window creation must be disabled');
+  }
+
   for (const host of input.allowNavigationHosts) {
     if (host !== 'localhost') {
       violations.push(`Untrusted navigation host permitted in native bridge: ${host}`);
     }
   }
+
+  const editionAllowedPerms = allowedPermissionsForAppId(input.appId);
   for (const perm of input.requestedPermissions) {
     if ((FORBIDDEN_PERMISSIONS as readonly string[]).includes(perm)) {
       violations.push(`Forbidden dangerous/tracking permission requested: ${perm}`);
-    } else if (!ALLOWED_NORMAL_PERMISSIONS.has(perm)) {
+    } else if (!editionAllowedPerms.has(perm)) {
       violations.push(`Unapproved permission present in manifest: ${perm}`);
     }
   }

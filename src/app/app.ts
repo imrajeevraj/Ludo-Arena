@@ -459,6 +459,12 @@ export class App implements OnInit, OnDestroy {
     this.refresh();
   }
 
+  async applyAppUpdate(): Promise<void> {
+    this.handleBackgroundCheckpoint();
+    await this.persistence.flushPendingWrites();
+    await this.pwaInstall.activateUpdate();
+  }
+
   resumeSavedMatch(): boolean {
     this.sessionInitiated = true;
     this.audio.warmUp();

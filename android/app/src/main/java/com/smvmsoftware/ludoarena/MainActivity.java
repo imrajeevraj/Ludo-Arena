@@ -12,16 +12,17 @@ import com.getcapacitor.BridgeActivity;
 import java.util.Locale;
 
 /**
- * Ludo Arena — Native Android Host Activity (`P06.1`, `P06.4`, `P06.6`, `P06.11`).
+ * Ludo Arena — Native Android Host Activity (`P06.1`, `P06.4`, `P06.6`, `P06.11`, `P08.06`).
  *
  * Responsibilities:
  * 1. Registers `DurableCheckpointPlugin` prior to Capacitor Bridge initialization.
  * 2. Configures Android 15/16 edge-to-edge display (`setDecorFitsSystemWindows(false)`) and
  *    forwards exact `systemBars | displayCutout` insets in CSS `dp` to `--native-safe-*` custom
- *    properties on `document.documentElement` without padding the native WebView container
- *    (preventing double inset application).
- * 3. Hardens WebView settings (`allowFileAccess = false`, `allowContentAccess = false`,
- *    and restricts WebView DevTools debugging strictly to `BuildConfig.DEBUG`).
+ *    properties on `document.documentElement` without padding the native WebView container.
+ * 3. Enforces WebView defense-in-depth (`allowFileAccess = false`, `allowContentAccess = false`,
+ *    `allowFileAccessFromFileURLs = false`, `allowUniversalAccessFromFileURLs = false`,
+ *    `MIXED_CONTENT_NEVER_ALLOW`, multi-window/popup creation disabled, and WebView DevTools
+ *    restricted strictly to `BuildConfig.DEBUG`).
  */
 public class MainActivity extends BridgeActivity {
 
@@ -44,7 +45,13 @@ public class MainActivity extends BridgeActivity {
         WebSettings settings = webView.getSettings();
         settings.setAllowFileAccess(false);
         settings.setAllowContentAccess(false);
+        settings.setAllowFileAccessFromFileURLs(false);
+        settings.setAllowUniversalAccessFromFileURLs(false);
+        settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         settings.setGeolocationEnabled(false);
+        settings.setJavaScriptCanOpenWindowsAutomatically(false);
+        settings.setSupportMultipleWindows(false);
+        settings.setSaveFormData(false);
         settings.setMediaPlaybackRequiresUserGesture(false);
     }
 

@@ -7,6 +7,7 @@ import {
   StorageOperationResult
 } from '../models/storage.models';
 import { BrowserStorageAdapter } from './browser-storage.adapter';
+import { MAX_STORED_MATCH_CHARACTERS, parseBoundedJson } from './bounded-json';
 import { MemoryStorageAdapter } from './memory-storage.adapter';
 import { PRIMARY_STORAGE_ADAPTER } from './storage-adapter';
 
@@ -265,7 +266,7 @@ export class ResilientStorageAdapter implements StorageAdapter {
 
   private extractRevisionMeta(raw: string): { sessionId: string; revision: number } | null {
     try {
-      const parsed = JSON.parse(raw) as { sessionId?: unknown; revision?: unknown };
+      const parsed = parseBoundedJson(raw, MAX_STORED_MATCH_CHARACTERS) as { sessionId?: unknown; revision?: unknown };
       if (
         parsed &&
         typeof parsed === 'object' &&

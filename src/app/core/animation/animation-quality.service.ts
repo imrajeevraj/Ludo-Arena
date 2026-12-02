@@ -160,6 +160,9 @@ export class AnimationQualityService implements OnDestroy {
       return;
     }
     if (typeof navigator === 'undefined' || typeof navigator.vibrate !== 'function') return;
+    if ((navigator as { userActivation?: { hasBeenActive?: boolean } }).userActivation?.hasBeenActive === false) {
+      return;
+    }
     try {
       navigator.vibrate(HAPTIC_PATTERNS[event]);
     } catch {

@@ -111,6 +111,9 @@ export class HapticFeedbackService implements HapticProvider {
 
   private vibrateWebFallback(pattern: number | number[]): void {
     if (typeof navigator === 'undefined' || typeof navigator.vibrate !== 'function') return;
+    if ((navigator as { userActivation?: { hasBeenActive?: boolean } }).userActivation?.hasBeenActive === false) {
+      return;
+    }
     try {
       navigator.vibrate(pattern);
     } catch {

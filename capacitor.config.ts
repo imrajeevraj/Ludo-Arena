@@ -16,11 +16,16 @@ const config: CapacitorConfig = {
   appName: 'Ludo Arena',
   webDir: 'dist/ludo-arena/browser',
   backgroundColor: '#0C1528',
+  includePlugins: [
+    '@capacitor/app',
+    '@capacitor/haptics',
+    '@capacitor/splash-screen',
+    '@capacitor/status-bar'
+  ],
   server: {
     androidScheme: 'https',
     hostname: 'localhost',
-    cleartext: false,
-    allowNavigation: ['localhost']
+    cleartext: false
   },
   android: {
     allowMixedContent: false,

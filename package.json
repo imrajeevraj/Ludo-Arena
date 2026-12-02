@@ -62,5 +62,11 @@
     "playwright-core": "^1.65.1",
     "typescript": "~5.9.2",
     "vitest": "^4.0.8"
+  },
+  "overrides": {
+    "cross-spawn": "^7.1.2",
+    "glob": "^14.0.7",
+    "minimatch": "^11.0.10",
+    "tar": "^8.1.0"
   }
 }

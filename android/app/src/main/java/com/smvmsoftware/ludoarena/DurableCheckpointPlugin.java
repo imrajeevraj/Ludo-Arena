@@ -3,6 +3,7 @@ package com.smvmsoftware.ludoarena;
 import android.app.Activity;
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.net.Uri;
 import android.view.View;
 import android.view.Window;
 import androidx.core.graphics.Insets;
@@ -15,16 +16,37 @@ import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Set;
 
 /**
- * Native Capacitor bridge for:
- * 1. `fsync`-backed atomic checkpoint storage mirrored with synchronous `SharedPreferences.commit()` (`P06.3`).
- * 2. Edge-to-edge Android 15/16 `WindowInsetsCompat` measurement in CSS `dp` (`P06.6`).
- * 3. System bar appearance & transient-bars immersive gameplay mode (`P06.6`).
+ * Hardened Native Capacitor bridge (`P06.3`, `P06.6`, `P08.06`, `P08.07`, `P08.12`).
+ *
+ * Security controls:
+ * 1. Top-level WebView navigation lock (`shouldOverrideLoad`) permitting ONLY `https://localhost`.
+ * 2. Verifies the configured local origin. Capacitor handles message origin and frame checks.
+ * 3. Allows application keys and legacy migration keys, with Career selected by package ID.
+ * 4. Sanitized error codes that never expose internal Android filesystem paths or stack traces.
  */
 @CapacitorPlugin(name = "DurableCheckpoint")
 public class DurableCheckpointPlugin extends Plugin {
     private static final String PREFS_GROUP = "CapacitorStorage";
+    private static final int MAX_SAVE_BYTES = 512 * 1024;
+    private static final int MAX_PREFS_BYTES = 16 * 1024;
+    private static final int MAX_CAREER_BYTES = DurableCheckpointStore.MAX_VALUE_BYTES;
+
+    private static final Set<String> SHARED_BRIDGE_KEYS = Collections.unmodifiableSet(
+        new HashSet<>(Arrays.asList(
+            "ludo-arena-save",
+            "ludo-arena-prefs",
+            "ludo-arena-theme",
+            "ludo-arena-muted",
+            "ludo-arena-native-migrated-v1"
+        ))
+    );
+
     private DurableCheckpointStore store;
 
     @Override
@@ -33,15 +55,58 @@ public class DurableCheckpointPlugin extends Plugin {
         this.store = new DurableCheckpointStore(getContext().getFilesDir());
     }
 
+    @Override
+    public Boolean shouldOverrideLoad(Uri url) {
+        return isLocalOrigin(url) ? null : true;
+    }
+
+    static boolean isAllowedBridgeKey(String key, String applicationId) {
+        if ("com.smvmsoftware.ludoarena".equals(applicationId)) {
+            return SHARED_BRIDGE_KEYS.contains(key) || "ludo-arena-career-personal".equals(key);
+        }
+        if ("com.smvmsoftware.ludoarena.commercial".equals(applicationId)) {
+            return SHARED_BRIDGE_KEYS.contains(key) || "ludo-arena-career-commercial".equals(key);
+        }
+        return false;
+    }
+
+    static int maxBytesForKey(String key) {
+        if ("ludo-arena-prefs".equals(key)) {
+            return MAX_PREFS_BYTES;
+        }
+        if ("ludo-arena-save".equals(key)) {
+            return MAX_SAVE_BYTES;
+        }
+        if (SHARED_BRIDGE_KEYS.contains(key)) {
+            return 16;
+        }
+        return MAX_CAREER_BYTES;
+    }
+
+    private static boolean isLocalOrigin(Uri url) {
+        return url != null && "https".equalsIgnoreCase(url.getScheme()) &&
+            "localhost".equalsIgnoreCase(url.getHost()) && url.getUserInfo() == null &&
+            (url.getPort() == -1 || url.getPort() == 443);
+    }
+
+    private boolean isConfiguredLocalOrigin() {
+        String appUrl = getBridge() == null ? null : getBridge().getAppUrl();
+        return appUrl != null && isLocalOrigin(Uri.parse(appUrl));
+    }
+
     private SharedPreferences getSharedPrefs() {
         return getContext().getSharedPreferences(PREFS_GROUP, Context.MODE_PRIVATE);
     }
 
     @PluginMethod
     public void getItem(PluginCall call) {
+        if (!isConfiguredLocalOrigin()) {
+            call.reject("UNTRUSTED_BRIDGE_ORIGIN");
+            return;
+        }
         String key = call.getString("key");
-        if (key == null || key.isEmpty()) {
-            call.reject("Missing key");
+        if (!isAllowedBridgeKey(key, BuildConfig.APPLICATION_ID)) {
+            call.reject("INVALID_STORAGE_KEY");
             return;
         }
         try {
@@ -59,16 +124,26 @@ public class DurableCheckpointPlugin extends Plugin {
             ret.put("source", prefValue == null ? "empty" : "shared-prefs");
             call.resolve(ret);
         } catch (Exception ex) {
-            call.reject("Native read failed: " + ex.getMessage(), ex);
+            call.reject("NATIVE_READ_FAILED");
         }
     }
 
     @PluginMethod
     public void setItem(PluginCall call) {
+        if (!isConfiguredLocalOrigin()) {
+            call.reject("UNTRUSTED_BRIDGE_ORIGIN");
+            return;
+        }
         String key = call.getString("key");
         String value = call.getString("value");
-        if (key == null || key.isEmpty() || value == null) {
-            call.reject("Missing key or value");
+        if (!isAllowedBridgeKey(key, BuildConfig.APPLICATION_ID) || value == null) {
+            call.reject("INVALID_STORAGE_INPUT");
+            return;
+        }
+        int limit = maxBytesForKey(key);
+        if (value.length() > limit || (value.length() * 3 > limit &&
+                value.getBytes(java.nio.charset.StandardCharsets.UTF_8).length > limit)) {
+            call.reject("PAYLOAD_TOO_LARGE");
             return;
         }
         try {
@@ -76,23 +151,28 @@ public class DurableCheckpointPlugin extends Plugin {
             JSObject ret = new JSObject();
             ret.put("durable", true);
             call.resolve(ret);
+        } catch (IllegalArgumentException ex) {
+            call.reject("INVALID_STORAGE_INPUT");
         } catch (Exception ex) {
-            call.reject("Native write failed: " + ex.getMessage(), ex);
+            call.reject("NATIVE_WRITE_FAILED");
         }
     }
 
     @PluginMethod
     public void removeItem(PluginCall call) {
+        if (!isConfiguredLocalOrigin()) {
+            call.reject("UNTRUSTED_BRIDGE_ORIGIN");
+            return;
+        }
         String key = call.getString("key");
-        if (key == null || key.isEmpty()) {
-            call.reject("Missing key");
+        if (!isAllowedBridgeKey(key, BuildConfig.APPLICATION_ID)) {
+            call.reject("INVALID_STORAGE_KEY");
             return;
         }
         try {
-            // Clear any legacy fallback before deleting the authoritative file.
             boolean committed = getSharedPrefs().edit().remove(key).commit();
             if (!committed) {
-                call.reject("SharedPreferences synchronous remove returned false");
+                call.reject("NATIVE_REMOVE_FAILED");
                 return;
             }
             store.remove(key);
@@ -100,12 +180,16 @@ public class DurableCheckpointPlugin extends Plugin {
             ret.put("durable", true);
             call.resolve(ret);
         } catch (Exception ex) {
-            call.reject("Native remove failed: " + ex.getMessage(), ex);
+            call.reject("NATIVE_REMOVE_FAILED");
         }
     }
 
     @PluginMethod
     public void getSafeAreaInsets(PluginCall call) {
+        if (!isConfiguredLocalOrigin()) {
+            call.reject("UNTRUSTED_BRIDGE_ORIGIN");
+            return;
+        }
         Activity activity = getActivity();
         if (activity == null) {
             call.resolve(emptyInsets());
@@ -133,6 +217,10 @@ public class DurableCheckpointPlugin extends Plugin {
 
     @PluginMethod
     public void setSystemUiMode(PluginCall call) {
+        if (!isConfiguredLocalOrigin()) {
+            call.reject("UNTRUSTED_BRIDGE_ORIGIN");
+            return;
+        }
         final boolean darkSurface = Boolean.TRUE.equals(call.getBoolean("darkSurface", true));
         final boolean immersive = Boolean.TRUE.equals(call.getBoolean("immersive", false));
         Activity activity = getActivity();
@@ -145,7 +233,6 @@ public class DurableCheckpointPlugin extends Plugin {
             View decor = window.getDecorView();
             WindowCompat.setDecorFitsSystemWindows(window, false);
             WindowInsetsControllerCompat controller = WindowCompat.getInsetsController(window, decor);
-            // Dark surface -> light icons (isAppearanceLightStatusBars = false)
             controller.setAppearanceLightStatusBars(!darkSurface);
             controller.setAppearanceLightNavigationBars(!darkSurface);
             if (immersive) {

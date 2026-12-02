@@ -3,6 +3,8 @@
     <cloud-backup>
         <include domain="sharedpref" path="CapacitorStorage.xml" />
         <include domain="file" path="ludo-arena-checkpoints" />
+        <exclude domain="file" path="ludo-arena-checkpoints/ludo-arena-save.tmp" />
+        <exclude domain="file" path="ludo-arena-checkpoints/ludo-arena-prefs.tmp" />
         <exclude domain="file" path="ludo-arena-checkpoints/ludo-arena-career-personal.json" />
         <exclude domain="file" path="ludo-arena-checkpoints/ludo-arena-career-personal.tmp" />
         <exclude domain="file" path="ludo-arena-checkpoints/ludo-arena-career-commercial.json" />
@@ -11,6 +13,8 @@
     <device-transfer>
         <include domain="sharedpref" path="CapacitorStorage.xml" />
         <include domain="file" path="ludo-arena-checkpoints" />
+        <exclude domain="file" path="ludo-arena-checkpoints/ludo-arena-save.tmp" />
+        <exclude domain="file" path="ludo-arena-checkpoints/ludo-arena-prefs.tmp" />
         <exclude domain="file" path="ludo-arena-checkpoints/ludo-arena-career-personal.json" />
         <exclude domain="file" path="ludo-arena-checkpoints/ludo-arena-career-personal.tmp" />
         <exclude domain="file" path="ludo-arena-checkpoints/ludo-arena-career-commercial.json" />

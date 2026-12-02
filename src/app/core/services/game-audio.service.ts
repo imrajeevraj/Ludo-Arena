@@ -157,8 +157,8 @@ export class GameAudioService {
           this.playTone(ctx, now + 0.34, 1046.5, 1046.5, 0.26, 'triangle', 0.15);
           break;
       }
-    } catch (error) {
-      console.warn('Game sound could not be played.', error);
+    } catch {
+      console.warn('Game sound could not be played.');
     }
   }
 
@@ -206,6 +206,9 @@ export class GameAudioService {
 
   private triggerFallbackHaptic(sound: GameSound): void {
     if (typeof navigator === 'undefined' || typeof navigator.vibrate !== 'function') return;
+    if ((navigator as { userActivation?: { hasBeenActive?: boolean } }).userActivation?.hasBeenActive === false) {
+      return;
+    }
     try {
       if (sound === 'capture') navigator.vibrate([18, 25, 28]);
       else if (sound === 'home' || sound === 'victory') navigator.vibrate([15, 20, 35]);

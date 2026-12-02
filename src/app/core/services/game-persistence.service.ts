@@ -8,6 +8,7 @@ import {
 } from '../models/persistence.models';
 import { ResumableMatchSummary } from '../models/session.models';
 import { StorageOperationResult } from '../models/storage.models';
+import { MAX_STORED_MATCH_CHARACTERS, parseBoundedJson } from '../persistence/bounded-json';
 import { migratePersistedGame } from '../persistence/game-save-migrator';
 import { validatePersistedGameV2 } from '../persistence/game-save-validator';
 import { ResilientStorageAdapter } from '../persistence/resilient-storage.adapter';
@@ -95,7 +96,7 @@ export class GamePersistenceService {
       return null;
     }
     try {
-      return JSON.parse(readRes.value) as unknown;
+      return parseBoundedJson(readRes.value, MAX_STORED_MATCH_CHARACTERS);
     } catch (error) {
       throw new Error('Saved game data is not valid JSON', { cause: error });
     }
@@ -170,7 +171,7 @@ export class GamePersistenceService {
 
     let parsed: unknown;
     try {
-      parsed = JSON.parse(readRes.value) as unknown;
+      parsed = parseBoundedJson(readRes.value, MAX_STORED_MATCH_CHARACTERS);
     } catch {
       const clearRes = this.storage.removeItem(SAVE_STORAGE_KEY);
       return {
@@ -267,7 +268,7 @@ export class GamePersistenceService {
     }
     let parsed: unknown;
     try {
-      parsed = JSON.parse(readRes.value) as unknown;
+      parsed = parseBoundedJson(readRes.value, MAX_STORED_MATCH_CHARACTERS);
     } catch {
       return { resumable: null, completedSnapshot: null, unsupportedVersion: null };
     }
@@ -329,7 +330,7 @@ export class GamePersistenceService {
           }
         } else {
           try {
-            const remote = JSON.parse(durablePeek.value) as {
+            const remote = parseBoundedJson(durablePeek.value, MAX_STORED_MATCH_CHARACTERS) as {
               version?: unknown;
               sessionId?: unknown;
               revision?: unknown;

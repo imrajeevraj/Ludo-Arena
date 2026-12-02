@@ -10,7 +10,7 @@
   @if (pwaInstall.updateAvailable()) {
     <div class="status-banner update-banner" role="status" aria-live="polite">
       <span>✦ A newer version of Ludo Arena is ready.</span>
-      <button type="button" class="banner-btn" (click)="pwaInstall.activateUpdate()">Reload Update</button>
+      <button type="button" class="banner-btn" (click)="applyAppUpdate()">Reload Update</button>
     </div>
   }
 

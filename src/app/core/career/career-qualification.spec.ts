@@ -6,6 +6,13 @@ import {
 } from './career-ledger';
 import { ACHIEVEMENTS, levelFor, type CompletedMatch } from './career.models';
 
+it('rejects Career records with deeply nested extensions before ledger validation', () => {
+  const ledger = JSON.stringify(emptyLedger('personal'));
+  const nested = '['.repeat(1_000) + 'null' + ']'.repeat(1_000);
+  const withExtension = ledger.slice(0, -1) + ',"extension":' + nested + '}';
+  expect(() => decodeLedger(withExtension, 'personal')).toThrow('Invalid statistics data.');
+});
+
 const PROFILE = 'profile-00000000-0000-4000-8000-000000000091';
 
 function result(n: number, win = true): CompletedMatch {

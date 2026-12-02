@@ -91,6 +91,7 @@ export function createAIStateSnapshot(source: {
   extraTurnOnCapture?: boolean;
   ruleset?: AIStateSnapshot['ruleset'];
   boardId?: BoardType;
+  boardVersion?: number;
 }): AIStateSnapshot {
   if (!source || typeof source !== 'object') {
     throw new TypeError('Cannot create AIStateSnapshot from null or non-object source');
@@ -116,7 +117,10 @@ export function createAIStateSnapshot(source: {
   }
 
   const boardColors = new Set<PlayerColor>(colorsForBoardType(resolvedBoardId));
-  const { finish } = boardRoute(source.ruleset, resolvedBoardId);
+  const { finish, boardVersion } = boardRoute(source.ruleset, resolvedBoardId, source.boardVersion);
+  if (source.boardVersion !== undefined && source.boardVersion !== boardVersion) {
+    throw new RangeError('Unsupported AI board version');
+  }
   const frozenPlayers: AIPlayerSnapshot[] = source.players.map(p => {
     if (!p || typeof p !== 'object' || !boardColors.has(p.color)) {
       throw new TypeError('Invalid player in AIStateSnapshot');
@@ -172,7 +176,8 @@ export function createAIStateSnapshot(source: {
     maxConsecutiveSixes,
     extraTurnOnCapture,
     ...(source.ruleset ? { ruleset: source.ruleset } : {}),
-    ...(resolvedBoardId !== 'classic-square' || source.boardId ? { boardId: resolvedBoardId } : {})
+    ...(resolvedBoardId !== 'classic-square' ? { boardId: resolvedBoardId, boardVersion } :
+      source.boardId ? { boardId: resolvedBoardId } : {})
   });
 }
 
@@ -200,6 +205,7 @@ export function cloneAIStateSnapshot(
     maxConsecutiveSixes: snapshot.maxConsecutiveSixes,
     extraTurnOnCapture: snapshot.extraTurnOnCapture,
     ...(snapshot.ruleset ? { ruleset: snapshot.ruleset } : {}),
+    ...(snapshot.boardVersion !== undefined ? { boardVersion: snapshot.boardVersion } : {}),
     ...(snapshot.boardId ? { boardId: snapshot.boardId } : {})
   };
 }
@@ -214,7 +220,8 @@ export function hydrateDetachedEngineFromSnapshot(snapshot: AIStateSnapshot): Ga
     snapshot.maxConsecutiveSixes,
     snapshot.extraTurnOnCapture,
     snapshot.ruleset,
-    resolvedBoard
+    resolvedBoard,
+    snapshot.boardVersion
   );
   engine.players = snapshot.players.map(p => ({
     id: p.id,

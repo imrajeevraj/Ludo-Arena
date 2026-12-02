@@ -51,6 +51,7 @@ export interface AIPlayerSnapshot {
 export interface AIStateSnapshot {
   readonly ruleset?: RulesetVersion;
   readonly boardId?: BoardType;
+  readonly boardVersion?: number;
   readonly players: readonly AIPlayerSnapshot[];
   readonly currentPlayerIndex: number;
   readonly phase: EnginePhase;

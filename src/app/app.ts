@@ -682,7 +682,8 @@ export class App implements OnInit, OnDestroy {
     this.selectedColors =
       this.playerCount === 2
         ? ['red', 'yellow', 'green', 'blue']
-        : [...this.colors];
+        : this.playerCount <= 4 ? [...this.colors] :
+          getBoardDefinition(boardTypeForPlayerCount(this.playerCount)).seats.map(seat => seat.color);
     this.playerNames = this.selectedColors.map(
       color => `${color.charAt(0).toUpperCase()}${color.slice(1)} Player`
     );
@@ -809,7 +810,8 @@ export class App implements OnInit, OnDestroy {
 
     const matchConfig: MatchConfiguration = {
       ...(this.playerCount > 4 || this.career.supported
-        ? { boardId: boardTypeForPlayerCount(this.playerCount), boardVersion: 1 } : {}),
+        ? { boardId: boardTypeForPlayerCount(this.playerCount),
+            boardVersion: getBoardDefinition(boardTypeForPlayerCount(this.playerCount)).version } : {}),
       ...(this.profileIds.some(Boolean) ? { profileIds: descriptors.map((p, i) =>
         p.type === 'human' ? this.profileIds[i] ?? null : null) } : {}),
       players: descriptors,

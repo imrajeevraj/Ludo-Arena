@@ -6,10 +6,12 @@ import { chromium } from 'playwright-core';
 import { prepareTableFinish, waitFor } from '../../scripts/android/verify-phase07-career.mjs';
 
 const edition = process.argv[2] ?? 'personal';
+const corrected = process.argv.includes('--board-correction');
 assert.ok(['personal', 'commercial'].includes(edition));
-const evidence = 'audit/phase-07e/evidence';
+const evidence = corrected ? 'audit/board-correction/evidence' : 'audit/phase-07e/evidence';
 for (const folder of ['screenshots', 'tests']) mkdirSync(path.join(evidence, folder), { recursive: true });
-const root = path.resolve('dist/phase07e', edition, 'browser');
+const root = path.resolve(corrected ? 'dist/board-correction' : 'dist/phase07e', edition, 'browser');
+const references = corrected ? JSON.parse(readFileSync('ludo-board-geometry.json', 'utf8')) : [];
 const mime = { '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
   '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png',
   '.woff2': 'font/woff2', '.html': 'text/html' };
@@ -33,9 +35,12 @@ try {
   ].find(existsSync);
   browser = await chromium.launch({ executablePath, headless: true });
   for (const [count, arena, finish, track] of [
-    [4, 'classic-square', 56, 52], [6, 'hexagonal-arena', 83, 78], [8, 'octagonal-arena', 109, 104]
+    [4, 'classic-square', 56, 52], [6, 'hexagonal-arena', corrected ? 82 : 83, 78],
+    [8, 'octagonal-arena', corrected ? 108 : 109, 104]
   ]) {
-    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+    const context = await browser.newContext({
+      viewport: { width: 390, height: 844 }, reducedMotion: 'reduce', hasTouch: corrected && count > 4
+    });
     const page = await context.newPage();
     page.on('pageerror', error => report.pageErrors.push(error.message));
     const read = () => page.evaluate(() => JSON.parse(localStorage.getItem('ludo-arena-save')));
@@ -81,6 +86,48 @@ try {
     if (count > 4) {
       assert.equal(await page.locator('.shared-cell').count(), track);
       assert.equal(await page.locator('.radial-token').count(), count * 4);
+      if (corrected) {
+        assert.equal(start.configuration.boardVersion, 2);
+        const reference = references.find(entry => entry.playerCount === count);
+        const viewSize = Number(readFileSync('ludo-' + count + '-player-board.svg', 'utf8').match(/viewBox="[^"]+"/)[0].split(' ')[2]);
+        const actual = await page.locator('.radial-field').evaluate(field => {
+          const bounds = field.getBoundingClientRect();
+          const coordinates = (element, x = 0, y = 0) => {
+            const point = new DOMPoint(x, y).matrixTransform(element.getScreenCTM());
+            return [(point.x - bounds.x) / bounds.width, (point.y - bounds.y) / bounds.height];
+          };
+          const cells = [...field.querySelectorAll('[data-cell-id]')].map(cell => ({
+            id: cell.dataset.cellId, center: coordinates(cell), safe: cell.classList.contains('protected'),
+            dimensions: [cell.width.baseVal.value, cell.height.baseVal.value]
+          }));
+          const entries = [...field.querySelectorAll('.entry-arrow')].map(arrow =>
+            [arrow.dataset.entryFor, arrow.parentElement.querySelector('rect').dataset.cellId]);
+          const finishes = [...field.querySelectorAll('[data-finish-id]')].map(finish =>
+            [finish.dataset.finishId, coordinates(finish, finish.cx.baseVal.value, finish.cy.baseVal.value)]);
+          return { cells, entries, finishes, slots: field.querySelectorAll('.yard-slot').length };
+        });
+        const sameCenter = (value, canonical) => {
+          canonical.forEach((position, axis) => assert.ok(Math.abs(value[axis] - (.5 + position / viewSize)) < .00001));
+        };
+        assert.equal(actual.cells.length, count * 18);
+        assert.equal(actual.slots, count * 4);
+        assert.equal(actual.entries.length, count);
+        const cells = Object.fromEntries(actual.cells.map(cell => [cell.id, cell]));
+        for (const cell of reference.track) {
+          sameCenter(cells[cell.id].center, cell.center);
+          assert.equal(cells[cell.id].safe, cell.safe);
+          assert.deepEqual(cells[cell.id].dimensions, [1, 1]);
+        }
+        for (const seat of reference.seats) {
+          assert.ok(actual.entries.some(([color, id]) => color === seat.color && id === reference.track[seat.entryIndex].id));
+          seat.homeLane.slice(0, -1).forEach((id, index) => sameCenter(cells[id].center, seat.homeCenters[index]));
+          sameCenter(Object.fromEntries(actual.finishes)[seat.homeLane.at(-1)], seat.homeCenters.at(-1));
+        }
+        const boardBox = await board.boundingBox();
+        const diceBox = await dice.boundingBox();
+        assert.ok(Math.abs(boardBox.x + boardBox.width / 2 - diceBox.x - diceBox.width / 2) < 1);
+        assert.ok(Math.abs(boardBox.y + boardBox.height / 2 - diceBox.y - diceBox.height / 2) < 1);
+      }
     }
     for (const theme of ['light', 'dark']) {
       const shell = page.locator('.app-shell');
@@ -93,6 +140,7 @@ try {
       assert.equal(await readDarkTheme(), theme === 'dark');
       for (const [width, height] of viewportMatrix) {
         await page.setViewportSize({ width, height });
+        await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
         const boardRect = await board.boundingBox();
         const diceRect = await dice.boundingBox();
         assert.ok(boardRect && diceRect, `${edition} ${count} ${width}x${height}`);
@@ -119,8 +167,11 @@ try {
       });
       await dice.focus();
       await page.keyboard.press('Enter');
-      await page.locator('.move-choice').first().focus();
-      await page.keyboard.press('Enter');
+      if (corrected) await page.locator('.radial-token:not(:disabled)').first().tap();
+      else {
+        await page.locator('.move-choice').first().focus();
+        await page.keyboard.press('Enter');
+      }
       await waitFor(read, save => save.engine.players[0].tokens[0] === 0);
     }
     await page.reload();
@@ -150,7 +201,24 @@ try {
     assert.equal(replay.configuration.profileIds[0], profile);
     if (count > 4) assert.equal(replay.configuration.players[1].difficulty, 'hard');
     assert.deepEqual(await archive(), ledger);
-    report.gameplay.push({ count, arena, keyboardRelease: count > 4, offlineFirstBoard: true,
+    let legacyResumed = false;
+    if (count > 4 && corrected) {
+      const old = structuredClone(replay);
+      old.revision++;
+      old.configuration.boardVersion = 1;
+      old.engine.players[0].tokens[0] = finish;
+      old.engine.pendingRoll = { playerId: old.engine.players[0].id, dice: 1 };
+      await page.evaluate(save => localStorage.setItem('ludo-arena-save', JSON.stringify(save)), old);
+      await page.reload();
+      await board.waitFor();
+      const oldFinish = await waitFor(read, save => save.engine.players[0].finished === 1);
+      assert.equal(oldFinish.configuration.boardVersion, 1);
+      assert.equal(oldFinish.engine.players[0].tokens[0], finish + 1);
+      assert.deepEqual(await archive(), ledger);
+      legacyResumed = true;
+    }
+    report.gameplay.push({ count, arena, keyboardRoll: count > 4, touchRelease: corrected && count > 4,
+      legacyResumed, offlineFirstBoard: true,
       offlineReload: true, finalRanks: completed.engine.ranking,
       scenario: 'Actual setup plus prepared final exact-home roll', replay: true, exactlyOnceCareer: true });
     await context.close();

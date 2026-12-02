@@ -55,15 +55,16 @@ export class GameEngine {
     public maxConsecutiveSixes = 3,
     public extraTurnOnCapture = true,
     public ruleset: RulesetVersion = LEGACY_RULESET,
-    public boardId: BoardType = 'classic-square'
+    public boardId: BoardType = 'classic-square',
+    public boardVersion = getBoardDefinition(boardId).version
   ) {}
 
   get route() {
-    return boardRoute(this.ruleset, this.boardId);
+    return boardRoute(this.ruleset, this.boardId, this.boardVersion);
   }
 
   get boardDefinition() {
-    return getBoardDefinition(this.boardId);
+    return getBoardDefinition(this.boardId, this.boardVersion);
   }
 
   automaticToken(): number | undefined {
@@ -140,6 +141,7 @@ export class GameEngine {
     }
 
     this.boardId = resolvedBoardId;
+    this.boardVersion = getBoardDefinition(resolvedBoardId).version;
     if (resolvedBoardId !== 'classic-square') this.ruleset = TRADITIONAL_RULESET;
     this.players = validatedPlayers;
     this.accounting = validatedPlayers.map(emptySeatMetrics);

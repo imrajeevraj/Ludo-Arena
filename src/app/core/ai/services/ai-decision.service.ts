@@ -154,7 +154,8 @@ export class AIDecisionService implements OnDestroy {
       ranking: gameEngine.ranking,
       maxConsecutiveSixes: gameEngine.maxConsecutiveSixes,
       ruleset: gameEngine.ruleset,
-      ...(gameEngine.boardId !== 'classic-square' ? { boardId: gameEngine.boardId } : {}),
+      ...(gameEngine.boardId !== 'classic-square'
+        ? { boardId: gameEngine.boardId, boardVersion: gameEngine.boardVersion } : {}),
       extraTurnOnCapture: gameEngine.extraTurnOnCapture
     });
 

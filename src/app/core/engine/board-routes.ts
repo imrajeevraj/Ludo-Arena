@@ -148,13 +148,16 @@ const CLASSIC_LEGACY_ROUTE = buildClassicRoutes(SHARED_TRACK_LENGTH);
 const CLASSIC_TRADITIONAL_ROUTE = buildClassicRoutes(SHARED_TRACK_LENGTH - 1);
 const HEXAGONAL_ROUTE = buildRadialRoutes(getBoardDefinition('hexagonal-arena'));
 const OCTAGONAL_ROUTE = buildRadialRoutes(getBoardDefinition('octagonal-arena'));
+const LEGACY_HEXAGONAL_ROUTE = buildRadialRoutes(getBoardDefinition('hexagonal-arena', 1));
+const LEGACY_OCTAGONAL_ROUTE = buildRadialRoutes(getBoardDefinition('octagonal-arena', 1));
 
 export function boardRoute(
   ruleset: RulesetVersion = LEGACY_RULESET,
-  boardId: BoardType = 'classic-square'
+  boardId: BoardType = 'classic-square',
+  boardVersion?: number
 ): BoardRoute {
-  if (boardId === 'hexagonal-arena') return HEXAGONAL_ROUTE;
-  if (boardId === 'octagonal-arena') return OCTAGONAL_ROUTE;
+  if (boardId === 'hexagonal-arena') return boardVersion === 1 ? LEGACY_HEXAGONAL_ROUTE : HEXAGONAL_ROUTE;
+  if (boardId === 'octagonal-arena') return boardVersion === 1 ? LEGACY_OCTAGONAL_ROUTE : OCTAGONAL_ROUTE;
   return ruleset === TRADITIONAL_RULESET ? CLASSIC_TRADITIONAL_ROUTE : CLASSIC_LEGACY_ROUTE;
 }
 

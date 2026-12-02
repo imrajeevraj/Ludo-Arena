@@ -6,6 +6,7 @@ import {
   PlayerColor,
   SupportedPlayerCount
 } from '../models/game.models';
+import { RADIAL_REFERENCE } from './radial-reference.generated';
 
 export interface BoardPoint {
   readonly x: number;
@@ -36,6 +37,13 @@ export interface SeatDefinition {
   readonly yardCenter: BoardPoint;
   readonly yardRadius: number;
   readonly yardSlots: readonly BoardPoint[];
+  readonly artwork?: {
+    readonly yard: readonly BoardPoint[];
+    readonly inset: readonly BoardPoint[];
+    readonly home: readonly BoardPoint[];
+    readonly color: string;
+    readonly badge: { readonly center: BoardPoint; readonly rotation: number; readonly width: number; readonly height: number };
+  };
 }
 
 export interface BoardDefinition {
@@ -54,6 +62,11 @@ export interface BoardDefinition {
   readonly safeCellIds: readonly string[];
   readonly safeCoordSet: ReadonlySet<string>;
   readonly seats: readonly SeatDefinition[];
+  readonly artwork?: {
+    readonly outline: readonly BoardPoint[];
+    readonly hub: readonly BoardPoint[];
+    readonly slotRadius: number;
+  };
 }
 
 const DEG_TO_RAD = Math.PI / 180;
@@ -66,7 +79,7 @@ const DEG_TO_RAD = Math.PI / 180;
 export function pointToOverlayCoord(point: BoardPoint): [number, number] {
   const col = (point.x / 1000) * 15 - 0.5;
   const row = (point.y / 1000) * 15 - 0.5;
-  return [Number(row.toFixed(4)), Number(col.toFixed(4))];
+  return [row, col];
 }
 
 export function radialCell(board: BoardDefinition, row: number, column: number): BoardCell | undefined {
@@ -395,7 +408,7 @@ function buildClassicSquareBoardDefinition(): BoardDefinition {
 
 export const CLASSIC_SQUARE_BOARD: BoardDefinition = buildClassicSquareBoardDefinition();
 
-export const HEXAGONAL_ARENA_BOARD: BoardDefinition = buildRadialBoardDefinition({
+const LEGACY_HEXAGONAL_ARENA_BOARD = buildRadialBoardDefinition({
   id: 'hexagonal-arena',
   sectorCount: 6,
   supportedPlayerCounts: Object.freeze([6] as const),
@@ -410,7 +423,7 @@ export const HEXAGONAL_ARENA_BOARD: BoardDefinition = buildRadialBoardDefinition
   zonePrefix: 100
 });
 
-export const OCTAGONAL_ARENA_BOARD: BoardDefinition = buildRadialBoardDefinition({
+const LEGACY_OCTAGONAL_ARENA_BOARD = buildRadialBoardDefinition({
   id: 'octagonal-arena',
   sectorCount: 8,
   supportedPlayerCounts: Object.freeze([8] as const),
@@ -425,14 +438,95 @@ export const OCTAGONAL_ARENA_BOARD: BoardDefinition = buildRadialBoardDefinition
   zonePrefix: 200
 });
 
+function buildReferenceArena(count: 6 | 8, legacy: BoardDefinition): BoardDefinition {
+  const reference = RADIAL_REFERENCE[count];
+  const cellPitch = 1000 / reference.viewSize;
+  const rotationStep = 360 / count;
+  const colors = reference.colors;
+  const trackRow = legacy.sharedTrack[0].coord[0];
+  const point = ([x, y]: readonly [number, number], angle = 0): BoardPoint => {
+    const rad = angle * DEG_TO_RAD;
+    return Object.freeze({
+      x: 500 + cellPitch * (x * Math.cos(rad) - y * Math.sin(rad)),
+      y: 500 + cellPitch * (x * Math.sin(rad) + y * Math.cos(rad))
+    });
+  };
+  const cellPoint = (row: number, column: number, index: number) =>
+    point([column - 1, reference.armTop + row + .5], reference.armAngle + index * rotationStep);
+  const sharedTrack = colors.flatMap((color, index) => reference.sector.map(({ row, column, safe }, offset) => {
+    const startForColor = offset === reference.start ? color : null;
+    return Object.freeze({
+      id: `${color}-r${row}-c${column}`,
+      coord: Object.freeze([trackRow, index * legacy.sectorLength + offset] as const),
+      point: cellPoint(row, column, index), safe,
+      isStar: safe,
+      startForColor,
+      homeEntryForColor: offset === reference.entry ? color : null
+    });
+  }));
+  const seats = colors.map((color, index): SeatDefinition => {
+    const rotation = index * rotationStep;
+    const startTrackIndex = index * legacy.sectorLength + reference.start;
+    const homeEntryTrackIndex = index * legacy.sectorLength + reference.entry;
+    const makeHomeCell = (id: string, col: number, center: BoardPoint): BoardCell => Object.freeze({
+      id, coord: Object.freeze([trackRow + 1 + index, col] as const), point: center,
+      safe: true, isStar: false, startForColor: null, homeEntryForColor: null
+    });
+    const yardSlots = reference.yardSlots.map(slot => point(slot, rotation));
+    const [badgeX, badgeY, badgeWidth, badgeHeight] = reference.yardBadge;
+    return Object.freeze({
+      id: `seat-${index + 1}`, seatIndex: index, color, angleDeg: reference.armAngle + rotation,
+      startCellId: sharedTrack[startTrackIndex].id, startTrackIndex,
+      homeEntryCellId: sharedTrack[homeEntryTrackIndex].id, homeEntryTrackIndex,
+      homeLane: Object.freeze(Array.from({ length: legacy.homeLaneLength }, (_, col) =>
+        makeHomeCell(`${color}-r${col + 1}-c1`, col, cellPoint(col + 1, 1, index)))),
+      finishCell: makeHomeCell(`${color}-finish`, legacy.homeLaneLength, point(reference.finish, rotation)),
+      yardCenter: yardSlots[1], yardRadius: reference.yardSlotRadius * cellPitch,
+      yardSlots: Object.freeze(yardSlots),
+      artwork: Object.freeze({
+        yard: Object.freeze(reference.yard.map(vertex => point(vertex, rotation))),
+        inset: Object.freeze(reference.yardInset.map(vertex => point(vertex, rotation))),
+        home: Object.freeze(reference.home.map(vertex => point(vertex, rotation))),
+        color: reference.palette[index],
+        badge: Object.freeze({
+          center: point([badgeX + badgeWidth / 2, badgeY + badgeHeight / 2], rotation),
+          rotation, width: badgeWidth, height: badgeHeight
+        })
+      })
+    });
+  });
+  const safe = sharedTrack.filter(cell => cell.safe);
+  return Object.freeze({
+    ...legacy, version: 2, cellPitch,
+    sharedTrack: Object.freeze(sharedTrack),
+    safeCellIds: Object.freeze(safe.map(cell => cell.id)),
+    safeCoordSet: new Set(safe.map(cell => cell.coord.join(','))),
+    seats: Object.freeze(seats),
+    artwork: Object.freeze({
+      outline: Object.freeze(reference.outline.map(vertex => point(vertex))),
+      hub: Object.freeze(reference.hub.map(vertex => point(vertex))),
+      slotRadius: reference.yardSlotRadius * cellPitch
+    })
+  });
+}
+
+export const HEXAGONAL_ARENA_BOARD = buildReferenceArena(6, LEGACY_HEXAGONAL_ARENA_BOARD);
+export const OCTAGONAL_ARENA_BOARD = buildReferenceArena(8, LEGACY_OCTAGONAL_ARENA_BOARD);
+
 export const BOARD_DEFINITIONS: Readonly<Record<BoardType, BoardDefinition>> = Object.freeze({
   'classic-square': CLASSIC_SQUARE_BOARD,
   'hexagonal-arena': HEXAGONAL_ARENA_BOARD,
   'octagonal-arena': OCTAGONAL_ARENA_BOARD
 });
 
-export function getBoardDefinition(boardType: BoardType = 'classic-square'): BoardDefinition {
+export function getBoardDefinition(boardType: BoardType = 'classic-square', version?: number): BoardDefinition {
+  if (version === 1 && boardType === 'hexagonal-arena') return LEGACY_HEXAGONAL_ARENA_BOARD;
+  if (version === 1 && boardType === 'octagonal-arena') return LEGACY_OCTAGONAL_ARENA_BOARD;
   return BOARD_DEFINITIONS[boardType] ?? CLASSIC_SQUARE_BOARD;
+}
+
+export function isBoardVersion(boardType: BoardType, version: unknown): version is number {
+  return version === 1 || version === getBoardDefinition(boardType).version;
 }
 
 export interface BoardGeometryValidationReport {

@@ -239,7 +239,10 @@ export class GameSessionFacade implements OnDestroy {
       return { started: false, configuration: null };
     }
 
-    const replayConfig = cloneMatchConfiguration({ ...sourceConfig, ruleset: TRADITIONAL_RULESET, extraTurnOnCapture: true });
+    const replayConfig = cloneMatchConfiguration({
+      ...sourceConfig, ruleset: TRADITIONAL_RULESET, extraTurnOnCapture: true,
+      ...(sourceConfig.boardId ? { boardVersion: boardRoute(TRADITIONAL_RULESET, sourceConfig.boardId).boardVersion } : {})
+    });
     const saveResult = this.createAndStartSession(replayConfig, { allowOverwriteUnsupported: true });
     return {
       started: true,
@@ -320,6 +323,7 @@ export class GameSessionFacade implements OnDestroy {
     this.engine.extraTurnOnCapture = cfg.extraTurnOnCapture;
     this.engine.ruleset = cfg.ruleset ?? LEGACY_RULESET;
     this.engine.boardId = cfg.boardId ?? 'classic-square';
+    this.engine.boardVersion = cfg.boardVersion ?? 1;
     this.engine.accounting = snapshot.engine.accounting?.map(seat => ({ ...seat })) ?? [];
     this.engine.stats = snapshot.engine.stats
       ? { ...snapshot.engine.stats }

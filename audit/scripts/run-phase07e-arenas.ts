@@ -37,7 +37,8 @@ const result = {
   finishedPlayerSkips: 0, persistenceMatches: 0, roundTrips: 0, aiDifferentialStates: 0, aiDiceChecks: 0,
   pathCases: 0, routeTransitions: 0, reverseCoordinates: 0
 };
-const reportFolder = 'audit/phase-07e/evidence/simulations';
+const reportFolder = process.argv.includes('--board-correction')
+  ? 'audit/board-correction/evidence/simulations' : 'audit/phase-07e/evidence/simulations';
 mkdirSync(reportFolder, { recursive: true });
 const pathProof = new GameEngine(3, true, 'traditional-v2', boardId);
 const board = pathProof.boardDefinition;
@@ -54,7 +55,7 @@ for (let sample = 0; !tournament && sample < 30_000; sample++) {
     if (index < to) assert.notDeepEqual(coord, route[index + 1]);
     result.routeTransitions++;
   }
-  const capturePosition = from % board.sharedTrackLength;
+  const capturePosition = from % pathProof.route.homeStart;
   const reverse = pathProof.getReverseTrack(color, capturePosition);
   assert.equal(reverse.length, capturePosition + 1);
   for (let step = 0; step < reverse.length; step++) {

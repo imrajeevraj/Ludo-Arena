@@ -31,6 +31,7 @@ import { TokenComponent } from './token.component';
           [style.transform]="capturedTransform(captured)">
           <app-token
             [color]="captured.color"
+            [tokenNumber]="tokenScale() === 1 ? null : captured.tokenIndex + 1"
             state="CAPTURED"
             [liftCells]="captured.liftCells"
             [scaleX]="captured.scale * tokenScale()"

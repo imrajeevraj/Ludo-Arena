@@ -6,7 +6,8 @@ import { promisify } from 'node:util';
 import { createProfileMatch, prepareTableFinish, waitFor } from './verify-phase07-career.mjs';
 
 const run = promisify(execFile);
-const root = 'audit/phase-07e/evidence';
+const corrected = process.env.LUDO_BOARD_CORRECTION === '1';
+const root = corrected ? 'audit/board-correction/evidence' : 'audit/phase-07e/evidence';
 
 export async function verifyExpandedAndroid({ adb, adbScreencap, connectWebViewCdp, ADB, env, PKG, ACTIVITY }) {
   const edition = PKG.endsWith('.commercial') ? 'commercial' : 'personal';
@@ -83,7 +84,9 @@ export async function verifyExpandedAndroid({ adb, adbScreencap, connectWebViewC
     const packagePath = adb(['shell', 'pm', 'path', PKG]).split(/\r?\n/)[0].replace('package:', '');
     evidence.installedSha256 = adb(['shell', 'sha256sum', packagePath]).split(/\s+/)[0];
     assert.equal(evidence.installedSha256, createHash('sha256').update(readFileSync(apk)).digest('hex'));
-    for (const [count, board, finish] of [[4, 'classic-square', 56], [6, 'hexagonal-arena', 83], [8, 'octagonal-arena', 109]]) {
+    for (const [count, board, finish] of [
+      [4, 'classic-square', 56], [6, 'hexagonal-arena', corrected ? 82 : 83], [8, 'octagonal-arena', corrected ? 108 : 109]
+    ]) {
       console.log(edition, count, 'offline native setup');
       await client?.browser.close();
       adb(['shell', 'pm', 'clear', PKG]);
@@ -91,6 +94,7 @@ export async function verifyExpandedAndroid({ adb, adbScreencap, connectWebViewC
       const profile = await createProfileMatch(page, count);
       const active = await waitFor(read, save => save.configuration.profileIds?.[0] === profile);
       assert.equal(active.configuration.boardId, board);
+      if (corrected && count > 4) assert.equal(active.configuration.boardVersion, 2);
       const field = count === 4 ? 'app-ludo-board' : '.radial-field';
       await page.waitForSelector(field);
       page = await restart();
@@ -126,7 +130,8 @@ export async function verifyExpandedAndroid({ adb, adbScreencap, connectWebViewC
 
         const capture = structuredClone(active);
         capture.revision = read().revision + 1;
-        const order = ['red', 'green', 'yellow', 'blue', 'purple', 'orange'];
+        const order = corrected ? ['red', 'green', 'orange', 'blue', 'yellow', 'purple'] :
+          ['red', 'green', 'yellow', 'blue', 'purple', 'orange'];
         const attacker = capture.engine.players[0];
         const defender = capture.engine.players.find(player => player.color === order[(order.indexOf(attacker.color) + 2) % 6]);
         attacker.tokens[0] = 63;

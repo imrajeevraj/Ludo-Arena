@@ -1,4 +1,5 @@
 import { LEGACY_RULESET, TRADITIONAL_RULESET, isRulesetVersion } from '../engine/board-routes';
+import { isBoardVersion } from '../engine/board-definitions';
 import { boardTypeForPlayerCount, colorsForBoardType, isSupportedPlayerCount, OCTAGONAL_PLAYER_COLORS } from '../models/game.models';
 import type { PersistedGameV2 } from '../models/persistence.models';
 import { SEAT_METRICS, emptySeatMetrics, type CareerEdition, type SeatMetrics } from '../models/session.models';
@@ -97,7 +98,7 @@ function validRecord(v: unknown, edition: CareerEdition): v is CompletedMatch {
         Number.isFinite(probabilities[k]) && (probabilities[k] as number) >= 1 && (probabilities[k] as number) <= 99)) &&
     Array.isArray(seats) && isSupportedPlayerCount(seats.length) &&
     (v['boardId'] === undefined ? seats.length <= 4 && v['boardVersion'] === undefined && v['playerCount'] === undefined
-      : v['boardId'] === boardTypeForPlayerCount(seats.length) && v['boardVersion'] === 1 &&
+      : v['boardId'] === boardTypeForPlayerCount(seats.length) && isBoardVersion(boardTypeForPlayerCount(seats.length), v['boardVersion']) &&
         v['playerCount'] === seats.length && (seats.length <= 4 || mode === 'classic' && v['ruleset'] === TRADITIONAL_RULESET)) &&
     seats.every((seat, i) => validResultSeat(seat) && seat.rank === i + 1 &&
       colorsForBoardType(boardTypeForPlayerCount(seats.length)).includes(seat.color)) &&

@@ -9,6 +9,7 @@
   margin-inline: auto; min-width: 0; border-radius: 13%; isolation: isolate;
   background: radial-gradient(circle, #253757, #17243a 66%, #101a2b);
   box-shadow: inset 0 0 0 1px #b99255, 0 8px 25px #070e20ad;
+  container-type: inline-size;
 }
 .surface { display: block; width: 100%; height: 100%; }
 .track, .outer-ring, .inner-ring { fill: none; stroke: #b89b67; }
@@ -26,10 +27,33 @@
 .shared-cell:not([fill]) { fill: #f4e8d3; }
 .shared-cell.protected, .shared-cell.entry { stroke: #e5b063; stroke-width: 3; }
 .home-cell { stroke: #f0d79e; stroke-width: 1.4; }
+.arena-outline { fill: #f8fafc; stroke: #080f1c; stroke-width: 9; stroke-linejoin: round; }
+.yard-outer, .home-section, .dice-hub { stroke: #17243a; stroke-width: 2.6; stroke-linejoin: round; }
+.yard-inset { fill: #edf3f8; stroke: #16243a; stroke-width: 3; stroke-linejoin: round; }
+.yard-slot { fill: #dbe3ec; stroke: #607084; stroke-width: 2; }
+.yard-badge { stroke: #101c2e; stroke-width: .065; }
+.yard-label { fill: #111b2c; font-size: .29px; font-weight: 800; }
+.finish-spot { fill: #fff; fill-opacity: .25; stroke: #17243a; stroke-width: 1.6; }
+.dice-hub { fill: #1b304c; }
+.arena-cell { stroke: #27364a; stroke-width: .043; }
+.arena-cell.shared-cell:not([fill]) { fill: #f8fafc; }
+.arena-cell.shared-cell.protected { stroke: #27364a; stroke-width: .043; }
+.arena-star { fill: #f9d873; stroke: #23334b; stroke-width: .048; stroke-linejoin: round; }
+.arena-star.start-star { fill: #fff5cd; }
+.entry-arrow { fill: none; stroke-width: .10; stroke-linecap: round; stroke-linejoin: round; }
+.arena-star, .entry-arrow { pointer-events: none; }
+.arena-cell.selectable-cell { cursor: pointer; }
+.central-dice {
+  position: absolute; z-index: 10; inset: 50% auto auto 50%; translate: -50% -50%;
+  width: max(44px, 11cqw); aspect-ratio: 1; --pod-cube-size: clamp(18px, 6.5cqw, 38px);
+}
 .radial-token {
-  pointer-events: none; position: absolute; z-index: 2; width: max(11px, var(--pitch)); aspect-ratio: 1;
+  position: absolute; z-index: 2; width: max(11px, var(--pitch)); aspect-ratio: 1;
+  border: 0; padding: 0; background: transparent; cursor: pointer;
   transform: translate(-50%, -50%);
 }
+.radial-token:disabled { pointer-events: none; }
+.radial-token:not(:disabled) { z-index: 4; }
 .yard-rank-emblem {
   display: grid; place-items: center; z-index: 3; position: absolute; transform: translate(-50%, -50%);
   color: #fff1d4; font-size: clamp(.47rem, 1vw, .8rem); text-align: center; line-height: 1.05;

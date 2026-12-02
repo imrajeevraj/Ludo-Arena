@@ -17,13 +17,15 @@ import {
 import { ThreatAnalyzer } from './threat-analyzer';
 
 export function getCanonicalCoordinate(
-  color: PlayerColor, position: number, ruleset?: RulesetVersion, boardId?: BoardType
+  color: PlayerColor, position: number, ruleset?: RulesetVersion, boardId?: BoardType, boardVersion?: number
 ): readonly [number, number] | null {
-  return boardRoute(ruleset, boardId).coordinates[color]?.[position] ?? null;
+  return boardRoute(ruleset, boardId, boardVersion).coordinates[color]?.[position] ?? null;
 }
 
-export function isProtectedSafeSquare(color: PlayerColor, position: number, ruleset?: RulesetVersion, boardId?: BoardType): boolean {
-  return boardRoute(ruleset, boardId).protectedCells[color]?.[position] ?? false;
+export function isProtectedSafeSquare(
+  color: PlayerColor, position: number, ruleset?: RulesetVersion, boardId?: BoardType, boardVersion?: number
+): boolean {
+  return boardRoute(ruleset, boardId, boardVersion).protectedCells[color]?.[position] ?? false;
 }
 
 export interface PlayerBoardSummary {
@@ -53,7 +55,7 @@ export class BoardAnalyzer {
     dice: number = snapshot.dice ?? Number.NaN,
     playerIndex: number = snapshot.currentPlayerIndex
   ): number[] {
-    const route = boardRoute(snapshot.ruleset, snapshot.boardId);
+    const route = boardRoute(snapshot.ruleset, snapshot.boardId, snapshot.boardVersion);
     if (!isValidDiceValue(dice)) return [];
     const player = snapshot.players[playerIndex];
     if (!player || !Array.isArray(player.tokens) || player.tokens.length !== 4) {
@@ -85,7 +87,7 @@ export class BoardAnalyzer {
     dice: number = snapshot.dice ?? Number.NaN,
     playerIndex: number = snapshot.currentPlayerIndex
   ): TacticalCaptureTarget[] {
-    const route = boardRoute(snapshot.ruleset, snapshot.boardId);
+    const route = boardRoute(snapshot.ruleset, snapshot.boardId, snapshot.boardVersion);
     if (!isValidTokenIndex(tokenIndex) || !isValidDiceValue(dice)) return [];
     const player = snapshot.players[playerIndex];
     if (!player) return [];
@@ -95,9 +97,9 @@ export class BoardAnalyzer {
     const oldPos = player.tokens[tokenIndex];
     const nextPos = oldPos < 0 ? 0 : oldPos + dice;
     if (nextPos >= route.homeStart) return [];
-    if (isProtectedSafeSquare(player.color, nextPos, snapshot.ruleset, snapshot.boardId)) return [];
+    if (isProtectedSafeSquare(player.color, nextPos, snapshot.ruleset, snapshot.boardId, snapshot.boardVersion)) return [];
 
-    const coord = getCanonicalCoordinate(player.color, nextPos, snapshot.ruleset, snapshot.boardId);
+    const coord = getCanonicalCoordinate(player.color, nextPos, snapshot.ruleset, snapshot.boardId, snapshot.boardVersion);
     if (!coord) return [];
     const [row, col] = coord;
 
@@ -109,7 +111,7 @@ export class BoardAnalyzer {
       for (let i = 0; i < 4; i++) {
         const oppPos = opponent.tokens[i];
         if (!isValidTokenPosition(oppPos, route.finish) || oppPos < 0 || oppPos >= route.homeStart) continue;
-        const oppCoord = getCanonicalCoordinate(opponent.color, oppPos, snapshot.ruleset, snapshot.boardId);
+        const oppCoord = getCanonicalCoordinate(opponent.color, oppPos, snapshot.ruleset, snapshot.boardId, snapshot.boardVersion);
         if (oppCoord && oppCoord[0] === row && oppCoord[1] === col) {
           captured.push(
             Object.freeze({
@@ -165,7 +167,7 @@ export class BoardAnalyzer {
    * Summarizes token distribution and progress for a player (`P03.3`).
    */
   static summarizePlayer(snapshot: AIStateSnapshot, playerIndex: number): PlayerBoardSummary {
-    const route = boardRoute(snapshot.ruleset, snapshot.boardId);
+    const route = boardRoute(snapshot.ruleset, snapshot.boardId, snapshot.boardVersion);
     const player = snapshot.players[playerIndex];
     const leadingOpponentId = BoardAnalyzer.findLeadingOpponentId(
       snapshot,
@@ -212,7 +214,7 @@ export class BoardAnalyzer {
     playerId: number,
     coord: readonly [number, number]
   ): boolean {
-    const route = boardRoute(snapshot.ruleset, snapshot.boardId);
+    const route = boardRoute(snapshot.ruleset, snapshot.boardId, snapshot.boardVersion);
     const [row, col] = coord;
     if (!route.safeCoordSet.has(`${row},${col}`)) return false;
     for (const opponent of snapshot.players) {
@@ -220,7 +222,7 @@ export class BoardAnalyzer {
       for (let i = 0; i < 4; i++) {
         const oppPos = opponent.tokens[i];
         if (oppPos < 0 || oppPos >= route.homeStart) continue;
-        const oppCoord = getCanonicalCoordinate(opponent.color, oppPos, snapshot.ruleset, snapshot.boardId);
+        const oppCoord = getCanonicalCoordinate(opponent.color, oppPos, snapshot.ruleset, snapshot.boardId, snapshot.boardVersion);
         if (oppCoord && oppCoord[0] === row && oppCoord[1] === col) {
           return true;
         }
@@ -258,17 +260,17 @@ export class BoardAnalyzer {
     threatAnalyzer: ThreatAnalyzer,
     playerIndex: number = snapshot.currentPlayerIndex
   ): TacticalMoveCandidate {
-    const route = boardRoute(snapshot.ruleset, snapshot.boardId);
+    const route = boardRoute(snapshot.ruleset, snapshot.boardId, snapshot.boardVersion);
     const player = snapshot.players[playerIndex];
     const fromPosition = player.tokens[tokenIndex];
     const toPosition = fromPosition < 0 ? 0 : fromPosition + dice;
-    const fromCoordinate = fromPosition >= 0 ? getCanonicalCoordinate(player.color, fromPosition, snapshot.ruleset, snapshot.boardId) : null;
-    const toCoordinate = getCanonicalCoordinate(player.color, toPosition, snapshot.ruleset, snapshot.boardId)!;
+    const fromCoordinate = fromPosition >= 0 ? getCanonicalCoordinate(player.color, fromPosition, snapshot.ruleset, snapshot.boardId, snapshot.boardVersion) : null;
+    const toCoordinate = getCanonicalCoordinate(player.color, toPosition, snapshot.ruleset, snapshot.boardId, snapshot.boardVersion)!;
 
     const progressGained = fromPosition < 0 ? 1 : dice;
     const isReleaseMove = fromPosition < 0 && toPosition === 0;
-    const fromSafeSquare = fromPosition >= 0 && isProtectedSafeSquare(player.color, fromPosition, snapshot.ruleset, snapshot.boardId);
-    const toSafeSquare = isProtectedSafeSquare(player.color, toPosition, snapshot.ruleset, snapshot.boardId);
+    const fromSafeSquare = fromPosition >= 0 && isProtectedSafeSquare(player.color, fromPosition, snapshot.ruleset, snapshot.boardId, snapshot.boardVersion);
+    const toSafeSquare = isProtectedSafeSquare(player.color, toPosition, snapshot.ruleset, snapshot.boardId, snapshot.boardVersion);
     const toOpponentOccupiedSafeSquare =
       toSafeSquare && BoardAnalyzer.isSafeSquareCoOccupiedByOpponent(snapshot, player.id, toCoordinate);
     const entersHomeLane = fromPosition < route.homeStart && toPosition >= route.homeStart && toPosition < route.finish;

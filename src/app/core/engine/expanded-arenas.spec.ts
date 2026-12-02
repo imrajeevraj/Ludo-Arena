@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createAIStateSnapshot } from '../ai/engine/ai-state-snapshot';
+import { createAIStateSnapshot, hydrateDetachedEngineFromSnapshot } from '../ai/engine/ai-state-snapshot';
 import { BoardAnalyzer } from '../ai/engine/board-analyzer';
 import { SimulationEngine } from '../ai/simulation/simulation-engine';
 import { buildRecord, createProfile, decodeLedger, emptyLedger, recordCompletion } from '../career/career-ledger';
@@ -27,7 +27,7 @@ for (const boardId of ['hexagonal-arena', 'octagonal-arena'] as const) {
         version: 2, sessionId: 'expanded-qualification', revision: 1,
         metadata: { createdAt: 1, updatedAt: 2, ...(engine.phase === 'GAME_OVER' ? { completedAt: 2 } : {}) },
         configuration: {
-          boardId, boardVersion: 1, careerEdition: 'personal',
+          boardId, boardVersion: engine.boardVersion, careerEdition: 'personal',
           profileIds: engine.players.map(p => p.id === 1 ? profileId : null),
           players: engine.players.map(({ id, name, color, type }) =>
             ({ id, name, color, type, ...(id === 2 ? { difficulty: 'easy' as const } : {}) })),
@@ -49,7 +49,9 @@ for (const boardId of ['hexagonal-arena', 'octagonal-arena'] as const) {
       expect(board.safeCellIds.length).toBe(2 * board.capacity);
       for (const seat of board.seats) {
         const coordinates = engine.route.coordinates[seat.color];
-        expect(coordinates).toHaveLength(board.sharedTrackLength + 6);
+        expect(coordinates).toHaveLength(board.sharedTrackLength + 5);
+        expect(seat.startCellId).toBe(seat.color + '-r1-c2');
+        expect(seat.homeEntryCellId).toBe(seat.color + '-r0-c1');
         expect(radialCell(board, ...coordinates[0])?.id).toBe(seat.startCellId);
         expect(radialCell(board, ...coordinates[engine.route.homeStart - 1])?.id).toBe(seat.homeEntryCellId);
         expect(radialCell(board, ...coordinates[engine.route.homeStart])?.id).toBe(seat.homeLane[0].id);
@@ -99,7 +101,7 @@ for (const boardId of ['hexagonal-arena', 'octagonal-arena'] as const) {
         ...active, configuration: { ...active.configuration, careerHardAi: true }
       })).toMatchObject({ valid: false, reason: 'INVALID_CAREER_AI_ELIGIBILITY' });
       expect(validatePersistedGameV2({
-        ...active, configuration: { ...active.configuration, boardVersion: 2 }
+        ...active, configuration: { ...active.configuration, boardVersion: 3 }
       }).valid).toBe(false);
       engine.evaluateRoll(1);
       const movement = engine.move(3, 1, 'automatic');
@@ -113,9 +115,22 @@ for (const boardId of ['hexagonal-arena', 'octagonal-arena'] as const) {
       expect(recordCompletion(ledger, record)).toBe(true);
       expect(recordCompletion(ledger, record)).toBe(false);
       const reopened = decodeLedger(JSON.stringify(ledger), 'personal');
-      expect(reopened.history[0]).toMatchObject({ boardId, boardVersion: 1, playerCount: engine.players.length });
+      expect(reopened.history[0]).toMatchObject({ boardId, boardVersion: 2, playerCount: engine.players.length });
       expect(reopened.profiles[0].totals.ranks[engine.players.length - 2]).toBe(1);
       expect(reopened.history[0].seats.at(-1)).toMatchObject({ rank: engine.players.length, finishes: 0, xp: 0 });
+    });
+    it('preserves legacy checkpoints and AI routes through their original exact Home position', () => {
+      const engine = start();
+      const currentFinish = engine.route.finish;
+      engine.boardVersion = 1;
+      expect(engine.route.finish).toBe(currentFinish + 1);
+      engine.players[0].tokens = [currentFinish, -1, -1, -1];
+      expect(validatePersistedGameV2(snapshot(engine)).valid).toBe(true);
+      engine.evaluateRoll(1);
+      const state = createAIStateSnapshot(engine);
+      expect(state.boardVersion).toBe(1);
+      expect(hydrateDetachedEngineFromSnapshot(state).route).toBe(engine.route);
+      expect(SimulationEngine.applyMoveOnly(state, 0, 1).finished).toBe(true);
     });
     it('forces fair dice for every radial seat even when the service holds a Personal preset', () => {
       const dice = new DiceProbabilityService();

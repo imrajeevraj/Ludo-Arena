@@ -1,5 +1,6 @@
 import { SEAT_METRICS, SeatMetrics } from '../models/session.models';
 import { boardRoute, isRulesetVersion, RulesetVersion } from '../engine/board-routes';
+import { isBoardVersion } from '../engine/board-definitions';
 import { GameEngine, isValidDiceValue, isValidTokenPosition } from '../engine/game-engine';
 import { MAX_TURN_HISTORY } from '../engine/ring-buffer';
 import {
@@ -79,14 +80,15 @@ function validatePlayersAndCrossFieldInvariants(
   rawDice: unknown,
   rawConsecutiveSixes: unknown,
   ruleset?: RulesetVersion,
-  boardId: BoardType = 'classic-square'
+  boardId: BoardType = 'classic-square',
+  boardVersion?: number
 ): SaveValidationResult<CoreEngineValidationContext> {
   if (!Array.isArray(rawPlayers) || !isSupportedPlayerCount(rawPlayers.length) ||
       boardTypeForPlayerCount(rawPlayers.length) !== boardId) {
     return { valid: false, reason: 'INVALID_PLAYER_COUNT' };
   }
 
-  const { finish } = boardRoute(ruleset, boardId);
+  const { finish } = boardRoute(ruleset, boardId, boardVersion);
   const colors = colorsForBoardType(boardId);
   const playerIds = new Set<number>();
   const playerColors = new Set<PlayerColor>();
@@ -500,7 +502,7 @@ export function validatePersistedGameV2(value: unknown): SaveValidationResult<Pe
   const boardVersion = raw.configuration?.boardVersion;
   if ((boardId !== undefined && !isBoardType(boardId)) ||
       (boardVersion !== undefined && boardId === undefined) ||
-      (boardId !== undefined && boardVersion !== boardRoute(ruleset, boardId).boardVersion) ||
+      (boardId !== undefined && !isBoardVersion(boardId, boardVersion)) ||
       (boardId !== undefined && boardId !== 'classic-square' &&
         (ruleset !== 'traditional-v2' || raw.configuration?.gameMode !== 'classic'))) {
     return { valid: false, reason: 'INVALID_BOARD_CONFIGURATION' };
@@ -514,7 +516,8 @@ export function validatePersistedGameV2(value: unknown): SaveValidationResult<Pe
     raw.engine.dice,
     raw.engine.consecutiveSixes,
     ruleset,
-    boardId
+    boardId,
+    boardVersion
   );
   if (!core.valid) {
     return core;

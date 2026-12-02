@@ -1,15 +1,15 @@
-param([switch]$Phase07E, [string]$Phase07EArtifactFolder = 'phase07e-android-artifacts')
+param([switch]$Phase07E, [switch]$BoardCorrection, [string]$Phase07EArtifactFolder = 'phase07e-android-artifacts')
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $ludoSdk = Join-Path $env:LOCALAPPDATA 'Android/Sdk'
 $ludoTools = Join-Path $ludoSdk 'build-tools/36.1.0'
 $ludoJava = 'C:/Program Files/Java/jdk-21.0.10/bin/java.exe'
-$ludoEvidence = if ($Phase07E) { 'audit/phase-07e/evidence/android/artifacts' } else { 'audit/phase-07/qualification/evidence/android-artifacts' }
+$ludoEvidence = if ($BoardCorrection) { 'audit/board-correction/evidence/android/artifacts' } elseif ($Phase07E) { 'audit/phase-07e/evidence/android/artifacts' } else { 'audit/phase-07/qualification/evidence/android-artifacts' }
 New-Item -ItemType Directory -Path $ludoEvidence -Force | Out-Null
 $ludoRows = foreach ($ludoEdition in 'personal','commercial') {
   $ludoPackage = if ($ludoEdition -eq 'personal') { 'com.smvmsoftware.ludoarena' } else { 'com.smvmsoftware.ludoarena.commercial' }
   $ludoFolder = if ($Phase07E) { "dist/$Phase07EArtifactFolder/$ludoEdition" } else { "dist/phase07r-android-qualified-artifacts/$ludoEdition" }
-  $ludoWebFolder = if ($Phase07E) { "dist/phase07e/$ludoEdition/browser" } else { "dist/phase07r/$ludoEdition-web/browser" }
+  $ludoWebFolder = if ($BoardCorrection) { "dist/board-correction/$ludoEdition/browser" } elseif ($Phase07E) { "dist/phase07e/$ludoEdition/browser" } else { "dist/phase07r/$ludoEdition-web/browser" }
   $ludoWebCode = @(Get-ChildItem $ludoWebFolder -File | Where-Object Extension -In '.js','.css')
   $ludoSums = Get-Content -LiteralPath "$ludoFolder/SHA256SUMS.txt"
   foreach ($ludoFile in Get-ChildItem -LiteralPath $ludoFolder -File | Where-Object Extension -In '.apk','.aab') {

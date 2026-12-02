@@ -85,7 +85,7 @@ import { TurnIndicatorComponent } from './turn-indicator.component';
             <img src="assets/effects/rank-finisher.svg" alt="" class="panel-rank-icon" aria-hidden="true" />
             <span class="panel-rank-lbl">HOME ✓</span>
           </div>
-        } @else {
+        } @else if (!centralDice()) {
           <div
             class="dice-box"
             [class.dice-ready]="canRoll()"
@@ -132,6 +132,7 @@ export class PlayerPanelComponent implements OnDestroy {
   side = input<'left' | 'right'>('left');
   active = input(false);
   diceValue = input(1);
+  centralDice = input(false);
   canRoll = input(false);
   rolling = input(false);
   difficulty = input<Difficulty>('medium');

@@ -2,6 +2,55 @@
   <div class="radial-field" role="group" [attr.aria-label]="title() + ' board'">
     @let geometry = board();
     <svg class="surface" viewBox="0 0 1000 1000" aria-hidden="true">
+      @if (geometry.artwork; as artwork) {
+        <polygon class="arena-outline" [attr.points]="polygon(artwork.outline)" />
+        @for (seat of geometry.seats; track seat.id) {
+          @if (seat.artwork; as design) {
+            <polygon class="yard-outer" [attr.points]="polygon(design.yard)" [attr.fill]="design.color" />
+            <polygon class="yard-inset" [attr.points]="polygon(design.inset)" />
+            @for (slot of seat.yardSlots; track $index) {
+              <circle class="yard-slot" [attr.cx]="slot.x" [attr.cy]="slot.y" [attr.r]="artwork.slotRadius" />
+            }
+            @let badge = design.badge;
+            <g [attr.transform]="cellTransform(badge.center, badge.rotation)">
+              <rect class="yard-badge" [attr.x]="-badge.width / 2" [attr.y]="-badge.height / 2"
+                [attr.width]="badge.width" [attr.height]="badge.height" rx=".13" [attr.fill]="design.color" />
+              <text class="yard-label" dominant-baseline="central" text-anchor="middle"
+                [attr.transform]="badge.rotation > 90 && badge.rotation < 270 ? 'rotate(180)' : null">
+                {{ seat.color.toUpperCase() }}
+              </text>
+            </g>
+            <polygon class="home-section" [attr.points]="polygon(design.home)" [attr.fill]="design.color" />
+            <circle class="finish-spot" [attr.data-finish-id]="seat.finishCell.id"
+              [attr.cx]="seat.finishCell.point.x" [attr.cy]="seat.finishCell.point.y" [attr.r]="geometry.cellPitch * .22" />
+            @for (cell of seat.homeLane; track cell.id) {
+              <rect class="arena-cell home-lane-cell" x="-.5" y="-.5" width="1" height="1"
+                [attr.transform]="cellTransform(cell.point, seat.angleDeg)" [attr.data-cell-id]="cell.id"
+                [class.selectable-cell]="selectableCells().get(cell.id) != null" (click)="selectCell(cell.id)"
+                [attr.fill]="design.color" />
+            }
+          }
+        }
+        <polygon class="dice-hub" [attr.points]="polygon(artwork.hub)" />
+        @for (mark of marks(); track mark.cell.id) {
+          @let cell = mark.cell;
+          @let color = mark.seat.artwork?.color;
+          <g [attr.transform]="cellTransform(cell.point, mark.seat.angleDeg)">
+            <rect class="arena-cell shared-cell" x="-.5" y="-.5" width="1" height="1"
+              [attr.data-cell-id]="cell.id" [class.protected]="cell.safe"
+              [class.selectable-cell]="selectableCells().get(cell.id) != null" (click)="selectCell(cell.id)"
+              [attr.fill]="cell.startForColor ? color : null" />
+            @if (cell.isStar) {
+              <path class="arena-star" [class.start-star]="cell.startForColor"
+                d="M0,-.32 .085,-.117 .304,-.099 .138,.045 .188,.259 0,.145 -.188,.259 -.138,.045 -.304,-.099 -.085,-.117 Z" />
+            }
+            @if (cell.homeEntryForColor) {
+              <path class="entry-arrow" [attr.data-entry-for]="cell.homeEntryForColor"
+                [attr.stroke]="color" d="M0,-.3 V.29 M-.19,.1 L0,.29 L.19,.1" />
+            }
+          </g>
+        }
+      } @else {
       <circle cx="500" cy="500" r="466" class="outer-ring" />
       <circle cx="500" cy="500" r="420" class="inner-ring" />
       <circle cx="500" cy="500" [attr.r]="geometry.hubRadius" class="hub" />
@@ -33,14 +82,18 @@
         }
       }
       <text class="hub-mark" x="500" y="512">✦</text>
+      }
     </svg>
     @for (token of tokens(); track token.key) {
-      <span class="radial-token" [style.left.%]="token.point.x / 10" [style.top.%]="token.point.y / 10"
-        [style.--pitch]="geometry.cellPitch / 10 + '%'">
+      @let selectable = token.player.id === current().player.id && choices().includes(token.number - 1);
+      <button class="radial-token" type="button" tabindex="-1" [disabled]="!selectable"
+        [attr.aria-hidden]="selectable ? null : 'true'" [attr.aria-label]="'Move ' + token.player.color + ' token ' + token.number"
+        [style.left.%]="token.point.x / 10" [style.top.%]="token.point.y / 10"
+        [style.--pitch]="geometry.cellPitch / 10 + '%'" (click)="tokenSelect.emit(token.number - 1)">
         <app-token [color]="token.player.color" [tokenNumber]="token.number"
           [stackIndex]="token.stackIndex" [stackCount]="token.stackCount" [inYard]="token.inYard"
-          [state]="token.finished ? 'FINISHED' : token.player.id === engine().currentPlayer.id && choices().includes(token.number - 1) ? 'SELECTABLE' : 'IDLE'" />
-      </span>
+          [state]="token.finished ? 'FINISHED' : selectable ? 'SELECTABLE' : 'IDLE'" />
+      </button>
     }
     @for (entry of seats(); track entry.player.id) {
       @if (entry.rank; as rank) {
@@ -53,13 +106,21 @@
       }
     }
     <app-active-motion-overlay bottomLeftColor="red" [tokenScale]="geometry.cellPitch * .015" />
+    @let presentation = dice();
+    <div class="central-dice" [class.dice-rolling]="presentation.rolling">
+      <app-dice-3d [value]="presentation.value" [label]="'Roll dice for ' + current().player.name"
+        [disabled]="!current().canRoll" [rolling]="presentation.rolling" [rotation]="presentation.rotation"
+        [scale]="presentation.scale" [liftPx]="presentation.liftPx" [shadowScale]="presentation.shadowScale"
+        [shadowBlurPx]="presentation.shadowBlurPx" [shadowOpacity]="presentation.shadowOpacity"
+        (roll)="rollRequest.emit(current().player.id)" />
+    </div>
   </div>
   @for (side of sides(); track $index; let index = $index) {
     <section class="roster" [class.left]="index === 0" [class.expanded]="expanded()"
       [class.has-active]="side.some(activeEntry)" [attr.aria-label]="index === 0 ? 'Left seats' : 'Right seats'">
       @for (entry of side; track entry.player.id) {
         @let player = entry.player;
-        <app-player-panel [player]="player" [compact]="true" [class.active]="engine().currentPlayer.id === player.id"
+        <app-player-panel [player]="player" [compact]="true" [centralDice]="true" [class.active]="engine().currentPlayer.id === player.id"
           [finishedCount]="player.finished" [capturedCount]="player.captured" [rankDescriptor]="entry.rank"
           [active]="engine().currentPlayer.id === player.id" [canRoll]="canRoll(player)"
           [diceValue]="diceResults()[player.id] ?? 1" [rolling]="rolling() && engine().currentPlayer.id === player.id"

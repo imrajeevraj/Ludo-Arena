@@ -103,7 +103,7 @@ export class SimulationEngine {
     tokenIndex: number,
     dice: number = snapshot.dice as number
   ): SimulationMoveResult {
-    const route = boardRoute(snapshot.ruleset, snapshot.boardId);
+    const route = boardRoute(snapshot.ruleset, snapshot.boardId, snapshot.boardVersion);
     if (snapshot.phase !== 'SELECTING_TOKEN') {
       throw new Error('A token cannot be moved now');
     }
@@ -128,7 +128,7 @@ export class SimulationEngine {
 
     const oldPos = player.tokens[tokenIndex];
     const nextPos = oldPos < 0 ? 0 : oldPos + dice;
-    const destCoord = getCanonicalCoordinate(player.color, nextPos, snapshot.ruleset, snapshot.boardId)!;
+    const destCoord = getCanonicalCoordinate(player.color, nextPos, snapshot.ruleset, snapshot.boardId, snapshot.boardVersion)!;
     const [row, col] = destCoord;
     const canCaptureAtDest = nextPos < route.homeStart && !route.safeCoordSet.has(`${row},${col}`);
     let captures = 0;
@@ -147,7 +147,7 @@ export class SimulationEngine {
       for (let i = 0; i < 4; i++) {
         const oppPos = oppTokens[i];
         if (!isValidTokenPosition(oppPos, route.finish) || oppPos < 0 || oppPos >= route.homeStart) continue;
-        const oppCoord = getCanonicalCoordinate(p.color, oppPos, snapshot.ruleset, snapshot.boardId);
+        const oppCoord = getCanonicalCoordinate(p.color, oppPos, snapshot.ruleset, snapshot.boardId, snapshot.boardVersion);
         if (oppCoord && oppCoord[0] === row && oppCoord[1] === col) {
           oppTokens[i] = -1;
           captures++;

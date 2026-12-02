@@ -73,7 +73,7 @@ export class RolloutPolicy {
     playerIndex: number,
     player: AIPlayerSnapshot
   ): number {
-    const route = boardRoute(snapshot.ruleset, snapshot.boardId);
+    const route = boardRoute(snapshot.ruleset, snapshot.boardId, snapshot.boardVersion);
     if (player.finished === 4) {
       return 3500;
     }
@@ -102,7 +102,7 @@ export class RolloutPolicy {
       activeCommonCount++;
       const progressRatio = pos / route.homeStart;
       const progressScore = pos * 2.25 + progressRatio * progressRatio * 42;
-      const isSafe = isProtectedSafeSquare(player.color, pos, snapshot.ruleset, snapshot.boardId);
+      const isSafe = isProtectedSafeSquare(player.color, pos, snapshot.ruleset, snapshot.boardId, snapshot.boardVersion);
 
       if (isSafe) {
         score += 68 + progressScore + 20;
@@ -153,7 +153,7 @@ export class RolloutPolicy {
     _probabilityAnalyzer: ProbabilityAnalyzer,
     isolatedRng: () => number
   ): number {
-    const route = boardRoute(snapshot.ruleset, snapshot.boardId);
+    const route = boardRoute(snapshot.ruleset, snapshot.boardId, snapshot.boardVersion);
     const playerIndex = snapshot.currentPlayerIndex;
     const legalMoves = SimulationEngine.legalMoves(snapshot, dice, playerIndex);
     if (legalMoves.length === 0) return -1;
@@ -211,8 +211,8 @@ export class RolloutPolicy {
         score += 4;
       } else {
         score += dice * 2.8 + (next / route.homeStart) * 32;
-        if (isProtectedSafeSquare(player.color, next, snapshot.ruleset, snapshot.boardId)) {
-          const coord = getCanonicalCoordinate(player.color, next, snapshot.ruleset, snapshot.boardId);
+        if (isProtectedSafeSquare(player.color, next, snapshot.ruleset, snapshot.boardId, snapshot.boardVersion)) {
+          const coord = getCanonicalCoordinate(player.color, next, snapshot.ruleset, snapshot.boardId, snapshot.boardVersion);
           const coOccupied =
             coord !== null &&
             BoardAnalyzer.isSafeSquareCoOccupiedByOpponent(snapshot, player.id, coord);
@@ -221,11 +221,11 @@ export class RolloutPolicy {
       }
 
       if (policy === 'threat_aware') {
-        if (pos >= 0 && pos < route.homeStart && !isProtectedSafeSquare(player.color, pos, snapshot.ruleset, snapshot.boardId)) {
+        if (pos >= 0 && pos < route.homeStart && !isProtectedSafeSquare(player.color, pos, snapshot.ruleset, snapshot.boardId, snapshot.boardVersion)) {
           const beforeRisk = RolloutPolicy.estimateFastTrackRisk(snapshot, playerIndex, player.color, pos);
           score += beforeRisk * (45 + pos * 1.8);
         }
-        if (next >= 0 && next < route.homeStart && !isProtectedSafeSquare(player.color, next, snapshot.ruleset, snapshot.boardId)) {
+        if (next >= 0 && next < route.homeStart && !isProtectedSafeSquare(player.color, next, snapshot.ruleset, snapshot.boardId, snapshot.boardVersion)) {
           const afterRisk = RolloutPolicy.estimateFastTrackRisk(snapshot, playerIndex, player.color, next);
           score -= afterRisk * (48 + next * 1.9);
         }
@@ -246,7 +246,7 @@ export class RolloutPolicy {
     color: AIPlayerSnapshot['color'],
     pos: number
   ): number {
-    const route = boardRoute(snapshot.ruleset, snapshot.boardId);
+    const route = boardRoute(snapshot.ruleset, snapshot.boardId, snapshot.boardVersion);
     const globalSquare = (route.startOffsets[color] + pos) % route.sharedTrackLength;
     let count = 0;
     for (let oppIdx = 0; oppIdx < snapshot.players.length; oppIdx++) {
@@ -271,7 +271,7 @@ export class RolloutPolicy {
     rootPlayerIndex: number,
     probabilityAnalyzer: ProbabilityAnalyzer
   ): number {
-    const route = boardRoute(snapshot.ruleset, snapshot.boardId);
+    const route = boardRoute(snapshot.ruleset, snapshot.boardId, snapshot.boardVersion);
     const player = snapshot.players[rootPlayerIndex];
     if (!player || player.finished >= 4) return 0;
 

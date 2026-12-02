@@ -3,6 +3,7 @@ import { BoardPoint, getBoardDefinition, radialCell } from '../../core/engine/bo
 import { COLOR_HEX } from '../../core/engine/board-geometry';
 import type { GameEngine } from '../../core/engine/game-engine';
 import type { BoardType, Difficulty, Player } from '../../core/models/game.models';
+import type { PlayerDescriptor } from '../../core/models/session.models';
 import { colorSymbolFor, resolvePlayerRankDescriptor } from '../../core/models/rank-emblem.models';
 import { TokenAnimationService } from '../../core/services/token-animation.service';
 import { ActiveMotionOverlayComponent } from './active-motion-overlay.component';
@@ -24,6 +25,7 @@ export class RadialBoardComponent {
   rolling = input(false);
   animatingMove = input(false);
   difficulty = input<Difficulty>('medium');
+  seatDescriptors = input<readonly PlayerDescriptor[]>([]);
   diceResults = input<Partial<Record<number, number>>>({});
   rollRequest = output<number>();
   tokenSelect = output<number>();
@@ -44,7 +46,8 @@ export class RadialBoardComponent {
     return this.board().seats.map(seat => {
       const player = game.players.find(value => value.color === seat.color)!;
       return {
-        seat, player, rank: resolvePlayerRankDescriptor(player, game.ranking, game.phase === 'GAME_OVER', game.players.length)
+        seat, player, difficulty: this.seatDescriptors().find(descriptor => descriptor.id === player.id)?.difficulty,
+        rank: resolvePlayerRankDescriptor(player, game.ranking, game.phase === 'GAME_OVER', game.players.length)
       };
     }).sort((a, b) => a.seat.yardCenter.y - b.seat.yardCenter.y);
   });

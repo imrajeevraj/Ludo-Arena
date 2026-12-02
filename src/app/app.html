@@ -683,13 +683,14 @@
           (click)="closeModal()">×</button>
 
         @if (showRules) {
+          @let board = rulesBoard;
           <p class="eyebrow">OFFICIAL ARENA GUIDE</p>
           <h2>How to play</h2>
 
           <div class="rules-visual-legend" aria-hidden="true">
             <div class="legend-chip">
               <img src="assets/board/safe-shield-star.svg" alt="" width="24" height="24" />
-              <span>8 Safe Squares (4 Stars + 4 Colored Starts)</span>
+              <span>{{ board.safeCellIds.length }} safe squares ({{ board.capacity }} stars + {{ board.capacity }} colored starts)</span>
             </div>
             <div class="legend-chip">
               <img src="assets/game-modes/mode-classic.svg" alt="" width="24" height="24" />
@@ -699,8 +700,8 @@
 
           <ul class="rules-list">
             <li><b>Release from Yard:</b> Roll a <b>6</b> to move a token from your yard onto your colored safe start square.</li>
-            <li><b>Clockwise Track &amp; Home Entry:</b> Advance clockwise around the 52-square outer track, then step inward from your colored entry-arrow square into your protected 6-step home lane.</li>
-            <li><b>Protected Safe Squares:</b> Both the <b>4 white star squares</b> and all <b>4 colored start squares</b> (marked with shield stars) are safe — tokens on safe squares cannot be captured and may stack together.</li>
+            <li><b>Clockwise Track &amp; Home Entry:</b> Advance clockwise around the {{ board.sharedTrackLength }}-square outer track, then take your colored branch into your private Home lane and finish on exact count.</li>
+            <li><b>Protected Safe Squares:</b> The {{ board.capacity }} star squares and {{ board.capacity }} colored starts allow tokens to stack safely.</li>
             <li><b>Captures &amp; Bonus Rolls:</b> Land on an opponent on any non-safe square to send their token back to their yard. Rolling a 6, capturing an opponent, or finishing a token grants a bonus roll.</li>
             <li><b>Consecutive Sixes:</b> Rolling three consecutive 6s ends your turn immediately (configurable in Game Settings).</li>
             <li><b>Exact Finish &amp; Fair Modes:</b> Reach final Home by exact roll. Captures and final-home arrivals earn one extra roll in a new match. A player who finishes all four tokens takes no further turns.</li>

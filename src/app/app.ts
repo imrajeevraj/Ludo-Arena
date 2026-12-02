@@ -60,7 +60,7 @@ import { VisualEffectsService } from './core/services/visual-effects.service';
 import { GameSessionFacade } from './core/state/game-session.facade';
 import { GameSessionStore } from './core/state/game-session.store';
 import { isValidDiceValue, isValidTokenIndex } from './core/engine/game-engine';
-import { pointToOverlayCoord, radialCell } from './core/engine/board-definitions';
+import { getBoardDefinition, pointToOverlayCoord, radialCell } from './core/engine/board-definitions';
 import {
   ActionOrigin,
   boardTypeForPlayerCount,
@@ -173,7 +173,8 @@ export class App implements OnInit, OnDestroy {
         return;
       }
       host.createComponent(board, { bindings: [
-        ...bindings(), inputBinding('boardId', refresh(() => this.engine.boardId))
+        ...bindings(), inputBinding('boardId', refresh(() => this.engine.boardId)),
+        inputBinding('seatDescriptors', () => this.sessionStore.configuration()?.players ?? [])
       ] });
     });
     effect(() => {
@@ -214,6 +215,9 @@ export class App implements OnInit, OnDestroy {
   playerCount = 4;
   gameMode: GameMode = 'classic';
   get allowAdvantageModes(): boolean { return ALLOW_ADVANTAGE && this.playerCount <= 4; }
+  get rulesBoard() {
+    return this.screen === 'game' ? this.engine.boardDefinition : getBoardDefinition(boardTypeForPlayerCount(this.playerCount));
+  }
   readonly playerCounts = SUPPORTED_PLAYER_COUNTS;
   readonly arenas = { 2: 'Head-to-Head', 3: 'Triple Challenge', 4: 'Classic Arena', 6: 'Hexagonal Arena', 8: 'Grand Arena' };
   readonly arenaDescriptions = {

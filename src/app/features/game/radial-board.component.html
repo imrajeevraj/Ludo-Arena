@@ -63,7 +63,7 @@
           [finishedCount]="player.finished" [capturedCount]="player.captured" [rankDescriptor]="entry.rank"
           [active]="engine().currentPlayer.id === player.id" [canRoll]="canRoll(player)"
           [diceValue]="diceResults()[player.id] ?? 1" [rolling]="rolling() && engine().currentPlayer.id === player.id"
-          [difficulty]="difficulty()" [enginePhase]="engine().phase" [animatingMove]="animatingMove()"
+          [difficulty]="entry.difficulty ?? difficulty()" [enginePhase]="engine().phase" [animatingMove]="animatingMove()"
           (roll)="rollRequest.emit($event)" />
       }
     </section>

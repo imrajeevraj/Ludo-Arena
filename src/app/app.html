@@ -701,7 +701,7 @@
           <ul class="rules-list">
             <li><b>Release from Yard:</b> Roll a <b>6</b> to move a token from your yard onto your colored safe start square.</li>
             <li><b>Clockwise Track &amp; Home Entry:</b> Advance clockwise around the {{ board.sharedTrackLength }}-square outer track, then take your colored branch into your private Home lane and finish on exact count.</li>
-            <li><b>Protected Safe Squares:</b> The {{ board.capacity }} star squares and {{ board.capacity }} colored starts allow tokens to stack safely.</li>
+            <li><b>Protected Safe Squares:</b> The {{ board.capacity }} {{ board.id === 'classic-square' ? 'white star squares' : 'star squares' }} and {{ board.capacity }} colored start squares allow tokens to stack safely.</li>
             <li><b>Captures &amp; Bonus Rolls:</b> Land on an opponent on any non-safe square to send their token back to their yard. Rolling a 6, capturing an opponent, or finishing a token grants a bonus roll.</li>
             <li><b>Consecutive Sixes:</b> Rolling three consecutive 6s ends your turn immediately (configurable in Game Settings).</li>
             <li><b>Exact Finish &amp; Fair Modes:</b> Reach final Home by exact roll. Captures and final-home arrivals earn one extra roll in a new match. A player who finishes all four tokens takes no further turns.</li>

@@ -46,11 +46,16 @@
 }
 .radial-actions button:focus-visible { outline: 3px solid #f6c476; outline-offset: 2px; }
 .roster-toggle { display: none; }
-@media (max-width: 760px) and (orientation: portrait), (max-width: 690px) and (orientation: landscape) {
+@media (max-width: 760px) and (orientation: portrait) {
   .arena { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'left' 'right' 'board' 'actions'; gap: .25rem; }
   .radial-field { max-width: min(100%, 52dvh); }
   .roster:not(.has-active):not(.expanded), .roster:not(.expanded) app-player-panel:not(.active) { display: none; }
   .roster.expanded { max-height: 20dvh; overflow: auto; }
+  .roster-toggle { display: inline-block; }
+}
+@media (max-width: 690px) and (orientation: landscape) {
+  .arena { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr); gap: .3rem; }
+  .roster:not(.expanded) app-player-panel:not(.active) { display: none; }
   .roster-toggle { display: inline-block; }
 }
 @media (orientation: landscape) and (max-height: 550px) {

@@ -1,0 +1,167 @@
+import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
+import { existsSync, readFileSync, mkdirSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
+import { chromium } from 'playwright-core';
+import { prepareTableFinish, waitFor } from '../../scripts/android/verify-phase07-career.mjs';
+
+const edition = process.argv[2] ?? 'personal';
+assert.ok(['personal', 'commercial'].includes(edition));
+const evidence = 'audit/phase-07e/evidence';
+for (const folder of ['screenshots', 'tests']) mkdirSync(path.join(evidence, folder), { recursive: true });
+const root = path.resolve('dist/phase07e', edition, 'browser');
+const mime = { '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
+  '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png',
+  '.woff2': 'font/woff2', '.html': 'text/html' };
+const server = createServer((req, res) => {
+  const pathname = new URL(req.url, 'http://localhost').pathname;
+  const file = path.resolve(root, '.' + (pathname === '/' ? '/index.html' : pathname));
+  if (!file.startsWith(root + path.sep) || !existsSync(file)) return res.writeHead(404).end();
+  res.writeHead(200, { 'Content-Type': mime[path.extname(file)] ?? 'application/octet-stream' });
+  res.end(readFileSync(file));
+});
+await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+const origin = 'http://127.0.0.1:' + server.address().port;
+const viewportMatrix = [[320, 568], [360, 800], [390, 844], [430, 932], [568, 320], [844, 390],
+  [768, 1024], [1024, 768], [1366, 768], [1920, 1080], [2560, 1440]];
+const report = { edition, status: 'failed', layouts: [], gameplay: [], pageErrors: [] };
+let browser;
+try {
+  const executablePath = [
+    'C:/Program Files/Google/Chrome/Application/chrome.exe',
+    'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
+  ].find(existsSync);
+  browser = await chromium.launch({ executablePath, headless: true });
+  for (const [count, arena, finish, track] of [
+    [4, 'classic-square', 56, 52], [6, 'hexagonal-arena', 83, 78], [8, 'octagonal-arena', 109, 104]
+  ]) {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+    const page = await context.newPage();
+    page.on('pageerror', error => report.pageErrors.push(error.message));
+    const read = () => page.evaluate(() => JSON.parse(localStorage.getItem('ludo-arena-save')));
+    const archive = () => page.evaluate(edition => new Promise((resolve, reject) => {
+      const request = indexedDB.open('ludo-arena-career-' + edition, 1);
+      request.onerror = () => reject(request.error);
+      request.onsuccess = () => {
+        const db = request.result;
+        const get = db.transaction('career').objectStore('career').get('ledger');
+        get.onsuccess = () => { db.close(); resolve(JSON.parse(get.result)); };
+        get.onerror = () => { db.close(); reject(get.error); };
+      };
+    }), edition);
+    await page.goto(origin);
+    await page.getByRole('button', { name: 'Career', exact: true }).click();
+    await page.locator('.career-card input').fill('Arena QA');
+    await page.locator('.career-card button[type="submit"]').click();
+    await page.locator('#profile-title').waitFor();
+    await page.locator('.career-header button').click();
+    await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), undefined, { timeout: 45_000 });
+    await context.setOffline(true);
+    await page.reload();
+    await page.locator('.home-screen').waitFor();
+    const designName = { 4: 'Classic Arena', 6: 'Hexagonal Arena', 8: 'Grand Arena' }[count];
+    await page.getByRole('button', { name: 'Configure ' + designName, exact: true }).click();
+    assert.equal(await page.locator('select[name="playerCount"]').inputValue(), String(count));
+    if (count > 4) {
+      await page.locator('#player-type-1').selectOption('computer');
+      await page.locator('#player-difficulty-1').selectOption('hard');
+    }
+    const profile = await waitFor(
+      () => page.evaluate(() => document.querySelector('#player-profile-0 option:nth-child(2)')?.value), Boolean);
+    await page.locator('#player-profile-0').selectOption(profile);
+    await page.locator('.start-game-btn').click();
+    const board = page.locator(count === 4 ? 'app-ludo-board' : '.radial-field');
+    await board.waitFor();
+    const start = await waitFor(read, save => save.engine.players.length === count);
+    assert.equal(start.configuration.boardId, arena);
+    assert.equal(start.configuration.gameMode, 'classic');
+    if (count > 4) assert.equal(start.configuration.players[1].difficulty, 'hard');
+    const dice = page.getByRole('button', { name: /^Roll dice for Arena QA, showing / });
+    await dice.waitFor();
+    if (count > 4) {
+      assert.equal(await page.locator('.shared-cell').count(), track);
+      assert.equal(await page.locator('.radial-token').count(), count * 4);
+    }
+    for (const theme of ['light', 'dark']) {
+      const shell = page.locator('.app-shell');
+      const readDarkTheme = () => shell.evaluate(el => el.classList.contains('dark-theme'));
+      if (await readDarkTheme() !== (theme === 'dark')) {
+        await page.locator('.game-topbar').getByRole('button', { name: 'Game settings' }).click();
+        await page.locator('.settings-modal button.setting-choice').first().click();
+        await page.getByRole('button', { name: 'Close dialog' }).click();
+      }
+      assert.equal(await readDarkTheme(), theme === 'dark');
+      for (const [width, height] of viewportMatrix) {
+        await page.setViewportSize({ width, height });
+        const boardRect = await board.boundingBox();
+        const diceRect = await dice.boundingBox();
+        assert.ok(boardRect && diceRect, `${edition} ${count} ${width}x${height}`);
+        const horizontalFit = [boardRect, diceRect].every(rect => rect.x >= -1 && rect.x + rect.width <= width + 1);
+        assert.ok(horizontalFit, `${edition} ${count} ${width}x${height} ${theme} ${JSON.stringify({ boardRect, diceRect })}`);
+        const canHitDice = await dice.evaluate(button => {
+          button.scrollIntoView({ block: 'nearest' });
+          const rect = button.getBoundingClientRect();
+          return button.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2));
+        });
+        assert.ok(canHitDice, `Covered dice in ${edition} ${count} ${width}x${height} ${theme}`);
+        report.layouts.push({ count, theme, width, height, boardWidth: boardRect.width, diceWidth: diceRect.width });
+      }
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.screenshot({ path: `${evidence}/screenshots/${edition}-${count}-portrait.png` });
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await page.screenshot({ path: `${evidence}/screenshots/${edition}-${count}-desktop.png` });
+    if (count > 4) {
+      await page.evaluate(() => {
+        const random = crypto.getRandomValues.bind(crypto);
+        crypto.getRandomValues = array => array instanceof Uint32Array && array.length === 1
+          ? (array.fill(0xff000000), array) : random(array);
+      });
+      await dice.focus();
+      await page.keyboard.press('Enter');
+      await page.locator('.move-choice').first().focus();
+      await page.keyboard.press('Enter');
+      await waitFor(read, save => save.engine.players[0].tokens[0] === 0);
+    }
+    await page.reload();
+    await board.waitFor();
+    const resumed = await waitFor(read, save => save.sessionId === start.sessionId);
+    if (count > 4) assert.equal(resumed.engine.players[0].tokens[0], 0);
+    const prepared = prepareTableFinish(resumed, finish);
+    await page.evaluate(save => localStorage.setItem('ludo-arena-save', JSON.stringify(save)), prepared);
+    await page.reload();
+    await page.locator('.winner-card').waitFor();
+    const completed = await waitFor(read, save => save.engine.phase === 'GAME_OVER');
+    assert.equal(new Set(completed.engine.ranking).size, count);
+    assert.equal(completed.engine.players.filter(player => player.finished === 4).length, count - 1);
+    assert.equal(completed.engine.ranking.at(-1), completed.engine.players.at(-1).id);
+    const ledger = await waitFor(archive, ledger => ledger.receipts.includes(start.sessionId));
+    const match = ledger.history.find(record => record.id === start.sessionId);
+    assert.equal(match.seats.length, count);
+    assert.equal(match.boardId, arena);
+    assert.equal(match.seats.find(seat => seat.profileId === profile)?.rank, count - 1);
+    assert.equal(match.seats.at(-1).rank, count);
+    assert.equal(match.seats.at(-1).xp, 0);
+    await page.screenshot({ path: `${evidence}/screenshots/${edition}-${count}-podium.png` });
+    await page.reload();
+    await page.getByRole('button', { name: 'Play Again' }).click();
+    const replay = await waitFor(read, save => save.sessionId !== start.sessionId);
+    assert.equal(replay.configuration.boardId, arena);
+    assert.equal(replay.configuration.profileIds[0], profile);
+    if (count > 4) assert.equal(replay.configuration.players[1].difficulty, 'hard');
+    assert.deepEqual(await archive(), ledger);
+    report.gameplay.push({ count, arena, keyboardRelease: count > 4, offlineFirstBoard: true,
+      offlineReload: true, finalRanks: completed.engine.ranking,
+      scenario: 'Actual setup plus prepared final exact-home roll', replay: true, exactlyOnceCareer: true });
+    await context.close();
+  }
+  assert.deepEqual(report.pageErrors, []);
+  report.status = 'passed';
+} catch (error) {
+  report.error = error.stack;
+  throw error;
+} finally {
+  writeFileSync(`${evidence}/tests/${edition}-browser.json`, JSON.stringify(report, null, 2) + '\n');
+  await browser?.close();
+  server.close();
+}

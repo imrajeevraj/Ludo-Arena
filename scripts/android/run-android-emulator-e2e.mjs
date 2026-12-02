@@ -17,8 +17,9 @@ const JAVA_HOME = process.env.JAVA_HOME || 'C:\\Program Files\\Java\\jdk-21.0.10
 const ADB = path.join(SDK, 'platform-tools', 'adb.exe');
 const EMULATOR = path.join(SDK, 'emulator', 'emulator.exe');
 const AVD_NAME = 'LudoArena_API36_Phone';
+const phase07e = process.argv.includes('--phase07e');
 const phase07r = process.argv.includes('--phase07r');
-const phase07 = phase07r || process.argv.includes('--phase07');
+const phase07 = phase07e || phase07r || process.argv.includes('--phase07');
 const commercialRefinement = (phase07 || process.argv.includes('--gameplay-refinement')) && process.argv.includes('--commercial');
 const PKG = commercialRefinement ? 'com.smvmsoftware.ludoarena.commercial' : 'com.smvmsoftware.ludoarena';
 const ACTIVITY = `${PKG}/com.smvmsoftware.ludoarena.MainActivity`;
@@ -294,6 +295,12 @@ env.ANDROID_SERIAL = serial;
 await waitForBootCompleted(phase07 ? 360_000 : undefined);
 if (adb(['emu', 'avd', 'name']).split(/\r?\n/)[0].trim() !== AVD_NAME) {
   throw new Error('Expected the dedicated ' + AVD_NAME + ' emulator');
+}
+
+if (phase07e) {
+  const { verifyExpandedAndroid } = await import('./verify-phase07e-e2e.mjs');
+  await verifyExpandedAndroid({ adb, adbScreencap, connectWebViewCdp, ADB, env, PKG, ACTIVITY });
+  process.exit(0);
 }
 
 if (process.argv.includes('--check-prepared-capture')) {

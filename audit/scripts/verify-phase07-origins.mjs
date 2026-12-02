@@ -5,10 +5,11 @@ import path from 'node:path';
 import { chromium } from 'playwright-core';
 import { createProfileMatch } from '../../scripts/android/verify-phase07-career.mjs';
 
+const phase07e = process.argv.includes('--phase07e');
 const mime = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json',
   '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png' };
 const builds = await Promise.all(['personal', 'commercial'].map(async edition => {
-  const root = path.resolve('dist/phase07r/' + edition + '-web/browser');
+  const root = path.resolve(phase07e ? 'dist/phase07e/' + edition + '/browser' : 'dist/phase07r/' + edition + '-web/browser');
   const server = createServer((request, response) => {
     const name = new URL(request.url, 'http://localhost').pathname;
     const file = path.resolve(root, '.' + (name === '/' ? '/index.html' : name));
@@ -50,7 +51,7 @@ try {
   await commercial.getByRole('button', { name: 'Match history', exact: true }).click();
   await commercial.getByText('No matches in this view.').waitFor();
   assert.equal(await commercial.locator('.career-screen option[value="advantage"]').count(), 0);
-  const out = 'audit/phase-07/qualification/evidence/browser';
+  const out = phase07e ? 'audit/phase-07e/evidence/tests/career' : 'audit/phase-07/qualification/evidence/browser';
   mkdirSync(out, { recursive: true });
   writeFileSync(out + '/origins.json', JSON.stringify({
     browser: browser.version(), oneBrowserContext: true, separateServiceWorkerScopes: scopes,

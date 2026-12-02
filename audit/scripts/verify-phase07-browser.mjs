@@ -8,11 +8,14 @@ import {
 } from '../../scripts/android/verify-phase07-career.mjs';
 
 const edition = process.argv[2] ?? 'personal';
-const qualification = process.argv.includes('--qualification');
+const phase07e = process.argv.includes('--phase07e');
+const qualification = phase07e || process.argv.includes('--qualification');
 assert.ok(['personal', 'commercial'].includes(edition));
-const output = qualification ? 'audit/phase-07/qualification/evidence/browser' : 'audit/phase-07/evidence/browser';
+const output = phase07e ? 'audit/phase-07e/evidence/tests/career' :
+  qualification ? 'audit/phase-07/qualification/evidence/browser' : 'audit/phase-07/evidence/browser';
 mkdirSync(output, { recursive: true });
-const root = path.resolve('dist/' + (qualification ? 'phase07r/' : 'phase07-') + edition + '-web/browser');
+const root = path.resolve(phase07e ? 'dist/phase07e/' + edition + '/browser'
+  : 'dist/' + (qualification ? 'phase07r/' : 'phase07-') + edition + '-web/browser');
 const mime = { '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
   '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png',
   '.woff2': 'font/woff2', '.html': 'text/html' };

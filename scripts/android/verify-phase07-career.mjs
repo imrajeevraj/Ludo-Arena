@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 
 export const name = 'Arena QA';
 
-export async function createProfileMatch(page) {
+export async function createProfileMatch(page, playerCount = 2) {
   await page.waitForSelector('.home-screen');
   await page.click('.home-links button:nth-child(3)');
   await page.waitForSelector('.career-screen');
@@ -15,7 +15,7 @@ export async function createProfileMatch(page) {
   assert.equal((await page.textContent('#profile-title')).trim(), name);
   await page.click('.career-header button');
   await page.click('.home-actions > button:first-child');
-  await page.selectOption('select[name="playerCount"]', '2');
+  await page.selectOption('select[name="playerCount"]', String(playerCount));
   const profileId = await waitFor(
     () => page.evaluate(() => document.querySelector('#player-profile-0 option:nth-child(2)')?.value),
     Boolean
@@ -26,14 +26,27 @@ export async function createProfileMatch(page) {
   return profileId;
 }
 
-export function prepareFinish(seed) {
+export function prepareFinish(seed, finish = 56) {
   const snapshot = structuredClone(seed);
   snapshot.revision++;
   assert.equal(snapshot.configuration.ruleset, 'traditional-v2');
   const [winner] = snapshot.engine.players;
-  winner.tokens = [56, 56, 56, 55];
+  winner.tokens = [finish, finish, finish, finish - 1];
   winner.finished = 3;
   snapshot.engine.pendingRoll = { playerId: winner.id, dice: 1 };
+  return snapshot;
+}
+
+export function prepareTableFinish(seed, finish) {
+  const snapshot = prepareFinish(seed, finish);
+  snapshot.engine.phase = 'WAITING_FOR_ROLL';
+  snapshot.engine.dice = null;
+  snapshot.engine.consecutiveSixes = 0;
+  snapshot.engine.ranking = snapshot.engine.players.slice(1, -1).map(player => {
+    player.tokens.fill(finish);
+    player.finished = 4;
+    return player.id;
+  });
   return snapshot;
 }
 

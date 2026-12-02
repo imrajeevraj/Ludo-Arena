@@ -327,6 +327,7 @@ interface TournamentSpec {
 
 function runDeterministicAITournaments() {
   const t0 = performance.now();
+  const selectedCompetition = process.argv.find(value => value.startsWith('--competition='))?.split('=')[1];
   const tournaments: TournamentSpec[] = [
     {
       id: '2p_classic_medium_vs_easy',
@@ -439,7 +440,9 @@ function runDeterministicAITournaments() {
     expert: { maxTimeMs: 180, maxSimulatedNodes: 512, maxDepthPly: 2, maxRolloutsPerCandidate: 1, rolloutHorizonTurns: 2 }
   };
 
-  for (const spec of tournaments) {
+  const selected = selectedCompetition === undefined ? tournaments : tournaments.slice(Number(selectedCompetition), Number(selectedCompetition) + 1);
+  if (!selected.length) throw new Error('Unknown tournament competition ' + selectedCompetition);
+  for (const spec of selected) {
     const compStart = performance.now();
     const diceRng = createMulberry32(spec.heldOutSeed);
     const botRng = createMulberry32(spec.heldOutSeed ^ 0x5a5a5a5a);
@@ -1430,7 +1433,10 @@ function runPersistenceCheckpointSimulations() {
 // MAIN EXECUTION ENTRYPOINT
 // ============================================================================
 if (process.argv.includes('--traditional-tournament')) {
-  const output = path.resolve(process.argv.includes('--phase07')
+  const competition = process.argv.find(value => value.startsWith('--competition='))?.split('=')[1];
+  const output = path.resolve(competition !== undefined ? 'dist/phase07e/classic-tournament-' + Number(competition) + '.json'
+    : process.argv.includes('--phase07e')
+    ? 'audit/phase-07e/evidence/simulations/ai-tournament-results.json' : process.argv.includes('--phase07')
     ? 'audit/phase-07/evidence/simulations/ai-tournament-results.json'
     : 'audit/gameplay-refinement/evidence/simulations/ai-tournament-results.json');
   fs.mkdirSync(path.dirname(output), { recursive: true });

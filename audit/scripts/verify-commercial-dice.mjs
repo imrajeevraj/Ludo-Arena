@@ -28,7 +28,8 @@ const attempts = [
   () => { dice.config = { name: 'custom', advantage: true, smartBoost: 1, blueGreen: { 6: 1 }, redYellow: { 1: 1 } }; }
 ];
 const faces = [1, 2, 3, 4, 5, 6];
-const colors = ['red', 'green', 'yellow', 'blue'];
+const expanded = process.argv.includes('--phase07e');
+const colors = ['red', 'green', 'yellow', 'blue', ...(expanded ? ['purple', 'orange', 'pink', 'teal'] : [])];
 let observations = 0;
 for (const attempt of attempts) {
   attempt();
@@ -36,13 +37,20 @@ for (const attempt of attempts) {
   assert.equal(dice.config.advantage, false);
   assert.deepEqual(Object.values(dice.config.blueGreen), faces.map(() => 1 / 6));
   assert.deepEqual(Object.values(dice.config.redYellow), faces.map(() => 1 / 6));
-  for (const color of colors) {
-    for (const face of faces) {
-      dice.setRandomSource(() => (face - 0.5) / 6);
-      assert.equal(dice.roll(color, [6]), face);
-      observations++;
+  for (const [board, boardColors] of [
+    ['classic-square', colors.slice(0, 4)],
+    ...(expanded ? [['hexagonal-arena', colors.slice(0, 6)], ['octagonal-arena', colors]] : [])
+  ]) {
+    for (const color of boardColors) {
+      for (const face of faces) {
+        dice.setRandomSource(() => (face - 0.5) / 6);
+        assert.equal(dice.roll(color, [6], board), face);
+        dice.releaseLock();
+        observations++;
+      }
     }
   }
 }
-writeFileSync('audit/gameplay-refinement/evidence/tests/commercial-dice.json',
+writeFileSync(expanded ? 'audit/phase-07e/evidence/tests/commercial-dice.json'
+  : 'audit/gameplay-refinement/evidence/tests/commercial-dice.json',
   JSON.stringify({ colors, faces, attempts: attempts.length, observations, probabilityPerFace: 1 / 6 }, null, 2) + '\n');

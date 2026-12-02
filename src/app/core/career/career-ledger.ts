@@ -1,5 +1,5 @@
 import { LEGACY_RULESET, TRADITIONAL_RULESET, isRulesetVersion } from '../engine/board-routes';
-import { VALID_PLAYER_COLORS } from '../models/game.models';
+import { boardTypeForPlayerCount, colorsForBoardType, isSupportedPlayerCount, OCTAGONAL_PLAYER_COLORS } from '../models/game.models';
 import type { PersistedGameV2 } from '../models/persistence.models';
 import { SEAT_METRICS, emptySeatMetrics, type CareerEdition, type SeatMetrics } from '../models/session.models';
 import {
@@ -40,7 +40,7 @@ function validTotals(v: unknown): boolean {
   const { matches, wins, ranks, trackedMatches } = v;
   return count(matches) && count(wins) && count(trackedMatches) && trackedMatches <= matches &&
     count(v['captures']) && count(v['finishes']) && Array.isArray(ranks) &&
-    ranks.length === 4 && ranks.every(count) && ranks[0] === wins &&
+    (ranks.length === 4 || ranks.length === 8) && ranks.every(count) && ranks[0] === wins &&
     ranks.reduce((sum, rank) => sum + rank, 0) === matches &&
     validEvents(v['events']) && (v['fastestWinRolls'] === null || count(v['fastestWinRolls']));
 }
@@ -64,13 +64,13 @@ function validProfile(v: unknown, edition: CareerEdition): v is CareerProfile {
     new Set(v['achievements']).size === v['achievements'].length &&
     validTotals(v['totals']) && isObject(v['categories']) &&
     Object.entries(v['categories']).every(([k, x]) =>
-      CATEGORY.has(k) && (edition === 'personal' || k.includes('/classic/')) && validTotals(x));
+      CATEGORY.has(k.replace(/\/(2|3|4|6|8)$/, '')) && (edition === 'personal' || k.includes('/classic/')) && validTotals(x));
 }
 
 function validResultSeat(v: unknown): v is ResultSeat {
   if (!isObject(v) || !allowedKeys(v, ['rank', 'color', 'type', 'profileId', 'captures', 'finishes', 'events', 'xp', 'unlocks'])) return false;
-  return count(v['rank']) && v['rank'] >= 1 && v['rank'] <= 4 &&
-    includes(VALID_PLAYER_COLORS, v['color']) && includes(['human', 'computer'], v['type']) &&
+  return count(v['rank']) && v['rank'] >= 1 && v['rank'] <= 8 &&
+    includes(OCTAGONAL_PLAYER_COLORS, v['color']) && includes(['human', 'computer'], v['type']) &&
     (v['profileId'] === null || (v['type'] === 'human' && validProfileId(v['profileId']))) &&
     count(v['captures']) && count(v['finishes']) && v['finishes'] <= 4 &&
     (v['events'] === undefined || validEvents(v['events'])) &&
@@ -80,7 +80,7 @@ function validResultSeat(v: unknown): v is ResultSeat {
 
 function validRecord(v: unknown, edition: CareerEdition): v is CompletedMatch {
   if (!isObject(v) || !allowedKeys(v, ['id','completedAt','edition','ruleset','mode','opponents','probabilities','rolls','seats',
-    'rewardPolicy','hardAiEligible'])) return false;
+    'rewardPolicy','hardAiEligible','boardId','boardVersion','playerCount'])) return false;
   const id = v['id'];
   const mode = v['mode'];
   const seats = v['seats'];
@@ -95,8 +95,12 @@ function validRecord(v: unknown, edition: CareerEdition): v is CompletedMatch {
       allowedKeys(probabilities, ['blueGreenSixPercent','redYellowSixPercent']) &&
       ['blueGreenSixPercent', 'redYellowSixPercent'].every(k => typeof probabilities[k] === 'number' &&
         Number.isFinite(probabilities[k]) && (probabilities[k] as number) >= 1 && (probabilities[k] as number) <= 99)) &&
-    Array.isArray(seats) && seats.length >= 2 && seats.length <= 4 &&
-    seats.every((seat, i) => validResultSeat(seat) && seat.rank === i + 1) &&
+    Array.isArray(seats) && isSupportedPlayerCount(seats.length) &&
+    (v['boardId'] === undefined ? seats.length <= 4 && v['boardVersion'] === undefined && v['playerCount'] === undefined
+      : v['boardId'] === boardTypeForPlayerCount(seats.length) && v['boardVersion'] === 1 &&
+        v['playerCount'] === seats.length && (seats.length <= 4 || mode === 'classic' && v['ruleset'] === TRADITIONAL_RULESET)) &&
+    seats.every((seat, i) => validResultSeat(seat) && seat.rank === i + 1 &&
+      colorsForBoardType(boardTypeForPlayerCount(seats.length)).includes(seat.color)) &&
     new Set(seats.map(seat => seat.color)).size === seats.length &&
     seats.every((seat, i) => seat.profileId === null || seats.findIndex(p => p.profileId === seat.profileId) === i);
 }
@@ -219,6 +223,8 @@ export function buildRecord(snapshot: PersistedGameV2, edition: CareerEdition): 
   const record: CompletedMatch = {
     id: snapshot.sessionId, completedAt: metadata.completedAt, edition,
     ruleset: cfg.ruleset ?? LEGACY_RULESET, mode,
+    ...(cfg.boardId ? { boardId: cfg.boardId, boardVersion: cfg.boardVersion,
+      playerCount: engine.players.length as CompletedMatch['playerCount'] } : {}),
     opponents: engine.players.some(p => p.type === 'computer') ? cfg.difficulty : 'local',
     rewardPolicy: XP_POLICY_VERSION,
     hardAiEligible: cfg.careerHardAi === true,
@@ -239,7 +245,8 @@ export function buildRecord(snapshot: PersistedGameV2, edition: CareerEdition): 
   return record;
 }
 
-function accumulate(totals: CareerTotals, seat: ResultSeat, rolls: number | null, sameRoute: boolean): void {
+function accumulate(totals: CareerTotals, seat: ResultSeat, rolls: number | null, sameRoute: boolean, expanded: boolean): void {
+  if (expanded && totals.ranks.length === 4) totals.ranks.push(0, 0, 0, 0);
   totals.matches = add(totals.matches, 1);
   totals.ranks[seat.rank - 1] = add(totals.ranks[seat.rank - 1], 1);
   totals.captures = add(totals.captures, seat.captures);
@@ -267,7 +274,7 @@ export function recordCompletion(ledger: CareerLedger, record: CompletedMatch): 
     ledger.receipts.push(record.id);
     return true;
   }
-  const category = [record.ruleset, record.mode, record.opponents].join('/');
+  const category = [record.ruleset, record.mode, record.opponents, ...(record.playerCount ? [record.playerCount] : [])].join('/');
   const latest = { ...record, seats: record.seats.map(seat => ({ ...seat, xp: 0, unlocks: [] as AchievementId[] })) };
   for (const seat of latest.seats) {
     const profile = ledger.profiles.find(p => p.id === seat.profileId);
@@ -278,8 +285,9 @@ export function recordCompletion(ledger: CareerLedger, record: CompletedMatch): 
     const streak = profile.streak ??= readStreak(ledger, profile);
     streak.current = seat.rank === 1 ? add(streak.current, 1) : 0;
     streak.best = Math.max(streak.current, streak.best);
-    accumulate(profile.totals, seat, record.rolls, false);
-    accumulate(profile.categories[category] ??= emptyTotals(), seat, record.rolls, true);
+    const expanded = record.seats.length > 4;
+    accumulate(profile.totals, seat, record.rolls, false, expanded);
+    accumulate(profile.categories[category] ??= emptyTotals(), seat, record.rolls, true, expanded);
     if (record.completedAt <= (ledger.progressionResetAt ?? -1)) continue;
     seat.xp = Math.min(xpFor(seat), Number.MAX_SAFE_INTEGER - profile.xp);
     profile.xp += seat.xp;

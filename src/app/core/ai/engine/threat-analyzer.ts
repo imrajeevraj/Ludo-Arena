@@ -137,12 +137,12 @@ export class ThreatAnalyzer {
     position: number,
     playersView: readonly AIPlayerSnapshot[]
   ): PositionThreatAssessment {
-    const route = boardRoute(snapshot.ruleset);
+    const route = boardRoute(snapshot.ruleset, snapshot.boardId);
     const isYard = position < 0;
     const isFinished = position === route.finish;
     const isHomeLane = position >= route.homeStart && position < route.finish;
-    const coordinate = position >= 0 ? getCanonicalCoordinate(color, position, snapshot.ruleset) : null;
-    const isProtectedSquare = position >= 0 && position < route.homeStart && isProtectedSafeSquare(color, position, snapshot.ruleset);
+    const coordinate = position >= 0 ? getCanonicalCoordinate(color, position, snapshot.ruleset, snapshot.boardId) : null;
+    const isProtectedSquare = position >= 0 && position < route.homeStart && isProtectedSafeSquare(color, position, snapshot.ruleset, snapshot.boardId);
 
     // Tokens in yard, home lane (52..56), finished (57), or on protected SAFE_SQUARES have 0 capture risk
     if (isYard || isFinished || isHomeLane || isProtectedSquare || !coordinate) {
@@ -194,7 +194,7 @@ export class ThreatAnalyzer {
           if (oppPos < 0 || oppPos >= route.homeStart) continue;
           const oppNext = oppPos + face;
           if (oppNext >= route.homeStart) continue;
-          const oppDest = getCanonicalCoordinate(opponent.color, oppNext, snapshot.ruleset);
+          const oppDest = getCanonicalCoordinate(opponent.color, oppNext, snapshot.ruleset, snapshot.boardId);
           if (oppDest && oppDest[0] === targetRow && oppDest[1] === targetCol) {
             const bit = 1 << face;
             if ((faceBitmask & bit) === 0) {
@@ -223,7 +223,7 @@ export class ThreatAnalyzer {
             if (d2 === 6 && snapshot.maxConsecutiveSixes === 2) continue;
             const oppNext2 = intermediatePos + d2;
             if (oppNext2 >= route.homeStart) continue;
-            const oppDest2 = getCanonicalCoordinate(opponent.color, oppNext2, snapshot.ruleset);
+            const oppDest2 = getCanonicalCoordinate(opponent.color, oppNext2, snapshot.ruleset, snapshot.boardId);
             if (oppDest2 && oppDest2[0] === targetRow && oppDest2[1] === targetCol) {
               const bit = 1 << d2;
               if ((bonusFacesBitmask & bit) === 0) {

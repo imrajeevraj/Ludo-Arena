@@ -16,7 +16,11 @@ export const COLOR_HEX: Readonly<Record<PlayerColor, string>> = {
   green: '#0f8c08',
   yellow: '#ffdf00',
   blue: '#1598eb',
-  red: '#ef0808'
+  red: '#ef0808',
+  purple: '#9333ea',
+  orange: '#ea580c',
+  pink: '#db2777',
+  teal: '#0d9488'
 };
 
 export const PIN_PALETTE: Readonly<
@@ -25,7 +29,11 @@ export const PIN_PALETTE: Readonly<
   green: { light: '#4ade80', mid: '#0f8c08', dark: '#064e03', ring: '#0b6a06' },
   yellow: { light: '#fef08a', mid: '#facc15', dark: '#a16207', ring: '#b47d04' },
   red: { light: '#ff6b6b', mid: '#e60a0a', dark: '#7f0000', ring: '#990606' },
-  blue: { light: '#7dd3fc', mid: '#1598eb', dark: '#075985', ring: '#0d6cab' }
+  blue: { light: '#7dd3fc', mid: '#1598eb', dark: '#075985', ring: '#0d6cab' },
+  purple: { light: '#d8b4fe', mid: '#9333ea', dark: '#581c87', ring: '#6b21a8' },
+  orange: { light: '#fdba74', mid: '#ea580c', dark: '#7c2d12', ring: '#9a3412' },
+  pink: { light: '#f9a8d4', mid: '#db2777', dark: '#831843', ring: '#9d174d' },
+  teal: { light: '#5eead4', mid: '#0d9488', dark: '#134e4a', ring: '#115e59' }
 };
 
 export const QUADRANT_YARD_CENTERS: Readonly<Record<QuadrantSlot, readonly [number, number][]>> = {
@@ -71,7 +79,7 @@ export function toDisplayCoord(
       return [14 - engineRow, 14 - engineCol]; // 180deg
     case 'yellow':
       return [engineCol, 14 - engineRow]; // 90deg CW
-    case 'blue':
+    default:
       return [engineRow, engineCol]; // 0deg
   }
 }
@@ -91,7 +99,7 @@ export function toEngineCoord(
       return [14 - displayRow, 14 - displayCol];
     case 'yellow':
       return [14 - displayCol, displayRow];
-    case 'blue':
+    default:
       return [displayRow, displayCol];
   }
 }
@@ -270,16 +278,16 @@ export function computeStackTokenLayout(stackIndex: number, stackCount: number):
     const i = stackIndex % 4;
     return { offsetX: `${xs[i]}px`, offsetY: `${ys[i]}px`, scale: 0.78 };
   }
-  // 5..16 tokens on a safe square: deterministic circular/grid fan keeping every token distinct
-  const cols = stackCount <= 6 ? 3 : 4;
+  // 5..32 tokens on a safe square: deterministic multi-row fan keeping every token distinct
+  const cols = stackCount <= 6 ? 3 : stackCount <= 16 ? 4 : 6;
   const rows = Math.ceil(stackCount / cols);
   const col = stackIndex % cols;
   const row = Math.floor(stackIndex / cols);
-  const x = (col - (cols - 1) / 2) * 5.2;
-  const y = (row - (rows - 1) / 2) * 4.6;
+  const x = (col - (cols - 1) / 2) * (stackCount <= 16 ? 5.2 : 3.8);
+  const y = (row - (rows - 1) / 2) * (stackCount <= 16 ? 4.6 : 3.4);
   return {
     offsetX: `${x.toFixed(1)}px`,
     offsetY: `${y.toFixed(1)}px`,
-    scale: stackCount <= 8 ? 0.68 : 0.58
+    scale: stackCount <= 8 ? 0.68 : stackCount <= 16 ? 0.58 : 0.48
   };
 }

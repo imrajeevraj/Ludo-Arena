@@ -1,5 +1,4 @@
-import { boardRoute, SHARED_TRACK_LENGTH } from '../../engine/board-routes';
-import { START_OFFSETS } from '../../engine/game-engine';
+import { boardRoute } from '../../engine/board-routes';
 import { VALID_DICE_FACES, ValidDiceValue } from '../../models/game.models';
 import {
   BoardAnalyzer,
@@ -74,7 +73,7 @@ export class RolloutPolicy {
     playerIndex: number,
     player: AIPlayerSnapshot
   ): number {
-    const route = boardRoute(snapshot.ruleset);
+    const route = boardRoute(snapshot.ruleset, snapshot.boardId);
     if (player.finished === 4) {
       return 3500;
     }
@@ -83,7 +82,7 @@ export class RolloutPolicy {
       score += 115;
     }
 
-    const playerOffset = START_OFFSETS[player.color];
+    const playerOffset = route.startOffsets[player.color];
     let activeCommonCount = 0;
     let homeLaneCount = 0;
 
@@ -103,7 +102,7 @@ export class RolloutPolicy {
       activeCommonCount++;
       const progressRatio = pos / route.homeStart;
       const progressScore = pos * 2.25 + progressRatio * progressRatio * 42;
-      const isSafe = isProtectedSafeSquare(player.color, pos, snapshot.ruleset);
+      const isSafe = isProtectedSafeSquare(player.color, pos, snapshot.ruleset, snapshot.boardId);
 
       if (isSafe) {
         score += 68 + progressScore + 20;
@@ -111,19 +110,19 @@ export class RolloutPolicy {
       }
 
       // Fast O(1) incoming threat check along the 52-square circular track
-      const globalSquare = (playerOffset + pos) % SHARED_TRACK_LENGTH;
+      const globalSquare = (playerOffset + pos) % route.sharedTrackLength;
       let threateningFacesCount = 0;
 
       for (let oppIdx = 0; oppIdx < snapshot.players.length; oppIdx++) {
         if (oppIdx === playerIndex) continue;
         const opp = snapshot.players[oppIdx];
         if (opp.finished >= 4) continue;
-        const oppOffset = START_OFFSETS[opp.color];
+        const oppOffset = route.startOffsets[opp.color];
         for (let ot = 0; ot < 4; ot++) {
           const oppPos = opp.tokens[ot];
           if (oppPos < 0 || oppPos >= route.homeStart) continue;
-          const oppGlobal = (oppOffset + oppPos) % SHARED_TRACK_LENGTH;
-          const dist = (globalSquare - oppGlobal + SHARED_TRACK_LENGTH) % SHARED_TRACK_LENGTH;
+          const oppGlobal = (oppOffset + oppPos) % route.sharedTrackLength;
+          const dist = (globalSquare - oppGlobal + route.sharedTrackLength) % route.sharedTrackLength;
           if (dist >= 1 && dist <= 6 && oppPos + dist < route.homeStart) {
             threateningFacesCount++;
           }
@@ -154,7 +153,7 @@ export class RolloutPolicy {
     _probabilityAnalyzer: ProbabilityAnalyzer,
     isolatedRng: () => number
   ): number {
-    const route = boardRoute(snapshot.ruleset);
+    const route = boardRoute(snapshot.ruleset, snapshot.boardId);
     const playerIndex = snapshot.currentPlayerIndex;
     const legalMoves = SimulationEngine.legalMoves(snapshot, dice, playerIndex);
     if (legalMoves.length === 0) return -1;
@@ -212,8 +211,8 @@ export class RolloutPolicy {
         score += 4;
       } else {
         score += dice * 2.8 + (next / route.homeStart) * 32;
-        if (isProtectedSafeSquare(player.color, next, snapshot.ruleset)) {
-          const coord = getCanonicalCoordinate(player.color, next, snapshot.ruleset);
+        if (isProtectedSafeSquare(player.color, next, snapshot.ruleset, snapshot.boardId)) {
+          const coord = getCanonicalCoordinate(player.color, next, snapshot.ruleset, snapshot.boardId);
           const coOccupied =
             coord !== null &&
             BoardAnalyzer.isSafeSquareCoOccupiedByOpponent(snapshot, player.id, coord);
@@ -222,11 +221,11 @@ export class RolloutPolicy {
       }
 
       if (policy === 'threat_aware') {
-        if (pos >= 0 && pos < route.homeStart && !isProtectedSafeSquare(player.color, pos, snapshot.ruleset)) {
+        if (pos >= 0 && pos < route.homeStart && !isProtectedSafeSquare(player.color, pos, snapshot.ruleset, snapshot.boardId)) {
           const beforeRisk = RolloutPolicy.estimateFastTrackRisk(snapshot, playerIndex, player.color, pos);
           score += beforeRisk * (45 + pos * 1.8);
         }
-        if (next >= 0 && next < route.homeStart && !isProtectedSafeSquare(player.color, next, snapshot.ruleset)) {
+        if (next >= 0 && next < route.homeStart && !isProtectedSafeSquare(player.color, next, snapshot.ruleset, snapshot.boardId)) {
           const afterRisk = RolloutPolicy.estimateFastTrackRisk(snapshot, playerIndex, player.color, next);
           score -= afterRisk * (48 + next * 1.9);
         }
@@ -247,18 +246,18 @@ export class RolloutPolicy {
     color: AIPlayerSnapshot['color'],
     pos: number
   ): number {
-    const route = boardRoute(snapshot.ruleset);
-    const globalSquare = (START_OFFSETS[color] + pos) % SHARED_TRACK_LENGTH;
+    const route = boardRoute(snapshot.ruleset, snapshot.boardId);
+    const globalSquare = (route.startOffsets[color] + pos) % route.sharedTrackLength;
     let count = 0;
     for (let oppIdx = 0; oppIdx < snapshot.players.length; oppIdx++) {
       if (oppIdx === playerIndex) continue;
       const opp = snapshot.players[oppIdx];
       if (opp.finished >= 4) continue;
-      const oppOffset = START_OFFSETS[opp.color];
+      const oppOffset = route.startOffsets[opp.color];
       for (let ot = 0; ot < 4; ot++) {
         const oppPos = opp.tokens[ot];
         if (oppPos < 0 || oppPos >= route.homeStart) continue;
-        const dist = (globalSquare - ((oppOffset + oppPos) % SHARED_TRACK_LENGTH) + SHARED_TRACK_LENGTH) % SHARED_TRACK_LENGTH;
+        const dist = (globalSquare - ((oppOffset + oppPos) % route.sharedTrackLength) + route.sharedTrackLength) % route.sharedTrackLength;
         if (dist >= 1 && dist <= 6 && oppPos + dist < route.homeStart) {
           count++;
         }
@@ -272,7 +271,7 @@ export class RolloutPolicy {
     rootPlayerIndex: number,
     probabilityAnalyzer: ProbabilityAnalyzer
   ): number {
-    const route = boardRoute(snapshot.ruleset);
+    const route = boardRoute(snapshot.ruleset, snapshot.boardId);
     const player = snapshot.players[rootPlayerIndex];
     if (!player || player.finished >= 4) return 0;
 

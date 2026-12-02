@@ -56,8 +56,8 @@ export class CareerComponent {
     );
   });
   readonly breakdown = computed(() => Object.entries(this.profile()?.categories ?? {}).map(([key, totals]) => {
-    const [ruleset, mode, opponents] = key.split('/');
-    return { key, ruleset, mode, opponents, totals };
+    const [ruleset, mode, opponents, players] = key.split('/');
+    return { key, ruleset, mode, opponents, players, totals };
   }));
   private readonly date = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' });
   readonly achievements = ACHIEVEMENTS;

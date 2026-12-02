@@ -2,7 +2,7 @@ import { loadExperimentalStrategy } from '../../../experimental-ai';
 import { DestroyRef, Injectable, OnDestroy, Optional, signal } from '@angular/core';
 import { GameEngine, isValidDiceValue } from '../../engine/game-engine';
 import { DiceConfiguration } from '../../models/game.models';
-import { DiceProbabilityService } from '../../services/dice.service';
+import { DiceProbabilityService, FAIR_DICE_CONFIGURATION } from '../../services/dice.service';
 import { GameSessionStore } from '../../state/game-session.store';
 import { AIDecisionEngine } from '../engine/ai-decision-engine';
 import {
@@ -154,6 +154,7 @@ export class AIDecisionService implements OnDestroy {
       ranking: gameEngine.ranking,
       maxConsecutiveSixes: gameEngine.maxConsecutiveSixes,
       ruleset: gameEngine.ruleset,
+      ...(gameEngine.boardId !== 'classic-square' ? { boardId: gameEngine.boardId } : {}),
       extraTurnOnCapture: gameEngine.extraTurnOnCapture
     });
 
@@ -163,21 +164,16 @@ export class AIDecisionService implements OnDestroy {
       snapshot.currentPlayerIndex
     );
 
-    const activeDiceConfig: Readonly<DiceConfiguration> =
-      options?.diceConfig ??
+    const activeDiceConfig: Readonly<DiceConfiguration> = gameEngine.boardId !== 'classic-square'
+      ? FAIR_DICE_CONFIGURATION
+      : options?.diceConfig ??
       (this.diceService?.config
         ? {
             ...this.diceService.config,
             blueGreen: { ...this.diceService.config.blueGreen },
             redYellow: { ...this.diceService.config.redYellow }
           }
-        : {
-            name: 'fair',
-            advantage: false,
-            blueGreen: { 1: 1 / 6, 2: 1 / 6, 3: 1 / 6, 4: 1 / 6, 5: 1 / 6, 6: 1 / 6 },
-            redYellow: { 1: 1 / 6, 2: 1 / 6, 3: 1 / 6, 4: 1 / 6, 5: 1 / 6, 6: 1 / 6 },
-            smartBoost: 0
-          });
+        : FAIR_DICE_CONFIGURATION);
 
     const validDiff: AIDifficulty = isValidAIDifficulty(difficulty) ? difficulty : 'medium';
     const budget = AIDecisionEngine.sanitizeBudget(

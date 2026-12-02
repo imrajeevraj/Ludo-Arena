@@ -1,5 +1,6 @@
 import { ACHIEVEMENTS } from './core/career/career.models';
 import type { CareerComponent } from './features/career/career.component';
+import type { RadialBoardComponent } from './features/game/radial-board.component';
 import { ALLOW_ADVANTAGE } from './edition';
 import {
   ChangeDetectionStrategy,
@@ -11,10 +12,13 @@ import {
   ViewContainerRef,
   effect,
   inject,
+  inputBinding,
+  outputBinding,
   signal,
   viewChild
 } from '@angular/core';
-import { LudoBoardComponent } from './features/game/ludo-board.component';
+import type { LudoBoardComponent } from './features/game/ludo-board.component';
+import { eagerClassicBoard } from './features/game/classic-board-renderer';
 import { PIP_PATTERNS } from './features/game/dice-3d.component';
 import {
   ActiveRankCelebration,
@@ -56,8 +60,13 @@ import { VisualEffectsService } from './core/services/visual-effects.service';
 import { GameSessionFacade } from './core/state/game-session.facade';
 import { GameSessionStore } from './core/state/game-session.store';
 import { isValidDiceValue, isValidTokenIndex } from './core/engine/game-engine';
+import { pointToOverlayCoord, radialCell } from './core/engine/board-definitions';
 import {
   ActionOrigin,
+  boardTypeForPlayerCount,
+  colorsForBoardType,
+  isSupportedPlayerCount,
+  SUPPORTED_PLAYER_COUNTS,
   Difficulty,
   GameMode,
   Player,
@@ -86,7 +95,6 @@ import { AccessibleDialogDirective } from './shared/directives/accessible-dialog
   selector: 'app-root',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    LudoBoardComponent,
     RankAnnouncementBannerComponent,
     WinnerCelebrationComponent,
     AccessibleDialogDirective
@@ -120,9 +128,54 @@ export class App implements OnInit, OnDestroy {
   readonly career = this.sessionFacade.career;
   private readonly careerHost = viewChild('careerHost', { read: ViewContainerRef });
   private readonly careerPanel = signal<Type<CareerComponent> | null>(null);
+  private readonly radialHost = viewChild('radialHost', { read: ViewContainerRef });
+  private readonly classicHost = viewChild('classicHost', { read: ViewContainerRef });
+  private readonly classicBoard = signal<Type<LudoBoardComponent> | null>(eagerClassicBoard);
+  readonly classicLoadError = signal(false);
+  private classicLoading = false;
+  private readonly radialBoard = signal<Type<RadialBoardComponent> | null>(null);
+  readonly radialLoadError = signal(false);
+  private radialLoading = false;
   readonly careerLoadError = signal(false);
 
   constructor() {
+    const refresh = <T>(read: () => T) => () => { this.revision(); return read(); };
+    const bindings = () => [
+      inputBinding('engine', () => this.engine),
+      inputBinding('revision', this.revision),
+      inputBinding('validTokens', refresh(() => this.validTokens)),
+      inputBinding('rolling', refresh(() => this.rolling)),
+      inputBinding('animatingMove', refresh(() => this.animatingMove)),
+      inputBinding('difficulty', refresh(() => this.difficulty)),
+      inputBinding('diceResults', refresh(() => this.diceResults)),
+      outputBinding<number>('rollRequest', id => void this.rollDice(id)),
+      outputBinding<number>('tokenSelect', index => void this.selectToken(index))
+    ];
+    effect(() => {
+      const host = this.classicHost();
+      const board = this.classicBoard();
+      if (!host) return;
+      if (!board) {
+        this.loadClassicBoard();
+        return;
+      }
+      host.createComponent(board, { bindings: [
+        ...bindings(), inputBinding('ruleset', refresh(() => this.engine.ruleset)),
+        inputBinding('movingToken', refresh(() => this.movingToken))
+      ] });
+    });
+    effect(() => {
+      const host = this.radialHost();
+      const board = this.radialBoard();
+      if (!host) return;
+      if (!board) {
+        this.loadRadialBoard();
+        return;
+      }
+      host.createComponent(board, { bindings: [
+        ...bindings(), inputBinding('boardId', refresh(() => this.engine.boardId))
+      ] });
+    });
     effect(() => {
       const host = this.careerHost();
       const panel = this.careerPanel();
@@ -134,13 +187,35 @@ export class App implements OnInit, OnDestroy {
     });
   }
 
+  loadClassicBoard(): void {
+    if (this.classicLoading) return;
+    this.classicLoading = true;
+    this.classicLoadError.set(false);
+    void import('./features/game/ludo-board.component').then(
+      module => this.classicBoard.set(module.LudoBoardComponent),
+      () => this.classicLoadError.set(true)
+    ).finally(() => { this.classicLoading = false; });
+  }
+
+  loadRadialBoard(): void {
+    if (this.radialLoading) return;
+    this.radialLoading = true;
+    this.radialLoadError.set(false);
+    void import('./features/game/radial-board.component').then(
+      module => this.radialBoard.set(module.RadialBoardComponent),
+      () => this.radialLoadError.set(true)
+    ).finally(() => { this.radialLoading = false; });
+  }
+
   readonly revision = signal(0);
 
   readonly appVersion = '1.0.0-beta.1';
   screen: 'home' | 'setup' | 'game' | 'career' = 'home';
   playerCount = 4;
   gameMode: GameMode = 'classic';
-  readonly allowAdvantageModes = ALLOW_ADVANTAGE;
+  get allowAdvantageModes(): boolean { return ALLOW_ADVANTAGE && this.playerCount <= 4; }
+  readonly playerCounts = SUPPORTED_PLAYER_COUNTS;
+  readonly arenas = { 2: 'Head-to-Head', 3: 'Triple Challenge', 4: 'Classic Arena', 6: 'Hexagonal Arena', 8: 'Grand Arena' };
   private acceptedSharedRules: string | null = null;
   advantagePreset: AdvantagePreset = 'strong';
   difficulty: Difficulty = this.preferences.defaultDifficulty();
@@ -159,7 +234,7 @@ export class App implements OnInit, OnDestroy {
   playerNames: string[] = ['Red Player', 'Green Player', 'Yellow Player', 'Blue Player'];
   selectedColors: PlayerColor[] = ['red', 'green', 'yellow', 'blue'];
   types: PlayerType[] = ['human', 'human', 'human', 'human'];
-  colors: PlayerColor[] = ['red', 'green', 'yellow', 'blue'];
+  get colors(): readonly PlayerColor[] { return colorsForBoardType(boardTypeForPlayerCount(this.playerCount)); }
   validTokens: number[] = [];
   rolling = false;
   animatingMove = false;
@@ -411,7 +486,7 @@ export class App implements OnInit, OnDestroy {
     this.screen = 'setup';
     this.difficulty = this.preferences.defaultDifficulty();
     this.maxConsecutiveSixes = this.preferences.defaultMaxConsecutiveSixes();
-    this.types = ['human', 'human', 'human', 'human'];
+    this.types = Array<PlayerType>(Math.max(4, this.playerCount)).fill('human');
     if (opponents > 0) {
       this.playerCount = Math.min(4, opponents + 1);
       this.types = ['human', 'computer', 'computer', 'computer'];
@@ -460,13 +535,22 @@ export class App implements OnInit, OnDestroy {
   }
 
   setPlayerCount(count: number): void {
+    if (!isSupportedPlayerCount(count)) return;
+    const solo = this.playerCount > 1 && this.types[0] === 'human' &&
+      this.types.slice(1, this.playerCount).every(type => type === 'computer');
+    this.types = Array.from({ length: Math.max(4, count) }, (_, i) => this.types[i] ?? (solo ? 'computer' : 'human'));
+    this.profileIds = this.profileIds.slice(0, count);
     this.playerCount = count;
+    if (count > 4) {
+      this.gameMode = 'classic';
+      this.applyDicePreset();
+    }
     this.resetDefaultColors();
     this.refresh();
   }
 
   setMode(mode: GameMode): void {
-    this.gameMode = ALLOW_ADVANTAGE ? mode : 'classic';
+    this.gameMode = this.allowAdvantageModes ? mode : 'classic';
     this.applyDicePreset();
     this.refresh();
   }
@@ -548,10 +632,10 @@ export class App implements OnInit, OnDestroy {
   }
 
   canStartGame(): boolean {
-    if (!ALLOW_ADVANTAGE && this.gameMode !== 'classic') return false;
+    if (!this.allowAdvantageModes && this.gameMode !== 'classic') return false;
     if (this.needsSharedRulesConsent() && !this.sharedRulesAccepted()) return false;
-    if (this.playerCount < 2 || this.playerCount > 4) return false;
-    if (new Set(this.setupColors).size !== this.playerCount) return false;
+    if (!isSupportedPlayerCount(this.playerCount) || new Set(this.setupColors).size !== this.playerCount ||
+        this.setupColors.some(color => !this.colors.includes(color))) return false;
     if (this.gameMode === 'advantage' && this.advantagePreset === 'custom') {
       if (
         this.customProbabilityError !== null ||
@@ -576,7 +660,7 @@ export class App implements OnInit, OnDestroy {
     this.selectedColors =
       this.playerCount === 2
         ? ['red', 'yellow', 'green', 'blue']
-        : ['red', 'green', 'yellow', 'blue'];
+        : [...this.colors];
     this.playerNames = this.selectedColors.map(
       color => `${color.charAt(0).toUpperCase()}${color.slice(1)} Player`
     );
@@ -700,6 +784,8 @@ export class App implements OnInit, OnDestroy {
     });
 
     const matchConfig: MatchConfiguration = {
+      ...(this.playerCount > 4 || this.career.supported
+        ? { boardId: boardTypeForPlayerCount(this.playerCount), boardVersion: 1 } : {}),
       ...(this.profileIds.some(Boolean) ? { profileIds: descriptors.map((p, i) =>
         p.type === 'human' ? this.profileIds[i] ?? null : null) } : {}),
       players: descriptors,
@@ -769,7 +855,8 @@ export class App implements OnInit, OnDestroy {
     this.engine.phase = 'ROLLING';
     this.announcement = `${activePlayer.name} is rolling...`;
 
-    const result = this.diceService.roll(activePlayer.color) as ValidDiceValue;
+    const result = (this.engine.boardId === 'classic-square' ? this.diceService.roll(activePlayer.color)
+      : this.diceService.roll(activePlayer.color, undefined, this.engine.boardId)) as ValidDiceValue;
     this.engine.dice = result;
 
     this.sessionFacade.recordPendingRoll(
@@ -959,6 +1046,8 @@ export class App implements OnInit, OnDestroy {
 
     const engineSteps = this.engine.getStepCoordinates(player.color, initialPosition, dice);
     const stepDisplayCoords = engineSteps.map(([r, c]) => this.toDisplayCoord([r, c]));
+    const radial = this.engine.boardId !== 'classic-square';
+    const atStep = (row: number, col: number) => stepDisplayCoords.findIndex(([r, c]) => r === row && c === col);
 
     this.engine.phase = 'MOVING';
     this.animatingMove = true;
@@ -980,9 +1069,16 @@ export class App implements OnInit, OnDestroy {
         stepDisplayCoords,
         isHomeRelease,
         finishedCount: nextFinishedCount,
-        isSafeStarCell: isDisplayStarCell,
-        isHomeLaneCell: isDisplayHomeLaneCell,
-        isFinalHomeCell: isDisplayCenterCell,
+        isSafeStarCell: radial ? (row, col) => {
+          const cell = engineSteps[atStep(row, col)];
+          return !!cell && !!radialCell(this.engine.boardDefinition, ...cell)?.isStar;
+        } : isDisplayStarCell,
+        isHomeLaneCell: radial ? (row, col) => {
+          const step = atStep(row, col);
+          return step >= 0 && !isHomeRelease && initialPosition + step + 1 >= this.engine.route.homeStart;
+        } : isDisplayHomeLaneCell,
+        isFinalHomeCell: radial ? (row, col) => !isHomeRelease && atStep(row, col) >= 0 &&
+          initialPosition + atStep(row, col) + 1 === this.engine.route.finish : isDisplayCenterCell,
         effects: this.visualEffects,
         audio: this.audio,
         reducedMotion: this.isReducedMotion()
@@ -1683,10 +1779,16 @@ export class App implements OnInit, OnDestroy {
   }
 
   private toDisplayCoord([engineRow, engineCol]: [number, number]): [number, number] {
+    if (this.engine.boardId !== 'classic-square') {
+      return pointToOverlayCoord(radialCell(this.engine.boardDefinition, engineRow, engineCol)!.point);
+    }
     return projectToDisplayCoord(this.engine.players[0]?.color ?? 'red', engineRow, engineCol);
   }
 
   private getYardSlotDisplayCoord(color: PlayerColor, slotIndex: number): [number, number] {
+    if (this.engine.boardId !== 'classic-square') {
+      return pointToOverlayCoord(this.engine.boardDefinition.seats.find(seat => seat.color === color)!.yardSlots[slotIndex]);
+    }
     return getPlayerYardSlotDisplayCoord(this.engine.players[0]?.color ?? 'red', color, slotIndex);
   }
 

@@ -1,11 +1,23 @@
-import { EnginePhase, Player, PlayerColor, TurnHistoryEntry, VALID_PLAYER_COLORS, ValidDiceValue } from '../models/game.models';
+import {
+  BoardType,
+  EnginePhase,
+  Player,
+  PlayerColor,
+  TurnHistoryEntry,
+  OCTAGONAL_PLAYER_COLORS,
+  ValidDiceValue,
+  boardTypeForPlayerCount,
+  colorsForBoardType,
+  isSupportedPlayerCount
+} from '../models/game.models';
 import { AggregateMatchStats, emptySeatMetrics, MoveOrigin, SeatMetrics } from '../models/session.models';
+import { getBoardDefinition } from './board-definitions';
 import { BoundedRingBuffer, MAX_TURN_HISTORY } from './ring-buffer';
 
 import { boardRoute, earnsBonusRoll, LEGACY_RULESET, TRADITIONAL_RULESET, RulesetVersion, SAFE_SQUARES } from './board-routes';
 export { COMMON_PATH, START_OFFSETS, SAFE_SQUARES } from './board-routes';
 
-const COLOR_SET = new Set<PlayerColor>(VALID_PLAYER_COLORS);
+const COLOR_SET = new Set<PlayerColor>(OCTAGONAL_PLAYER_COLORS);
 
 /**
  * Centralized authoritative dice validator (P01.1 / REC-002).
@@ -42,11 +54,16 @@ export class GameEngine {
   constructor(
     public maxConsecutiveSixes = 3,
     public extraTurnOnCapture = true,
-    public ruleset: RulesetVersion = LEGACY_RULESET
+    public ruleset: RulesetVersion = LEGACY_RULESET,
+    public boardId: BoardType = 'classic-square'
   ) {}
 
   get route() {
-    return boardRoute(this.ruleset);
+    return boardRoute(this.ruleset, this.boardId);
+  }
+
+  get boardDefinition() {
+    return getBoardDefinition(this.boardId);
   }
 
   automaticToken(): number | undefined {
@@ -73,11 +90,16 @@ export class GameEngine {
   /**
    * Atomically validates player configuration before mutating any session state (P01.1 / REC-023).
    */
-  start(players: Player[]): void {
-    if (!Array.isArray(players) || players.length < 2 || players.length > 4) {
-      throw new RangeError('Ludo requires between 2 and 4 players');
+  start(players: Player[], explicitBoardId?: BoardType): void {
+    if (!Array.isArray(players) || !isSupportedPlayerCount(players.length)) {
+      throw new RangeError('Ludo requires 2, 3, 4, 6, or 8 players');
     }
 
+    const resolvedBoardId = explicitBoardId ?? boardTypeForPlayerCount(players.length);
+    if (resolvedBoardId !== boardTypeForPlayerCount(players.length)) {
+      throw new RangeError('Player count does not match the board');
+    }
+    const allowedBoardColors = new Set<PlayerColor>(colorsForBoardType(resolvedBoardId));
     const seenIds = new Set<number>();
     const seenColors = new Set<PlayerColor>();
     const validatedPlayers: Player[] = [];
@@ -92,8 +114,8 @@ export class GameEngine {
       if (seenIds.has(player.id)) {
         throw new Error(`Duplicate player ID: ${player.id}`);
       }
-      if (!COLOR_SET.has(player.color)) {
-        throw new RangeError(`Invalid player color: ${String(player.color)}`);
+      if (!COLOR_SET.has(player.color) || !allowedBoardColors.has(player.color)) {
+        throw new RangeError(`Invalid player color for ${resolvedBoardId}: ${String(player.color)}`);
       }
       if (seenColors.has(player.color)) {
         throw new Error(`Duplicate player color: ${player.color}`);
@@ -117,6 +139,8 @@ export class GameEngine {
       });
     }
 
+    this.boardId = resolvedBoardId;
+    if (resolvedBoardId !== 'classic-square') this.ruleset = TRADITIONAL_RULESET;
     this.players = validatedPlayers;
     this.accounting = validatedPlayers.map(emptySeatMetrics);
     this.currentPlayerIndex = 0;
@@ -193,7 +217,7 @@ export class GameEngine {
     const coord = this.getCoordinate(player.color, next);
     if (!coord) return [];
     const [row, col] = coord;
-    if (SAFE_SQUARES.has(`${row},${col}`)) return [];
+    if (this.route.safeCoordSet.has(`${row},${col}`) || this.route.protectedCells[player.color]?.[next]) return [];
     const captured: {
       playerId: number;
       tokenIndex: number;
@@ -205,7 +229,7 @@ export class GameEngine {
       if (opponent.id === player.id) continue;
       for (let i = 0; i < opponent.tokens.length; i++) {
         const oppPos = opponent.tokens[i];
-        if (!isValidTokenPosition(oppPos) || oppPos < 0 || oppPos >= this.route.homeStart) continue;
+        if (!isValidTokenPosition(oppPos, this.route.finish) || oppPos < 0 || oppPos >= this.route.homeStart) continue;
         const oppCell = this.getCoordinate(opponent.color, oppPos);
         if (oppCell && oppCell[0] === row && oppCell[1] === col) {
           captured.push({

@@ -33,8 +33,8 @@ import { TokenComponent } from './token.component';
             [color]="captured.color"
             state="CAPTURED"
             [liftCells]="captured.liftCells"
-            [scaleX]="captured.scale"
-            [scaleY]="captured.scale"
+            [scaleX]="captured.scale * tokenScale()"
+            [scaleY]="captured.scale * tokenScale()"
             [zIndex]="10" />
         </span>
       }
@@ -109,6 +109,7 @@ import { TokenComponent } from './token.component';
 export class CaptureEffectsComponent {
   bursts = input<CaptureBurstEffect[]>([]);
   capturedTokens = input<CapturedTokenMotion[]>([]);
+  tokenScale = input(1);
 
   cellTransform(row: number, col: number): string {
     return cellOverlayTransform(row, col);

@@ -1,6 +1,7 @@
 import { CareerService, CURRENT_CAREER_EDITION } from '../career/career.service';
 import { ALLOW_ADVANTAGE } from '../../edition';
-import { LEGACY_RULESET, TRADITIONAL_RULESET } from '../engine/board-routes';
+import { boardRoute, LEGACY_RULESET, TRADITIONAL_RULESET } from '../engine/board-routes';
+import { boardTypeForPlayerCount, colorsForBoardType, isSupportedPlayerCount } from '../models/game.models';
 import { DestroyRef, Injectable, OnDestroy, Optional, inject } from '@angular/core';
 import { Difficulty, Player } from '../models/game.models';
 import {
@@ -135,6 +136,15 @@ export class GameSessionFacade implements OnDestroy {
     config: MatchConfiguration,
     options?: { allowOverwriteUnsupported?: boolean }
   ): SaveSessionResult {
+    const count = config.players.length;
+    const boardId = boardTypeForPlayerCount(count);
+    if (!isSupportedPlayerCount(count) || (config.boardId !== undefined && config.boardId !== boardId) ||
+        (config.boardVersion !== undefined && config.boardVersion !== boardRoute(TRADITIONAL_RULESET, boardId).boardVersion) ||
+        config.players.some(player => !colorsForBoardType(boardId).includes(player.color)) ||
+        (boardId !== 'classic-square' && config.gameMode !== 'classic')) {
+      return { ok: false, reason: 'VALIDATION_FAILED', detail: 'INVALID_BOARD_CONFIGURATION',
+        durable: false, mode: this.persistence.storageHealth().mode };
+    }
     // Protect unsupported future-version saves unless user explicitly authorized overwrite/discard (P02.7 §7)
     this.refreshStoredSummaries();
     if (this.hasPendingCareerCompletion()) {
@@ -161,6 +171,7 @@ export class GameSessionFacade implements OnDestroy {
     const tracksCareer = this.career.supported && this.persistence.storageHealth().mode === 'persistent';
     const cleanConfig = cloneMatchConfiguration({
       ...config, ruleset: TRADITIONAL_RULESET, extraTurnOnCapture: true,
+      ...(boardId !== 'classic-square' ? { boardId, boardVersion: boardRoute(TRADITIONAL_RULESET, boardId).boardVersion } : {}),
       careerEdition: tracksCareer ? CURRENT_CAREER_EDITION : undefined,
       careerHardAi: tracksCareer && config.difficulty === 'hard' &&
         config.players.filter(player => player.type === 'human').length === 1 ? true : undefined
@@ -184,7 +195,7 @@ export class GameSessionFacade implements OnDestroy {
     this.engine.maxConsecutiveSixes = cleanConfig.maxConsecutiveSixes;
     this.engine.extraTurnOnCapture = cleanConfig.extraTurnOnCapture;
     this.engine.ruleset = TRADITIONAL_RULESET;
-    this.engine.start(initialPlayers);
+    this.engine.start(initialPlayers, boardId);
 
     const now = Date.now();
     const sessionId = generateId('sess');
@@ -307,6 +318,7 @@ export class GameSessionFacade implements OnDestroy {
     this.engine.maxConsecutiveSixes = cfg.maxConsecutiveSixes;
     this.engine.extraTurnOnCapture = cfg.extraTurnOnCapture;
     this.engine.ruleset = cfg.ruleset ?? LEGACY_RULESET;
+    this.engine.boardId = cfg.boardId ?? 'classic-square';
     this.engine.accounting = snapshot.engine.accounting?.map(seat => ({ ...seat })) ?? [];
     this.engine.stats = snapshot.engine.stats
       ? { ...snapshot.engine.stats }
@@ -367,8 +379,7 @@ export class GameSessionFacade implements OnDestroy {
       lifecycle === 'NONE' ||
       lifecycle === 'CONFIGURING' ||
       lifecycle === 'DISCARDED' ||
-      this.engine.players.length < 2 ||
-      this.engine.players.length > 4
+      !isSupportedPlayerCount(this.engine.players.length)
     ) {
       return {
         ok: false,

@@ -1,5 +1,5 @@
 ﻿import type { RulesetVersion } from '../engine/board-routes';
-import type { Difficulty, PlayerColor, PlayerType } from '../models/game.models';
+import type { BoardType, Difficulty, PlayerColor, PlayerType, SupportedPlayerCount } from '../models/game.models';
 import type { AdvantagePreset, CareerEdition, CustomDiceConfiguration, SeatMetrics } from '../models/session.models';
 
 export type CareerMode = 'classic' | AdvantagePreset;
@@ -47,6 +47,9 @@ export interface CompletedMatch {
   completedAt: number;
   edition: CareerEdition;
   ruleset: RulesetVersion;
+  boardId?: BoardType;
+  boardVersion?: number;
+  playerCount?: SupportedPlayerCount;
   mode: CareerMode;
   opponents: Opponents;
   probabilities?: CustomDiceConfiguration;

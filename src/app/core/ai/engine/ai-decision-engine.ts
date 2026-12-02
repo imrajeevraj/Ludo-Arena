@@ -1,4 +1,5 @@
 import { isValidDiceValue } from '../../engine/game-engine';
+import { isSupportedPlayerCount } from '../../models/game.models';
 import { hasDangerousPrototypeKeys } from '../../persistence/game-save-validator';
 import {
   AISearchBudget,
@@ -71,8 +72,7 @@ export class AIDecisionEngine {
     if (
       !snapshot ||
       !Array.isArray(snapshot.players) ||
-      snapshot.players.length < 2 ||
-      snapshot.players.length > 4 ||
+      !isSupportedPlayerCount(snapshot.players.length) ||
       snapshot.currentPlayerIndex < 0 ||
       snapshot.currentPlayerIndex >= snapshot.players.length ||
       !isValidDiceValue(context.dice)

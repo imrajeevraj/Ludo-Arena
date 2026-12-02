@@ -1,9 +1,8 @@
 import { ALLOW_ADVANTAGE } from '../../edition';
 import { Injectable } from '@angular/core';
 import { BoundedRingBuffer, MAX_DICE_HISTORY } from '../engine/ring-buffer';
-import { DiceConfiguration, PlayerColor, VALID_PLAYER_COLORS } from '../models/game.models';
+import { BoardType, colorsForBoardType, DiceConfiguration, PlayerColor } from '../models/game.models';
 
-const VALID_COLORS = new Set<PlayerColor>(VALID_PLAYER_COLORS);
 const PROBABILITY_TOLERANCE = 1e-9;
 
 export function isValidCustomSixPercent(value: unknown): value is number {
@@ -20,6 +19,7 @@ const FAIR: DiceConfiguration = {
 Object.freeze(FAIR.blueGreen);
 Object.freeze(FAIR.redYellow);
 Object.freeze(FAIR);
+export { FAIR as FAIR_DICE_CONFIGURATION };
 
 const PRESETS: Readonly<Record<'fair' | 'mild' | 'strong', DiceConfiguration>> =
   ALLOW_ADVANTAGE ? { fair: FAIR,
@@ -118,8 +118,8 @@ export class DiceProbabilityService {
     this.locked = false;
   }
 
-  roll(color: PlayerColor, strategicBonus?: number[]): number {
-    if (!VALID_COLORS.has(color)) {
+  roll(color: PlayerColor, strategicBonus?: number[], boardId: BoardType = 'classic-square'): number {
+    if (!colorsForBoardType(boardId).includes(color)) {
       throw new RangeError(`Invalid player color: ${String(color)}`);
     }
     if (this.locked) throw new Error('Dice is already rolling');
@@ -129,7 +129,7 @@ export class DiceProbabilityService {
 
       // P01.5 / REC-012: Classic / non-advantage mode unconditionally uses exact 1/6 fair probabilities
       // and ignores color advantage, smartBoost, and optional strategicBonus inputs.
-      if (!ALLOW_ADVANTAGE || !this.config.advantage || this.config.name === 'fair') {
+      if (!ALLOW_ADVANTAGE || boardId !== 'classic-square' || !this.config.advantage || this.config.name === 'fair') {
         probabilities = this.presets.fair.blueGreen;
       } else {
         const advantages = color === 'blue' || color === 'green';

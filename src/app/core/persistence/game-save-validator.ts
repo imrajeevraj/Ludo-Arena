@@ -3,12 +3,16 @@ import { boardRoute, isRulesetVersion, RulesetVersion } from '../engine/board-ro
 import { GameEngine, isValidDiceValue, isValidTokenPosition } from '../engine/game-engine';
 import { MAX_TURN_HISTORY } from '../engine/ring-buffer';
 import {
+  BoardType,
+  boardTypeForPlayerCount,
+  colorsForBoardType,
+  isBoardType,
+  isSupportedPlayerCount,
   Difficulty,
   GameMode,
   Player,
   PlayerColor,
-  TurnHistoryEntry,
-  VALID_PLAYER_COLORS
+  TurnHistoryEntry
 } from '../models/game.models';
 import { PersistedGameV1, PersistedGameV2 } from '../models/persistence.models';
 import {
@@ -25,7 +29,6 @@ export type SaveValidationResult<T> =
   | { valid: true; state: T }
   | { valid: false; reason: string };
 
-const COLOR_SET = new Set<PlayerColor>(VALID_PLAYER_COLORS);
 const PERSISTED_PHASES = new Set<string>(['WAITING_FOR_ROLL', 'SELECTING_TOKEN', 'GAME_OVER']);
 const DANGEROUS_KEYS = new Set<string>(['__proto__', 'constructor', 'prototype']);
 const MAX_LEGACY_MIGRATION_HISTORY_SCAN = 100_000;
@@ -75,13 +78,16 @@ function validatePlayersAndCrossFieldInvariants(
   rawRanking: unknown,
   rawDice: unknown,
   rawConsecutiveSixes: unknown,
-  ruleset?: RulesetVersion
+  ruleset?: RulesetVersion,
+  boardId: BoardType = 'classic-square'
 ): SaveValidationResult<CoreEngineValidationContext> {
-  if (!Array.isArray(rawPlayers) || rawPlayers.length < 2 || rawPlayers.length > 4) {
+  if (!Array.isArray(rawPlayers) || !isSupportedPlayerCount(rawPlayers.length) ||
+      boardTypeForPlayerCount(rawPlayers.length) !== boardId) {
     return { valid: false, reason: 'INVALID_PLAYER_COUNT' };
   }
 
-  const { finish } = boardRoute(ruleset);
+  const { finish } = boardRoute(ruleset, boardId);
+  const colors = colorsForBoardType(boardId);
   const playerIds = new Set<number>();
   const playerColors = new Set<PlayerColor>();
   const playersById = new Map<number, Player>();
@@ -104,7 +110,7 @@ function validatePlayersAndCrossFieldInvariants(
     if (p.type !== 'human' && p.type !== 'computer') {
       return { valid: false, reason: 'INVALID_PLAYER_TYPE' };
     }
-    if (typeof p.color !== 'string' || !COLOR_SET.has(p.color as PlayerColor)) {
+    if (!colors.includes(p.color as PlayerColor)) {
       return { valid: false, reason: 'INVALID_PLAYER_COLOR' };
     }
     if (playerColors.has(p.color as PlayerColor)) {
@@ -177,6 +183,10 @@ function validatePlayersAndCrossFieldInvariants(
   const playerCount = sanitizedPlayers.length;
 
   if (phase === 'GAME_OVER') {
+    if (boardId !== 'classic-square' &&
+        (finishedPlayers.length !== playerCount - 1 || ranking.length !== playerCount)) {
+      return { valid: false, reason: 'INVALID_RADIAL_FINAL_STANDINGS' };
+    }
     if (finishedPlayers.length < playerCount - 1) {
       return { valid: false, reason: 'GAME_OVER_INSUFFICIENT_FINISHED_PLAYERS' };
     }
@@ -486,6 +496,15 @@ export function validatePersistedGameV2(value: unknown): SaveValidationResult<Pe
   if (ruleset !== undefined && !isRulesetVersion(ruleset)) {
     return { valid: false, reason: 'INVALID_RULESET' };
   }
+  const boardId = raw.configuration?.boardId;
+  const boardVersion = raw.configuration?.boardVersion;
+  if ((boardId !== undefined && !isBoardType(boardId)) ||
+      (boardVersion !== undefined && boardId === undefined) ||
+      (boardId !== undefined && boardVersion !== boardRoute(ruleset, boardId).boardVersion) ||
+      (boardId !== undefined && boardId !== 'classic-square' &&
+        (ruleset !== 'traditional-v2' || raw.configuration?.gameMode !== 'classic'))) {
+    return { valid: false, reason: 'INVALID_BOARD_CONFIGURATION' };
+  }
 
   const core = validatePlayersAndCrossFieldInvariants(
     raw.engine.players,
@@ -494,7 +513,8 @@ export function validatePersistedGameV2(value: unknown): SaveValidationResult<Pe
     raw.engine.ranking,
     raw.engine.dice,
     raw.engine.consecutiveSixes,
-    ruleset
+    ruleset,
+    boardId
   );
   if (!core.valid) {
     return core;
@@ -681,6 +701,7 @@ export function validatePersistedGameV2(value: unknown): SaveValidationResult<Pe
     },
     configuration: {
       players: cleanDescriptors,
+      ...(boardId !== undefined ? { boardId, boardVersion } : {}),
       ...(edition ? { careerEdition: edition } : {}),
       ...(careerHardAi !== undefined ? { careerHardAi } : {}),
       ...(profileIds ? { profileIds: [...profileIds] } : {}),

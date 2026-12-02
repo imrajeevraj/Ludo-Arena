@@ -35,6 +35,7 @@ export interface LegacyMovingToken {
 
     <app-capture-effects
       [bursts]="visualEffects.captureBursts()"
+      [tokenScale]="tokenScale()"
       [capturedTokens]="tokenAnimation.capturedMotions()" />
 
     @if (activeHopMotion(); as motion) {
@@ -47,8 +48,8 @@ export interface LegacyMovingToken {
           [state]="motionVisualState(motion)"
           [inYard]="false"
           [liftCells]="motion.liftCells"
-          [scaleX]="motion.scaleX"
-          [scaleY]="motion.scaleY"
+          [scaleX]="motion.scaleX * tokenScale()"
+          [scaleY]="motion.scaleY * tokenScale()"
           [shadowScale]="motion.shadowScale"
           [shadowOpacity]="motion.shadowOpacity"
           [zIndex]="12" />
@@ -81,6 +82,7 @@ export class ActiveMotionOverlayComponent {
   readonly visualEffects = inject(VisualEffectsService);
 
   bottomLeftColor = input.required<PlayerColor>();
+  tokenScale = input(1);
   movingToken = input<LegacyMovingToken | null>(null);
 
   readonly activeHopMotion = computed<ActiveTokenMotion | null>(() => {

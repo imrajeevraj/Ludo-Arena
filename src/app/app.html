@@ -230,9 +230,9 @@
       <div class="setup-grid-row">
         <label class="field-label">Players at table
           <select [value]="playerCount" name="playerCount" (change)="setPlayerCount(+onSelectValue($event))">
-            <option value="2" [selected]="playerCount === 2">2 Players</option>
-            <option value="3" [selected]="playerCount === 3">3 Players</option>
-            <option value="4" [selected]="playerCount === 4">4 Players</option>
+            @for (count of playerCounts; track count) {
+              <option [value]="count" [selected]="playerCount === count">{{ count }} Players</option>
+            }
           </select>
         </label>
 
@@ -256,6 +256,15 @@
             <option value="0" [selected]="maxConsecutiveSixes === 0">No 3-Sixes Limit</option>
           </select>
         </label>
+      </div>
+
+      <div class="arena-mode-row" role="group" aria-label="Board and table size">
+        @for (count of playerCounts; track count) {
+          <button type="button" [attr.aria-pressed]="playerCount === count" (click)="setPlayerCount(count)">
+            <img [src]="'assets/modes/mode-' + count + 'p.svg'" alt="" />
+            <span>{{ arenas[count] }}</span><small>{{ count }} players · {{ count * 4 }} tokens</small>
+          </button>
+        }
       </div>
 
       <div class="mode-grid" role="group" aria-label="Dice mode">
@@ -494,18 +503,17 @@
       </header>
 
       <div class="board-stage">
-        <app-ludo-board
-          [engine]="engine"
-          [ruleset]="engine.ruleset"
-          [validTokens]="validTokens"
-          [revision]="revision()"
-          [rolling]="rolling"
-          [animatingMove]="animatingMove"
-          [difficulty]="difficulty"
-          [movingToken]="movingToken"
-          [diceResults]="diceResults"
-          (rollRequest)="rollDice($event)"
-          (tokenSelect)="selectToken($event)" />
+        @if (engine.boardId !== 'classic-square') {
+          <ng-container #radialHost></ng-container>
+          @if (radialLoadError()) {
+            <p role="alert">The arena could not load. <button type="button" (click)="loadRadialBoard()">Retry</button></p>
+          }
+        } @else {
+          <ng-container #classicHost></ng-container>
+          @if (classicLoadError()) {
+            <p role="alert">The board could not load. <button type="button" (click)="loadClassicBoard()">Retry</button></p>
+          }
+        }
       </div>
 
       <footer class="game-footer">

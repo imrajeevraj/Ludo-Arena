@@ -5,15 +5,17 @@ import {
   isValidTokenPosition
 } from '../../engine/game-engine';
 import {
+  BoardType,
   EnginePhase,
   Player,
   PlayerColor,
-  VALID_PLAYER_COLORS,
-  ValidDiceValue
+  ValidDiceValue,
+  boardTypeForPlayerCount,
+  colorsForBoardType,
+  isSupportedPlayerCount
 } from '../../models/game.models';
 import { AIPlayerSnapshot, AIStateSnapshot } from '../models/ai.models';
 
-const VALID_COLOR_SET = new Set<PlayerColor>(VALID_PLAYER_COLORS);
 const VALID_PHASES = new Set<EnginePhase>([
   'WAITING_FOR_ROLL',
   'ROLLING',
@@ -88,12 +90,15 @@ export function createAIStateSnapshot(source: {
   maxConsecutiveSixes?: number;
   extraTurnOnCapture?: boolean;
   ruleset?: AIStateSnapshot['ruleset'];
+  boardId?: BoardType;
 }): AIStateSnapshot {
   if (!source || typeof source !== 'object') {
     throw new TypeError('Cannot create AIStateSnapshot from null or non-object source');
   }
-  if (!Array.isArray(source.players) || source.players.length < 2 || source.players.length > 4) {
-    throw new RangeError('AIStateSnapshot requires between 2 and 4 players');
+  const resolvedBoardId = source.boardId ?? 'classic-square';
+  if (!Array.isArray(source.players) || !isSupportedPlayerCount(source.players.length) ||
+      boardTypeForPlayerCount(source.players.length) !== resolvedBoardId) {
+    throw new RangeError('AIStateSnapshot requires between 2 and 4 players for the square board, or the full radial table');
   }
   if (
     typeof source.currentPlayerIndex !== 'number' ||
@@ -110,9 +115,10 @@ export function createAIStateSnapshot(source: {
     throw new RangeError(`Invalid dice value in AIStateSnapshot: ${String(source.dice)}`);
   }
 
-  const { finish } = boardRoute(source.ruleset);
+  const boardColors = new Set<PlayerColor>(colorsForBoardType(resolvedBoardId));
+  const { finish } = boardRoute(source.ruleset, resolvedBoardId);
   const frozenPlayers: AIPlayerSnapshot[] = source.players.map(p => {
-    if (!p || typeof p !== 'object' || !VALID_COLOR_SET.has(p.color)) {
+    if (!p || typeof p !== 'object' || !boardColors.has(p.color)) {
       throw new TypeError('Invalid player in AIStateSnapshot');
     }
     if (
@@ -165,7 +171,8 @@ export function createAIStateSnapshot(source: {
     ranking: frozenRanking,
     maxConsecutiveSixes,
     extraTurnOnCapture,
-    ...(source.ruleset ? { ruleset: source.ruleset } : {})
+    ...(source.ruleset ? { ruleset: source.ruleset } : {}),
+    ...(resolvedBoardId !== 'classic-square' || source.boardId ? { boardId: resolvedBoardId } : {})
   });
 }
 
@@ -192,7 +199,8 @@ export function cloneAIStateSnapshot(
     ranking: overrides?.ranking ?? snapshot.ranking,
     maxConsecutiveSixes: snapshot.maxConsecutiveSixes,
     extraTurnOnCapture: snapshot.extraTurnOnCapture,
-    ...(snapshot.ruleset ? { ruleset: snapshot.ruleset } : {})
+    ...(snapshot.ruleset ? { ruleset: snapshot.ruleset } : {}),
+    ...(snapshot.boardId ? { boardId: snapshot.boardId } : {})
   };
 }
 
@@ -201,7 +209,13 @@ export function cloneAIStateSnapshot(
  * for differential parity testing (`P03.2`).
  */
 export function hydrateDetachedEngineFromSnapshot(snapshot: AIStateSnapshot): GameEngine {
-  const engine = new GameEngine(snapshot.maxConsecutiveSixes, snapshot.extraTurnOnCapture, snapshot.ruleset);
+  const resolvedBoard = snapshot.boardId ?? boardTypeForPlayerCount(snapshot.players.length);
+  const engine = new GameEngine(
+    snapshot.maxConsecutiveSixes,
+    snapshot.extraTurnOnCapture,
+    snapshot.ruleset,
+    resolvedBoard
+  );
   engine.players = snapshot.players.map(p => ({
     id: p.id,
     name: p.name,

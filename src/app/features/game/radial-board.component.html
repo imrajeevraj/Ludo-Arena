@@ -1,0 +1,83 @@
+<div class="arena">
+  <div class="radial-field" role="group" [attr.aria-label]="title() + ' board'">
+    @let geometry = board();
+    <svg class="surface" viewBox="0 0 1000 1000" aria-hidden="true">
+      <circle cx="500" cy="500" r="466" class="outer-ring" />
+      <circle cx="500" cy="500" r="420" class="inner-ring" />
+      <circle cx="500" cy="500" [attr.r]="geometry.hubRadius" class="hub" />
+      <polyline [attr.points]="outline()" class="track" />
+      @for (seat of geometry.seats; track seat.id) {
+        <line class="lane" [attr.stroke]="colorHex[seat.color]"
+          [attr.x1]="geometry.sharedTrack[seat.homeEntryTrackIndex].point.x"
+          [attr.y1]="geometry.sharedTrack[seat.homeEntryTrackIndex].point.y"
+          [attr.x2]="seat.finishCell.point.x" [attr.y2]="seat.finishCell.point.y" />
+        <circle class="yard" [attr.cx]="seat.yardCenter.x" [attr.cy]="seat.yardCenter.y"
+          [attr.r]="seat.yardRadius" [attr.stroke]="colorHex[seat.color]" />
+        @for (cell of seat.homeLane; track cell.id) {
+          <circle [attr.cx]="cell.point.x" [attr.cy]="cell.point.y" [attr.r]="geometry.cellPitch * .35"
+            [attr.fill]="colorHex[seat.color]" class="home-cell" />
+        }
+        <circle [attr.cx]="seat.finishCell.point.x" [attr.cy]="seat.finishCell.point.y" [attr.r]="geometry.cellPitch * .5"
+          [attr.fill]="colorHex[seat.color]" class="home-cell" />
+        <text class="seat-symbol" [attr.x]="seat.yardCenter.x" [attr.y]="seat.yardCenter.y + 8">{{ symbol(seat.color) }}</text>
+      }
+      @for (cell of geometry.sharedTrack; track cell.id) {
+        <circle [attr.cx]="cell.point.x" [attr.cy]="cell.point.y" [attr.r]="geometry.cellPitch * .39"
+          [attr.fill]="cell.startForColor ? colorHex[cell.startForColor] : null"
+          class="shared-cell" [class.protected]="cell.safe" [class.entry]="cell.homeEntryForColor" />
+        @if (cell.isStar) {
+          <text class="star" [attr.x]="cell.point.x" [attr.y]="cell.point.y + 6">✦</text>
+        }
+        @if (cell.homeEntryForColor; as color) {
+          <text class="star" [attr.x]="cell.point.x" [attr.y]="cell.point.y + 6">{{ symbol(color) }}</text>
+        }
+      }
+      <text class="hub-mark" x="500" y="512">✦</text>
+    </svg>
+    @for (token of tokens(); track token.key) {
+      <span class="radial-token" [style.left.%]="token.point.x / 10" [style.top.%]="token.point.y / 10"
+        [style.--pitch]="geometry.cellPitch / 10 + '%'">
+        <app-token [color]="token.player.color" [tokenNumber]="token.number"
+          [stackIndex]="token.stackIndex" [stackCount]="token.stackCount" [inYard]="token.inYard"
+          [state]="token.finished ? 'FINISHED' : token.player.id === engine().currentPlayer.id && choices().includes(token.number - 1) ? 'SELECTABLE' : 'IDLE'" />
+      </span>
+    }
+    @for (entry of seats(); track entry.player.id) {
+      @if (entry.rank; as rank) {
+        <div class="yard-rank-emblem" [style.left.%]="entry.seat.yardCenter.x / 10" [style.top.%]="entry.seat.yardCenter.y / 10"
+          [attr.aria-label]="rank.ariaDescription" role="img">
+          <img [src]="rank.iconSrc" alt="" />
+          <b>#{{ rank.rank }}</b>
+          <span>{{ rank.yardLabel }}</span>
+        </div>
+      }
+    }
+    <app-active-motion-overlay bottomLeftColor="red" [tokenScale]="geometry.cellPitch * .015" />
+  </div>
+  @for (side of sides(); track $index; let index = $index) {
+    <section class="roster" [class.left]="index === 0" [class.expanded]="expanded()"
+      [class.has-active]="side.some(activeEntry)" [attr.aria-label]="index === 0 ? 'Left seats' : 'Right seats'">
+      @for (entry of side; track entry.player.id) {
+        @let player = entry.player;
+        <app-player-panel [player]="player" [compact]="true" [class.active]="engine().currentPlayer.id === player.id"
+          [finishedCount]="player.finished" [capturedCount]="player.captured" [rankDescriptor]="entry.rank"
+          [active]="engine().currentPlayer.id === player.id" [canRoll]="canRoll(player)"
+          [diceValue]="diceResults()[player.id] ?? 1" [rolling]="rolling() && engine().currentPlayer.id === player.id"
+          [difficulty]="difficulty()" [enginePhase]="engine().phase" [animatingMove]="animatingMove()"
+          (roll)="rollRequest.emit($event)" />
+      }
+    </section>
+  }
+  <div class="radial-actions">
+    @if (choices().length) {
+      <div class="choices" role="group" aria-label="Choose a legal token">
+        @for (choice of choices(); track choice) {
+          <button type="button" class="move-choice" (click)="tokenSelect.emit(choice)">Token {{ choice + 1 }}</button>
+        }
+      </div>
+    }
+    <button type="button" class="roster-toggle" [attr.aria-expanded]="expanded()" (click)="expanded.set(!expanded())">
+      {{ expanded() ? 'Hide roster' : 'Show roster' }}
+    </button>
+  </div>
+</div>

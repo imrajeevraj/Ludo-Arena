@@ -80,7 +80,9 @@ export class ProbabilityAnalyzer {
     if (!this.isAdvantageActive) {
       return FAIR_DISTRIBUTION;
     }
-    return color === 'blue' || color === 'green' ? this.blueGreenDist : this.redYellowDist;
+    if (color === 'blue' || color === 'green') return this.blueGreenDist;
+    if (color === 'red' || color === 'yellow') return this.redYellowDist;
+    return FAIR_DISTRIBUTION;
   }
 
   /**

@@ -1,5 +1,6 @@
 import type { RulesetVersion } from '../../engine/board-routes';
 import {
+  BoardType,
   DiceConfiguration,
   Difficulty,
   EnginePhase,
@@ -49,6 +50,7 @@ export interface AIPlayerSnapshot {
  */
 export interface AIStateSnapshot {
   readonly ruleset?: RulesetVersion;
+  readonly boardId?: BoardType;
   readonly players: readonly AIPlayerSnapshot[];
   readonly currentPlayerIndex: number;
   readonly phase: EnginePhase;

@@ -41,7 +41,7 @@ export class MoveEvaluator {
     probabilityAnalyzer: ProbabilityAnalyzer,
     playerIndex: number = snapshot.currentPlayerIndex
   ): MoveEvaluationBreakdown[] {
-    const route = boardRoute(snapshot.ruleset);
+    const route = boardRoute(snapshot.ruleset, snapshot.boardId);
     if (candidates.length === 0) return [];
 
     const playerSummary = BoardAnalyzer.summarizePlayer(snapshot, playerIndex);
@@ -101,7 +101,7 @@ export class MoveEvaluator {
       peerHasOuterTrackOrReleaseMove: boolean;
     }
   ): MoveEvaluationBreakdown {
-    const route = boardRoute(snapshot.ruleset);
+    const route = boardRoute(snapshot.ruleset, snapshot.boardId);
     const w = this.weights;
     const player = snapshot.players[playerIndex];
 
@@ -312,16 +312,16 @@ export class MoveEvaluator {
     fromPos: number,
     probabilityAnalyzer: ProbabilityAnalyzer
   ): number {
-    const route = boardRoute(snapshot.ruleset);
+    const route = boardRoute(snapshot.ruleset, snapshot.boardId);
     const player = snapshot.players[playerIndex];
     const huntFaces: ValidDiceValue[] = [];
 
     for (const face of VALID_DICE_FACES) {
       const targetPos = fromPos + face;
-      if (targetPos >= route.homeStart || isProtectedSafeSquare(player.color, targetPos, snapshot.ruleset)) {
+      if (targetPos >= route.homeStart || isProtectedSafeSquare(player.color, targetPos, snapshot.ruleset, snapshot.boardId)) {
         continue;
       }
-      const targetCoord = getCanonicalCoordinate(player.color, targetPos, snapshot.ruleset);
+      const targetCoord = getCanonicalCoordinate(player.color, targetPos, snapshot.ruleset, snapshot.boardId);
       if (!targetCoord) continue;
       const [tr, tc] = targetCoord;
 
@@ -331,7 +331,7 @@ export class MoveEvaluator {
         for (let t = 0; t < 4; t++) {
           const oppPos = opp.tokens[t];
           if (oppPos < 0 || oppPos >= route.homeStart) continue;
-          const oppCoord = getCanonicalCoordinate(opp.color, oppPos, snapshot.ruleset);
+          const oppCoord = getCanonicalCoordinate(opp.color, oppPos, snapshot.ruleset, snapshot.boardId);
           if (oppCoord && oppCoord[0] === tr && oppCoord[1] === tc) {
             hasPrey = true;
             break;

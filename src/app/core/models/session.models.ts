@@ -1,5 +1,6 @@
 import type { RulesetVersion } from '../engine/board-routes';
 import {
+  BoardType,
   Difficulty,
   GameMode,
   Player,
@@ -46,6 +47,8 @@ export function emptySeatMetrics(): SeatMetrics {
 }
 
 export interface MatchConfiguration {
+  readonly boardId?: BoardType;
+  readonly boardVersion?: number;
   readonly careerEdition?: CareerEdition;
   readonly careerHardAi?: boolean;
   readonly profileIds?: readonly (string | null)[];

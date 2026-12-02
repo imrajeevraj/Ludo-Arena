@@ -51,7 +51,7 @@
             <div><dt>Non-wins</dt><dd>{{ stats.nonWins }}</dd></div>
             <div><dt>Win rate</dt><dd>{{ stats.rate }}</dd></div>
             <div><dt>Average rank</dt><dd>{{ stats.average }}</dd></div>
-            <div><dt>Rank counts from first to fourth</dt><dd>{{ player.totals.ranks.join(' / ') }}</dd></div>
+            <div><dt>Rank counts in finishing order</dt><dd>{{ player.totals.ranks.join(' / ') }}</dd></div>
             <div><dt>Current win streak</dt><dd>{{ stats.streak.current }}</dd></div>
             <div><dt>Best win streak</dt><dd>{{ stats.streak.best }}</dd></div>
             <div><dt>Tracked rolls</dt><dd>{{ player.totals.events.rolls }}</dd></div>
@@ -69,7 +69,7 @@
         <h3>Mode and ruleset analytics</h3>
         @for (entry of breakdown(); track entry.key) {
           <details>
-            <summary>{{ label(entry.mode) }} · {{ entry.ruleset === 'legacy-v1' ? 'Legacy' : 'Traditional' }} · {{ label(entry.opponents) }}</summary>
+            <summary>{{ label(entry.mode) }} · {{ entry.ruleset === 'legacy-v1' ? 'Legacy' : 'Traditional' }} · {{ label(entry.opponents) }} · {{ entry.players ? entry.players + ' players' : 'Earlier 2–4 player history' }}</summary>
             <p>{{ entry.totals.wins }} wins in {{ entry.totals.matches }} matches. Ranks {{ entry.totals.ranks.join(' / ') }}.</p>
             @if (entry.totals.fastestWinRolls !== null) { <p>Fastest win {{ entry.totals.fastestWinRolls }} match rolls.</p> }
             @if (entry.totals.trackedMatches) {
@@ -120,6 +120,7 @@
           <select (change)="playerCount.set($any($event.target).value)">
             <option value="">Any player count</option>
             <option value="2">Two players</option><option value="3">Three players</option><option value="4">Four players</option>
+            <option value="6">Six players</option><option value="8">Eight players</option>
           </select>
         </label>
         @if (selected()) {
@@ -161,6 +162,7 @@
       aria-labelledby="match-detail-title" (requestClose)="selectedMatch.set(null)">
       <h2 id="match-detail-title">Match details</h2>
       <p>{{ label(match.edition) }} · {{ label(match.mode) }} · {{ match.ruleset === 'legacy-v1' ? 'Legacy rules' : 'Traditional rules' }}</p>
+      <p>{{ match.seats.length }} players · {{ match.boardId === 'hexagonal-arena' ? 'Hexagonal Arena' : match.boardId === 'octagonal-arena' ? 'Octagonal Grand Arena' : 'Classic Arena' }}</p>
       <p>{{ label(match.opponents) }} · {{ matchDate(match.completedAt) }} · {{ match.rolls ?? 'Unknown' }} rolls</p>
       @if (match.probabilities; as odds) {
         <p>Six chance {{ odds.blueGreenSixPercent }}% for Blue and Green, {{ odds.redYellowSixPercent }}% for Red and Yellow.</p>

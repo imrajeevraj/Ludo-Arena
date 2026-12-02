@@ -38,6 +38,7 @@ export function cloneMatchConfiguration(config: MatchConfiguration): MatchConfig
     : undefined;
   return Object.freeze({
     players: frozenPlayers,
+    ...(config.boardId ? { boardId: config.boardId, boardVersion: config.boardVersion } : {}),
     ...(config.careerEdition ? { careerEdition: config.careerEdition } : {}),
     ...(config.careerHardAi !== undefined ? { careerHardAi: config.careerHardAi } : {}),
     ...(config.profileIds ? { profileIds: Object.freeze([...config.profileIds]) } : {}),

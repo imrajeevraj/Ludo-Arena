@@ -44,7 +44,8 @@
                 }
               ],
               "fileReplacements": [
-                { "replace": "src/app/experimental-ai.ts", "with": "src/app/experimental-ai.production.ts" }
+                { "replace": "src/app/experimental-ai.ts", "with": "src/app/experimental-ai.production.ts" },
+                { "replace": "src/app/features/game/classic-board-renderer.ts", "with": "src/app/features/game/classic-board-renderer.production.ts" }
               ],
               "outputHashing": "all",
               "serviceWorker": "ngsw-config.json"
@@ -53,6 +54,7 @@
             "commercial": {
               "fileReplacements": [
                 { "replace": "src/app/experimental-ai.ts", "with": "src/app/experimental-ai.production.ts" },
+                { "replace": "src/app/features/game/classic-board-renderer.ts", "with": "src/app/features/game/classic-board-renderer.production.ts" },
                 { "replace": "src/app/edition.ts", "with": "src/app/edition.commercial.ts" }
               ]
             },

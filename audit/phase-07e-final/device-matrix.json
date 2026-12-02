@@ -1,0 +1,71 @@
+{
+  "hardwareAcceleratedEmulator": "GLES: Google (NVIDIA Corporation), Android Emulator OpenGL ES Translator (NVIDIA GeForce RTX 3050 6GB Laptop GPU/PCIe/SSE2), OpenGL ES 3.1 (4.5.0 NVIDIA 621.40)",
+  "profiles": [
+    {
+      "file": "host-gpu-concurrent-clean-native-profile.json",
+      "renderer": "GLES: Google (NVIDIA Corporation), Android Emulator OpenGL ES Translator (NVIDIA GeForce RTX 3050 6GB Laptop GPU/PCIe/SSE2), OpenGL ES 3.1 (4.5.0 NVIDIA 621.40)",
+      "status": "PASS"
+    },
+    {
+      "file": "host-gpu-native-profile.json",
+      "renderer": "GLES: Google (NVIDIA Corporation), Android Emulator OpenGL ES Translator (NVIDIA GeForce RTX 3050 6GB Laptop GPU/PCIe/SSE2), OpenGL ES 3.1 (4.5.0 NVIDIA 621.40)",
+      "status": "PASS"
+    },
+    {
+      "file": "host-gpu-quiet-native-profile.json",
+      "renderer": "GLES: Google (NVIDIA Corporation), Android Emulator OpenGL ES Translator (NVIDIA GeForce RTX 3050 6GB Laptop GPU/PCIe/SSE2), OpenGL ES 3.1 (4.5.0 NVIDIA 621.40)",
+      "status": "PASS"
+    },
+    {
+      "file": "initial-host-gpu-native-profile.json",
+      "renderer": "GLES: Google (NVIDIA Corporation), Android Emulator OpenGL ES Translator (NVIDIA GeForce RTX 3050 6GB Laptop GPU/PCIe/SSE2), OpenGL ES 3.1 (4.5.0 NVIDIA 621.40)",
+      "status": "FAIL"
+    }
+  ],
+  "physicalDevice": {
+    "status": "BLOCKED",
+    "reason": "Only dedicated Android emulators were attached."
+  },
+  "talkBack": {
+    "status": "BLOCKED",
+    "reason": "Human assistive-technology walkthrough unavailable."
+  },
+  "functionalNative": [
+    {
+      "edition": "personal",
+      "count": 4,
+      "status": "PASS",
+      "airplaneMode": true
+    },
+    {
+      "edition": "personal",
+      "count": 6,
+      "status": "PASS",
+      "airplaneMode": true
+    },
+    {
+      "edition": "personal",
+      "count": 8,
+      "status": "PASS",
+      "airplaneMode": true
+    },
+    {
+      "edition": "commercial",
+      "count": 4,
+      "status": "PASS",
+      "airplaneMode": true
+    },
+    {
+      "edition": "commercial",
+      "count": 6,
+      "status": "PASS",
+      "airplaneMode": true
+    },
+    {
+      "edition": "commercial",
+      "count": 8,
+      "status": "PASS",
+      "airplaneMode": true
+    }
+  ]
+}

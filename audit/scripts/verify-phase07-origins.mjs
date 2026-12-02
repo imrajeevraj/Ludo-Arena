@@ -5,11 +5,13 @@ import path from 'node:path';
 import { chromium } from 'playwright-core';
 import { createProfileMatch } from '../../scripts/android/verify-phase07-career.mjs';
 
-const phase07e = process.argv.includes('--phase07e');
+const final = process.argv.includes('--phase07ef');
+const phase07e = final || process.argv.includes('--phase07e');
 const mime = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json',
   '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png' };
 const builds = await Promise.all(['personal', 'commercial'].map(async edition => {
-  const root = path.resolve(phase07e ? 'dist/phase07e/' + edition + '/browser' : 'dist/phase07r/' + edition + '-web/browser');
+  const root = path.resolve(phase07e ? 'dist/' + (final ? 'phase07ef-release' : 'phase07e') + '/' + edition + '/browser'
+    : 'dist/phase07r/' + edition + '-web/browser');
   const server = createServer((request, response) => {
     const name = new URL(request.url, 'http://localhost').pathname;
     const file = path.resolve(root, '.' + (name === '/' ? '/index.html' : name));
@@ -51,11 +53,41 @@ try {
   await commercial.getByRole('button', { name: 'Match history', exact: true }).click();
   await commercial.getByText('No matches in this view.').waitFor();
   assert.equal(await commercial.locator('.career-screen option[value="advantage"]').count(), 0);
-  const out = phase07e ? 'audit/phase-07e/evidence/tests/career' : 'audit/phase-07/qualification/evidence/browser';
+  let copiedSave;
+  if (final) {
+    const isolated = await browser.newContext();
+    const source = await isolated.newPage();
+    await source.goto(builds[0].origin);
+    await source.locator('.home-actions > button:first-child').click();
+    await source.selectOption('select[name="playerCount"]', '4');
+    for (let index = 0; index < 4; index++) await source.selectOption('#player-type-' + index, 'human');
+    await source.getByRole('button', { name: /Blue & Green Advantage/ }).click();
+    const consent = source.getByRole('checkbox', { name: /all players accept/i });
+    assert.equal(await source.locator('.start-game-btn').isDisabled(), true);
+    await consent.check();
+    await source.locator('.start-game-btn').click();
+    await source.waitForSelector('.game-screen');
+    const snapshot = await source.evaluate(() => JSON.parse(localStorage.getItem('ludo-arena-save')));
+    assert.equal(snapshot.configuration.gameMode, 'advantage');
+    assert.equal(snapshot.configuration.careerEdition, 'personal');
+    const target = await isolated.newPage();
+    await target.goto(builds[1].origin);
+    for (const entry of [snapshot, { ...snapshot, configuration: { ...snapshot.configuration, careerEdition: undefined } }]) {
+      await target.evaluate(save => localStorage.setItem('ludo-arena-save', JSON.stringify(save)), entry);
+      await target.reload();
+      await target.getByRole('alert').filter({ hasText: 'Unequal dice odds need Personal Edition' }).waitFor();
+      assert.equal(await target.locator('.continue-button, .game-screen').count(), 0);
+    }
+    copiedSave = { personalConsentRequired: true, taggedRefused: true, legacyUntaggedRefused: true };
+    await isolated.close();
+  }
+  const out = final ? 'audit/phase-07e-final/evidence/tests/career' : phase07e ? 'audit/phase-07e/evidence/tests/career' :
+    'audit/phase-07/qualification/evidence/browser';
   mkdirSync(out, { recursive: true });
   writeFileSync(out + '/origins.json', JSON.stringify({
     browser: browser.version(), oneBrowserContext: true, separateServiceWorkerScopes: scopes,
-    exclusiveCareerDatabases: true, commercialDidNotReadPersonalCheckpoint: true, offlineCommercialClassicUi: true
+    exclusiveCareerDatabases: true, commercialDidNotReadPersonalCheckpoint: true, offlineCommercialClassicUi: true,
+    copiedSave
   }, null, 2) + '\n');
 } finally {
   await browser?.close();

@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "checks": "6/8 seats: SVG tessellation, 18 equal cells per arm, safe cells, arrows, and JSON route/center agreement verified.",
+  "inputs": [
+    {
+      "file": "ludo-6-player-board.svg",
+      "sha256": "3fc3ec2f21f7a2ce983c92dad40d76054553061d3ecadc3499caf69003222279"
+    },
+    {
+      "file": "ludo-8-player-board.svg",
+      "sha256": "4bfdeb1829f0fbcafdfe3ad423ed6a239e692aca4c0345cc5efacc8e843a87eb"
+    },
+    {
+      "file": "ludo-board-geometry.json",
+      "sha256": "2a9d6be306a30b8ee8f7f7714e1b19c06ca98818dc6ea09f2ce93cf3ba735ed8"
+    }
+  ]
+}

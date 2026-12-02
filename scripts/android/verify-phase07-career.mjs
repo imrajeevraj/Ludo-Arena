@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 
 export const name = 'Arena QA';
 
-export async function createProfileMatch(page, playerCount = 2) {
+export async function createProfileMatch(page, playerCount = 2, configure = async () => {}) {
   await page.waitForSelector('.home-screen');
   await page.click('.home-links button:nth-child(3)');
   await page.waitForSelector('.career-screen');
@@ -21,6 +21,7 @@ export async function createProfileMatch(page, playerCount = 2) {
     Boolean
   );
   await page.selectOption('#player-profile-0', profileId);
+  await configure(page);
   await page.click('.start-game-btn');
   await page.waitForSelector('.game-screen');
   return profileId;

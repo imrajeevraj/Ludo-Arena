@@ -1,0 +1,81 @@
+{
+  "browser": "158.0.8127.89",
+  "recordings": [
+    {
+      "file": "dist/phase07ef-obscured-recordings/commercial-6-uninterrupted.mp4",
+      "sha256": "30d7eea134d4dcb21426c8489cbd8684c19700e060c68ff3915ec72a57886077",
+      "durationSeconds": 272.077022,
+      "width": 540,
+      "height": 960,
+      "frames": [
+        {
+          "label": "opening",
+          "at": 0.4,
+          "sha256": "87224da26b8b71bb351e00651b771ba6c9ef2bff442b75051061771c00301330"
+        },
+        {
+          "label": "terminal",
+          "at": 271.927022,
+          "sha256": "a7a28886329c429ecf38fa2b007f362278b0d48c969ec4319580e7ca34246038"
+        }
+      ]
+    },
+    {
+      "file": "dist/phase07ef-obscured-recordings/commercial-8-uninterrupted.mp4",
+      "sha256": "91f59940a8a3eb9f8447eb8f169bf216bd0b1cfea7b5ea302f8795992e926422",
+      "durationSeconds": 464.591078,
+      "width": 540,
+      "height": 960,
+      "frames": [
+        {
+          "label": "opening",
+          "at": 0.4,
+          "sha256": "0dd46c3beb0bb7a54327eec0449054adc1f8ed2492b42f32f26529152a2cca93"
+        },
+        {
+          "label": "terminal",
+          "at": 464.441078,
+          "sha256": "719494fbc506f29d041526c15e1585c369348a8047bc24ea9a83b94638497653"
+        }
+      ]
+    },
+    {
+      "file": "dist/phase07ef-obscured-recordings/personal-6-uninterrupted.mp4",
+      "sha256": "04e389ca4b3efeb88da00c423f4416dc2a72f4e1874456bcf921800c1bef3fb6",
+      "durationSeconds": 430.786356,
+      "width": 540,
+      "height": 960,
+      "frames": [
+        {
+          "label": "opening",
+          "at": 0.4,
+          "sha256": "d096201d3c1b4a3867bf45b604366f8c650a9159cf6ac4b2f6db0ed08abdc101"
+        },
+        {
+          "label": "terminal",
+          "at": 430.63635600000003,
+          "sha256": "bfe52f2454b4c63e492180a9ffd0c0e45713381620eb4e28862c5fdb7a7f401b"
+        }
+      ]
+    },
+    {
+      "file": "dist/phase07ef-obscured-recordings/personal-8-uninterrupted.mp4",
+      "sha256": "c58162cb4ac72714bead02f0d0be6c60a784225644f547e5116f88af037c6fac",
+      "durationSeconds": 1825.509211,
+      "width": 540,
+      "height": 960,
+      "frames": [
+        {
+          "label": "opening",
+          "at": 0.4,
+          "sha256": "0e3094f951187cdc52f2098aaed470b6586cd8c21d7c02777eced1a7e017e7a8"
+        },
+        {
+          "label": "terminal",
+          "at": 1825.359211,
+          "sha256": "f9bcf3ad4d1c8a74976380c4c15a8c411c4f9c5efd08f4dbde6ac5d7ce407f2d"
+        }
+      ]
+    }
+  ]
+}

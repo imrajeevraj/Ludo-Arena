@@ -6,11 +6,12 @@ import { chromium } from 'playwright-core';
 import { prepareTableFinish, waitFor } from '../../scripts/android/verify-phase07-career.mjs';
 
 const edition = process.argv[2] ?? 'personal';
-const corrected = process.argv.includes('--board-correction');
+const final = process.argv.includes('--phase07ef');
+const corrected = final || process.argv.includes('--board-correction');
 assert.ok(['personal', 'commercial'].includes(edition));
-const evidence = corrected ? 'audit/board-correction/evidence' : 'audit/phase-07e/evidence';
+const evidence = final ? 'audit/phase-07e-final/evidence' : corrected ? 'audit/board-correction/evidence' : 'audit/phase-07e/evidence';
 for (const folder of ['screenshots', 'tests']) mkdirSync(path.join(evidence, folder), { recursive: true });
-const root = path.resolve(corrected ? 'dist/board-correction' : 'dist/phase07e', edition, 'browser');
+const root = path.resolve(final ? 'dist/phase07ef-release' : corrected ? 'dist/board-correction' : 'dist/phase07e', edition, 'browser');
 const references = corrected ? JSON.parse(readFileSync('ludo-board-geometry.json', 'utf8')) : [];
 const mime = { '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
   '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png',
@@ -35,6 +36,7 @@ try {
   ].find(existsSync);
   browser = await chromium.launch({ executablePath, headless: true });
   for (const [count, arena, finish, track] of [
+    ...(final ? [[2, 'classic-square', 56, 52], [3, 'classic-square', 56, 52]] : []),
     [4, 'classic-square', 56, 52], [6, 'hexagonal-arena', corrected ? 82 : 83, 78],
     [8, 'octagonal-arena', corrected ? 108 : 109, 104]
   ]) {
@@ -64,7 +66,7 @@ try {
     await context.setOffline(true);
     await page.reload();
     await page.locator('.home-screen').waitFor();
-    const designName = { 4: 'Classic Arena', 6: 'Hexagonal Arena', 8: 'Grand Arena' }[count];
+    const designName = { 2: 'Head-to-Head', 3: 'Triple Challenge', 4: 'Classic Arena', 6: 'Hexagonal Arena', 8: 'Grand Arena' }[count];
     await page.getByRole('button', { name: 'Configure ' + designName, exact: true }).click();
     assert.equal(await page.locator('select[name="playerCount"]').inputValue(), String(count));
     if (count > 4) {
@@ -75,7 +77,7 @@ try {
       () => page.evaluate(() => document.querySelector('#player-profile-0 option:nth-child(2)')?.value), Boolean);
     await page.locator('#player-profile-0').selectOption(profile);
     await page.locator('.start-game-btn').click();
-    const board = page.locator(count === 4 ? 'app-ludo-board' : '.radial-field');
+    const board = page.locator(count <= 4 ? 'app-ludo-board' : '.radial-field');
     await board.waitFor();
     const start = await waitFor(read, save => save.engine.players.length === count);
     assert.equal(start.configuration.boardId, arena);

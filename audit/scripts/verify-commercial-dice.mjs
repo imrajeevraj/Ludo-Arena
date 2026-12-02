@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { build } from 'esbuild';
 
@@ -28,7 +28,8 @@ const attempts = [
   () => { dice.config = { name: 'custom', advantage: true, smartBoost: 1, blueGreen: { 6: 1 }, redYellow: { 1: 1 } }; }
 ];
 const faces = [1, 2, 3, 4, 5, 6];
-const expanded = process.argv.includes('--phase07e');
+const final = process.argv.includes('--phase07ef');
+const expanded = final || process.argv.includes('--phase07e');
 const colors = ['red', 'green', 'yellow', 'blue', ...(expanded ? ['purple', 'orange', 'pink', 'teal'] : [])];
 let observations = 0;
 for (const attempt of attempts) {
@@ -51,6 +52,7 @@ for (const attempt of attempts) {
     }
   }
 }
-writeFileSync(expanded ? 'audit/phase-07e/evidence/tests/commercial-dice.json'
+if (final) mkdirSync('audit/phase-07e-final/evidence/tests', { recursive: true });
+writeFileSync(final ? 'audit/phase-07e-final/evidence/tests/commercial-dice.json' : expanded ? 'audit/phase-07e/evidence/tests/commercial-dice.json'
   : 'audit/gameplay-refinement/evidence/tests/commercial-dice.json',
   JSON.stringify({ colors, faces, attempts: attempts.length, observations, probabilityPerFace: 1 / 6 }, null, 2) + '\n');

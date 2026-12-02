@@ -1,0 +1,34 @@
+Initial chunk files | Names                  |  Raw size | Estimated transfer size
+main-P7RSHKUD.js    | main                   | 177.50 kB |                39.33 kB
+chunk-A72SNXWY.js   | -                      | 132.42 kB |                39.35 kB
+chunk-B7LN5RDV.js   | -                      |  62.80 kB |                16.62 kB
+styles-FQJDNHNK.css | styles                 |  28.03 kB |                 6.47 kB
+chunk-JYEAWF44.js   | -                      |  18.25 kB |                 5.08 kB
+chunk-O6AL2QA5.js   | -                      |  17.23 kB |                 4.75 kB
+chunk-4MXOHVZR.js   | -                      |  13.93 kB |                 3.98 kB
+chunk-LDT4RCTV.js   | -                      |  10.62 kB |                 3.07 kB
+chunk-6PYC6MBX.js   | -                      |   7.58 kB |                 2.81 kB
+chunk-UW4IIMJG.js   | -                      |   7.54 kB |                 2.57 kB
+chunk-5ZEA3D4R.js   | -                      |   5.89 kB |                 1.80 kB
+chunk-UQY7ELU4.js   | -                      |   5.56 kB |                 2.02 kB
+chunk-JSHIZ22Q.js   | -                      |   2.15 kB |               760 bytes
+chunk-ETKUGZUN.js   | -                      | 840 bytes |               840 bytes
+chunk-RQRVWKS5.js   | -                      | 462 bytes |               462 bytes
+chunk-2NFLSA4Y.js   | -                      | 449 bytes |               449 bytes
+                    | Initial total          | 491.26 kB |               130.38 kB
+Lazy chunk files    | Names                  |  Raw size | Estimated transfer size
+chunk-YXUKIHKP.js   | -                      |  38.96 kB |                 8.68 kB
+chunk-HUGWEZ6D.js   | ludo-board-component   |  33.13 kB |                 8.34 kB
+chunk-ROK6KOWG.js   | career-component       |  22.00 kB |                 6.23 kB
+chunk-WM2BJ6XF.js   | radial-board-component |  19.66 kB |                 5.91 kB
+chunk-EK4O6X6P.js   | -                      |   9.88 kB |                 3.45 kB
+chunk-EVJ43S44.js   | expectimax-engine      |   9.62 kB |                 3.15 kB
+chunk-EBMRYD3N.js   | ai-search-worker       |   1.28 kB |               544 bytes
+chunk-L4QSDJIB.js   | web                    |   1.27 kB |               512 bytes
+chunk-VIRU3BF4.js   | career-storage         | 992 bytes |               992 bytes
+chunk-DAHSYZPV.js   | web                    | 956 bytes |               956 bytes
+chunk-QRH3XEDU.js   | web                    | 789 bytes |               789 bytes
+chunk-4EPDEYMX.js   | career-ledger          | 365 bytes |               365 bytes
+chunk-Q6QPCN2U.js   | index                  | 355 bytes |               355 bytes
+chunk-GIO7ZVQN.js   | index                  | 261 bytes |               261 bytes
+chunk-UIGZEDL5.js   | -                      | 199 bytes |               199 bytes

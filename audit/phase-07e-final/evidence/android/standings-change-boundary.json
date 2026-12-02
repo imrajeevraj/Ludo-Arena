@@ -1,0 +1,42 @@
+{
+  "geometrySource": "be0236a0b48e4245cfa22df9914ce7258804c321",
+  "finalSource": "48deeac9bd199c54074f0e5acbb7ff7311c12a07",
+  "changedSourceFiles": [
+    "src/app/features/game/winner-celebration.component.spec.ts",
+    "src/app/features/game/winner-celebration.component.ts"
+  ],
+  "packages": [
+    {
+      "edition": "personal",
+      "previousSha256": "bc2bb62d8c152d840b236302bb9f976433edd056cd34d247c5a658f10bfa5052",
+      "currentSha256": "68749fb4ff73f9d74b43280d5309b1c6421407f896878cdd76f4c64095470ac4",
+      "sameNativeEntries": [
+        "classes.dex",
+        "classes2.dex",
+        "classes3.dex",
+        "classes4.dex",
+        "classes5.dex",
+        "classes6.dex",
+        "classes7.dex",
+        "classes8.dex",
+        "AndroidManifest.xml"
+      ]
+    },
+    {
+      "edition": "commercial",
+      "previousSha256": "5d9ecf66cf52f52f00b3b76105c883927b59fccef0b4803a6d293c647530e140",
+      "currentSha256": "01ec540e3629603410b3d7e03bdfffc74ed5cbbddbbef7e266dc6c6360e237c0",
+      "sameNativeEntries": [
+        "classes.dex",
+        "classes2.dex",
+        "classes3.dex",
+        "classes4.dex",
+        "classes5.dex",
+        "classes6.dex",
+        "classes7.dex",
+        "classes8.dex",
+        "AndroidManifest.xml"
+      ]
+    }
+  ]
+}

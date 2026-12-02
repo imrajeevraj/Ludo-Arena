@@ -17,13 +17,15 @@ const JAVA_HOME = process.env.JAVA_HOME || 'C:\\Program Files\\Java\\jdk-21.0.10
 const ADB = path.join(SDK, 'platform-tools', 'adb.exe');
 const EMULATOR = path.join(SDK, 'emulator', 'emulator.exe');
 const AVD_NAME = 'LudoArena_API36_Phone';
-const phase07e = process.argv.includes('--phase07e');
+const finalMatches = process.argv.includes('--phase07ef-matches');
+const finalProfile = process.argv.includes('--phase07ef-profile');
+const phase07e = finalMatches || finalProfile || process.argv.includes('--phase07e');
 const phase07r = process.argv.includes('--phase07r');
 const phase07 = phase07e || phase07r || process.argv.includes('--phase07');
 const commercialRefinement = (phase07 || process.argv.includes('--gameplay-refinement')) && process.argv.includes('--commercial');
 const PKG = commercialRefinement ? 'com.smvmsoftware.ludoarena.commercial' : 'com.smvmsoftware.ludoarena';
 const ACTIVITY = `${PKG}/com.smvmsoftware.ludoarena.MainActivity`;
-const CDP_PORT = 9345;
+const CDP_PORT = Number(process.env.LUDO_ANDROID_CDP_PORT ?? 9345);
 
 const env = {
   ...process.env,
@@ -295,6 +297,18 @@ env.ANDROID_SERIAL = serial;
 await waitForBootCompleted(phase07 ? 360_000 : undefined);
 if (adb(['emu', 'avd', 'name']).split(/\r?\n/)[0].trim() !== AVD_NAME) {
   throw new Error('Expected the dedicated ' + AVD_NAME + ' emulator');
+}
+
+if (finalMatches) {
+  const { verifyFullMatches } = await import('./verify-phase07ef-matches.mjs');
+  await verifyFullMatches({ adb, adbScreencap, connectWebViewCdp, ADB, env, PKG, ACTIVITY });
+  process.exit(process.exitCode ?? 0);
+}
+
+if (finalProfile) {
+  const { profileNativeGameplay } = await import('./verify-phase07ef-profile.mjs');
+  await profileNativeGameplay({ adb, adbScreencap, connectWebViewCdp, ADB, env, PKG, ACTIVITY });
+  process.exit(process.exitCode ?? 0);
 }
 
 if (phase07e) {

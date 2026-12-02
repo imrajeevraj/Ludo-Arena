@@ -1,0 +1,241 @@
+{
+  "source": "1db460fdbd37ad7094947efc092f7e65e71e0228",
+  "defaultSpeed": "relaxed",
+  "sourceConfigurationMs": [
+    {
+      "speed": "fast",
+      "speedMultiplier": 0.8,
+      "reducedMotion": false,
+      "dice": {
+        "pressMs": 44,
+        "liftMs": 96,
+        "tumbleMs": 232,
+        "alignMs": 124,
+        "settleMs": 92,
+        "totalMs": 588
+      },
+      "token": {
+        "anticipationMs": 19,
+        "stepDurationMs": 108,
+        "releaseDurationMs": 165,
+        "settleDurationMs": 61
+      },
+      "capture": {
+        "reactMs": 76,
+        "perCellMs": 22,
+        "yardLandingMs": 95,
+        "maxTotalReturnMs": 1840
+      },
+      "celebration": {
+        "homeTokenMs": 400,
+        "playerRankMs": 920
+      },
+      "forwardSixStepMs": 728,
+      "reverseMsIncludingReaction": {
+        "12": 435,
+        "38": 1007,
+        "78": 1701,
+        "104": 1831
+      }
+    },
+    {
+      "speed": "normal",
+      "speedMultiplier": 1,
+      "reducedMotion": false,
+      "dice": {
+        "pressMs": 55,
+        "liftMs": 120,
+        "tumbleMs": 290,
+        "alignMs": 155,
+        "settleMs": 115,
+        "totalMs": 735
+      },
+      "token": {
+        "anticipationMs": 24,
+        "stepDurationMs": 135,
+        "releaseDurationMs": 206,
+        "settleDurationMs": 77
+      },
+      "capture": {
+        "reactMs": 95,
+        "perCellMs": 28,
+        "yardLandingMs": 119,
+        "maxTotalReturnMs": 2300
+      },
+      "celebration": {
+        "homeTokenMs": 500,
+        "playerRankMs": 1150
+      },
+      "forwardSixStepMs": 911,
+      "reverseMsIncludingReaction": {
+        "12": 550,
+        "38": 1278,
+        "78": 2139,
+        "104": 2296
+      }
+    },
+    {
+      "speed": "relaxed",
+      "speedMultiplier": 1.5,
+      "reducedMotion": false,
+      "dice": {
+        "pressMs": 83,
+        "liftMs": 180,
+        "tumbleMs": 435,
+        "alignMs": 233,
+        "settleMs": 173,
+        "totalMs": 1104
+      },
+      "token": {
+        "anticipationMs": 36,
+        "stepDurationMs": 203,
+        "releaseDurationMs": 310,
+        "settleDurationMs": 115
+      },
+      "capture": {
+        "reactMs": 143,
+        "perCellMs": 42,
+        "yardLandingMs": 178,
+        "maxTotalReturnMs": 3450
+      },
+      "celebration": {
+        "homeTokenMs": 750,
+        "playerRankMs": 1725
+      },
+      "forwardSixStepMs": 1369,
+      "reverseMsIncludingReaction": {
+        "12": 825,
+        "38": 1917,
+        "78": 3209,
+        "104": 3444
+      }
+    },
+    {
+      "speed": "cinematic",
+      "speedMultiplier": 2,
+      "reducedMotion": false,
+      "dice": {
+        "pressMs": 110,
+        "liftMs": 240,
+        "tumbleMs": 580,
+        "alignMs": 310,
+        "settleMs": 230,
+        "totalMs": 1470
+      },
+      "token": {
+        "anticipationMs": 48,
+        "stepDurationMs": 270,
+        "releaseDurationMs": 413,
+        "settleDurationMs": 153
+      },
+      "capture": {
+        "reactMs": 190,
+        "perCellMs": 56,
+        "yardLandingMs": 238,
+        "maxTotalReturnMs": 4600
+      },
+      "celebration": {
+        "homeTokenMs": 1000,
+        "playerRankMs": 2300
+      },
+      "forwardSixStepMs": 1821,
+      "reverseMsIncludingReaction": {
+        "12": 1100,
+        "38": 2556,
+        "78": 4278,
+        "104": 4592
+      }
+    }
+  ],
+  "reducedMotion": {
+    "speed": "relaxed",
+    "speedMultiplier": 0,
+    "reducedMotion": true,
+    "dice": {
+      "pressMs": 0,
+      "liftMs": 0,
+      "tumbleMs": 0,
+      "alignMs": 0,
+      "settleMs": 0,
+      "totalMs": 0
+    },
+    "token": {
+      "anticipationMs": 0,
+      "stepDurationMs": 0,
+      "releaseDurationMs": 0,
+      "settleDurationMs": 0
+    },
+    "capture": {
+      "reactMs": 0,
+      "perCellMs": 0,
+      "yardLandingMs": 0,
+      "maxTotalReturnMs": 0
+    },
+    "celebration": {
+      "homeTokenMs": 180,
+      "playerRankMs": 400
+    }
+  },
+  "androidSamples": [
+    {
+      "edition": "personal",
+      "count": 6,
+      "diceMs": 1338.1000000000931,
+      "sixStepMs": 1412,
+      "forwardRecording": "personal-six-step-forward.mp4",
+      "reverseMs": 1935.1000000000931,
+      "captureRecovery": true,
+      "reverseRecording": "personal-reverse-capture-and-recovery.mp4",
+      "podiumAnnouncements": [
+        {
+          "rank": 1,
+          "label": "Arena QA, 1st place winner, all 4 tokens home",
+          "stoppedDuringRankBanner": true,
+          "recording": "personal-rank-1.mp4"
+        },
+        {
+          "rank": 2,
+          "label": "Arena QA, 2nd place silver medalist, all 4 tokens home",
+          "stoppedDuringRankBanner": true,
+          "recording": "personal-rank-2.mp4"
+        },
+        {
+          "rank": 3,
+          "label": "Arena QA, 3rd place bronze medalist, all 4 tokens home",
+          "stoppedDuringRankBanner": true,
+          "recording": "personal-rank-3.mp4"
+        }
+      ]
+    },
+    {
+      "edition": "commercial",
+      "count": 6,
+      "diceMs": 1294.5,
+      "sixStepMs": 1443.1000000000931,
+      "forwardRecording": "commercial-six-step-forward.mp4",
+      "reverseMs": 1950.6000000000931,
+      "captureRecovery": true,
+      "reverseRecording": "commercial-reverse-capture-and-recovery.mp4",
+      "podiumAnnouncements": [
+        {
+          "rank": 1,
+          "label": "Arena QA, 1st place winner, all 4 tokens home",
+          "stoppedDuringRankBanner": true,
+          "recording": "commercial-rank-1.mp4"
+        },
+        {
+          "rank": 2,
+          "label": "Arena QA, 2nd place silver medalist, all 4 tokens home",
+          "stoppedDuringRankBanner": true,
+          "recording": "commercial-rank-2.mp4"
+        },
+        {
+          "rank": 3,
+          "label": "Arena QA, 3rd place bronze medalist, all 4 tokens home",
+          "stoppedDuringRankBanner": true,
+          "recording": "commercial-rank-3.mp4"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "browser": "158.0.8127.89",
+  "oneBrowserContext": true,
+  "separateServiceWorkerScopes": [
+    "http://127.0.0.1:34195/",
+    "http://127.0.0.1:34196/"
+  ],
+  "exclusiveCareerDatabases": true,
+  "commercialDidNotReadPersonalCheckpoint": true,
+  "offlineCommercialClassicUi": true
+}

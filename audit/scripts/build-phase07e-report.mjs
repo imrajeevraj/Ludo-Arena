@@ -29,6 +29,8 @@ const historicalBrowser = json(evidence + '/tests/historical-browser.json');
 const historical = json(evidence + '/simulations/phase06-simulations-summary.json');
 const historicalAnimation = json(evidence + '/simulations/animation-benchmark.json');
 const classicTournament = json(evidence + '/simulations/ai-tournament-results.json');
+const classicGates = classicTournament?.competitions.filter(competition => competition.targetWinRatePct !== null) ?? [];
+const experimentalGate = classicGates.find(competition => competition.focalCompetitor === 'new_expert');
 const expanded = [6, 8].map(count => json(evidence + '/simulations/expanded-' + count + '.json'));
 const tournaments = [6, 8].map(count => json(evidence + '/simulations/tournament-' + count + '.json'));
 const browser = editions.map(edition => json(evidence + '/tests/' + edition + '-browser.json'));
@@ -101,7 +103,10 @@ const persistence = { historical: historical?.persistence10k, expanded: expanded
 const matrix = { source, milestoneA: 'implemented', milestoneB: expanded[0]?.status, milestoneC: expanded[1]?.status,
   milestoneD: 'conditional qualification', suites: { passingTests, failingTests, historical,
     historicalBrowserPassed: historicalBrowser?.all27WorkflowsPassed ?? null, expanded: expanded.map(statusFor),
-    browser: browser.map(statusFor), android: android.map(statusFor), classicTournament: Boolean(classicTournament) },
+    browser: browser.map(statusFor), android: android.map(statusFor),
+    classicTournamentCompletedMatches: classicTournament?.totalTournamentMatchesCompleted ?? null,
+    classicShippedStrengthGatesPassed: classicTournament
+      ? classicGates.filter(competition => competition !== experimentalGate).every(competition => competition.meetsStrengthTarget) : null },
   openGates: ['Physical Android devices and TalkBack', 'Android frame p95 target from Phase 06',
     'Uninterrupted expanded Android matches from yard to terminal', 'Production signing and release approvals',
     ...(!runtimePassed ? ['Complete the recorded Android runtime workflows'] : []),
@@ -116,7 +121,8 @@ write('board-path-verification.json', { classic: json(evidence + '/simulations/p
 write('ranking-verification.json', ranking);
 write('six-player-simulation.json', expanded[0]);
 write('eight-player-simulation.json', expanded[1]);
-write('ai-verification.json', { historicalDifferential: historical?.differential, historicalTournament: Boolean(classicTournament),
+write('ai-verification.json', { historicalDifferential: historical?.differential,
+  historicalTournament: classicTournament && { matches: classicTournament.totalTournamentMatchesCompleted, targets: classicGates },
   expanded: expanded.map((result, index) => ({ board: result?.boardId, differential: result?.aiDifferentialStates,
     diceChecks: result?.aiDiceChecks, initialField: result?.ai, controlledTournament: tournaments[index] })) });
 write('persistence-verification.json', persistence);
@@ -206,7 +212,10 @@ report('12_EXPANDED_GAME_ENGINE', 'Expanded game engine',
   'The engine supports 2, 3, 4, 6 and 8 seats. Traditional radial rules use fair dice, release on six, exact Home, protected squares and one bonus roll per eligible turn. Complete tables omit finished players from turn scheduling. All expanded simulations used the production authority.', matchTable);
 report('13_EXPANDED_AI_VERIFICATION', 'Expanded AI verification',
   'The existing strategic pipeline resolves all board distances, threat checks, safe cells, captures and simulation from board metadata. Easy, Medium and bounded Hard use the same immutable snapshot, move guard and seeded search. Expert remains experimental.', strength,
-  'The rank average and win rates report different outcomes for some samples. Desktop Node decision times exclude WebView rendering and transport. [AI parity, strength and timing](ai-verification.json)');
+  'The rank average and win rates report different outcomes for some samples. Desktop Node decision times exclude WebView rendering and transport.' +
+  (experimentalGate ? ' The historical Expert comparison reproduced ' + experimentalGate.focalWinRatePct +
+    '% against its ' + experimentalGate.targetWinRatePct + '% target. Expert remains unshipped.' : '') +
+  ' [AI parity, strength and timing](ai-verification.json)');
 report('14_RESPONSIVE_UI_IMPLEMENTATION', 'Responsive UI implementation',
   'Home and setup expose all five table sizes. The radial board uses compact side rosters on wide screens, an active seat and expandable roster on small portrait screens, and keyboard-accessible legal-token buttons. The existing fullscreen control applies to the new boards.',
   integer(browser.reduce((sum, result) => sum + (result?.layouts?.length ?? 0), 0)) +
@@ -243,4 +252,5 @@ report('22_FINAL_ENGINEERING_REPORT', 'Phase 07E final engineering report',
   '## Web, Android and Career\n\n' + buildTable + '\n\n' + runtimeSummary +
   '\n\n[Web layout matrix](responsive-verification.json) · [Android artifacts and SHA-256](android-artifacts.json) · [Career receipt evidence](career-compatibility.json) · [Screenshots](evidence/screenshots/) · [Recordings](evidence/recordings/)',
   '## Remaining qualification\n\n' + matrix.openGates.map(gate => '- ' + gate).join('\n') +
+  '\n\nThe Android checks exposed rounding in the shared animation overlay that suppressed radial Home celebrations. The shared service now retains exact display coordinates, with regression tests in both normal and reduced motion.' +
   '\n\nThe Phase 07-R handoff remains valid for its qualified scope. Phase 08 has not started. [Weighted scorecard](21_UPDATED_COMPLETION_SCORECARD.md)');

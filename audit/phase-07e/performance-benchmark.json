@@ -1,0 +1,175 @@
+{
+  "historicalAnimation": {
+    "schemaVersion": "1.0.0",
+    "environment": {
+      "nodeVersion": "v20.20.0",
+      "platform": "win32",
+      "arch": "x64",
+      "cpuModel": "13th Gen Intel(R) Core(TM) i5-13420H",
+      "logicalCores": 12
+    },
+    "dice36Transitions": {
+      "totalTested": 36,
+      "allPassed": true,
+      "maxAngleErrorDeg": 0,
+      "nominalDurationMs": 735
+    },
+    "refreshRateEquivalence": {
+      "30Hz": {
+        "elapsedMs": 766.67,
+        "frames": 23,
+        "passed": true
+      },
+      "60Hz": {
+        "elapsedMs": 750,
+        "frames": 45,
+        "passed": true
+      },
+      "90Hz": {
+        "elapsedMs": 744.44,
+        "frames": 67,
+        "passed": true
+      },
+      "120Hz": {
+        "elapsedMs": 741.67,
+        "frames": 89,
+        "passed": true
+      },
+      "144Hz": {
+        "elapsedMs": 736.11,
+        "frames": 106,
+        "passed": true
+      }
+    },
+    "schedulerFrameWorkMs": {
+      "samples": 1600,
+      "p50Ms": 0.0045,
+      "p95Ms": 0.0162,
+      "p99Ms": 0.0648,
+      "maxMs": 40.2633,
+      "targetP95Ms": 4,
+      "meetsTarget": true
+    },
+    "idleTracksAfterCompletion": 0,
+    "idleFrameLoopRunning": false,
+    "executionDurationMs": 488.12
+  },
+  "nativeAnimations": [
+    {
+      "edition": "personal",
+      "count": 6,
+      "diceMs": 1338.1000000000931,
+      "sixStepMs": 1412,
+      "forwardRecording": "personal-six-step-forward.mp4",
+      "reverseMs": 1935.1000000000931,
+      "captureRecovery": true,
+      "reverseRecording": "personal-reverse-capture-and-recovery.mp4",
+      "podiumAnnouncements": [
+        {
+          "rank": 1,
+          "label": "Arena QA, 1st place winner, all 4 tokens home",
+          "stoppedDuringRankBanner": true,
+          "recording": "personal-rank-1.mp4"
+        },
+        {
+          "rank": 2,
+          "label": "Arena QA, 2nd place silver medalist, all 4 tokens home",
+          "stoppedDuringRankBanner": true,
+          "recording": "personal-rank-2.mp4"
+        },
+        {
+          "rank": 3,
+          "label": "Arena QA, 3rd place bronze medalist, all 4 tokens home",
+          "stoppedDuringRankBanner": true,
+          "recording": "personal-rank-3.mp4"
+        }
+      ]
+    },
+    {
+      "edition": "commercial",
+      "count": 6,
+      "diceMs": 1294.5,
+      "sixStepMs": 1443.1000000000931,
+      "forwardRecording": "commercial-six-step-forward.mp4",
+      "reverseMs": 1950.6000000000931,
+      "captureRecovery": true,
+      "reverseRecording": "commercial-reverse-capture-and-recovery.mp4",
+      "podiumAnnouncements": [
+        {
+          "rank": 1,
+          "label": "Arena QA, 1st place winner, all 4 tokens home",
+          "stoppedDuringRankBanner": true,
+          "recording": "commercial-rank-1.mp4"
+        },
+        {
+          "rank": 2,
+          "label": "Arena QA, 2nd place silver medalist, all 4 tokens home",
+          "stoppedDuringRankBanner": true,
+          "recording": "commercial-rank-2.mp4"
+        },
+        {
+          "rank": 3,
+          "label": "Arena QA, 3rd place bronze medalist, all 4 tokens home",
+          "stoppedDuringRankBanner": true,
+          "recording": "commercial-rank-3.mp4"
+        }
+      ]
+    }
+  ],
+  "ai": [
+    {
+      "easy": {
+        "seats": 96,
+        "wins": 1,
+        "ranks": 504,
+        "fallbacks": 0,
+        "decisions": 23537,
+        "p95Ms": 0.03760000000011132
+      },
+      "medium": {
+        "seats": 96,
+        "wins": 17,
+        "ranks": 282,
+        "fallbacks": 0,
+        "decisions": 19018,
+        "p95Ms": 0.16409999999996217
+      },
+      "hard": {
+        "seats": 96,
+        "wins": 30,
+        "ranks": 222,
+        "fallbacks": 0,
+        "decisions": 18583,
+        "p95Ms": 0.3763999999991938
+      }
+    },
+    {
+      "easy": {
+        "seats": 126,
+        "wins": 0,
+        "ranks": 890,
+        "fallbacks": 0,
+        "decisions": 54989,
+        "p95Ms": 0.029200000000855653
+      },
+      "medium": {
+        "seats": 132,
+        "wins": 25,
+        "ranks": 445,
+        "fallbacks": 0,
+        "decisions": 44073,
+        "p95Ms": 0.11820000000079744
+      },
+      "hard": {
+        "seats": 126,
+        "wins": 23,
+        "ranks": 393,
+        "fallbacks": 0,
+        "decisions": 43116,
+        "p95Ms": 0.22590000000013788
+      }
+    }
+  ],
+  "priorAndroidFrameP95Ms": 83.3,
+  "physicalPerformanceQualified": false
+}

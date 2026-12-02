@@ -1,0 +1,1413 @@
+{
+  "historical": {
+    "matchesAttempted": 10000,
+    "matchesCompleted": 10000,
+    "roundTripsPassed": 182712,
+    "roundTripsFailed": 0,
+    "accountingMismatches": 0
+  },
+  "expanded": [
+    {
+      "board": "hexagonal-arena",
+      "completedMatches": 5000,
+      "checkpointRoundTrips": 55000
+    },
+    {
+      "board": "octagonal-arena",
+      "completedMatches": 5000,
+      "checkpointRoundTrips": 55000
+    }
+  ],
+  "browser": [
+    {
+      "edition": "personal",
+      "status": "passed",
+      "layouts": [
+        {
+          "count": 4,
+          "theme": "light",
+          "width": 320,
+          "height": 568,
+          "boardWidth": 312,
+          "diceWidth": 32
+        },
+        {
+          "count": 4,
+          "theme": "light",
+          "width": 360,
+          "height": 800,
+          "boardWidth": 352,
+          "diceWidth": 36
+        },
+        {
+          "count": 4,
+          "theme": "light",
+          "width": 390,
+          "height": 844,
+          "boardWidth": 382,
+          "diceWidth": 36
+        },
+        {
+          "count": 4,
+          "theme": "light",
+          "width": 430,
+          "height": 932,
+          "boardWidth": 422,
+          "diceWidth": 36
+        },
+        {
+          "count": 4,
+          "theme": "light",
+          "width": 568,
+          "height": 320,
+          "boardWidth": 560,
+          "diceWidth": 28
+        },
+        {
+          "count": 4,
+          "theme": "light",
+          "width": 844,
+          "height": 390,
+          "boardWidth": 836,
+          "diceWidth": 32
+        },
+        {
+          "count": 4,
+          "theme": "light",
+          "width": 768,
+          "height": 1024,
+          "boardWidth": 760,
+          "diceWidth": 46
+        },
+        {
+          "count": 4,
+          "theme": "light",
+          "width": 1024,
+          "height": 768,
+          "boardWidth": 1016,
+          "diceWidth": 46
+        },
+        {
+          "count": 4,
+          "theme": "light",
+          "width": 1366,
+          "height": 768,
+          "boardWidth": 1358,
+          "diceWidth": 56
+        },
+        {
+          "count": 4,
+          "theme": "light",
+          "width": 1920,
+          "height": 1080,
+          "boardWidth": 1360,
+          "diceWidth": 56
+        },
+        {
+          "count": 4,
+          "theme": "light",
+          "width": 2560,
+          "height": 1440,
+          "boardWidth": 1360,
+          "diceWidth": 56
+        },
+        {
+          "count": 4,
+          "theme": "dark",
+          "width": 320,
+          "height": 568,
+          "boardWidth": 312,
+          "diceWidth": 32
+        },
+        {
+          "count": 4,
+          "theme": "dark",
+          "width": 360,
+          "height": 800,
+          "boardWidth": 352,
+          "diceWidth": 36
+        },
+        {
+          "count": 4,
+          "theme": "dark",
+          "width": 390,
+          "height": 844,
+          "boardWidth": 382,
+          "diceWidth": 36
+        },
+        {
+          "count": 4,
+          "theme": "dark",
+          "width": 430,
+          "height": 932,
+          "boardWidth": 422,
+          "diceWidth": 36
+        },
+        {
+          "count": 4,
+          "theme": "dark",
+          "width": 568,
+          "height": 320,
+          "boardWidth": 560,
+          "diceWidth": 28
+        },
+        {
+          "count": 4,
+          "theme": "dark",
+          "width": 844,
+          "height": 390,
+          "boardWidth": 836,
+          "diceWidth": 32
+        },
+        {
+          "count": 4,
+          "theme": "dark",
+          "width": 768,
+          "height": 1024,
+          "boardWidth": 760,
+          "diceWidth": 46
+        },
+        {
+          "count": 4,
+          "theme": "dark",
+          "width": 1024,
+          "height": 768,
+          "boardWidth": 1016,
+          "diceWidth": 46
+        },
+        {
+          "count": 4,
+          "theme": "dark",
+          "width": 1366,
+          "height": 768,
+          "boardWidth": 1358,
+          "diceWidth": 56
+        },
+        {
+          "count": 4,
+          "theme": "dark",
+          "width": 1920,
+          "height": 1080,
+          "boardWidth": 1360,
+          "diceWidth": 56
+        },
+        {
+          "count": 4,
+          "theme": "dark",
+          "width": 2560,
+          "height": 1440,
+          "boardWidth": 1360,
+          "diceWidth": 56
+        },
+        {
+          "count": 6,
+          "theme": "light",
+          "width": 320,
+          "height": 568,
+          "boardWidth": 295.359375,
+          "diceWidth": 32
+        },
+        {
+          "count": 6,
+          "theme": "light",
+          "width": 360,
+          "height": 800,
+          "boardWidth": 352,
+          "diceWidth": 32
+        },
+        {
+          "count": 6,
+          "theme": "light",
+          "width": 390,
+          "height": 844,
+          "boardWidth": 382,
+          "diceWidth": 32
+        },
+        {
+          "count": 6,
+          "theme": "light",
+          "width": 430,
+          "height": 932,
+          "boardWidth": 422,
+          "diceWidth": 32
+        },
+        {
+          "count": 6,
+          "theme": "light",
+          "width": 568,
+          "height": 320,
+          "boardWidth": 185.59375,
+          "diceWidth": 32
+        },
+        {
+          "count": 6,
+          "theme": "light",
+          "width": 844,
+          "height": 390,
+          "boardWidth": 226.1875,
+          "diceWidth": 32
+        },
+        {
+          "count": 6,
+          "theme": "light",
+          "width": 768,
+          "height": 1024,
+          "boardWidth": 488,
+          "diceWidth": 32
+        },
+        {
+          "count": 6,
+          "theme": "light",
+          "width": 1024,
+          "height": 768,
+          "boardWidth": 560,
+          "diceWidth": 32
+        },
+        {
+          "count": 6,
+          "theme": "light",
+          "width": 1366,
+          "height": 768,
+          "boardWidth": 560,
+          "diceWidth": 32
+        },
+        {
+          "count": 6,
+          "theme": "light",
+          "width": 1920,
+          "height": 1080,
+          "boardWidth": 560,
+          "diceWidth": 32
+        },
+        {
+          "count": 6,
+          "theme": "light",
+          "width": 2560,
+          "height": 1440,
+          "boardWidth": 560,
+          "diceWidth": 32
+        },
+        {
+          "count": 6,
+          "theme": "dark",
+          "width": 320,
+          "height": 568,
+          "boardWidth": 295.359375,
+          "diceWidth": 32
+        },
+        {
+          "count": 6,
+          "theme": "dark",
+          "width": 360,
+          "height": 800,
+          "boardWidth": 352,
+          "diceWidth": 32
+        },
+        {
+          "count": 6,
+          "theme": "dark",
+          "width": 390,
+          "height": 844,
+          "boardWidth": 382,
+          "diceWidth": 32
+        },
+        {
+          "count": 6,
+          "theme": "dark",
+          "width": 430,
+          "height": 932,
+          "boardWidth": 422,
+          "diceWidth": 32
+        },
+        {
+          "count": 6,
+          "theme": "dark",
+          "width": 568,
+          "height": 320,
+          "boardWidth": 185.59375,
+          "diceWidth": 32
+        },
+        {
+          "count": 6,
+          "theme": "dark",
+          "width": 844,
+          "height": 390,
+          "boardWidth": 226.1875,
+          "diceWidth": 32
+        },
+        {
+          "count": 6,
+          "theme": "dark",
+          "width": 768,
+          "height": 1024,
+          "boardWidth": 488,
+          "diceWidth": 32
+        },
+        {
+          "count": 6,
+          "theme": "dark",
+          "width": 1024,
+          "height": 768,
+          "boardWidth": 560,
+          "diceWidth": 32
+        },
+        {
+          "count": 6,
+          "theme": "dark",
+          "width": 1366,
+          "height": 768,
+          "boardWidth": 560,
+          "diceWidth": 32
+        },
+        {
+          "count": 6,
+          "theme": "dark",
+          "width": 1920,
+          "height": 1080,
+          "boardWidth": 560,
+          "diceWidth": 32
+        },
+        {
+          "count": 6,
+          "theme": "dark",
+          "width": 2560,
+          "height": 1440,
+          "boardWidth": 560,
+          "diceWidth": 32
+        },
+        {
+          "count": 8,
+          "theme": "light",
+          "width": 320,
+          "height": 568,
+          "boardWidth": 295.359375,
+          "diceWidth": 32
+        },
+        {
+          "count": 8,
+          "theme": "light",
+          "width": 360,
+          "height": 800,
+          "boardWidth": 352,
+          "diceWidth": 32
+        },
+        {
+          "count": 8,
+          "theme": "light",
+          "width": 390,
+          "height": 844,
+          "boardWidth": 382,
+          "diceWidth": 32
+        },
+        {
+          "count": 8,
+          "theme": "light",
+          "width": 430,
+          "height": 932,
+          "boardWidth": 422,
+          "diceWidth": 32
+        },
+        {
+          "count": 8,
+          "theme": "light",
+          "width": 568,
+          "height": 320,
+          "boardWidth": 185.59375,
+          "diceWidth": 32
+        },
+        {
+          "count": 8,
+          "theme": "light",
+          "width": 844,
+          "height": 390,
+          "boardWidth": 226.1875,
+          "diceWidth": 32
+        },
+        {
+          "count": 8,
+          "theme": "light",
+          "width": 768,
+          "height": 1024,
+          "boardWidth": 488,
+          "diceWidth": 32
+        },
+        {
+          "count": 8,
+          "theme": "light",
+          "width": 1024,
+          "height": 768,
+          "boardWidth": 560,
+          "diceWidth": 32
+        },
+        {
+          "count": 8,
+          "theme": "light",
+          "width": 1366,
+          "height": 768,
+          "boardWidth": 560,
+          "diceWidth": 32
+        },
+        {
+          "count": 8,
+          "theme": "light",
+          "width": 1920,
+          "height": 1080,
+          "boardWidth": 560,
+          "diceWidth": 32
+        },
+        {
+          "count": 8,
+          "theme": "light",
+          "width": 2560,
+          "height": 1440,
+          "boardWidth": 560,
+          "diceWidth": 32
+        },
+        {
+          "count": 8,
+          "theme": "dark",
+          "width": 320,
+          "height": 568,
+          "boardWidth": 295.359375,
+          "diceWidth": 32
+        },
+        {
+          "count": 8,
+          "theme": "dark",
+          "width": 360,
+          "height": 800,
+          "boardWidth": 352,
+          "diceWidth": 32
+        },
+        {
+          "count": 8,
+          "theme": "dark",
+          "width": 390,
+          "height": 844,
+          "boardWidth": 382,
+          "diceWidth": 32
+        },
+        {
+          "count": 8,
+          "theme": "dark",
+          "width": 430,
+          "height": 932,
+          "boardWidth": 422,
+          "diceWidth": 32
+        },
+        {
+          "count": 8,
+          "theme": "dark",
+          "width": 568,
+          "height": 320,
+          "boardWidth": 185.59375,
+          "diceWidth": 32
+        },
+        {
+          "count": 8,
+          "theme": "dark",
+          "width": 844,
+          "height": 390,
+          "boardWidth": 226.1875,
+          "diceWidth": 32
+        },
+        {
+          "count": 8,
+          "theme": "dark",
+          "width": 768,
+          "height": 1024,
+          "boardWidth": 488,
+          "diceWidth": 32
+        },
+        {
+          "count": 8,
+          "theme": "dark",
+          "width": 1024,
+          "height": 768,
+          "boardWidth": 560,
+          "diceWidth": 32
+        },
+        {
+          "count": 8,
+          "theme": "dark",
+          "width": 1366,
+          "height": 768,
+          "boardWidth": 560,
+          "diceWidth": 32
+        },
+        {
+          "count": 8,
+          "theme": "dark",
+          "width": 1920,
+          "height": 1080,
+          "boardWidth": 560,
+          "diceWidth": 32
+        },
+        {
+          "count": 8,
+          "theme": "dark",
+          "width": 2560,
+          "height": 1440,
+          "boardWidth": 560,
+          "diceWidth": 32
+        }
+      ],
+      "gameplay": [
+        {
+          "count": 4,
+          "arena": "classic-square",
+          "keyboardRelease": false,
+          "offlineFirstBoard": true,
+          "offlineReload": true,
+          "finalRanks": [
+            2,
+            3,
+            1,
+            4
+          ],
+          "scenario": "Actual setup plus prepared final exact-home roll",
+          "replay": true,
+          "exactlyOnceCareer": true
+        },
+        {
+          "count": 6,
+          "arena": "hexagonal-arena",
+          "keyboardRelease": true,
+          "offlineFirstBoard": true,
+          "offlineReload": true,
+          "finalRanks": [
+            2,
+            3,
+            4,
+            5,
+            1,
+            6
+          ],
+          "scenario": "Actual setup plus prepared final exact-home roll",
+          "replay": true,
+          "exactlyOnceCareer": true
+        },
+        {
+          "count": 8,
+          "arena": "octagonal-arena",
+          "keyboardRelease": true,
+          "offlineFirstBoard": true,
+          "offlineReload": true,
+          "finalRanks": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            1,
+            8
+          ],
+          "scenario": "Actual setup plus prepared final exact-home roll",
+          "replay": true,
+          "exactlyOnceCareer": true
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "edition": "commercial",
+      "status": "passed",
+      "layouts": [
+        {
+          "count": 4,
+          "theme": "light",
+          "width": 320,
+          "height": 568,
+          "boardWidth": 312,
+          "diceWidth": 36
+        },
+        {
+          "count": 4,
+          "theme": "light",
+          "width": 360,
+          "height": 800,
+          "boardWidth": 352,
+          "diceWidth": 36
+        },
+        {
+          "count": 4,
+          "theme": "light",
+          "width": 390,
+          "height": 844,
+          "boardWidth": 382,
+          "diceWidth": 36
+        },
+        {
+          "count": 4,
+          "theme": "light",
+          "width": 430,
+          "height": 932,
+          "boardWidth": 422,
+          "diceWidth": 36
+        },
+        {
+          "count": 4,
+          "theme": "light",
+          "width": 568,
+          "height": 320,
+          "boardWidth": 560,
+          "diceWidth": 28
+        },
+        {
+          "count": 4,
+          "theme": "light",
+          "width": 844,
+          "height": 390,
+          "boardWidth": 836,
+          "diceWidth": 32
+        },
+        {
+          "count": 4,
+          "theme": "light",
+          "width": 768,
+          "height": 1024,
+          "boardWidth": 760,
+          "diceWidth": 46
+        },
+        {
+          "count": 4,
+          "theme": "light",
+          "width": 1024,
+          "height": 768,
+          "boardWidth": 1016,
+          "diceWidth": 46
+        },
+        {
+          "count": 4,
+          "theme": "light",
+          "width": 1366,
+          "height": 768,
+          "boardWidth": 1358,
+          "diceWidth": 56
+        },
+        {
+          "count": 4,
+          "theme": "light",
+          "width": 1920,
+          "height": 1080,
+          "boardWidth": 1360,
+          "diceWidth": 56
+        },
+        {
+          "count": 4,
+          "theme": "light",
+          "width": 2560,
+          "height": 1440,
+          "boardWidth": 1360,
+          "diceWidth": 56
+        },
+        {
+          "count": 4,
+          "theme": "dark",
+          "width": 320,
+          "height": 568,
+          "boardWidth": 312,
+          "diceWidth": 32
+        },
+        {
+          "count": 4,
+          "theme": "dark",
+          "width": 360,
+          "height": 800,
+          "boardWidth": 352,
+          "diceWidth": 36
+        },
+        {
+          "count": 4,
+          "theme": "dark",
+          "width": 390,
+          "height": 844,
+          "boardWidth": 382,
+          "diceWidth": 36
+        },
+        {
+          "count": 4,
+          "theme": "dark",
+          "width": 430,
+          "height": 932,
+          "boardWidth": 422,
+          "diceWidth": 36
+        },
+        {
+          "count": 4,
+          "theme": "dark",
+          "width": 568,
+          "height": 320,
+          "boardWidth": 560,
+          "diceWidth": 28
+        },
+        {
+          "count": 4,
+          "theme": "dark",
+          "width": 844,
+          "height": 390,
+          "boardWidth": 836,
+          "diceWidth": 32
+        },
+        {
+          "count": 4,
+          "theme": "dark",
+          "width": 768,
+          "height": 1024,
+          "boardWidth": 760,
+          "diceWidth": 46
+        },
+        {
+          "count": 4,
+          "theme": "dark",
+          "width": 1024,
+          "height": 768,
+          "boardWidth": 1016,
+          "diceWidth": 46
+        },
+        {
+          "count": 4,
+          "theme": "dark",
+          "width": 1366,
+          "height": 768,
+          "boardWidth": 1358,
+          "diceWidth": 56
+        },
+        {
+          "count": 4,
+          "theme": "dark",
+          "width": 1920,
+          "height": 1080,
+          "boardWidth": 1360,
+          "diceWidth": 56
+        },
+        {
+          "count": 4,
+          "theme": "dark",
+          "width": 2560,
+          "height": 1440,
+          "boardWidth": 1360,
+          "diceWidth": 56
+        },
+        {
+          "count": 6,
+          "theme": "light",
+          "width": 320,
+          "height": 568,
+          "boardWidth": 295.359375,
+          "diceWidth": 32
+        },
+        {
+          "count": 6,
+          "theme": "light",
+          "width": 360,
+          "height": 800,
+          "boardWidth": 352,
+          "diceWidth": 32
+        },
+        {
+          "count": 6,
+          "theme": "light",
+          "width": 390,
+          "height": 844,
+          "boardWidth": 382,
+          "diceWidth": 32
+        },
+        {
+          "count": 6,
+          "theme": "light",
+          "width": 430,
+          "height": 932,
+          "boardWidth": 422,
+          "diceWidth": 32
+        },
+        {
+          "count": 6,
+          "theme": "light",
+          "width": 568,
+          "height": 320,
+          "boardWidth": 185.59375,
+          "diceWidth": 32
+        },
+        {
+          "count": 6,
+          "theme": "light",
+          "width": 844,
+          "height": 390,
+          "boardWidth": 226.1875,
+          "diceWidth": 32
+        },
+        {
+          "count": 6,
+          "theme": "light",
+          "width": 768,
+          "height": 1024,
+          "boardWidth": 488,
+          "diceWidth": 32
+        },
+        {
+          "count": 6,
+          "theme": "light",
+          "width": 1024,
+          "height": 768,
+          "boardWidth": 560,
+          "diceWidth": 32
+        },
+        {
+          "count": 6,
+          "theme": "light",
+          "width": 1366,
+          "height": 768,
+          "boardWidth": 560,
+          "diceWidth": 32
+        },
+        {
+          "count": 6,
+          "theme": "light",
+          "width": 1920,
+          "height": 1080,
+          "boardWidth": 560,
+          "diceWidth": 32
+        },
+        {
+          "count": 6,
+          "theme": "light",
+          "width": 2560,
+          "height": 1440,
+          "boardWidth": 560,
+          "diceWidth": 32
+        },
+        {
+          "count": 6,
+          "theme": "dark",
+          "width": 320,
+          "height": 568,
+          "boardWidth": 295.359375,
+          "diceWidth": 32
+        },
+        {
+          "count": 6,
+          "theme": "dark",
+          "width": 360,
+          "height": 800,
+          "boardWidth": 352,
+          "diceWidth": 32
+        },
+        {
+          "count": 6,
+          "theme": "dark",
+          "width": 390,
+          "height": 844,
+          "boardWidth": 382,
+          "diceWidth": 32
+        },
+        {
+          "count": 6,
+          "theme": "dark",
+          "width": 430,
+          "height": 932,
+          "boardWidth": 422,
+          "diceWidth": 32
+        },
+        {
+          "count": 6,
+          "theme": "dark",
+          "width": 568,
+          "height": 320,
+          "boardWidth": 185.59375,
+          "diceWidth": 32
+        },
+        {
+          "count": 6,
+          "theme": "dark",
+          "width": 844,
+          "height": 390,
+          "boardWidth": 226.1875,
+          "diceWidth": 32
+        },
+        {
+          "count": 6,
+          "theme": "dark",
+          "width": 768,
+          "height": 1024,
+          "boardWidth": 488,
+          "diceWidth": 32
+        },
+        {
+          "count": 6,
+          "theme": "dark",
+          "width": 1024,
+          "height": 768,
+          "boardWidth": 560,
+          "diceWidth": 32
+        },
+        {
+          "count": 6,
+          "theme": "dark",
+          "width": 1366,
+          "height": 768,
+          "boardWidth": 560,
+          "diceWidth": 32
+        },
+        {
+          "count": 6,
+          "theme": "dark",
+          "width": 1920,
+          "height": 1080,
+          "boardWidth": 560,
+          "diceWidth": 32
+        },
+        {
+          "count": 6,
+          "theme": "dark",
+          "width": 2560,
+          "height": 1440,
+          "boardWidth": 560,
+          "diceWidth": 32
+        },
+        {
+          "count": 8,
+          "theme": "light",
+          "width": 320,
+          "height": 568,
+          "boardWidth": 295.359375,
+          "diceWidth": 32
+        },
+        {
+          "count": 8,
+          "theme": "light",
+          "width": 360,
+          "height": 800,
+          "boardWidth": 352,
+          "diceWidth": 32
+        },
+        {
+          "count": 8,
+          "theme": "light",
+          "width": 390,
+          "height": 844,
+          "boardWidth": 382,
+          "diceWidth": 32
+        },
+        {
+          "count": 8,
+          "theme": "light",
+          "width": 430,
+          "height": 932,
+          "boardWidth": 422,
+          "diceWidth": 32
+        },
+        {
+          "count": 8,
+          "theme": "light",
+          "width": 568,
+          "height": 320,
+          "boardWidth": 185.59375,
+          "diceWidth": 32
+        },
+        {
+          "count": 8,
+          "theme": "light",
+          "width": 844,
+          "height": 390,
+          "boardWidth": 226.1875,
+          "diceWidth": 32
+        },
+        {
+          "count": 8,
+          "theme": "light",
+          "width": 768,
+          "height": 1024,
+          "boardWidth": 488,
+          "diceWidth": 32
+        },
+        {
+          "count": 8,
+          "theme": "light",
+          "width": 1024,
+          "height": 768,
+          "boardWidth": 560,
+          "diceWidth": 32
+        },
+        {
+          "count": 8,
+          "theme": "light",
+          "width": 1366,
+          "height": 768,
+          "boardWidth": 560,
+          "diceWidth": 32
+        },
+        {
+          "count": 8,
+          "theme": "light",
+          "width": 1920,
+          "height": 1080,
+          "boardWidth": 560,
+          "diceWidth": 32
+        },
+        {
+          "count": 8,
+          "theme": "light",
+          "width": 2560,
+          "height": 1440,
+          "boardWidth": 560,
+          "diceWidth": 32
+        },
+        {
+          "count": 8,
+          "theme": "dark",
+          "width": 320,
+          "height": 568,
+          "boardWidth": 295.359375,
+          "diceWidth": 32
+        },
+        {
+          "count": 8,
+          "theme": "dark",
+          "width": 360,
+          "height": 800,
+          "boardWidth": 352,
+          "diceWidth": 32
+        },
+        {
+          "count": 8,
+          "theme": "dark",
+          "width": 390,
+          "height": 844,
+          "boardWidth": 382,
+          "diceWidth": 32
+        },
+        {
+          "count": 8,
+          "theme": "dark",
+          "width": 430,
+          "height": 932,
+          "boardWidth": 422,
+          "diceWidth": 32
+        },
+        {
+          "count": 8,
+          "theme": "dark",
+          "width": 568,
+          "height": 320,
+          "boardWidth": 185.59375,
+          "diceWidth": 32
+        },
+        {
+          "count": 8,
+          "theme": "dark",
+          "width": 844,
+          "height": 390,
+          "boardWidth": 226.1875,
+          "diceWidth": 32
+        },
+        {
+          "count": 8,
+          "theme": "dark",
+          "width": 768,
+          "height": 1024,
+          "boardWidth": 488,
+          "diceWidth": 32
+        },
+        {
+          "count": 8,
+          "theme": "dark",
+          "width": 1024,
+          "height": 768,
+          "boardWidth": 560,
+          "diceWidth": 32
+        },
+        {
+          "count": 8,
+          "theme": "dark",
+          "width": 1366,
+          "height": 768,
+          "boardWidth": 560,
+          "diceWidth": 32
+        },
+        {
+          "count": 8,
+          "theme": "dark",
+          "width": 1920,
+          "height": 1080,
+          "boardWidth": 560,
+          "diceWidth": 32
+        },
+        {
+          "count": 8,
+          "theme": "dark",
+          "width": 2560,
+          "height": 1440,
+          "boardWidth": 560,
+          "diceWidth": 32
+        }
+      ],
+      "gameplay": [
+        {
+          "count": 4,
+          "arena": "classic-square",
+          "keyboardRelease": false,
+          "offlineFirstBoard": true,
+          "offlineReload": true,
+          "finalRanks": [
+            2,
+            3,
+            1,
+            4
+          ],
+          "scenario": "Actual setup plus prepared final exact-home roll",
+          "replay": true,
+          "exactlyOnceCareer": true
+        },
+        {
+          "count": 6,
+          "arena": "hexagonal-arena",
+          "keyboardRelease": true,
+          "offlineFirstBoard": true,
+          "offlineReload": true,
+          "finalRanks": [
+            2,
+            3,
+            4,
+            5,
+            1,
+            6
+          ],
+          "scenario": "Actual setup plus prepared final exact-home roll",
+          "replay": true,
+          "exactlyOnceCareer": true
+        },
+        {
+          "count": 8,
+          "arena": "octagonal-arena",
+          "keyboardRelease": true,
+          "offlineFirstBoard": true,
+          "offlineReload": true,
+          "finalRanks": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            1,
+            8
+          ],
+          "scenario": "Actual setup plus prepared final exact-home roll",
+          "replay": true,
+          "exactlyOnceCareer": true
+        }
+      ],
+      "pageErrors": []
+    }
+  ],
+  "android": [
+    {
+      "edition": "personal",
+      "applicationId": "com.smvmsoftware.ludoarena",
+      "status": "passed",
+      "completed": [
+        {
+          "count": 4,
+          "board": "classic-square",
+          "offlineLaunch": true,
+          "portrait": true,
+          "landscape": true,
+          "nativeRestore": true,
+          "observedHomeCelebration": true,
+          "replay": true,
+          "careerExactlyOnce": true,
+          "samples": {},
+          "ranking": [
+            2,
+            3,
+            1,
+            4
+          ],
+          "scenario": "Game set up in UI and completed from a prepared final checkpoint",
+          "recording": "personal-4-finish.mp4"
+        },
+        {
+          "count": 6,
+          "board": "hexagonal-arena",
+          "offlineLaunch": true,
+          "portrait": true,
+          "landscape": true,
+          "nativeRestore": true,
+          "observedHomeCelebration": true,
+          "replay": true,
+          "careerExactlyOnce": true,
+          "samples": {
+            "diceMs": 1338.1000000000931,
+            "sixStepMs": 1412,
+            "forwardRecording": "personal-six-step-forward.mp4",
+            "reverseMs": 1935.1000000000931,
+            "captureRecovery": true,
+            "reverseRecording": "personal-reverse-capture-and-recovery.mp4",
+            "podiumAnnouncements": [
+              {
+                "rank": 1,
+                "label": "Arena QA, 1st place winner, all 4 tokens home",
+                "stoppedDuringRankBanner": true,
+                "recording": "personal-rank-1.mp4"
+              },
+              {
+                "rank": 2,
+                "label": "Arena QA, 2nd place silver medalist, all 4 tokens home",
+                "stoppedDuringRankBanner": true,
+                "recording": "personal-rank-2.mp4"
+              },
+              {
+                "rank": 3,
+                "label": "Arena QA, 3rd place bronze medalist, all 4 tokens home",
+                "stoppedDuringRankBanner": true,
+                "recording": "personal-rank-3.mp4"
+              }
+            ]
+          },
+          "ranking": [
+            2,
+            3,
+            4,
+            5,
+            1,
+            6
+          ],
+          "scenario": "Game set up in UI and completed from a prepared final checkpoint",
+          "recording": "personal-6-finish.mp4"
+        },
+        {
+          "count": 8,
+          "board": "octagonal-arena",
+          "offlineLaunch": true,
+          "portrait": true,
+          "landscape": true,
+          "nativeRestore": true,
+          "observedHomeCelebration": true,
+          "replay": true,
+          "careerExactlyOnce": true,
+          "samples": {},
+          "ranking": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            1,
+            8
+          ],
+          "scenario": "Game set up in UI and completed from a prepared final checkpoint",
+          "recording": "personal-8-finish.mp4"
+        }
+      ],
+      "errors": [],
+      "airplaneMode": true,
+      "installedSha256": "5b94e20cf34b48a5c5a8993a403b433cf1a3eef4abef6ab4a1d1529b1e6c0566"
+    },
+    {
+      "edition": "commercial",
+      "applicationId": "com.smvmsoftware.ludoarena.commercial",
+      "status": "passed",
+      "completed": [
+        {
+          "count": 4,
+          "board": "classic-square",
+          "offlineLaunch": true,
+          "portrait": true,
+          "landscape": true,
+          "nativeRestore": true,
+          "observedHomeCelebration": true,
+          "replay": true,
+          "careerExactlyOnce": true,
+          "samples": {},
+          "ranking": [
+            2,
+            3,
+            1,
+            4
+          ],
+          "scenario": "Game set up in UI and completed from a prepared final checkpoint",
+          "recording": "commercial-4-finish.mp4"
+        },
+        {
+          "count": 6,
+          "board": "hexagonal-arena",
+          "offlineLaunch": true,
+          "portrait": true,
+          "landscape": true,
+          "nativeRestore": true,
+          "observedHomeCelebration": true,
+          "replay": true,
+          "careerExactlyOnce": true,
+          "samples": {
+            "diceMs": 1294.5,
+            "sixStepMs": 1443.1000000000931,
+            "forwardRecording": "commercial-six-step-forward.mp4",
+            "reverseMs": 1950.6000000000931,
+            "captureRecovery": true,
+            "reverseRecording": "commercial-reverse-capture-and-recovery.mp4",
+            "podiumAnnouncements": [
+              {
+                "rank": 1,
+                "label": "Arena QA, 1st place winner, all 4 tokens home",
+                "stoppedDuringRankBanner": true,
+                "recording": "commercial-rank-1.mp4"
+              },
+              {
+                "rank": 2,
+                "label": "Arena QA, 2nd place silver medalist, all 4 tokens home",
+                "stoppedDuringRankBanner": true,
+                "recording": "commercial-rank-2.mp4"
+              },
+              {
+                "rank": 3,
+                "label": "Arena QA, 3rd place bronze medalist, all 4 tokens home",
+                "stoppedDuringRankBanner": true,
+                "recording": "commercial-rank-3.mp4"
+              }
+            ]
+          },
+          "ranking": [
+            2,
+            3,
+            4,
+            5,
+            1,
+            6
+          ],
+          "scenario": "Game set up in UI and completed from a prepared final checkpoint",
+          "recording": "commercial-6-finish.mp4"
+        },
+        {
+          "count": 8,
+          "board": "octagonal-arena",
+          "offlineLaunch": true,
+          "portrait": true,
+          "landscape": true,
+          "nativeRestore": true,
+          "observedHomeCelebration": true,
+          "replay": true,
+          "careerExactlyOnce": true,
+          "samples": {},
+          "ranking": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            1,
+            8
+          ],
+          "scenario": "Game set up in UI and completed from a prepared final checkpoint",
+          "recording": "commercial-8-finish.mp4"
+        }
+      ],
+      "errors": [],
+      "airplaneMode": true,
+      "installedSha256": "5c240a24817c508b95baba76a2004da208f7e6eb701057c933fcdcc8848210f1"
+    }
+  ]
+}

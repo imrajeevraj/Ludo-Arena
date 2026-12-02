@@ -1,0 +1,26 @@
+{
+  "source": "1db460fdbd37ad7094947efc092f7e65e71e0228",
+  "limitRawKb": 500,
+  "editions": [
+    {
+      "edition": "personal",
+      "beforeInitialRawKb": 497.35,
+      "initialRawKb": 485.59,
+      "initialEstimatedTransferKb": 128.92,
+      "classicRendererKb": 33.13,
+      "radialRendererKb": 12.55,
+      "careerRendererKb": 22,
+      "serviceWorkerManifest": true
+    },
+    {
+      "edition": "commercial",
+      "beforeInitialRawKb": 496.94,
+      "initialRawKb": 485.15,
+      "initialEstimatedTransferKb": 128.86,
+      "classicRendererKb": 33.13,
+      "radialRendererKb": 12.55,
+      "careerRendererKb": 22,
+      "serviceWorkerManifest": true
+    }
+  ]
+}

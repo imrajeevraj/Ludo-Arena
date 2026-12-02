@@ -42,7 +42,7 @@
 .choices { display: flex; justify-content: center; flex-wrap: wrap; gap: .35rem; }
 .radial-actions button {
   background: #213550; color: #fff4df; border: 1px solid #d5b782; border-radius: .5rem;
-  padding: .45rem .62rem; min-height: 36px; font-weight: 700;
+  padding: .45rem .62rem; min-height: 44px; font-weight: 700;
 }
 .radial-actions button:focus-visible { outline: 3px solid #f6c476; outline-offset: 2px; }
 .roster-toggle { display: none; }

@@ -275,6 +275,8 @@
 }
 .arena-mode-row button[aria-pressed='true'] { box-shadow: inset 0 0 0 2px #b18646; }
 .arena-mode-row img { width: 2.25rem; height: 2.25rem; }
+.home-arenas { width: min(100%, 41rem); }
+.home-arenas button:focus-visible { outline: 3px solid #c48c38; outline-offset: 2px; }
 .game-footer { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; width: min(100%, 1280px); min-height: 36px; padding: 0 48px; text-align: center; }
 .announcement { margin: 0; color: #E2E8F0; font-size: 12.5px; font-weight: 700; }
 .reopen-results-btn { min-height: 32px; padding: 0 12px; border: 1.5px solid #F3C56C; border-radius: 999px; background: #1A2943; color: #FDE68A; font-size: 11.5px; font-weight: 800; cursor: pointer; }
@@ -286,7 +288,7 @@
   .home-mode-pair, .setup-grid-row { grid-template-columns: 1fr; }
   .prob-control-row { grid-template-columns: 1fr 76px; }
   .prob-control-row input[type="range"] { display: none; }
-  .player-row { grid-template-columns: 34px minmax(68px, 1fr) 82px 90px; gap: 5px; padding: 5px 6px; }
+  .player-row { grid-template-columns: 34px minmax(0, 1fr) 74px 78px; gap: 5px; padding: 5px 6px; }
   .player-row input, .player-row select { padding-inline: 6px; font-size: 11.5px; }
   .game-topbar { min-height: 36px; padding: 0 4px; }
   .game-icon-btn { width: 34px; height: 34px; font-size: 14px; }

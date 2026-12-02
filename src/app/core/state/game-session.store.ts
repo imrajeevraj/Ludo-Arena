@@ -26,7 +26,8 @@ export function cloneMatchConfiguration(config: MatchConfiguration): MatchConfig
         id: p.id,
         name: p.name,
         color: p.color,
-        type: p.type
+        type: p.type,
+        ...(p.difficulty !== undefined ? { difficulty: p.difficulty } : {})
       })
     )
   );

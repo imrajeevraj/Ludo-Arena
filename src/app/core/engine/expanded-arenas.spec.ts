@@ -29,7 +29,8 @@ for (const boardId of ['hexagonal-arena', 'octagonal-arena'] as const) {
         configuration: {
           boardId, boardVersion: 1, careerEdition: 'personal',
           profileIds: engine.players.map(p => p.id === 1 ? profileId : null),
-          players: engine.players.map(({ id, name, color, type }) => ({ id, name, color, type })),
+          players: engine.players.map(({ id, name, color, type }) =>
+            ({ id, name, color, type, ...(id === 2 ? { difficulty: 'easy' as const } : {}) })),
           ruleset: engine.ruleset, gameMode: 'classic', advantagePreset: 'strong', difficulty: 'hard',
           maxConsecutiveSixes: 3, extraTurnOnCapture: true
         },
@@ -91,6 +92,12 @@ for (const boardId of ['hexagonal-arena', 'octagonal-arena'] as const) {
       engine.players[0].finished = 3;
       const active = snapshot(engine);
       expect(validatePersistedGameV2(active).valid).toBe(true);
+      expect(validatePersistedGameV2(active)).toMatchObject({
+        state: { configuration: { players: active.configuration.players } }
+      });
+      expect(validatePersistedGameV2({
+        ...active, configuration: { ...active.configuration, careerHardAi: true }
+      })).toMatchObject({ valid: false, reason: 'INVALID_CAREER_AI_ELIGIBILITY' });
       expect(validatePersistedGameV2({
         ...active, configuration: { ...active.configuration, boardVersion: 2 }
       }).valid).toBe(false);

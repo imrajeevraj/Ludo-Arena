@@ -130,13 +130,13 @@
           <button class="secondary-button" type="button" (click)="setup(0)">
             <span>♟</span>
             <span class="btn-label">New Custom Match</span>
-            <small>2–4 Players · Offline</small>
+            <small>2, 3, 4, 6 or 8 players · Offline</small>
           </button>
         } @else {
           <button class="primary-button" type="button" (click)="setup(0)">
             <span>♟</span>
             <span class="btn-label">Play Offline</span>
-            <small>Custom 2–4P Match</small>
+            <small>Custom table · 2, 3, 4, 6 or 8 players</small>
           </button>
         }
         <div class="home-mode-pair">
@@ -151,6 +151,17 @@
             <small>Solo vs Tactical AI</small>
           </button>
         </div>
+      </div>
+
+      <div class="arena-mode-row home-arenas" role="group" aria-label="Configure a table">
+        @for (count of playerCounts; track count) {
+          <button type="button" (click)="configureArena(count)" [attr.aria-label]="'Configure ' + arenas[count]">
+            <img [src]="'assets/modes/mode-' + count + 'p.svg'" alt="" />
+            <strong>{{ arenas[count] }}</strong>
+            <small>{{ count }} players · {{ count * 4 }} tokens</small>
+            <small>{{ arenaDescriptions[count] }}</small>
+          </button>
+        }
       </div>
 
       @if (pwaInstall.showManualInstallGuidance()) {
@@ -408,6 +419,19 @@
               <option value="human" [selected]="types[i] === 'human'">Human</option>
               <option value="computer" [selected]="types[i] === 'computer'">Computer</option>
             </select>
+            @if (types[i] === 'computer' && playerCount > 4) {
+              <label class="seat-profile" [for]="'player-difficulty-' + i">
+                Computer skill
+                <select [id]="'player-difficulty-' + i" [value]="seatDifficulties[i] ?? ''"
+                  [attr.aria-label]="'Player ' + (i + 1) + ' computer skill'"
+                  (change)="setSeatDifficulty(i, onSelectValue($event))">
+                  <option value="">Match default</option>
+                  <option value="easy">Easy</option>
+                  <option value="medium">Medium</option>
+                  <option value="hard">Hard</option>
+                </select>
+              </label>
+            }
             @if (types[i] === 'human' && (career.ledger()?.profiles?.length ?? 0) > 0) {
               <label class="seat-profile" [for]="'player-profile-' + i">
                 Profile

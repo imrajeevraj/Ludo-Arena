@@ -216,6 +216,10 @@ export class App implements OnInit, OnDestroy {
   get allowAdvantageModes(): boolean { return ALLOW_ADVANTAGE && this.playerCount <= 4; }
   readonly playerCounts = SUPPORTED_PLAYER_COUNTS;
   readonly arenas = { 2: 'Head-to-Head', 3: 'Triple Challenge', 4: 'Classic Arena', 6: 'Hexagonal Arena', 8: 'Grand Arena' };
+  readonly arenaDescriptions = {
+    2: 'A quick duel', 3: 'Three-way tactics', 4: 'The traditional table',
+    6: 'A six-sided track', 8: 'The longest race'
+  };
   private acceptedSharedRules: string | null = null;
   advantagePreset: AdvantagePreset = 'strong';
   difficulty: Difficulty = this.preferences.defaultDifficulty();
@@ -234,6 +238,7 @@ export class App implements OnInit, OnDestroy {
   playerNames: string[] = ['Red Player', 'Green Player', 'Yellow Player', 'Blue Player'];
   selectedColors: PlayerColor[] = ['red', 'green', 'yellow', 'blue'];
   types: PlayerType[] = ['human', 'human', 'human', 'human'];
+  seatDifficulties: (Difficulty | undefined)[] = [];
   get colors(): readonly PlayerColor[] { return colorsForBoardType(boardTypeForPlayerCount(this.playerCount)); }
   validTokens: number[] = [];
   rolling = false;
@@ -475,6 +480,7 @@ export class App implements OnInit, OnDestroy {
 
   setup(opponents: number): void {
     this.profileIds = [null, null, null, null];
+    this.seatDifficulties = [];
     void this.career.refresh();
     this.acceptedSharedRules = null;
     this.sessionInitiated = true;
@@ -503,6 +509,16 @@ export class App implements OnInit, OnDestroy {
     this.refresh();
   }
 
+  configureArena(count: number): void {
+    this.setup(0);
+    this.setPlayerCount(count);
+  }
+
+  setSeatDifficulty(index: number, value: string): void {
+    this.seatDifficulties[index] = value === 'easy' || value === 'medium' || value === 'hard' ? value : undefined;
+    this.refresh();
+  }
+
   openSetupPreservingActiveMatch(): void {
     if (this.rolling || this.animatingMove) return;
     this.cancelAllAnimations();
@@ -521,6 +537,7 @@ export class App implements OnInit, OnDestroy {
 
   applyYellowVsRedPreset(): void {
     this.playerCount = 2;
+    this.seatDifficulties = [];
     this.selectedColors = ['yellow', 'red', 'green', 'blue'];
     this.playerNames = ['You', 'Bot', 'Green Player', 'Blue Player'];
     this.types = ['human', 'computer', 'computer', 'computer'];
@@ -540,6 +557,7 @@ export class App implements OnInit, OnDestroy {
       this.types.slice(1, this.playerCount).every(type => type === 'computer');
     this.types = Array.from({ length: Math.max(4, count) }, (_, i) => this.types[i] ?? (solo ? 'computer' : 'human'));
     this.profileIds = this.profileIds.slice(0, count);
+    this.seatDifficulties = this.seatDifficulties.slice(0, count);
     this.playerCount = count;
     if (count > 4) {
       this.gameMode = 'classic';
@@ -779,7 +797,9 @@ export class App implements OnInit, OnDestroy {
         id: i + 1,
         name: rawName || fallbackName,
         color,
-        type: this.types[i]
+        type: this.types[i],
+        ...(this.playerCount > 4 && this.types[i] === 'computer' && this.seatDifficulties[i]
+          ? { difficulty: this.seatDifficulties[i] } : {})
       };
     });
 
@@ -1263,7 +1283,7 @@ export class App implements OnInit, OnDestroy {
         () => {
           const decisionContext = this.botPlayer.aiDecisionService.createDecisionContext(
             this.engine,
-            this.difficulty,
+            this.sessionStore.configuration()?.players[this.engine.currentPlayerIndex]?.difficulty ?? this.difficulty,
             {
               diceConfig: this.diceService.config,
               sessionId: context.sessionId ?? 'local-session',
@@ -1622,6 +1642,7 @@ export class App implements OnInit, OnDestroy {
     this.profileIds = [...(cfg.profileIds ?? [null, null, null, null])];
     this.advantagePreset = cfg.advantagePreset;
     this.difficulty = cfg.difficulty;
+    this.seatDifficulties = cfg.players.map(player => player.difficulty);
     this.maxConsecutiveSixes = cfg.maxConsecutiveSixes;
     if (cfg.customProbabilities) {
       this.customBlueSix = cfg.customProbabilities.blueGreenSixPercent;

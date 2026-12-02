@@ -174,7 +174,8 @@ export class GameSessionFacade implements OnDestroy {
       ...(boardId !== 'classic-square' ? { boardId, boardVersion: boardRoute(TRADITIONAL_RULESET, boardId).boardVersion } : {}),
       careerEdition: tracksCareer ? CURRENT_CAREER_EDITION : undefined,
       careerHardAi: tracksCareer && config.difficulty === 'hard' &&
-        config.players.filter(player => player.type === 'human').length === 1 ? true : undefined
+        config.players.filter(player => player.type === 'human').length === 1 &&
+        config.players.every(player => player.difficulty === undefined || player.difficulty === 'hard') ? true : undefined
     });
     this.applyDiceConfiguration(cleanConfig);
 

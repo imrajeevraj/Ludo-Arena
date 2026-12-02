@@ -26,6 +26,7 @@ export interface PlayerDescriptor {
   readonly name: string;
   readonly color: PlayerColor;
   readonly type: PlayerType;
+  readonly difficulty?: Difficulty;
 }
 
 export interface CustomDiceConfiguration {

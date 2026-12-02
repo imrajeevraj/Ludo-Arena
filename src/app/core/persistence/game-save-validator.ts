@@ -599,11 +599,16 @@ export function validatePersistedGameV2(value: unknown): SaveValidationResult<Pe
     ) {
       return { valid: false, reason: 'CONFIGURATION_PLAYERS_MISMATCH' };
     }
+    if (desc.difficulty !== undefined && (desc.type !== 'computer' ||
+        !['easy', 'medium', 'hard'].includes(desc.difficulty))) {
+      return { valid: false, reason: 'INVALID_SEAT_DIFFICULTY' };
+    }
     cleanDescriptors.push({
       id: engPlayer.id,
       name: engPlayer.name,
       color: engPlayer.color,
-      type: engPlayer.type
+      type: engPlayer.type,
+      ...(desc.difficulty !== undefined ? { difficulty: desc.difficulty } : {})
     });
   }
 
@@ -637,7 +642,8 @@ export function validatePersistedGameV2(value: unknown): SaveValidationResult<Pe
   }
   const careerHardAi = cfg.careerHardAi;
   if (careerHardAi !== undefined && (typeof careerHardAi !== 'boolean' ||
-      careerHardAi && (cfg.difficulty !== 'hard' || cleanDescriptors.filter(p => p.type === 'human').length !== 1))) {
+      careerHardAi && (cfg.difficulty !== 'hard' || cleanDescriptors.filter(p => p.type === 'human').length !== 1 ||
+        cleanDescriptors.some(p => p.difficulty !== undefined && p.difficulty !== 'hard')))) {
     return { valid: false, reason: 'INVALID_CAREER_AI_ELIGIBILITY' };
   }
   const profileIds = cfg.profileIds;

@@ -364,9 +364,13 @@ for file in sorted((evidence / 'android').glob('*-release-uninterrupted.json')):
 def match_pass(row):
     return str(row['status']).upper() in ['PASS', 'PASSED']
 finished_matches = sum(match_pass(row) and row['matchesCandidate'] for row in matches)
-write('uninterrupted-match-results', {'status': status(finished_matches == 6), 'required': 6,
-    'complete': finished_matches, 'matches': matches,
-    'playback': read(evidence / 'android/clean-recording-playback.json'),
+playback = read(evidence / 'android/clean-recording-playback.json')
+match_digests = {row['recording'].get('file'): row['recording'].get('sha256') for row in matches
+                 if match_pass(row) and row['matchesCandidate']}
+playback_digests = {row['file']: row['sha256'] for row in playback.get('recordings', [])}
+matches_status = status(finished_matches == 6 and len(playback_digests) == 6 and match_digests == playback_digests)
+write('uninterrupted-match-results', {'status': matches_status, 'required': 6,
+    'complete': finished_matches, 'matches': matches, 'playback': playback,
     'scope': 'Fresh QA APKs, production dice and shipped AI, reduced motion.'})
 
 defects = [
@@ -404,7 +408,7 @@ gates = {
         and row.get('toSha256') == debug_sha[edition] for edition, row in upgrades.items()) and bool(compiled_memory)),
     'Extended soak': soak_status, 'Browser compatibility': browser_status,
     'PWA offline qualification': status(pwa_pass and standalone_status == 'PASS' and interruption_status == 'PASS'),
-    'Optimized APK uninterrupted matches': status(finished_matches == 6),
+    'Optimized APK uninterrupted matches': matches_status,
     'Physical Android qualification': 'BLOCKED', 'Human TalkBack': 'BLOCKED',
     'Hardware audio and haptics': 'BLOCKED', 'CI/CD qualification': 'BLOCKED', 'Android signing': 'BLOCKED',
     'Artifact integrity': status(len(hashes) == 8 and artifacts_match and android_pass), 'REC-031': 'BLOCKED',
@@ -486,7 +490,7 @@ document('09_EXTENDED_SOAK_TEST_REPORT', 'Extended elapsed-time soak tests', [
     ('\n'.join(f"| {row['mode']} | {'Optimized candidate' if row['candidateRun'] else 'Earlier build'} | "
                f"{row['elapsedMs']/60000:.2f} | {row['requiredMs']/60000:.0f} | {row['status']} |" for row in soaks)
      if soaks else '| Local elapsed-time runs | Optimized candidate | 0 | 480 | NOT VERIFIED |'),
-    '[Soak evidence with log paths and retry results](soak-test-results.json)'
+    'One candidate offline run observed a ranking snapshot before the terminal checkpoint was committed. The harness now waits for the durable GAME_OVER checkpoint before asserting rank counts and replaying. The retry has its own elapsed timeline. [Soak evidence with log paths and retry results](soak-test-results.json)'
 ])
 
 document('10_POST_IMPLEMENTATION_PERFORMANCE_REPORT', 'Candidate performance comparison', [
@@ -609,7 +613,7 @@ document('29_UNINTERRUPTED_MATCH_VERIFICATION', 'Uninterrupted Android match ver
     f"{finished_matches} of the required six fresh matches have recorded terminal success in this snapshot. The match driver uses production dice, shipped opponents and the ordinary checkpoint and Career code. Reduced Motion and shortened cosmetic bot pauses apply. Default-speed timing has separate fixtures.",
     '| Edition | Seats | Result | APK matches candidate | Evidence |\n| --- | ---: | --- | --- | --- |\n' +
     '\n'.join(f"| {row['edition']} | {row['board']} | {row['status']} | {'Yes' if row['matchesCandidate'] else 'Earlier build'} | [Match record]({row['evidence']}) |" for row in matches),
-    'Video file locations and verified SHA-256 digests are listed by match. [Match inventory](uninterrupted-match-results.json)'
+    f"Playback opened and sought through {len(playback_digests)} videos. The recordings and playback results are matched by SHA-256. [Match inventory](uninterrupted-match-results.json) · [Playback verification](evidence/android/clean-recording-playback.json)"
 ])
 
 document('30_DEFECT_RECONCILIATION_REGISTER', 'Authoritative defect reconciliation', [

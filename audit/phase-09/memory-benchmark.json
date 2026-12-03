@@ -161,7 +161,7 @@
       ]
     }
   },
-  "browserFreezeThawTransitions": 34,
+  "browserFreezeThawTransitions": 40,
   "nativeForegroundCycles": 400,
   "hardwareHeapAndGpuMemory": "NOT VERIFIED"
 }

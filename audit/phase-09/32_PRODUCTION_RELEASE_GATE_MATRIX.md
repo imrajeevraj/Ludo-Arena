@@ -24,7 +24,7 @@
 | Extended soak | NOT VERIFIED |
 | Browser compatibility | PASS |
 | PWA offline qualification | PASS |
-| Optimized APK uninterrupted matches | NOT VERIFIED |
+| Optimized APK uninterrupted matches | PASS |
 | Physical Android qualification | BLOCKED |
 | Human TalkBack | BLOCKED |
 | Hardware audio and haptics | BLOCKED |

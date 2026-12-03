@@ -6,7 +6,7 @@ Branch `feature/phase-09-production-release-engineering`. The baseline is `8c961
 
 Project completion is 96.30%, up 0.75 percentage points. The complete suite passed 273 application tests. Measured coverage was 94.9666% statements, 90.2470% branches, 96.0886% functions, 96.2370% lines. [Coverage and targets](25_AUTOMATED_TEST_AND_COVERAGE_REPORT.md)
 
-Recorded results include 1,100 passing browser layout cases, 27 historical browser workflows, 110,000 engine simulations, 70,000 classic AI tournament games and 5 uninterrupted native match completions. [Browser](11_BROWSER_COMPATIBILITY_MATRIX.md) · [Engine](26_HISTORICAL_REGRESSION_REPORT.md) · [AI and probability](27_AI_AND_PROBABILITY_VERIFICATION.md) · [Native matches](29_UNINTERRUPTED_MATCH_VERIFICATION.md)
+Recorded results include 1,100 passing browser layout cases, 27 historical browser workflows, 110,000 engine simulations, 70,000 classic AI tournament games and 6 uninterrupted native match completions. [Browser](11_BROWSER_COMPATIBILITY_MATRIX.md) · [Engine](26_HISTORICAL_REGRESSION_REPORT.md) · [AI and probability](27_AI_AND_PROBABILITY_VERIFICATION.md) · [Native matches](29_UNINTERRUPTED_MATCH_VERIFICATION.md)
 
 Host-GPU native frame p95 reached 233.4 ms at baseline against a 20 ms requirement. The work provides frame timing and bounded cleanup evidence. Extended elapsed tests and manual device results remain separate. [Performance](10_POST_IMPLEMENTATION_PERFORMANCE_REPORT.md) · [Memory](08_MEMORY_AND_RESOURCE_REPORT.md) · [Soak](09_EXTENDED_SOAK_TEST_REPORT.md)
 

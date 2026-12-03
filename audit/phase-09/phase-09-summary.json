@@ -20,12 +20,12 @@
   "regressionMatches": 110000,
   "classicAiTournamentMatches": 70000,
   "layouts": 1100,
-  "fullNativeMatches": 5,
+  "fullNativeMatches": 6,
   "releaseDecisions": {
     "Web": "NO-GO",
     "PWA": "NO-GO",
     "Personal Android": "NO-GO",
     "Commercial Android": "NO-GO"
   },
-  "evidenceSnapshotUtc": "2026-12-03T11:12:32.342217+00:00"
+  "evidenceSnapshotUtc": "2026-12-03T11:19:21.972093+00:00"
 }

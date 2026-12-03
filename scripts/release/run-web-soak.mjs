@@ -93,12 +93,14 @@ try {
     assert.ok(performance.now() - lastProgress < 120_000, 'No authoritative turn progress for two minutes');
     const replay = page.getByRole('button', { name: 'Play Again' });
     if (await replay.isVisible()) {
-      const ledger = await waitFor(readCareer, data => data.receipts.includes(current.sessionId));
-      assert.equal(ledger.receipts.filter(id => id === current.sessionId).length, 1);
-      assert.equal(new Set(current.engine.ranking).size, current.engine.players.length);
+      const completed = await waitFor(checkpoint, saved =>
+        saved && saved.sessionId === lastSession && saved.engine.phase === 'GAME_OVER');
+      const ledger = await waitFor(readCareer, data => data.receipts.includes(completed.sessionId));
+      assert.equal(ledger.receipts.filter(id => id === completed.sessionId).length, 1);
+      assert.equal(new Set(completed.engine.ranking).size, completed.engine.players.length);
       totals.completedMatches++;
-      totals.rolls += turn;
-      totals.captures += current.engine.stats.totalCaptures;
+      totals.rolls += completed.engine.stats.totalRolls;
+      totals.captures += completed.engine.stats.totalCaptures;
       await replay.click();
       await page.locator('.game-screen').waitFor();
       totals.restarts++;

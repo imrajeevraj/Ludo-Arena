@@ -1,0 +1,31 @@
+Automatically searching for and using Vitest configuration file.
+> Building...
+√ Building...
+Initial chunk files                         | Names                                    |  Raw size
+chunk-CMRGKKO6.js                           | -                                        |  64.31 kB |
+styles.css                                  | styles                                   |  30.75 kB |
+chunk-ROVPRPQK.js                           | -                                        |  27.07 kB |
+spec-app-core-ai-services-ai-performance.js | spec-app-core-ai-services-ai-performance |  25.31 kB |
+chunk-X232VRFV.js                           | -                                        |  20.93 kB |
+chunk-RSTWSNOR.js                           | -                                        |   4.75 kB |
+init-testbed.js                             | init-testbed                             |   1.21 kB |
+vitest-mock-patch.js                        | vitest-mock-patch                        | 974 bytes |
+
+                                            | Initial total                            | 175.30 kB
+
+Lazy chunk files                            | Names                                    |  Raw size
+chunk-RQAT7DYI.js                           | -                                        |  23.14 kB |
+chunk-65JKXRF6.js                           | expert-strategy                          |   8.30 kB |
+chunk-D6ANSHLS.js                           | ai-search-worker                         |   2.11 kB |
+chunk-BVWDXA75.js                           | expectimax-engine                        | 192 bytes |
+
+Application bundle generation complete. [8.123 seconds] - 2026-12-03T19:56:45.395Z
+
+
+ RUN  v4.1.12 D:/Ludo
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  01:26:45
+   Duration  2.48s (transform 185ms, setup 529ms, import 207ms, tests 130ms, environment 1.37s)

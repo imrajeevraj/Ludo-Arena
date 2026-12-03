@@ -1,0 +1,11 @@
+{
+  "edition": "commercial",
+  "status": "FAIL",
+  "scope": "Two consecutive matches and one replay at default motion with all seats controlled by shipped AI.",
+  "actualDice": true,
+  "matches": [],
+  "errors": [
+    "The expression evaluated to a falsy value:\n\n  assert.ok(!read('ludo-arena-career-' + edition)?.receipts.includes(current.sessionId))\n"
+  ],
+  "apkSha256": "dd5133b5f7e7c963f9b5fe12aa86571270be63b95bda1424a770a34994c9cd4b"
+}

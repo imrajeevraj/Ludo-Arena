@@ -1,0 +1,109 @@
+{
+  "schemaVersion": "1.0.0",
+  "methodology": {
+    "prng": "Mulberry32 (separate stream for dice vs bot tie-breaking)",
+    "tuningSeedsUsedDuringCalibration": [
+      2001,
+      2002,
+      2003,
+      2004
+    ],
+    "heldOutEvaluationSeeds": [
+      3001,
+      3002,
+      3003,
+      3004,
+      3005,
+      3006,
+      3007
+    ],
+    "seatAndColorRotation": "Full balanced cyclic rotation across all seats and color pairs",
+    "confidenceIntervalMethod": "95% Wilson score interval + one-sided z-test"
+  },
+  "totalTournamentMatchesAttempted": 10000,
+  "totalTournamentMatchesCompleted": 10000,
+  "totalStalledMatches": 0,
+  "totalInvalidMoves": 0,
+  "competitions": [
+    {
+      "id": "2p_classic_hard_vs_original_hard",
+      "title": "New Hard vs Original Phase 02 Hard (2P Classic, Balanced Seat & Color Rotation)",
+      "heldOutSeed": 3003,
+      "playerCount": 2,
+      "mode": "classic",
+      "matchesAttempted": 10000,
+      "matchesCompleted": 10000,
+      "stalledMatches": 0,
+      "terminationRatePct": 100,
+      "invalidMoveCount": 0,
+      "averageTurnsPerMatch": 162.25,
+      "averageCapturesPerMatch": 1.43,
+      "focalCompetitor": "new_hard",
+      "focalWinRatePct": 83.05,
+      "focalWinRate95CI": {
+        "lowerPct": 82.3,
+        "upperPct": 83.77
+      },
+      "baselineCompetitor": "original_hard",
+      "baselineWinRatePct": 16.95,
+      "targetWinRatePct": 55,
+      "meetsStrengthTarget": true,
+      "hypothesisTestVsNull": {
+        "zScore": 66.1,
+        "pValueOneSided": 0
+      },
+      "competitors": {
+        "new_hard": {
+          "appearances": 10000,
+          "wins": 8305,
+          "winRatePct": 83.05,
+          "winRate95ConfidenceIntervalPct": {
+            "lowerPct": 82.3,
+            "upperPct": 83.77
+          },
+          "rankDistribution": [
+            8305,
+            1695
+          ],
+          "averageFinishingPosition": 1.169,
+          "averageCapturesPerAppearance": 1.1,
+          "averageTokensFinished": 3.77,
+          "averageTokensLostToCapture": 0.33,
+          "averageSafeSquareVisits": 13.39,
+          "averageUsefulReleases": 4.32,
+          "averageAvoidableExposureMoves": 7.8,
+          "tacticalDecisionAccuracyPct": 97.77,
+          "multiMoveDecisionsEvaluated": 509593,
+          "searchBudgetFallbackRatePct": 0,
+          "averageDecisionLatencyMs": 0.0394
+        },
+        "original_hard": {
+          "appearances": 10000,
+          "wins": 1695,
+          "winRatePct": 16.95,
+          "winRate95ConfidenceIntervalPct": {
+            "lowerPct": 16.23,
+            "upperPct": 17.7
+          },
+          "rankDistribution": [
+            1695,
+            8305
+          ],
+          "averageFinishingPosition": 1.831,
+          "averageCapturesPerAppearance": 0.33,
+          "averageTokensFinished": 2.4,
+          "averageTokensLostToCapture": 1.1,
+          "averageSafeSquareVisits": 11.06,
+          "averageUsefulReleases": 4.26,
+          "averageAvoidableExposureMoves": 1.57,
+          "tacticalDecisionAccuracyPct": 100,
+          "multiMoveDecisionsEvaluated": 129839,
+          "searchBudgetFallbackRatePct": 0,
+          "averageDecisionLatencyMs": 0.0028
+        }
+      },
+      "executionDurationMs": 31873.9
+    }
+  ],
+  "totalExecutionDurationMs": 31875.4
+}

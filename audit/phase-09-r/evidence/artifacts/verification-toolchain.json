@@ -1,0 +1,16 @@
+﻿{
+    "node":  "v22.23.5",
+    "npm":  "11.12.1",
+    "frozenLockSha256":  "89ff5626158dc304274669cc84f4a9f2d47b28cb04d993f136550ebf95f749ab",
+    "cleanInstall":  {
+                         "status":  "PASS",
+                         "installed":  565,
+                         "tool":  "npm ci",
+                         "method":  "Isolated fresh directory from the unmodified lockfile"
+                     },
+    "workflowLint":  {
+                         "status":  "PASS",
+                         "version":  "1.7.11"
+                     },
+    "signingConfigurationPresent":  false
+}

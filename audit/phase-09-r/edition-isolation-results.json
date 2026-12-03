@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "details": {
+    "status": "PASS",
+    "editions": {
+      "personal": {
+        "workerEdition": "personal",
+        "compiledUnequalPresets": [
+          "strong",
+          "mild"
+        ],
+        "unequalCalculationMarkers": [
+          "smartBoost must be a finite number",
+          "Each dice probability must be a positive finite number",
+          "Custom six probabilities must be finite numbers between 1 and 99",
+          "normalizeFaceMap"
+        ],
+        "advantageConfiguredThroughUi": true,
+        "expertInSetup": false,
+        "savedMode": "advantage"
+      },
+      "commercial": {
+        "workerEdition": "commercial",
+        "compiledUnequalPresets": [],
+        "unequalCalculationMarkers": [],
+        "advantageConfiguredThroughUi": false,
+        "expertInSetup": false,
+        "isolatedBeforePlay": true,
+        "savedMode": "classic",
+        "incompatibleSaveRejected": true
+      }
+    },
+    "externalRequests": [],
+    "notes": []
+  },
+  "commercialIncompatibleSaveRejections": 1000,
+  "evidence": [
+    "evidence/security/edition-isolation.json",
+    "evidence/artifacts/final-commercial-payload.json",
+    "../phase-09/edition-verification.json"
+  ]
+}

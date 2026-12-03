@@ -1,0 +1,9 @@
+﻿{
+    "observedAt":  "2026-12-04T01:37:57.6625122+05:30",
+    "command":  "adb devices -l",
+    "attachedEmulators":  [
+                              "emulator-5556          device product:sdk_gphone64_x86_64 model:sdk_gphone64_x86_64 device:emu64xa transport_id:2"
+                          ],
+    "physicalDevices":  0,
+    "status":  "BLOCKED"
+}

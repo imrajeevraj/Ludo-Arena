@@ -61,7 +61,9 @@ for edition in ('personal', 'commercial'):
 
 durations = {'ai': 8, 'android': 8, 'lifecycle': 4, 'offline': 8, 'online': 8}
 soaks = []
-for file in sorted((evidence / 'soak-tests').glob('*.ndjson')):
+soak_folder = evidence / 'soak-tests'
+original_runs = [*sorted(soak_folder.glob('candidate-*.ndjson')), soak_folder / 'native-personal.ndjson']
+for file in original_runs:
     records = [json.loads(line) for line in file.read_text(encoding='utf-8').splitlines() if line]
     first, last = records[0], records[-1]
     seconds = [row['elapsedMs'] for row in records]

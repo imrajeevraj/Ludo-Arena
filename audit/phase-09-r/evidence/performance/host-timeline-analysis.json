@@ -1,0 +1,167 @@
+{
+  "scope": "FrameTimeline records matched by app layer or process. Thread-name matches without a process name are unattributed.",
+  "traces": [
+    {
+      "file": "dist/phase09r-traces/host-perfetto-1.perfetto-trace",
+      "sha256": "59dbbbabbee391ddaa4a4ea315db925c02dc578e15885265c6b46403cde35d10",
+      "frames": [
+        {
+          "process": null,
+          "layer": "TX - com.smvmsoftware.ludoarena.commercial/com.smvmsoftware.ludoarena.MainActivity#5489",
+          "presentation": "Late Present",
+          "jank": "SurfaceFlinger CPU Deadline Missed, App Deadline Missed, Buffer Stuffing",
+          "frames": 70,
+          "mean_duration_ms": 158.068,
+          "max_duration_ms": 691.01
+        },
+        {
+          "process": null,
+          "layer": "TX - com.smvmsoftware.ludoarena.commercial/com.smvmsoftware.ludoarena.MainActivity#5489",
+          "presentation": "Late Present",
+          "jank": "Buffer Stuffing, SurfaceFlinger Stuffing",
+          "frames": 6,
+          "mean_duration_ms": 53.826,
+          "max_duration_ms": 64.055
+        },
+        {
+          "process": null,
+          "layer": "TX - com.smvmsoftware.ludoarena.commercial/com.smvmsoftware.ludoarena.MainActivity#5489",
+          "presentation": "Late Present",
+          "jank": "SurfaceFlinger CPU Deadline Missed, Buffer Stuffing",
+          "frames": 3,
+          "mean_duration_ms": 73.633,
+          "max_duration_ms": 84.726
+        }
+      ],
+      "scheduling": [
+        {
+          "process": null,
+          "thread": "RenderThread",
+          "slices": 1361,
+          "cpu_ms": 4471.25
+        },
+        {
+          "process": null,
+          "thread": "CrRendererMain",
+          "slices": 588,
+          "cpu_ms": 366.876
+        },
+        {
+          "process": null,
+          "thread": "surfaceflinger",
+          "slices": 400,
+          "cpu_ms": 303.094
+        },
+        {
+          "process": null,
+          "thread": "Compositor",
+          "slices": 515,
+          "cpu_ms": 252.773
+        }
+      ],
+      "traceLoss": []
+    },
+    {
+      "file": "dist/phase09r-traces/host-perfetto-2.perfetto-trace",
+      "sha256": "bc07736597576873bbd1e77ada86505c2bf174a0094c3f8a1978e865db73ca60",
+      "frames": [
+        {
+          "process": null,
+          "layer": "TX - com.smvmsoftware.ludoarena.commercial/com.smvmsoftware.ludoarena.MainActivity#5512",
+          "presentation": "Late Present",
+          "jank": "SurfaceFlinger CPU Deadline Missed, App Deadline Missed, Buffer Stuffing",
+          "frames": 95,
+          "mean_duration_ms": 120.916,
+          "max_duration_ms": 624.295
+        },
+        {
+          "process": null,
+          "layer": "TX - com.smvmsoftware.ludoarena.commercial/com.smvmsoftware.ludoarena.MainActivity#5512",
+          "presentation": "Late Present",
+          "jank": "SurfaceFlinger CPU Deadline Missed, Buffer Stuffing",
+          "frames": 5,
+          "mean_duration_ms": 163.603,
+          "max_duration_ms": 559.497
+        }
+      ],
+      "scheduling": [
+        {
+          "process": null,
+          "thread": "RenderThread",
+          "slices": 1973,
+          "cpu_ms": 5079.279
+        },
+        {
+          "process": null,
+          "thread": "CrRendererMain",
+          "slices": 641,
+          "cpu_ms": 438.942
+        },
+        {
+          "process": null,
+          "thread": "surfaceflinger",
+          "slices": 525,
+          "cpu_ms": 391.609
+        },
+        {
+          "process": null,
+          "thread": "Compositor",
+          "slices": 776,
+          "cpu_ms": 339.596
+        }
+      ],
+      "traceLoss": []
+    },
+    {
+      "file": "dist/phase09r-traces/host-perfetto-3.perfetto-trace",
+      "sha256": "ad4ebe9724f9db4d170b6aa54140bae3daaca85eefd6bc4154d0b221571de4ae",
+      "frames": [
+        {
+          "process": null,
+          "layer": "TX - com.smvmsoftware.ludoarena.commercial/com.smvmsoftware.ludoarena.MainActivity#5535",
+          "presentation": "Late Present",
+          "jank": "SurfaceFlinger CPU Deadline Missed, App Deadline Missed, Buffer Stuffing",
+          "frames": 82,
+          "mean_duration_ms": 145.934,
+          "max_duration_ms": 639.103
+        },
+        {
+          "process": null,
+          "layer": "TX - com.smvmsoftware.ludoarena.commercial/com.smvmsoftware.ludoarena.MainActivity#5535",
+          "presentation": "Late Present",
+          "jank": "SurfaceFlinger CPU Deadline Missed, Buffer Stuffing",
+          "frames": 5,
+          "mean_duration_ms": 69.862,
+          "max_duration_ms": 78.038
+        }
+      ],
+      "scheduling": [
+        {
+          "process": null,
+          "thread": "RenderThread",
+          "slices": 1395,
+          "cpu_ms": 5277.021
+        },
+        {
+          "process": null,
+          "thread": "CrRendererMain",
+          "slices": 711,
+          "cpu_ms": 408.799
+        },
+        {
+          "process": null,
+          "thread": "surfaceflinger",
+          "slices": 466,
+          "cpu_ms": 352.173
+        },
+        {
+          "process": null,
+          "thread": "Compositor",
+          "slices": 711,
+          "cpu_ms": 298.993
+        }
+      ],
+      "traceLoss": []
+    }
+  ]
+}

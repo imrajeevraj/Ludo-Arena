@@ -1,0 +1,119 @@
+{
+  "browser": "158.0.8127.89",
+  "recordings": [
+    {
+      "file": "dist/phase09r-playback-verification/recordings/commercial-4-release-uninterrupted.mp4",
+      "sha256": "b7a2ebda6a04d3861592ac4d43c8b073eb43decbc301902d1b2078083950b842",
+      "durationSeconds": 149.826278,
+      "width": 540,
+      "height": 960,
+      "frames": [
+        {
+          "label": "opening",
+          "at": 0.4,
+          "sha256": "41999afca04cc7674349246f2279864ded4b72109147517b3f0f4abd2336b51d"
+        },
+        {
+          "label": "terminal",
+          "at": 149.676278,
+          "sha256": "a85e9745c2182789cf03785ee0664b6e020f409d618106f3fbce35e507f90095"
+        }
+      ]
+    },
+    {
+      "file": "dist/phase09r-playback-verification/recordings/commercial-6-release-uninterrupted.mp4",
+      "sha256": "1ae16f39610ff7fc9434539652ee245bb6d2a8ab63b6b6bbe6265569834bf2cd",
+      "durationSeconds": 457.1165,
+      "width": 540,
+      "height": 960,
+      "frames": [
+        {
+          "label": "opening",
+          "at": 0.4,
+          "sha256": "77a9a53c2bc54ea6a2aad84b3e2d3209005340206751159aa19beef9f234b2c6"
+        },
+        {
+          "label": "terminal",
+          "at": 456.9665,
+          "sha256": "5a3aef15341aafe59189eab10bfd4c056ccf183d94efd0a805e8ebdb256feddb"
+        }
+      ]
+    },
+    {
+      "file": "dist/phase09r-playback-verification/recordings/commercial-8-release-uninterrupted.mp4",
+      "sha256": "682eefe90016315e24a267e383ea7f952c47ab303a80d34e63e4fca8b0da4df4",
+      "durationSeconds": 610.572311,
+      "width": 540,
+      "height": 960,
+      "frames": [
+        {
+          "label": "opening",
+          "at": 0.4,
+          "sha256": "0e971555cab5790c6c356eca1629d346813686f4a687074f9027a19536596510"
+        },
+        {
+          "label": "terminal",
+          "at": 610.422311,
+          "sha256": "5f0e3d14af95b47b2b3d6b81f18d9e7e0e7579aaf3e9bd1586d97d186adf2e63"
+        }
+      ]
+    },
+    {
+      "file": "dist/phase09r-playback-verification/recordings/personal-4-release-uninterrupted.mp4",
+      "sha256": "5b29c3cffc44f6cd76ce1c235a349ea2be8edb287802f411aed15f978ee16286",
+      "durationSeconds": 137.413778,
+      "width": 540,
+      "height": 960,
+      "frames": [
+        {
+          "label": "opening",
+          "at": 0.4,
+          "sha256": "a09b2ae71e7f8b3b94dd9d38c929c38d5d164ab0f3da87833a8d04fbdf002ecf"
+        },
+        {
+          "label": "terminal",
+          "at": 137.263778,
+          "sha256": "cadc24db2c9c06ea240ece680e8063057cfd030b044e225bc871b6e3de580fa4"
+        }
+      ]
+    },
+    {
+      "file": "dist/phase09r-playback-verification/recordings/personal-6-release-uninterrupted.mp4",
+      "sha256": "be33f3d3aea459cac5d6dce393ba0125ac99d1eb9cc87206313fa33f5a76ed59",
+      "durationSeconds": 380.372456,
+      "width": 540,
+      "height": 960,
+      "frames": [
+        {
+          "label": "opening",
+          "at": 0.4,
+          "sha256": "129c32b7390c280bd50920576b7c090fabf82c15cc41b52570ee1b6b0c083242"
+        },
+        {
+          "label": "terminal",
+          "at": 380.222456,
+          "sha256": "a5afb7702696e21dfa32339b8886b7e8b5816b13db7e3f91079766d1160e8cad"
+        }
+      ]
+    },
+    {
+      "file": "dist/phase09r-playback-verification/recordings/personal-8-release-uninterrupted.mp4",
+      "sha256": "e56be0a9f3ae55b4c115db431b42a7333ce7cf083a97c94e9d0adb3a4dbd2bf7",
+      "durationSeconds": 1135.7632,
+      "width": 540,
+      "height": 960,
+      "frames": [
+        {
+          "label": "opening",
+          "at": 0.4,
+          "sha256": "5fba015a8cb406104be71481d759d62fd7532e620556548605a9fc7af263c9b6"
+        },
+        {
+          "label": "terminal",
+          "at": 1135.6132,
+          "sha256": "025b2bf2a76edf61f7cf991dc365c2f5414ce7fc255f1d1d71ca567f435c39ba"
+        }
+      ]
+    }
+  ]
+}

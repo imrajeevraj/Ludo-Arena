@@ -1,0 +1,115 @@
+{
+  "status": "PASS",
+  "testedBaseline": "57ce6f9db0a9221bc1320d4799d36853f6882f71",
+  "artifactSource": "dd0686d920fae75064a126aecfb6975325a7c0f4",
+  "branch": "feature/phase-09-r-final-production-qualification",
+  "main": "efbc038009f891fa463a60f184ae7afaa676abb5",
+  "trackedBaselineWasClean": true,
+  "lateBaselineOutput": "audit/phase-09/evidence/android/personal-phase09-soak.json",
+  "buildNode": "v20.20.0",
+  "node22WebReproduction": {
+    "status": "PASS",
+    "node": "v22.23.5",
+    "editions": {
+      "personal": {
+        "precacheHashesMatched": 77,
+        "appData": {
+          "edition": "personal",
+          "version": "1.0.0-beta.1"
+        }
+      },
+      "commercial": {
+        "precacheHashesMatched": 77,
+        "appData": {
+          "edition": "commercial",
+          "version": "1.0.0-beta.1"
+        }
+      }
+    }
+  },
+  "lockfileSha256": "89ff5626158dc304274669cc84f4a9f2d47b28cb04d993f136550ebf95f749ab",
+  "verifiedArtifactHashes": 8,
+  "verifiedRecordingHashes": 6,
+  "previousScore": 96.3,
+  "tests": 273,
+  "layouts": 1100,
+  "historicalBrowserWorkflows": 27,
+  "coverage": {
+    "measured": {
+      "statements": 94.96658312447786,
+      "branches": 90.24701195219123,
+      "functions": 96.08856088560886,
+      "lines": 96.23704082938691
+    },
+    "thresholds": {
+      "historical": {
+        "statements": 92,
+        "branches": 88,
+        "functions": 90,
+        "lines": 94
+      },
+      "release": {
+        "statements": 94,
+        "branches": 90,
+        "functions": 94,
+        "lines": 95
+      }
+    },
+    "passed": {
+      "historical": true,
+      "release": true
+    },
+    "status": "PASS",
+    "phase09Proposal": {
+      "statements": 96,
+      "branches": 94,
+      "functions": 96,
+      "lines": 97
+    },
+    "phase09ProposalApplies": false,
+    "actualTestsPassed": 273
+  },
+  "uninterruptedMatches": 6,
+  "nativeForegroundCyclesPerEdition": 200,
+  "sourceReferences": [
+    "../19_PROJECT_COMPLETION_SCORECARD.md",
+    "../phase-06/27_PHASE_06_FINAL_REPORT.md",
+    "../gameplay-refinement",
+    "../phase-07/qualification/01_ORIGINAL_ACCEPTANCE_MATRIX.md",
+    "../phase-07/25_PHASE_07_FINAL_REPORT.md",
+    "../phase-08/30_PHASE_08_FINAL_REPORT.md",
+    "../phase-09/32_PRODUCTION_RELEASE_GATE_MATRIX.md",
+    "../phase-09/33_PHASE_09_FINAL_ENGINEERING_REPORT.md",
+    "../defect-register.json"
+  ],
+  "historicalSimulationSamples": {
+    "ruleset": "traditional-v2",
+    "dice1_8M": {
+      "totalRolls": 1800000,
+      "all16Pass": true,
+      "maxHistoryObserved": 250
+    },
+    "differential": {
+      "statesChecked": 52079,
+      "diceChecks": 312474,
+      "mismatches": 0
+    },
+    "match70k": {
+      "completed": 70000,
+      "stalled": 0,
+      "illegalMoves": 0,
+      "phantomTurns": 0,
+      "falseSafeSquareChoices": 0,
+      "invariantViolations": 0
+    },
+    "persistence10k": {
+      "matchesAttempted": 10000,
+      "matchesCompleted": 10000,
+      "roundTripsPassed": 182712,
+      "roundTripsFailed": 0,
+      "accountingMismatches": 0
+    },
+    "animation50kAnd36Dice": "PASS",
+    "workersCompleted": 10
+  }
+}

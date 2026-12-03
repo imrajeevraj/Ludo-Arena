@@ -1,0 +1,180 @@
+{
+  "baselineCommit": "57ce6f9db0a9221bc1320d4799d36853f6882f71",
+  "verificationCommit": "0369f0cb063004910e056d34aedfb0f971a29d93",
+  "artifactSourceCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
+  "originalArtifactSourceCommit": "dd0686d920fae75064a126aecfb6975325a7c0f4",
+  "runtimeSourceChanged": true,
+  "applicationTestsPassed": 274,
+  "coverage": {
+    "measured": {
+      "statements": 94.89520647437227,
+      "branches": 90.05227308728021,
+      "functions": 95.83941605839416,
+      "lines": 96.1621552929216
+    },
+    "thresholds": {
+      "historical": {
+        "statements": 92,
+        "branches": 88,
+        "functions": 90,
+        "lines": 94
+      },
+      "release": {
+        "statements": 94,
+        "branches": 90,
+        "functions": 94,
+        "lines": 95
+      }
+    },
+    "passed": {
+      "historical": true,
+      "release": true
+    }
+  },
+  "bundleBytes": {
+    "personal": 493230,
+    "commercial": 491500
+  },
+  "priorCompletedSoakModes": 5,
+  "finalCommercialOfflineSoak": {
+    "status": "IN PROGRESS",
+    "invocation": {
+      "ed": "commercial",
+      "mode": "offline",
+      "durationSeconds": 28800,
+      "startedAt": "2026-12-04T01:45:39.8420891+05:30",
+      "pid": 27456,
+      "archiveSha256": "dcabc8d1344c57e1952eda65a080fd45a4465a44e2f62e1db5558da239b789b9",
+      "manifestSha256": "3de8b8c7d0c29e4be905ea9ed00b92120fa1db51445a6beb94a8beac5c141483",
+      "sourceCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
+      "log": "dist/phase09r-final-commercial-offline.ndjson"
+    },
+    "lastObservation": {
+      "edition": "commercial",
+      "mode": "offline",
+      "status": "RUNNING",
+      "requiredMs": 28800000,
+      "elapsedMs": 780221,
+      "timestamp": "2026-12-03T20:28:41.366Z",
+      "totals": {
+        "completedMatches": 0,
+        "restarts": 0,
+        "savedAndResumed": 12,
+        "foregrounds": 0,
+        "rolls": 0,
+        "captures": 0
+      },
+      "currentRolls": 1035,
+      "browserVersion": "159.0.8154.6"
+    },
+    "heartbeatsAndTerminalRecords": 13,
+    "evidence": "evidence/soak-tests/final-commercial-offline.ndjson"
+  },
+  "androidFrameGate": "FAIL",
+  "aiQualification": "PASS",
+  "scorePercent": 96.3,
+  "remainingDefects": {
+    "RESOLVED": 3,
+    "BLOCKED": 3,
+    "OPEN": 1
+  },
+  "decisions": [
+    {
+      "channel": "Internal Web testing",
+      "verdict": "GO",
+      "remainingApplicableGates": []
+    },
+    {
+      "channel": "Internal PWA testing",
+      "verdict": "GO",
+      "remainingApplicableGates": []
+    },
+    {
+      "channel": "Internal Android testing",
+      "verdict": "CONDITIONAL",
+      "remainingApplicableGates": [
+        "G02",
+        "G12"
+      ]
+    },
+    {
+      "channel": "Public Web beta",
+      "verdict": "NO-GO",
+      "remainingApplicableGates": [
+        "G02",
+        "G21"
+      ]
+    },
+    {
+      "channel": "Public Web production",
+      "verdict": "NO-GO",
+      "remainingApplicableGates": [
+        "G02",
+        "G13",
+        "G21"
+      ]
+    },
+    {
+      "channel": "Private Personal Android distribution",
+      "verdict": "NO-GO",
+      "remainingApplicableGates": [
+        "G12",
+        "G14",
+        "G15",
+        "G16",
+        "G19"
+      ]
+    },
+    {
+      "channel": "Public Commercial Android distribution",
+      "verdict": "NO-GO",
+      "remainingApplicableGates": [
+        "G12",
+        "G14",
+        "G15",
+        "G16",
+        "G19",
+        "G21"
+      ]
+    },
+    {
+      "channel": "Google Play distribution",
+      "verdict": "NO-GO",
+      "remainingApplicableGates": [
+        "G12",
+        "G14",
+        "G15",
+        "G16",
+        "G19",
+        "G21"
+      ]
+    },
+    {
+      "channel": "Combined production release",
+      "verdict": "NO-GO",
+      "remainingApplicableGates": [
+        "G02",
+        "G12",
+        "G13",
+        "G14",
+        "G15",
+        "G16",
+        "G19",
+        "G21"
+      ]
+    }
+  ],
+  "publicDistributionAuthorized": false,
+  "platformQualification": {
+    "webBrowser": "PASS",
+    "pwaInstallAndUpdate": "PASS",
+    "androidFrameTiming": "FAIL",
+    "elapsedCandidateSoak": "IN PROGRESS"
+  },
+  "gateCounts": {
+    "PASS": 13,
+    "IN PROGRESS": 2,
+    "FAIL": 1,
+    "BLOCKED": 5
+  }
+}

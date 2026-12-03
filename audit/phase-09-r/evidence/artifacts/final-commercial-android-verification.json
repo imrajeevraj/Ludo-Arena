@@ -1,0 +1,95 @@
+[
+  {
+    "name": "LudoArena-1.0.0-beta.1-debug.apk",
+    "buildType": "debug",
+    "sha256": "bfca1f5fa40645cd44f04f3c39ef016a72127e41e3330be530e8674ccef229aa",
+    "applicationId": "com.smvmsoftware.ludoarena.commercial",
+    "plugins": [
+      "@capacitor/app",
+      "@capacitor/haptics",
+      "@capacitor/splash-screen",
+      "@capacitor/status-bar"
+    ],
+    "nativeLibraries": [],
+    "certificateSha256": "d396edb73f7ca71049a8feceab77dbbb748347120c4b56539a50185aa491ab77",
+    "permissions": [
+      "android.permission.VIBRATE",
+      "com.smvmsoftware.ludoarena.commercial.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+    ],
+    "debuggable": true,
+    "cleartextTraffic": false,
+    "components": [
+      {
+        "type": "activity",
+        "name": "com.smvmsoftware.ludoarena.MainActivity",
+        "exported": true,
+        "permission": null
+      },
+      {
+        "type": "provider",
+        "name": "androidx.startup.InitializationProvider",
+        "exported": false,
+        "permission": null
+      },
+      {
+        "type": "receiver",
+        "name": "androidx.profileinstaller.ProfileInstallReceiver",
+        "exported": true,
+        "permission": "android.permission.DUMP"
+      }
+    ]
+  },
+  {
+    "name": "LudoArena-1.0.0-beta.1-release-unsigned.apk",
+    "buildType": "release-apk",
+    "sha256": "0a01ae01a3f0d49c2df4ce6e67e7899a4cd1c56d8c7fee02ecbf1b91a47fdf08",
+    "applicationId": "com.smvmsoftware.ludoarena.commercial",
+    "plugins": [
+      "@capacitor/app",
+      "@capacitor/haptics",
+      "@capacitor/splash-screen",
+      "@capacitor/status-bar"
+    ],
+    "nativeLibraries": [],
+    "permissions": [
+      "android.permission.VIBRATE",
+      "com.smvmsoftware.ludoarena.commercial.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+    ],
+    "debuggable": false,
+    "cleartextTraffic": false,
+    "components": [
+      {
+        "type": "activity",
+        "name": "com.smvmsoftware.ludoarena.MainActivity",
+        "exported": true,
+        "permission": null
+      },
+      {
+        "type": "provider",
+        "name": "androidx.startup.InitializationProvider",
+        "exported": false,
+        "permission": null
+      },
+      {
+        "type": "receiver",
+        "name": "androidx.profileinstaller.ProfileInstallReceiver",
+        "exported": true,
+        "permission": "android.permission.DUMP"
+      }
+    ]
+  },
+  {
+    "name": "LudoArena-1.0.0-beta.1-release.aab",
+    "buildType": "release-aab",
+    "sha256": "3fd580a2d1e5a19032a49cf6cbd24a94aedee86d1706f9bbf9e6698a9e465f3a",
+    "applicationId": "com.smvmsoftware.ludoarena.commercial",
+    "plugins": [
+      "@capacitor/app",
+      "@capacitor/haptics",
+      "@capacitor/splash-screen",
+      "@capacitor/status-bar"
+    ],
+    "nativeLibraries": [],
+    "bundletoolValidation": "PASS"
+  }
+]

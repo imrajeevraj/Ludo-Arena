@@ -1,0 +1,111 @@
+{
+  "status": "PASS",
+  "validatorAndLedger": {
+    "status": "PASS",
+    "elapsedMs": 1205,
+    "seed": "0x18bb65e4",
+    "playerCounts": [
+      2,
+      3,
+      4,
+      6,
+      8
+    ],
+    "invalidSaveRejections": 10000,
+    "invalidCareerRejections": 10000,
+    "duplicateCompletionRejections": 10000,
+    "incompatibleCommercialSaveRejections": 1000,
+    "deletedProfileRedacted": true,
+    "deletedProfileResurrected": false,
+    "scope": "Deterministic local validator and ledger fixtures"
+  },
+  "newRoundTrips": {
+    "matchesAttempted": 10000,
+    "matchesCompleted": 10000,
+    "roundTripsPassed": 182712,
+    "roundTripsFailed": 0,
+    "accountingMismatches": 0
+  },
+  "nativeUpgrade": {
+    "personal": {
+      "status": "PASS",
+      "edition": "personal",
+      "applicationId": "com.smvmsoftware.ludoarena",
+      "fromSha256": "0777d54bcac5abc9aa710e28bdab112683f8d0e9c460011610ac25c2a224bd5a",
+      "toSha256": "80e0b7ec82f9e8a079095b2521f080c7007d3a4e902c7bb00ec041ac2c8b56ea",
+      "checkpointPreserved": true,
+      "careerPreserved": true,
+      "nativeForegroundCycles": 200,
+      "elapsedMs": 76218
+    },
+    "commercial": {}
+  },
+  "reconciledOriginalPackageUpgrade": {
+    "personal": {
+      "status": "PASS",
+      "edition": "personal",
+      "applicationId": "com.smvmsoftware.ludoarena",
+      "fromSha256": "0777d54bcac5abc9aa710e28bdab112683f8d0e9c460011610ac25c2a224bd5a",
+      "toSha256": "80e0b7ec82f9e8a079095b2521f080c7007d3a4e902c7bb00ec041ac2c8b56ea",
+      "checkpointPreserved": true,
+      "careerPreserved": true,
+      "nativeForegroundCycles": 200,
+      "elapsedMs": 89262
+    },
+    "commercial": {
+      "status": "PASS",
+      "edition": "commercial",
+      "applicationId": "com.smvmsoftware.ludoarena.commercial",
+      "fromSha256": "1873cd7eacc69a7f31515db9fe4ea13e9beb32a6b8871c8f13745b9174537594",
+      "toSha256": "dd5133b5f7e7c963f9b5fe12aa86571270be63b95bda1424a770a34994c9cd4b",
+      "checkpointPreserved": true,
+      "careerPreserved": true,
+      "nativeForegroundCycles": 200,
+      "elapsedMs": 216450
+    }
+  },
+  "sameEditionRecovery": {
+    "personal": {
+      "edition": "personal",
+      "status": "PASS",
+      "releaseVersion": "1.0.0-beta.1",
+      "checks": {
+        "enforcedCspAndTrustedTypesHeader": true,
+        "manifestIconsAndPrecacheHashes": true,
+        "offlineColdPageAndCheckpoint": true,
+        "interruptedPrecachePreservedActiveCheckpoint": true,
+        "updateDownloaded": true,
+        "postUpdateOfflineCheckpoint": true
+      },
+      "externalRequests": [],
+      "exceptions": [],
+      "browserVersion": "158.0.8127.89",
+      "workerBeforeOffline": "NGSW Debug Info:\n\nDriver version: 21.2.26\nDriver state: NORMAL ((nominal))\nLatest manifest hash: ac46df9a1a984ea48a32b73214edb784863e3360\nLast update check: 2s680u\n\n=== Version ac46df9a1a984ea48a32b73214edb784863e3360 ===\n\nClients: bcdec7ca-320d-40c1-9b94-52620b5eaaea\n\n=== Idle Task Queue ===\nLast update tick: 249u\nLast update run: never\nTask queue:\n * init post-load (cleanup)\n * check-updates-on-navigation\n\nDebug log:\n\n\n",
+      "interruptedAssetRequests": 7
+    },
+    "commercial": {
+      "edition": "commercial",
+      "status": "PASS",
+      "releaseVersion": "1.0.0-beta.1",
+      "checks": {
+        "enforcedCspAndTrustedTypesHeader": true,
+        "manifestIconsAndPrecacheHashes": true,
+        "offlineColdPageAndCheckpoint": true,
+        "interruptedPrecachePreservedActiveCheckpoint": true,
+        "updateDownloaded": true,
+        "postUpdateOfflineCheckpoint": true
+      },
+      "externalRequests": [],
+      "exceptions": [],
+      "browserVersion": "158.0.8127.89",
+      "workerBeforeOffline": "NGSW Debug Info:\n\nDriver version: 21.2.26\nDriver state: NORMAL ((nominal))\nLatest manifest hash: e215a657b6d9a9e6232be5acc45cf3626ef83453\nLast update check: 1s554u\n\n=== Version e215a657b6d9a9e6232be5acc45cf3626ef83453 ===\n\nClients: 7a8554cc-f0bc-4ad9-85ec-7efb6200c421, eee685cf-0567-4874-92e9-cf1b78c4e2f7\n\n=== Idle Task Queue ===\nLast update tick: 192u\nLast update run: never\nTask queue:\n * init post-load (cleanup)\n * check-updates-on-navigation\n\nDebug log:\n\n\n",
+      "interruptedAssetRequests": 7
+    }
+  },
+  "evidence": [
+    "evidence/security/persistence-career-fixtures.json",
+    "evidence/simulations/persistence-10k-roundtrips.json",
+    "pwa-verification-results.json",
+    "../phase-09/persistence-verification.json"
+  ]
+}

@@ -1,0 +1,782 @@
+{
+  "status": "IN PROGRESS",
+  "applicationTestsPassed": 274,
+  "coverage": {
+    "measured": {
+      "statements": 94.89520647437227,
+      "branches": 90.05227308728021,
+      "functions": 95.83941605839416,
+      "lines": 96.1621552929216
+    },
+    "thresholds": {
+      "historical": {
+        "statements": 92,
+        "branches": 88,
+        "functions": 90,
+        "lines": 94
+      },
+      "release": {
+        "statements": 94,
+        "branches": 90,
+        "functions": 94,
+        "lines": 95
+      }
+    },
+    "passed": {
+      "historical": true,
+      "release": true
+    }
+  },
+  "classic": {
+    "totalAttemptedMatches": 70000,
+    "totalCompletedMatches": 70000,
+    "totalStalledMatches": 0,
+    "totalIllegalMoves": 0,
+    "totalPhantomTurns": 0,
+    "totalFalseSafeSquareChoices": 0,
+    "totalInvariantViolations": 0,
+    "maxTurnHistoryObserved": 250,
+    "shards": [
+      {
+        "id": "cfg-1-2p-classic",
+        "seed": 1001,
+        "attempted": 10000,
+        "completed": 10000,
+        "stalled": 0,
+        "invalidMoves": 0,
+        "phantomTurns": 0,
+        "falseSafeSquareChoices": 0,
+        "invariantViolations": 0,
+        "maxTurnHistory": 244
+      },
+      {
+        "id": "cfg-2-3p-classic",
+        "seed": 1002,
+        "attempted": 10000,
+        "completed": 10000,
+        "stalled": 0,
+        "invalidMoves": 0,
+        "phantomTurns": 0,
+        "falseSafeSquareChoices": 0,
+        "invariantViolations": 0,
+        "maxTurnHistory": 250
+      },
+      {
+        "id": "cfg-3-4p-classic",
+        "seed": 1003,
+        "attempted": 10000,
+        "completed": 10000,
+        "stalled": 0,
+        "invalidMoves": 0,
+        "phantomTurns": 0,
+        "falseSafeSquareChoices": 0,
+        "invariantViolations": 0,
+        "maxTurnHistory": 250
+      },
+      {
+        "id": "cfg-4-4p-mild",
+        "seed": 1004,
+        "attempted": 10000,
+        "completed": 10000,
+        "stalled": 0,
+        "invalidMoves": 0,
+        "phantomTurns": 0,
+        "falseSafeSquareChoices": 0,
+        "invariantViolations": 0,
+        "maxTurnHistory": 250
+      },
+      {
+        "id": "cfg-5-4p-strong",
+        "seed": 1005,
+        "attempted": 10000,
+        "completed": 10000,
+        "stalled": 0,
+        "invalidMoves": 0,
+        "phantomTurns": 0,
+        "falseSafeSquareChoices": 0,
+        "invariantViolations": 0,
+        "maxTurnHistory": 250
+      },
+      {
+        "id": "cfg-6-4p-custom",
+        "seed": 1006,
+        "attempted": 10000,
+        "completed": 10000,
+        "stalled": 0,
+        "invalidMoves": 0,
+        "phantomTurns": 0,
+        "falseSafeSquareChoices": 0,
+        "invariantViolations": 0,
+        "maxTurnHistory": 250
+      },
+      {
+        "id": "cfg-7-2p-hard-mirror",
+        "seed": 1007,
+        "attempted": 10000,
+        "completed": 10000,
+        "stalled": 0,
+        "invalidMoves": 0,
+        "phantomTurns": 0,
+        "falseSafeSquareChoices": 0,
+        "invariantViolations": 0,
+        "maxTurnHistory": 250
+      }
+    ]
+  },
+  "expanded": [
+    20000,
+    20000
+  ],
+  "simulations": {
+    "match-simulations-70k": {
+      "totalAttemptedMatches": 70000,
+      "totalCompletedMatches": 70000,
+      "totalStalledMatches": 0,
+      "totalIllegalMoves": 0,
+      "totalPhantomTurns": 0,
+      "totalFalseSafeSquareChoices": 0,
+      "totalInvariantViolations": 0,
+      "maxTurnHistoryObserved": 250,
+      "shards": [
+        {
+          "id": "cfg-1-2p-classic",
+          "seed": 1001,
+          "attempted": 10000,
+          "completed": 10000,
+          "stalled": 0,
+          "invalidMoves": 0,
+          "phantomTurns": 0,
+          "falseSafeSquareChoices": 0,
+          "invariantViolations": 0,
+          "maxTurnHistory": 244
+        },
+        {
+          "id": "cfg-2-3p-classic",
+          "seed": 1002,
+          "attempted": 10000,
+          "completed": 10000,
+          "stalled": 0,
+          "invalidMoves": 0,
+          "phantomTurns": 0,
+          "falseSafeSquareChoices": 0,
+          "invariantViolations": 0,
+          "maxTurnHistory": 250
+        },
+        {
+          "id": "cfg-3-4p-classic",
+          "seed": 1003,
+          "attempted": 10000,
+          "completed": 10000,
+          "stalled": 0,
+          "invalidMoves": 0,
+          "phantomTurns": 0,
+          "falseSafeSquareChoices": 0,
+          "invariantViolations": 0,
+          "maxTurnHistory": 250
+        },
+        {
+          "id": "cfg-4-4p-mild",
+          "seed": 1004,
+          "attempted": 10000,
+          "completed": 10000,
+          "stalled": 0,
+          "invalidMoves": 0,
+          "phantomTurns": 0,
+          "falseSafeSquareChoices": 0,
+          "invariantViolations": 0,
+          "maxTurnHistory": 250
+        },
+        {
+          "id": "cfg-5-4p-strong",
+          "seed": 1005,
+          "attempted": 10000,
+          "completed": 10000,
+          "stalled": 0,
+          "invalidMoves": 0,
+          "phantomTurns": 0,
+          "falseSafeSquareChoices": 0,
+          "invariantViolations": 0,
+          "maxTurnHistory": 250
+        },
+        {
+          "id": "cfg-6-4p-custom",
+          "seed": 1006,
+          "attempted": 10000,
+          "completed": 10000,
+          "stalled": 0,
+          "invalidMoves": 0,
+          "phantomTurns": 0,
+          "falseSafeSquareChoices": 0,
+          "invariantViolations": 0,
+          "maxTurnHistory": 250
+        },
+        {
+          "id": "cfg-7-2p-hard-mirror",
+          "seed": 1007,
+          "attempted": 10000,
+          "completed": 10000,
+          "stalled": 0,
+          "invalidMoves": 0,
+          "phantomTurns": 0,
+          "falseSafeSquareChoices": 0,
+          "invariantViolations": 0,
+          "maxTurnHistory": 250
+        }
+      ]
+    },
+    "expanded-6": {
+      "boardId": "hexagonal-arena",
+      "count": 6,
+      "seed": 20261206,
+      "requestedMatches": 20000,
+      "completedMatches": 20000,
+      "mixedDifficultyMatches": 48,
+      "totalRolls": 19139317,
+      "totalMoves": 15795651,
+      "captures": 421858,
+      "maxRolls": 1852,
+      "exactHomeMoves": 452318,
+      "rankedSeats": 120000,
+      "finishedPlayerSkips": 1544098,
+      "persistenceMatches": 5000,
+      "roundTrips": 55000,
+      "aiDifferentialStates": 30000,
+      "aiDiceChecks": 180000,
+      "pathCases": 30000,
+      "routeTransitions": 131500,
+      "reverseCoordinates": 1092367,
+      "status": "passed",
+      "elapsedMs": 108989.86510000001,
+      "probability": [
+        {
+          "color": "red",
+          "faces": [
+            16582,
+            16581,
+            16836,
+            16631,
+            16526,
+            16844
+          ],
+          "chiSquare": 5.7412399999999995
+        },
+        {
+          "color": "green",
+          "faces": [
+            16618,
+            16624,
+            16738,
+            16559,
+            16903,
+            16558
+          ],
+          "chiSquare": 5.31188
+        },
+        {
+          "color": "yellow",
+          "faces": [
+            16516,
+            16689,
+            16643,
+            16792,
+            16676,
+            16684
+          ],
+          "chiSquare": 2.3913199999999994
+        },
+        {
+          "color": "blue",
+          "faces": [
+            16683,
+            16644,
+            16776,
+            16571,
+            16645,
+            16681
+          ],
+          "chiSquare": 1.3536799999999998
+        },
+        {
+          "color": "purple",
+          "faces": [
+            16758,
+            16833,
+            16535,
+            16439,
+            16694,
+            16741
+          ],
+          "chiSquare": 6.686959999999999
+        },
+        {
+          "color": "orange",
+          "faces": [
+            16698,
+            16571,
+            16726,
+            16802,
+            16731,
+            16472
+          ],
+          "chiSquare": 4.4402
+        }
+      ],
+      "ai": {
+        "easy": {
+          "seats": 96,
+          "wins": 0,
+          "ranks": 503,
+          "fallbacks": 0,
+          "decisions": 23343,
+          "p95Ms": 0.024800000000027467
+        },
+        "medium": {
+          "seats": 96,
+          "wins": 17,
+          "ranks": 273,
+          "fallbacks": 0,
+          "decisions": 18961,
+          "p95Ms": 0.07010000000002492
+        },
+        "hard": {
+          "seats": 96,
+          "wins": 31,
+          "ranks": 232,
+          "fallbacks": 0,
+          "decisions": 18282,
+          "p95Ms": 0.12009999999963838
+        }
+      },
+      "scope": "Mixed games use all three shipped strategies and registered Hard lookahead. Remaining games use seeded legal selection and the same authoritative engine."
+    },
+    "expanded-8": {
+      "boardId": "octagonal-arena",
+      "count": 8,
+      "seed": 20261208,
+      "requestedMatches": 20000,
+      "completedMatches": 20000,
+      "mixedDifficultyMatches": 48,
+      "totalRolls": 36902758,
+      "totalMoves": 31380469,
+      "captures": 939759,
+      "maxRolls": 4844,
+      "exactHomeMoves": 612866,
+      "rankedSeats": 160000,
+      "finishedPlayerSkips": 3292148,
+      "persistenceMatches": 5000,
+      "roundTrips": 55000,
+      "aiDifferentialStates": 30000,
+      "aiDiceChecks": 180000,
+      "pathCases": 30000,
+      "routeTransitions": 132037,
+      "reverseCoordinates": 1479000,
+      "status": "passed",
+      "elapsedMs": 174238.4812,
+      "probability": [
+        {
+          "color": "red",
+          "faces": [
+            16904,
+            16697,
+            16487,
+            16566,
+            16595,
+            16751
+          ],
+          "chiSquare": 6.7145600000000005
+        },
+        {
+          "color": "green",
+          "faces": [
+            16429,
+            16578,
+            16786,
+            16760,
+            16808,
+            16639
+          ],
+          "chiSquare": 6.482359999999999
+        },
+        {
+          "color": "yellow",
+          "faces": [
+            16747,
+            16912,
+            16449,
+            16662,
+            16613,
+            16617
+          ],
+          "chiSquare": 7.163359999999998
+        },
+        {
+          "color": "blue",
+          "faces": [
+            16764,
+            16340,
+            16857,
+            16493,
+            16757,
+            16789
+          ],
+          "chiSquare": 12.341839999999998
+        },
+        {
+          "color": "purple",
+          "faces": [
+            16695,
+            16551,
+            16628,
+            16624,
+            16771,
+            16731
+          ],
+          "chiSquare": 1.95128
+        },
+        {
+          "color": "orange",
+          "faces": [
+            16737,
+            16575,
+            16589,
+            16768,
+            16663,
+            16668
+          ],
+          "chiSquare": 1.77992
+        },
+        {
+          "color": "pink",
+          "faces": [
+            16838,
+            16703,
+            16863,
+            16602,
+            16559,
+            16435
+          ],
+          "chiSquare": 8.319919999999998
+        },
+        {
+          "color": "teal",
+          "faces": [
+            16610,
+            16602,
+            16652,
+            16598,
+            16927,
+            16611
+          ],
+          "chiSquare": 4.99172
+        }
+      ],
+      "ai": {
+        "easy": {
+          "seats": 126,
+          "wins": 0,
+          "ranks": 869,
+          "fallbacks": 0,
+          "decisions": 54277,
+          "p95Ms": 0.0455999999994674
+        },
+        "medium": {
+          "seats": 132,
+          "wins": 18,
+          "ranks": 478,
+          "fallbacks": 0,
+          "decisions": 45937,
+          "p95Ms": 0.17749999999978172
+        },
+        "hard": {
+          "seats": 126,
+          "wins": 30,
+          "ranks": 381,
+          "fallbacks": 0,
+          "decisions": 42728,
+          "p95Ms": 0.3271000000004278
+        }
+      },
+      "scope": "Mixed games use all three shipped strategies and registered Hard lookahead. Remaining games use seeded legal selection and the same authoritative engine."
+    },
+    "dice-and-ai-differential": {
+      "dice1_8M": {
+        "totalRolls": 1800000,
+        "all16Pass": true,
+        "maxHistoryObserved": 250
+      },
+      "differential": {
+        "statesChecked": 52079,
+        "diceChecks": 312474,
+        "mismatches": 0
+      }
+    },
+    "persistence-10k-roundtrips": {
+      "matchesAttempted": 10000,
+      "matchesCompleted": 10000,
+      "roundTripsPassed": 182712,
+      "roundTripsFailed": 0,
+      "accountingMismatches": 0
+    },
+    "path-verification": {
+      "schemaVersion": "1.0.0",
+      "seed": 20260413,
+      "totalPathCasesVerified": 50000,
+      "breakdown": {
+        "yardReleaseCases": 5000,
+        "cornerTransitionCases": 5000,
+        "homeLaneCases": 5300,
+        "exactFinishCases": 5000,
+        "orientationsTested": 4,
+        "playerColorsTested": 4
+      },
+      "skippedRequiredCells": 0,
+      "incorrectLogicalPaths": 0,
+      "incorrectFinalPositions": 0,
+      "legitimateDiagonalCornerNote": "Canonical Ludo cross-board geometry transitions diagonally by (|dr|=1, |dc|=1) at the 4 inner-arm junctions ([6,5]->[5,6], [5,8]->[6,9], [8,9]->[9,8], [9,6]->[8,5]); zero unintended corner cutting occurs.",
+      "executionDurationMs": 183.94
+    },
+    "animation-benchmark": {
+      "schemaVersion": "1.0.0",
+      "environment": {
+        "nodeVersion": "v22.23.5",
+        "platform": "win32",
+        "arch": "x64",
+        "cpuModel": "13th Gen Intel(R) Core(TM) i5-13420H",
+        "logicalCores": 12
+      },
+      "dice36Transitions": {
+        "totalTested": 36,
+        "allPassed": true,
+        "maxAngleErrorDeg": 0,
+        "nominalDurationMs": 735
+      },
+      "refreshRateEquivalence": {
+        "30Hz": {
+          "elapsedMs": 766.67,
+          "frames": 23,
+          "passed": true
+        },
+        "60Hz": {
+          "elapsedMs": 750,
+          "frames": 45,
+          "passed": true
+        },
+        "90Hz": {
+          "elapsedMs": 744.44,
+          "frames": 67,
+          "passed": true
+        },
+        "120Hz": {
+          "elapsedMs": 741.67,
+          "frames": 89,
+          "passed": true
+        },
+        "144Hz": {
+          "elapsedMs": 736.11,
+          "frames": 106,
+          "passed": true
+        }
+      },
+      "schedulerFrameWorkMs": {
+        "samples": 1600,
+        "p50Ms": 0.0023,
+        "p95Ms": 0.0091,
+        "p99Ms": 0.0531,
+        "maxMs": 0.6421,
+        "targetP95Ms": 4,
+        "meetsTarget": true
+      },
+      "idleTracksAfterCompletion": 0,
+      "idleFrameLoopRunning": false,
+      "executionDurationMs": 98.89
+    },
+    "reverse-routes": {
+      "cases": 64,
+      "simultaneousTokensPerCase": 2,
+      "positions": [
+        0,
+        5,
+        25,
+        50
+      ],
+      "minDurationMs": 212,
+      "maxDurationMs": 1512,
+      "sampledSchedulerWorkP95Ms": 0.0038
+    }
+  },
+  "browser": {
+    "status": "PASS",
+    "layoutsPassed": 1100,
+    "configurationsPassed": 10,
+    "historicalWorkflows": 27,
+    "historicalWorkflowsPassed": true,
+    "configurations": [
+      {
+        "browserName": "chrome",
+        "browserVersion": "158.0.8127.89",
+        "edition": "personal",
+        "status": "passed"
+      },
+      {
+        "browserName": "chromium",
+        "browserVersion": "159.0.8154.6",
+        "edition": "personal",
+        "status": "passed"
+      },
+      {
+        "browserName": "edge",
+        "browserVersion": "158.0.4370.45",
+        "edition": "personal",
+        "status": "passed"
+      },
+      {
+        "browserName": "firefox",
+        "browserVersion": "159.0",
+        "edition": "personal",
+        "status": "passed"
+      },
+      {
+        "browserName": "webkit",
+        "browserVersion": "27.2",
+        "edition": "personal",
+        "status": "passed"
+      },
+      {
+        "browserName": "chrome",
+        "browserVersion": "158.0.8127.89",
+        "edition": "commercial",
+        "status": "passed"
+      },
+      {
+        "browserName": "chromium",
+        "browserVersion": "159.0.8154.6",
+        "edition": "commercial",
+        "status": "passed"
+      },
+      {
+        "browserName": "edge",
+        "browserVersion": "158.0.4370.45",
+        "edition": "commercial",
+        "status": "passed"
+      },
+      {
+        "browserName": "firefox",
+        "browserVersion": "159.0",
+        "edition": "commercial",
+        "status": "passed"
+      },
+      {
+        "browserName": "webkit",
+        "browserVersion": "27.2",
+        "edition": "commercial",
+        "status": "passed"
+      }
+    ],
+    "evidence": [
+      "evidence/browser/chrome/tests/personal-browser.json",
+      "evidence/browser/chromium/tests/personal-browser.json",
+      "evidence/browser/edge/tests/personal-browser.json",
+      "evidence/browser/firefox/tests/personal-browser.json",
+      "evidence/browser/webkit/tests/personal-browser.json",
+      "evidence/browser-final-commercial/chrome/tests/commercial-browser.json",
+      "evidence/browser-final-commercial/chromium/tests/commercial-browser.json",
+      "evidence/browser-final-commercial/edge/tests/commercial-browser.json",
+      "evidence/browser-final-commercial/firefox/tests/commercial-browser.json",
+      "evidence/browser-final-commercial/webkit/tests/commercial-browser.json",
+      "evidence/browser/phase05-full-browser-verification.json"
+    ]
+  },
+  "native": {
+    "originalReconciled": 6,
+    "freshAllComputer": {
+      "edition": "commercial",
+      "status": "PASS",
+      "scope": "Two consecutive matches and one replay at default motion with all seats controlled by shipped AI.",
+      "actualDice": true,
+      "matches": [
+        {
+          "elapsedMs": 454360,
+          "stats": {
+            "totalRolls": 165,
+            "totalMoves": 138,
+            "totalCaptures": 3,
+            "totalSixes": 31
+          },
+          "ranking": [
+            2,
+            1
+          ],
+          "uninterrupted": true,
+          "uniqueHistoryRecord": true,
+          "profileRewards": 0
+        },
+        {
+          "elapsedMs": 373895,
+          "stats": {
+            "totalRolls": 135,
+            "totalMoves": 113,
+            "totalCaptures": 2,
+            "totalSixes": 24
+          },
+          "ranking": [
+            1,
+            2
+          ],
+          "uninterrupted": true,
+          "uniqueHistoryRecord": true,
+          "profileRewards": 0
+        }
+      ],
+      "errors": [],
+      "apkSha256": "dd5133b5f7e7c963f9b5fe12aa86571270be63b95bda1424a770a34994c9cd4b"
+    },
+    "previousCyclesPerEdition": 200,
+    "freshUpgrades": {
+      "personal": {
+        "status": "PASS",
+        "edition": "personal",
+        "applicationId": "com.smvmsoftware.ludoarena",
+        "fromSha256": "0777d54bcac5abc9aa710e28bdab112683f8d0e9c460011610ac25c2a224bd5a",
+        "toSha256": "80e0b7ec82f9e8a079095b2521f080c7007d3a4e902c7bb00ec041ac2c8b56ea",
+        "checkpointPreserved": true,
+        "careerPreserved": true,
+        "nativeForegroundCycles": 200,
+        "elapsedMs": 76218
+      },
+      "commercial": {}
+    },
+    "finalCommercialExpanded": {
+      "edition": "commercial",
+      "applicationId": "com.smvmsoftware.ludoarena.commercial",
+      "status": "failed",
+      "completed": [
+        {
+          "count": 4,
+          "board": "classic-square",
+          "offlineLaunch": true,
+          "portrait": true,
+          "landscape": true,
+          "nativeRestore": true,
+          "observedHomeCelebration": true,
+          "replay": true,
+          "careerExactlyOnce": true,
+          "samples": {},
+          "ranking": [
+            2,
+            3,
+            1,
+            4
+          ],
+          "scenario": "Game set up in UI and completed from a prepared final checkpoint",
+          "recording": "commercial-4-finish.mp4"
+        }
+      ],
+      "errors": [],
+      "airplaneMode": true,
+      "installedSha256": "bfca1f5fa40645cd44f04f3c39ef016a72127e41e3330be530e8674ccef229aa",
+      "error": "Error: Expected persisted state did not arrive\n    at waitFor (file:///D:/Ludo/scripts/android/verify-phase07-career.mjs:61:9)\n    at async verifyExpandedAndroid (file:///D:/Ludo/scripts/android/verify-phase07e-e2e.mjs:141:32)\n    at async file:///D:/Ludo/scripts/android/run-android-emulator-e2e.mjs:331:3"
+    },
+    "freshFinalCommercialMatches": [],
+    "freshFinalCommercialPlayback": {}
+  }
+}

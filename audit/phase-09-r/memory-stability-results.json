@@ -1,0 +1,184 @@
+{
+  "status": "PASS",
+  "animationCleanup": {
+    "schemaVersion": "1.0.0",
+    "workloadsExecuted": {
+      "diceAnimations": 1000,
+      "tokenMovementAnimations": 2000,
+      "captureAnimations": 500,
+      "homeCelebrations": 500,
+      "matchRestartCycles": 250,
+      "cancellationCycles": 200,
+      "cancellationsClean": 200,
+      "boardResizeCycles": 100,
+      "resizeChecksPassed": 100
+    },
+    "retainedResourcesAfterCleanup": {
+      "activeSchedulerTracks": 0,
+      "activeFrameLoopRunning": false,
+      "pendingClockCallbacks": 0,
+      "activeFinishPopHandles": 0,
+      "activeVisualEffectHandles": 0,
+      "trailsRemaining": 0,
+      "pulsesRemaining": 0,
+      "burstsRemaining": 0
+    },
+    "heapMetrics": {
+      "heapBeforeBytes": 11268928,
+      "heapAfterBytes": 11508480,
+      "heapDeltaKiB": 233.94,
+      "samples": [
+        {
+          "stage": "initial",
+          "heapUsedBytes": 11268928
+        },
+        {
+          "stage": "dice-warmup",
+          "heapUsedBytes": 11287448
+        },
+        {
+          "stage": "after-cleanup",
+          "heapUsedBytes": 11508480
+        }
+      ],
+      "gcMethodologyNote": "V8 heapUsed after explicit GC at each sample. The first 100 dice cycles warm the scheduler."
+    },
+    "executionDurationMs": 439.21
+  },
+  "scope": "Explicit Node GC and retained animation resources",
+  "emulatorNativeProcessSnapshot": {
+    "capturedAt": "2026-12-04T01:54:18.4327948+05:30",
+    "scope": "One native process memory sample on the dedicated API 36 emulator",
+    "assembly": "com.smvmsoftware.ludoarena.commercial",
+    "entries": [
+      "Native Heap:        0                           1228",
+      "Graphics:        0                              0",
+      "TOTAL PSS:    28029            TOTAL RSS:    98932       TOTAL SWAP PSS:    23271"
+    ]
+  },
+  "browserSaveResumeCycles": {
+    "personal": {
+      "edition": "personal",
+      "count": 8,
+      "requested": 250,
+      "completed": 250,
+      "durationMs": 36376,
+      "samples": [
+        {
+          "cycle": 0,
+          "counters": {
+            "JSEventListeners": 86,
+            "Nodes": 1686,
+            "JSHeapUsedSize": 5403700
+          }
+        },
+        {
+          "cycle": 50,
+          "counters": {
+            "JSEventListeners": 81,
+            "Nodes": 1659,
+            "JSHeapUsedSize": 6859164
+          }
+        },
+        {
+          "cycle": 100,
+          "counters": {
+            "JSEventListeners": 81,
+            "Nodes": 1659,
+            "JSHeapUsedSize": 7080444
+          }
+        },
+        {
+          "cycle": 150,
+          "counters": {
+            "JSEventListeners": 81,
+            "Nodes": 1659,
+            "JSHeapUsedSize": 7166388
+          }
+        },
+        {
+          "cycle": 200,
+          "counters": {
+            "JSEventListeners": 81,
+            "Nodes": 1659,
+            "JSHeapUsedSize": 7266400
+          }
+        },
+        {
+          "cycle": 250,
+          "counters": {
+            "JSEventListeners": 81,
+            "Nodes": 1659,
+            "JSHeapUsedSize": 7361248
+          }
+        }
+      ]
+    },
+    "commercial": {
+      "edition": "commercial",
+      "count": 8,
+      "requested": 250,
+      "completed": 250,
+      "durationMs": 36781,
+      "samples": [
+        {
+          "cycle": 0,
+          "counters": {
+            "JSEventListeners": 86,
+            "Nodes": 1686,
+            "JSHeapUsedSize": 5379204
+          }
+        },
+        {
+          "cycle": 50,
+          "counters": {
+            "JSEventListeners": 81,
+            "Nodes": 1659,
+            "JSHeapUsedSize": 6857256
+          }
+        },
+        {
+          "cycle": 100,
+          "counters": {
+            "JSEventListeners": 81,
+            "Nodes": 1659,
+            "JSHeapUsedSize": 7078680
+          }
+        },
+        {
+          "cycle": 150,
+          "counters": {
+            "JSEventListeners": 81,
+            "Nodes": 1659,
+            "JSHeapUsedSize": 7156020
+          }
+        },
+        {
+          "cycle": 200,
+          "counters": {
+            "JSEventListeners": 81,
+            "Nodes": 1659,
+            "JSHeapUsedSize": 7265244
+          }
+        },
+        {
+          "cycle": 250,
+          "counters": {
+            "JSEventListeners": 81,
+            "Nodes": 1950,
+            "JSHeapUsedSize": 7363248
+          }
+        }
+      ]
+    }
+  },
+  "unqualified": [
+    "Longitudinal per-process native PSS and graphics memory on physical Android"
+  ],
+  "evidence": [
+    "evidence/memory/memory-benchmark.json",
+    "soak-test-results.json",
+    "evidence/web-reliability/stability/personal-offline-save-resume.json",
+    "evidence/web-reliability/stability/commercial-offline-save-resume.json"
+  ]
+}

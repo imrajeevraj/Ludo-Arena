@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "edition": "personal",
+  "applicationId": "com.smvmsoftware.ludoarena",
+  "requiredMs": 28800000,
+  "totals": {
+    "completedMatches": 2,
+    "replays": 2,
+    "rolls": 5287,
+    "captures": 242,
+    "foregrounds": 0
+  },
+  "soakElapsedMs": 28801191,
+  "elapsedMs": 28809929
+}

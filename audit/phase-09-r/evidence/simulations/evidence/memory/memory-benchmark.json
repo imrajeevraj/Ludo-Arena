@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.0.0",
+  "workloadsExecuted": {
+    "diceAnimations": 1000,
+    "tokenMovementAnimations": 2000,
+    "captureAnimations": 500,
+    "homeCelebrations": 0,
+    "matchRestartCycles": 100,
+    "cancellationCycles": 200,
+    "cancellationsClean": 200,
+    "boardResizeCycles": 100,
+    "resizeChecksPassed": 100
+  },
+  "retainedResourcesAfterCleanup": {
+    "activeSchedulerTracks": 0,
+    "activeFrameLoopRunning": false,
+    "pendingClockCallbacks": 0,
+    "activeFinishPopHandles": 0,
+    "activeVisualEffectHandles": 0,
+    "trailsRemaining": 0,
+    "pulsesRemaining": 0,
+    "burstsRemaining": 0
+  },
+  "heapMetrics": {
+    "heapBeforeBytes": 7703568,
+    "heapAfterBytes": 22394008,
+    "heapDeltaKiB": 14346.13,
+    "samples": [
+      {
+        "stage": "initial",
+        "heapUsedBytes": 7703568
+      },
+      {
+        "stage": "dice-warmup",
+        "heapUsedBytes": 7161440
+      },
+      {
+        "stage": "after-cleanup",
+        "heapUsedBytes": 22394008
+      }
+    ],
+    "gcMethodologyNote": "V8 heapUsed without forced GC. Temporary allocation growth is expected prior to major GC."
+  },
+  "executionDurationMs": 766.7
+}

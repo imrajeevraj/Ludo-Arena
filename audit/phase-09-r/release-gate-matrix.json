@@ -1,0 +1,498 @@
+{
+  "testedCommit": "dd0686d920fae75064a126aecfb6975325a7c0f4",
+  "gates": [
+    {
+      "id": "G01",
+      "title": "Baseline reconciliation",
+      "verdict": "PASS",
+      "requirement": "Confirm source, history and original thresholds",
+      "actual": "8 artifact and 6 playback hashes reconciled",
+      "method": "Independent SHA-256 and comparison with historical receipts",
+      "evidence": [
+        "baseline-verification.json"
+      ],
+      "testedCommit": "dd0686d920fae75064a126aecfb6975325a7c0f4",
+      "verificationCommit": "0369f0cb063004910e056d34aedfb0f971a29d93",
+      "applicability": [
+        "Web",
+        "PWA",
+        "Android"
+      ]
+    },
+    {
+      "id": "G02",
+      "title": "Historical regression suite",
+      "verdict": "IN PROGRESS",
+      "requirement": "273 tests, 27 workflows and preserved historical functionality",
+      "actual": "274 tests, 27 historical workflows and 6 original native matches",
+      "method": "Vitest, authoritative simulations, browser and native E2E receipts",
+      "evidence": [
+        "final-verification-matrix.json"
+      ],
+      "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
+      "verificationCommit": "0369f0cb063004910e056d34aedfb0f971a29d93",
+      "applicability": [
+        "Web",
+        "PWA",
+        "Android"
+      ]
+    },
+    {
+      "id": "G03",
+      "title": "Coverage thresholds",
+      "verdict": "PASS",
+      "requirement": "At least 94% statements, 90% branches, 94% functions and 95% lines",
+      "actual": {
+        "statements": 94.89520647437227,
+        "branches": 90.05227308728021,
+        "functions": 95.83941605839416,
+        "lines": 96.1621552929216
+      },
+      "method": "V8 and original independent coverage evaluator",
+      "evidence": [
+        "evidence/test-runs/coverage-full-suite.json"
+      ],
+      "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
+      "verificationCommit": "0369f0cb063004910e056d34aedfb0f971a29d93",
+      "applicability": [
+        "Web",
+        "PWA",
+        "Android"
+      ]
+    },
+    {
+      "id": "G04",
+      "title": "Production builds",
+      "verdict": "PASS",
+      "requirement": "Build both production editions for Web and Android",
+      "actual": {
+        "personal": {
+          "status": "PASS",
+          "initialBytes": 493230,
+          "precacheAssets": 77,
+          "archive": "dist/phase09r-web/LudoArena-1.0.0-beta.1-personal-web-pwa.zip",
+          "sha256": "9278ea9d8cc9a07bce04498fb37de147b8791c7968fc80881be7b570c3092c81"
+        },
+        "commercial": {
+          "status": "PASS",
+          "initialBytes": 492800,
+          "precacheAssets": 77,
+          "archive": "dist/phase09r-web/LudoArena-1.0.0-beta.1-commercial-web-pwa.zip",
+          "sha256": "2dc9ae45efaa098d2f273178bbcc877f3eb795f2df27821b51fc74e52e11cdb5"
+        }
+      },
+      "method": "Node 22 production build, Gradle and payload comparison",
+      "evidence": [
+        "evidence/artifacts/reproduction.json"
+      ],
+      "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
+      "verificationCommit": "0369f0cb063004910e056d34aedfb0f971a29d93",
+      "applicability": [
+        "Web",
+        "PWA",
+        "Android"
+      ]
+    },
+    {
+      "id": "G05",
+      "title": "Bundle budgets",
+      "verdict": "PASS",
+      "requirement": "Initial bytes ≤500,000 per edition",
+      "actual": {
+        "personal": 493230,
+        "commercial": 491500
+      },
+      "method": "Production initial asset calculation",
+      "evidence": [
+        "release-manifest.json"
+      ],
+      "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
+      "verificationCommit": "0369f0cb063004910e056d34aedfb0f971a29d93",
+      "applicability": [
+        "Web",
+        "PWA",
+        "Android"
+      ]
+    },
+    {
+      "id": "G06",
+      "title": "Browser qualification",
+      "verdict": "PASS",
+      "requirement": "1,100 layout checks and 27 historical workflows",
+      "actual": "1100 layouts and 27 historical workflows",
+      "method": "Installed Chrome, Edge and Playwright Firefox, WebKit and Chromium",
+      "evidence": [
+        "browser-verification-results.json"
+      ],
+      "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
+      "verificationCommit": "0369f0cb063004910e056d34aedfb0f971a29d93",
+      "applicability": [
+        "Web",
+        "PWA"
+      ]
+    },
+    {
+      "id": "G07",
+      "title": "PWA qualification",
+      "verdict": "PASS",
+      "requirement": "Install, offline relaunch, interrupted cache and update for both editions",
+      "actual": {
+        "personal": [
+          "PASS",
+          "PASS"
+        ],
+        "commercial": [
+          "PASS",
+          "PASS"
+        ]
+      },
+      "method": "Persistent isolated Chrome profiles and deployed-policy local origin",
+      "evidence": [
+        "pwa-verification-results.json"
+      ],
+      "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
+      "verificationCommit": "0369f0cb063004910e056d34aedfb0f971a29d93",
+      "applicability": [
+        "PWA"
+      ]
+    },
+    {
+      "id": "G08",
+      "title": "Gameplay integrity",
+      "verdict": "PASS",
+      "requirement": "Authoritative match, dice, route and animation workloads with zero integrity violations",
+      "actual": {
+        "expandedMatches": [
+          20000,
+          20000
+        ],
+        "dice": {
+          "totalRolls": 1800000,
+          "all16Pass": true,
+          "maxHistoryObserved": 250
+        },
+        "differential": {
+          "statesChecked": 52079,
+          "diceChecks": 312474,
+          "mismatches": 0
+        }
+      },
+      "method": "Seeded engine and animation verification",
+      "evidence": [
+        "final-verification-matrix.json"
+      ],
+      "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
+      "verificationCommit": "0369f0cb063004910e056d34aedfb0f971a29d93",
+      "applicability": [
+        "Web",
+        "PWA",
+        "Android"
+      ]
+    },
+    {
+      "id": "G09",
+      "title": "AI qualification",
+      "verdict": "PASS",
+      "requirement": "Original p95 ceilings and production-strength tournament criteria",
+      "actual": {
+        "trials": 4,
+        "classicTournamentMatches": 70000
+      },
+      "method": "P03.11 original sample, held-out tournament and expanded engine",
+      "evidence": [
+        "ai-performance-results.json"
+      ],
+      "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
+      "verificationCommit": "0369f0cb063004910e056d34aedfb0f971a29d93",
+      "applicability": [
+        "Web",
+        "PWA",
+        "Android"
+      ]
+    },
+    {
+      "id": "G10",
+      "title": "Persistence integrity",
+      "verdict": "PASS",
+      "requirement": "Zero loss, invalid acceptance or round-trip failures",
+      "actual": {
+        "matchesAttempted": 10000,
+        "matchesCompleted": 10000,
+        "roundTripsPassed": 182712,
+        "roundTripsFailed": 0,
+        "accountingMismatches": 0
+      },
+      "method": "10k persistence matches, local validation and package upgrade",
+      "evidence": [
+        "persistence-integrity-results.json"
+      ],
+      "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
+      "verificationCommit": "0369f0cb063004910e056d34aedfb0f971a29d93",
+      "applicability": [
+        "Web",
+        "PWA",
+        "Android"
+      ]
+    },
+    {
+      "id": "G11",
+      "title": "Career integrity",
+      "verdict": "PASS",
+      "requirement": "Exactly-once rewards, safe profile deletion and upgrade preservation",
+      "actual": {
+        "status": "PASS",
+        "elapsedMs": 1205,
+        "seed": "0x18bb65e4",
+        "playerCounts": [
+          2,
+          3,
+          4,
+          6,
+          8
+        ],
+        "invalidSaveRejections": 10000,
+        "invalidCareerRejections": 10000,
+        "duplicateCompletionRejections": 10000,
+        "incompatibleCommercialSaveRejections": 1000,
+        "deletedProfileRedacted": true,
+        "deletedProfileResurrected": false,
+        "scope": "Deterministic local validator and ledger fixtures"
+      },
+      "method": "Ledger fixtures plus unchanged-candidate native restoration",
+      "evidence": [
+        "persistence-integrity-results.json"
+      ],
+      "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
+      "verificationCommit": "0369f0cb063004910e056d34aedfb0f971a29d93",
+      "applicability": [
+        "Web",
+        "PWA",
+        "Android"
+      ]
+    },
+    {
+      "id": "G12",
+      "title": "Android performance",
+      "verdict": "FAIL",
+      "requirement": "Default motion p95 interval ≤20 ms",
+      "actual": "Idle p95 66.7 ms and max motion-stage p95 533.4 ms",
+      "method": "Untraced WebView rAF, native FrameTimeline and control experiment",
+      "evidence": [
+        "android-performance-results.json"
+      ],
+      "testedCommit": "dd0686d920fae75064a126aecfb6975325a7c0f4",
+      "verificationCommit": "0369f0cb063004910e056d34aedfb0f971a29d93",
+      "applicability": [
+        "Android"
+      ]
+    },
+    {
+      "id": "G13",
+      "title": "Extended soak testing",
+      "verdict": "IN PROGRESS",
+      "requirement": "Five elapsed 8/8/8/4/8-hour workloads on applicable candidate payloads",
+      "actual": {
+        "priorCompletedModes": 5,
+        "updatedCommercialOffline": {
+          "status": "IN PROGRESS",
+          "invocation": {
+            "ed": "commercial",
+            "mode": "offline",
+            "durationSeconds": 28800,
+            "startedAt": "2026-12-04T01:45:39.8420891+05:30",
+            "pid": 27456,
+            "archiveSha256": "dcabc8d1344c57e1952eda65a080fd45a4465a44e2f62e1db5558da239b789b9",
+            "manifestSha256": "3de8b8c7d0c29e4be905ea9ed00b92120fa1db51445a6beb94a8beac5c141483",
+            "sourceCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
+            "log": "dist/phase09r-final-commercial-offline.ndjson"
+          },
+          "lastObservation": {
+            "edition": "commercial",
+            "mode": "offline",
+            "status": "RUNNING",
+            "requiredMs": 28800000,
+            "elapsedMs": 780221,
+            "timestamp": "2026-12-03T20:28:41.366Z",
+            "totals": {
+              "completedMatches": 0,
+              "restarts": 0,
+              "savedAndResumed": 12,
+              "foregrounds": 0,
+              "rolls": 0,
+              "captures": 0
+            },
+            "currentRolls": 1035,
+            "browserVersion": "159.0.8154.6"
+          },
+          "heartbeatsAndTerminalRecords": 13,
+          "evidence": "evidence/soak-tests/final-commercial-offline.ndjson"
+        }
+      },
+      "method": "Reconcile monotonic elapsed receipts and per-edition artifact provenance",
+      "evidence": [
+        "soak-test-register.json",
+        "soak-test-results.json"
+      ],
+      "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
+      "verificationCommit": "0369f0cb063004910e056d34aedfb0f971a29d93",
+      "applicability": [
+        "Web",
+        "PWA",
+        "Android"
+      ]
+    },
+    {
+      "id": "G14",
+      "title": "Physical-device qualification",
+      "verdict": "BLOCKED",
+      "requirement": "Qualify supported low, mid and high device tiers",
+      "actual": "Zero attached qualifying physical devices",
+      "method": "ADB inventory and device-tier protocol",
+      "evidence": [
+        "physical-device-results.json"
+      ],
+      "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
+      "verificationCommit": "0369f0cb063004910e056d34aedfb0f971a29d93",
+      "applicability": [
+        "Android"
+      ]
+    },
+    {
+      "id": "G15",
+      "title": "Human TalkBack qualification",
+      "verdict": "BLOCKED",
+      "requirement": "Human TalkBack walkthrough on physical Android",
+      "actual": "No operator or physical device evidence",
+      "method": "Manual protocol and separate browser accessibility evidence",
+      "evidence": [
+        "14_TALKBACK_MANUAL_QUALIFICATION.md"
+      ],
+      "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
+      "verificationCommit": "0369f0cb063004910e056d34aedfb0f971a29d93",
+      "applicability": [
+        "Android"
+      ]
+    },
+    {
+      "id": "G16",
+      "title": "Hardware feedback",
+      "verdict": "BLOCKED",
+      "requirement": "Verify audio and haptic output on hardware",
+      "actual": "Software bridge is observable. Physical output is unmeasured",
+      "method": "Physical sensory verification protocol",
+      "evidence": [
+        "12_PHYSICAL_DEVICE_QUALIFICATION_REPORT.md"
+      ],
+      "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
+      "verificationCommit": "0369f0cb063004910e056d34aedfb0f971a29d93",
+      "applicability": [
+        "Android"
+      ]
+    },
+    {
+      "id": "G17",
+      "title": "Edition isolation",
+      "verdict": "PASS",
+      "requirement": "Commercial fair only, isolated IDs and no experimental Expert",
+      "actual": {
+        "artifactChecks": "PASS",
+        "commercialRejections": 1000
+      },
+      "method": "Compiled bytes, package identity, runtime edition and local validation",
+      "evidence": [
+        "edition-isolation-results.json"
+      ],
+      "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
+      "verificationCommit": "0369f0cb063004910e056d34aedfb0f971a29d93",
+      "applicability": [
+        "Web",
+        "PWA",
+        "Android"
+      ]
+    },
+    {
+      "id": "G18",
+      "title": "Security and privacy",
+      "verdict": "PASS",
+      "requirement": "Defensive audits, local-only data and enforced policies",
+      "actual": {
+        "npm": {
+          "npm-all": 0,
+          "npm-production": 0
+        },
+        "osvMatches": 0,
+        "secretsUnresolved": 0
+      },
+      "method": "Dependency APIs, redacted repo scan and safe shipped runtime validation",
+      "evidence": [
+        "security-verification.json"
+      ],
+      "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
+      "verificationCommit": "0369f0cb063004910e056d34aedfb0f971a29d93",
+      "applicability": [
+        "Web",
+        "PWA",
+        "Android"
+      ]
+    },
+    {
+      "id": "G19",
+      "title": "Production signing",
+      "verdict": "BLOCKED",
+      "requirement": "Owner-authorized Android release signing and validated fingerprints",
+      "actual": "QA APKs debug-signed. Release APKs and AABs unsigned",
+      "method": "Android SDK signature verification and required key availability",
+      "evidence": [
+        "release-manifest.json",
+        "21_PRODUCTION_SIGNING_REPORT.md"
+      ],
+      "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
+      "verificationCommit": "0369f0cb063004910e056d34aedfb0f971a29d93",
+      "applicability": [
+        "Android"
+      ]
+    },
+    {
+      "id": "G20",
+      "title": "Release artifact integrity",
+      "verdict": "PASS",
+      "requirement": "All eight candidate artifacts pass independent SHA-256 checks",
+      "actual": "8 verified archives",
+      "method": "SHA-256, archive structure, package and bundle integrity",
+      "evidence": [
+        "release-manifest.json",
+        "SHA256SUMS.txt"
+      ],
+      "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
+      "verificationCommit": "0369f0cb063004910e056d34aedfb0f971a29d93",
+      "applicability": [
+        "Web",
+        "PWA",
+        "Android"
+      ]
+    },
+    {
+      "id": "G21",
+      "title": "Remote release readiness",
+      "verdict": "BLOCKED",
+      "requirement": "Protected branch and environment, remote CI and verified hosting",
+      "actual": {
+        "repositoryStatus": 200,
+        "workflows": 0,
+        "pagesStatus": 404,
+        "protectionStatus": 401
+      },
+      "method": "Read-only Git references and GitHub API from current access",
+      "evidence": [
+        "evidence/artifacts/remote-api.json"
+      ],
+      "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
+      "verificationCommit": "0369f0cb063004910e056d34aedfb0f971a29d93",
+      "applicability": [
+        "Web",
+        "PWA",
+        "Android"
+      ]
+    }
+  ]
+}

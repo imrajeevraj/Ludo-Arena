@@ -1,0 +1,38 @@
+﻿{
+    "":  {
+             "status":  200,
+             "repository":  "imrajeevraj/Ludo-Arena",
+             "defaultBranch":  "main",
+             "commit":  null,
+             "workflows":  null,
+             "protected":  null,
+             "configured":  true
+         },
+    "/branches/main":  {
+                           "status":  200,
+                           "repository":  null,
+                           "defaultBranch":  null,
+                           "commit":  "efbc038009f891fa463a60f184ae7afaa676abb5",
+                           "workflows":  null,
+                           "protected":  false,
+                           "configured":  true
+                       },
+    "/branches/main/protection":  {
+                                      "status":  401
+                                  },
+    "/actions/workflows":  {
+                               "status":  200,
+                               "repository":  null,
+                               "defaultBranch":  null,
+                               "commit":  null,
+                               "workflows":  0,
+                               "protected":  null,
+                               "configured":  true
+                           },
+    "/pages":  {
+                   "status":  404
+               },
+    "/actions/secrets":  {
+                             "status":  401
+                         }
+}

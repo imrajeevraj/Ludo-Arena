@@ -1,0 +1,107 @@
+{
+  "statusCounts": {
+    "RESOLVED": 3,
+    "BLOCKED": 3,
+    "OPEN": 1
+  },
+  "records": [
+    {
+      "id": "REC-028",
+      "originalPhase": "Phase 00",
+      "originalSeverity": "Medium",
+      "currentSeverity": "High",
+      "rootCause": "Historic content security and vulnerable dependencies",
+      "remediation": "Shipped CSP, Trusted Types and locked dependencies",
+      "verificationMethod": "Defensive dependency and runtime checks",
+      "evidence": "security-verification.json",
+      "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
+      "outstandingDependency": "Production host policy verification tracked separately",
+      "releaseImpact": "Local controls qualified",
+      "status": "RESOLVED"
+    },
+    {
+      "id": "REC-031",
+      "originalPhase": "Phase 00",
+      "originalSeverity": "Medium",
+      "currentSeverity": "High",
+      "rootCause": "Owner-managed remote release controls require configuration",
+      "remediation": "Local edition-aware workflows and archive automation",
+      "verificationMethod": "Read-only repository, main, workflow and Pages API",
+      "evidence": "evidence/artifacts/remote-api.json",
+      "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
+      "outstandingDependency": "Repository governance, CI and hosting access",
+      "releaseImpact": "Public distribution",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "REC-032",
+      "originalPhase": "Phase 00",
+      "originalSeverity": "High",
+      "currentSeverity": "High",
+      "rootCause": "Production key and real-device qualification are unavailable",
+      "remediation": "Reproducible unsigned candidate and verified test APK",
+      "verificationMethod": "Android SDK verification and ADB inventory",
+      "evidence": "release-manifest.json",
+      "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
+      "outstandingDependency": "Owner key, signing authorization and hardware",
+      "releaseImpact": "Android distribution",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "P06-PERF-01",
+      "originalPhase": "Phase 06",
+      "originalSeverity": "High",
+      "currentSeverity": "High",
+      "rootCause": "App and compositor deadline misses with slow baseline presentation",
+      "remediation": "Preserved Phase 09 renderer optimization and measured a QA-only shadow control",
+      "verificationMethod": "Untraced rAF profiling and Perfetto on verified APK",
+      "evidence": "android-performance-results.json",
+      "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
+      "outstandingDependency": "Hardware comparison and validated app/native remediation",
+      "releaseImpact": "Android production runtime",
+      "status": "OPEN"
+    },
+    {
+      "id": "P09R-AI-LATENCY",
+      "originalPhase": "Phase 09",
+      "originalSeverity": "High",
+      "currentSeverity": "High",
+      "rootCause": "Historical timing variation on a shared host",
+      "remediation": "Capture actual values with the original sample sizes and thresholds",
+      "verificationMethod": "P03.11 repeat runs",
+      "evidence": "ai-performance-results.json",
+      "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
+      "outstandingDependency": "None for current benchmark",
+      "releaseImpact": "Shared production AI",
+      "status": "RESOLVED"
+    },
+    {
+      "id": "P09R-TALKBACK",
+      "originalPhase": "Phase 09",
+      "originalSeverity": "High",
+      "currentSeverity": "High",
+      "rootCause": "No physical device or human walkthrough evidence",
+      "remediation": "Prepared script and full-match protocol",
+      "verificationMethod": "Manual TalkBack and sensory testing",
+      "evidence": "14_TALKBACK_MANUAL_QUALIFICATION.md",
+      "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
+      "outstandingDependency": "Human operator and supported physical devices",
+      "releaseImpact": "Android distribution",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "P09R-COMMERCIAL-ODDS",
+      "originalPhase": "Phase 09-R",
+      "originalSeverity": "High",
+      "currentSeverity": "High",
+      "rootCause": "Commercial AOT output retained unreachable custom odds generation and shared Personal AI probability modeling",
+      "remediation": "Replace the dice provider and AI probability analyzer for Commercial production",
+      "verificationMethod": "Compiled bundle inspection, runtime URL and local save checks, and fair dice regression spec",
+      "evidence": "edition-isolation-results.json",
+      "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
+      "outstandingDependency": "Refreshed Commercial offline elapsed soak",
+      "releaseImpact": "Commercial qualification",
+      "status": "RESOLVED"
+    }
+  ]
+}

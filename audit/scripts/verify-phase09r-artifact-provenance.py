@@ -157,7 +157,7 @@ def main():
         write(EVIDENCE / 'reproduction.json', reproduction)
         if reproduction['status'] != 'PASS':
             raise SystemExit('One or more fresh builds differ from the original runtime payload')
-    print(f'Verified {len(packages)} original archives')
+    print(f'Verified {len(packages)} candidate archives')
 
 
 def include_final_commercial(packages, original_web):

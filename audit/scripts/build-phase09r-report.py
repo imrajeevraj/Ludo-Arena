@@ -227,12 +227,17 @@ def main():
        'pwa-verification-results.json', '../phase-09/persistence-verification.json')
     memory = read(RAW / 'memory/memory-benchmark.json')
     memory_sample = read(RAW / 'memory/final-commercial-native-sample.json')
+    web_reliability = {edition: read(RAW / f'web-reliability/stability/{edition}-offline-save-resume.json')
+                       for edition in EDITIONS}
     report('memory-stability-results', {
         'status': state(bool(memory), bool(memory) and not any(memory['retainedResourcesAfterCleanup'].values())),
         'animationCleanup': memory, 'scope': 'Explicit Node GC and retained animation resources',
         'emulatorNativeProcessSnapshot': memory_sample,
+        'browserSaveResumeCycles': web_reliability,
         'unqualified': ['Longitudinal per-process native PSS and graphics memory on physical Android'] ,
-    }, 'evidence/memory/memory-benchmark.json', 'soak-test-results.json')
+    }, 'evidence/memory/memory-benchmark.json', 'soak-test-results.json',
+       'evidence/web-reliability/stability/personal-offline-save-resume.json',
+       'evidence/web-reliability/stability/commercial-offline-save-resume.json')
     physical_inventory = read(RAW / 'physical-devices/inventory.json')
     physical = report('physical-device-results', {
         'status': 'BLOCKED', 'inventory': physical_inventory, 'qualifyingPhysicalDevicesTested': 0,
@@ -559,6 +564,9 @@ def build_markdown(base, summary, gates, qa, native, ai, pwa, security, persiste
     rolls = game['dice-and-ai-differential'].get('dice1_8M', {}).get('totalRolls', 0)
     invalid = game['dice-and-ai-differential'].get('differential', {}).get('mismatches')
     memory_delta = memory.get('heapMetrics', {}).get('heapDeltaKiB', 'unavailable')
+    memory_scope = read(ROOT / 'memory-stability-results.json')
+    web_cycles = memory_scope['browserSaveResumeCycles']
+    browser_cycles = ', '.join(f"{edition} {row.get('completed', 0)}" for edition, row in web_cycles.items())
     decisions_table = f"""| Target | Decision | Remaining gates |
 | --- | --- | --- |
 {decisions}"""
@@ -619,7 +627,7 @@ The original offline attempt stopped at a contradictory checkpoint ranking. The 
 """),
         ('06_MEMORY_AND_RESOURCE_STABILITY_REPORT', 'Memory and resource stability report', f"""
 The explicit-GC Node workload exercised 1,000 dice, 2,000 moves, 500 captures, 500 Home celebrations, 250 restarts, 200 cancellations and 100 resizes. It reported a {memory_delta} KiB heap delta and zero retained animation resources after cleanup.
-The result covers retained scheduler tracks and related effects under fixed stress. The elapsed receipts measure progress and errors. Longitudinal native PSS and graphics memory on physical Android remain unverified.
+The separate offline browser cycle receipts include sampled listener, DOM node and JS heap counts. Completed cycles are {browser_cycles}. The native profile contains one emulator memory snapshot. Longitudinal native PSS and graphics memory on physical Android remain unverified.
 
 {sources('memory-stability-results.json', 'evidence/memory/memory-benchmark.json', 'soak-test-results.json')}
 """),
@@ -723,10 +731,10 @@ The tested local Web origin applied CSP and Trusted Types. Android packages cons
 """),
         ('19_PRIVACY_AND_LOCAL_DATA_VERIFICATION', 'Privacy and local data verification', """
 The local tested Web origins recorded zero third-party network requests. The persistence fixtures exercise malformed local data, deletion, recovery and duplicate suppression without using personal data.
-Profiles, match snapshots, Career receipts and preferences are local on the tested devices. Clearing storage or uninstalling can remove local data, subject to Android backup controls and the platform's own policies.
+The native Android app includes committed match checkpoints and preferences in configured OS backup and device transfer. It excludes Career ledgers, temporary writes and WebView cache data. These rules apply to OS-managed storage. Ludo Arena does not transmit local game data during the tested workflows.
 Keep public privacy policy, support contact and Play declarations consistent with the final signed app and hosting configuration. Owner approval and published listings remain pending.
 
-[Runtime security evidence](security-verification.json) [Persistence evidence](persistence-integrity-results.json)
+[Runtime security evidence](security-verification.json) [Persistence evidence](persistence-integrity-results.json) [Modern Android backup rules](../../android/app/src/main/res/xml/data_extraction_rules.xml) [Legacy Android backup rules](../../android/app/src/main/res/xml/backup_rules.xml)
 """),
         ('20_RELEASE_ARTIFACT_VERIFICATION', 'Release artifact verification', f"""
 Eight original release-candidate archives were rehashed. The Android SDK and Bundletool validated APK and AAB metadata, application IDs, debug flags, alignment, signatures and bundle structure.

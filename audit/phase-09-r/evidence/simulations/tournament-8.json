@@ -1,0 +1,52 @@
+{
+  "boardId": "octagonal-arena",
+  "count": 8,
+  "seed": 20261208,
+  "requestedMatches": 240,
+  "completedMatches": 240,
+  "mixedDifficultyMatches": 240,
+  "totalRolls": 799877,
+  "totalMoves": 707895,
+  "captures": 47990,
+  "maxRolls": 5308,
+  "exactHomeMoves": 7141,
+  "rankedSeats": 1920,
+  "finishedPlayerSkips": 93611,
+  "persistenceMatches": 0,
+  "roundTrips": 0,
+  "aiDifferentialStates": 0,
+  "aiDiceChecks": 0,
+  "pathCases": 0,
+  "routeTransitions": 0,
+  "reverseCoordinates": 0,
+  "status": "passed",
+  "elapsedMs": 29463.3575,
+  "probability": [],
+  "ai": {
+    "easy": {
+      "seats": 640,
+      "wins": 1,
+      "ranks": 4436,
+      "fallbacks": 0,
+      "decisions": 277726,
+      "p95Ms": 0.022800000002462184
+    },
+    "medium": {
+      "seats": 640,
+      "wins": 100,
+      "ranks": 2240,
+      "fallbacks": 0,
+      "decisions": 214989,
+      "p95Ms": 0.07690000000002328
+    },
+    "hard": {
+      "seats": 640,
+      "wins": 139,
+      "ranks": 1964,
+      "fallbacks": 0,
+      "decisions": 215180,
+      "p95Ms": 0.1281000000003587
+    }
+  },
+  "scope": "Mixed games use all three shipped strategies and registered Hard lookahead. Remaining games use seeded legal selection and the same authoritative engine."
+}

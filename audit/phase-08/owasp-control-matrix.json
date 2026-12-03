@@ -1,0 +1,31 @@
+{
+  "assessment": "2026-12-03",
+  "internalAssessment": true,
+  "controls": [
+    {
+      "control": "ASVS 5.0.0 V1/V3",
+      "scope": "Encoding, sanitization and browser security",
+      "result": "PASS"
+    },
+    {
+      "control": "ASVS 5.0.0 V2/V14",
+      "scope": "Validation and protection of local data",
+      "result": "PASS"
+    },
+    {
+      "control": "MASVS-STORAGE / MASVS-PLATFORM",
+      "scope": "App-sandbox storage and local WebView origin",
+      "result": "PASS"
+    },
+    {
+      "control": "MASVS-CODE / MASVS-PRIVACY",
+      "scope": "Dependency assessment and observed network behavior",
+      "result": "PASS"
+    },
+    {
+      "control": "ASVS authentication and session controls",
+      "scope": "Remote authentication and online sessions are outside this offline application",
+      "result": "NOT_APPLICABLE"
+    }
+  ]
+}

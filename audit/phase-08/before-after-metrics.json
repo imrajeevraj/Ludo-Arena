@@ -1,0 +1,41 @@
+{
+  "before": {
+    "score": 94.85,
+    "units": 253,
+    "layouts": 220,
+    "simulations": 110000,
+    "worstStageP95Ms": 83.4
+  },
+  "after": {
+    "score": 95.55,
+    "units": {
+      "passed": 255,
+      "failed": 0
+    },
+    "layouts": 220,
+    "simulations": 110000,
+    "worstStageP95Ms": 116.69999999999982,
+    "npmAdvisories": {
+      "full": 0,
+      "production": 0
+    }
+  },
+  "bundle": [
+    {
+      "edition": "personal",
+      "beforeKb": 491.69,
+      "rawKb": 493.13,
+      "transferKb": 130.83,
+      "totalPackagedBytes": 981725,
+      "offlinePrefetchAssetBytes": 884457
+    },
+    {
+      "edition": "commercial",
+      "beforeKb": 491.26,
+      "rawKb": 492.69,
+      "transferKb": 130.79,
+      "totalPackagedBytes": 981292,
+      "offlinePrefetchAssetBytes": 884022
+    }
+  ]
+}

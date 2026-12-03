@@ -10,7 +10,7 @@ const phase07e = final || process.argv.includes('--phase07e');
 const mime = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json',
   '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png' };
 const builds = await Promise.all(['personal', 'commercial'].map(async edition => {
-  const root = path.resolve(phase07e ? 'dist/' + (final ? 'phase07ef-release' : 'phase07e') + '/' + edition + '/browser'
+  const root = path.resolve(phase07e ? (process.env.LUDO_QA_WEB_ROOT ?? ('dist/' + (final ? 'phase07ef-release' : 'phase07e'))) + '/' + edition + '/browser'
     : 'dist/phase07r/' + edition + '-web/browser');
   const server = createServer((request, response) => {
     const name = new URL(request.url, 'http://localhost').pathname;
@@ -81,8 +81,9 @@ try {
     copiedSave = { personalConsentRequired: true, taggedRefused: true, legacyUntaggedRefused: true };
     await isolated.close();
   }
-  const out = final ? 'audit/phase-07e-final/evidence/tests/career' : phase07e ? 'audit/phase-07e/evidence/tests/career' :
-    'audit/phase-07/qualification/evidence/browser';
+  const out = process.env.LUDO_QA_EVIDENCE ? process.env.LUDO_QA_EVIDENCE + '/tests/career' :
+    final ? 'audit/phase-07e-final/evidence/tests/career' : phase07e ? 'audit/phase-07e/evidence/tests/career' :
+      'audit/phase-07/qualification/evidence/browser';
   mkdirSync(out, { recursive: true });
   writeFileSync(out + '/origins.json', JSON.stringify({
     browser: browser.version(), oneBrowserContext: true, separateServiceWorkerScopes: scopes,

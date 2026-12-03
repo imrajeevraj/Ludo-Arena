@@ -1,0 +1,42 @@
+[
+  {
+    "id": "REC-028",
+    "severity": "Medium",
+    "surface": "Production index and build dependency tree",
+    "cause": "Critical CSS emitted an inline event handler. The transitive build tree carried advisories.",
+    "mitigation": "Externalize critical CSS, enforce CSP and Trusted Types, and update the locked build tree.",
+    "status": "RESOLVED",
+    "evidence": "csp-verification.json and dependency-audit.json"
+  },
+  {
+    "title": "Native storage initialization and edition scoping",
+    "severity": "Medium",
+    "cause": "The preliminary key allowlist omitted the three native migration keys and allowed both Career editions in each package.",
+    "mitigation": "Align the platform allowlists with the migration contract, restrict Career by edition, and bound UTF-8 writes.",
+    "status": "RESOLVED"
+  },
+  {
+    "title": "Bounded match and Career parsing",
+    "severity": "Medium",
+    "cause": "Some storage reads parsed unbounded text and Career validated via a recursive JSON reviver.",
+    "mitigation": "Enforce size ceilings before parsing and bound object inspection depth.",
+    "status": "RESOLVED"
+  },
+  {
+    "id": "REC-031",
+    "severity": "Medium",
+    "surface": "Release governance and remote CI",
+    "status": "DEFERRED"
+  },
+  {
+    "id": "REC-032",
+    "severity": "High",
+    "surface": "Historical Android implementation and physical qualification",
+    "status": "PARTIALLY_RESOLVED"
+  },
+  {
+    "id": "P06-PERF-01",
+    "surface": "Android frame qualification",
+    "status": "UNRESOLVED"
+  }
+]

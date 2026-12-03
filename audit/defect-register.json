@@ -1266,7 +1266,7 @@
       "title": "Production index.html inline onload attribute breaks strict CSP and 16 moderate CLI dev advisories",
       "origin": "new_phase_00",
       "severity": "Medium",
-      "status": "CONFIRMED",
+      "status": "RESOLVED",
       "affectedFiles": [
         {
           "path": "angular.json",
@@ -1291,6 +1291,12 @@
       "phase01Remediation": {
         "status": "DEFERRED",
         "assignedPhase": "Phase 08"
+      },
+      "phase08Remediation": {
+        "status": "RESOLVED",
+        "verifiedSource": "e2425d6780145880c70ebb5a2ff6d1b2b18e5353",
+        "evidence": ["phase-08/csp-verification.json", "phase-08/dependency-audit.json"],
+        "scope": "Both production editions passed enforced browser CSP with zero legitimate violations. Registry audit found zero known full-tree npm advisories."
       }
     },
     {
@@ -1558,5 +1564,13 @@
     "deferred": ["REC-028", "REC-031"],
     "newPerformanceQualificationIssue": "P06-PERF-01",
     "evidence": "phase-06/defect-remediation-register.json"
+  },
+  "phase08Reconciliation": {
+    "resolved": ["REC-028"],
+    "partiallyResolved": ["REC-032"],
+    "deferred": ["REC-031"],
+    "unresolved": ["P06-PERF-01"],
+    "evidence": "phase-08/security-findings.json",
+    "qualificationBlockers": "phase-08/qualification-blockers.json"
   }
 }

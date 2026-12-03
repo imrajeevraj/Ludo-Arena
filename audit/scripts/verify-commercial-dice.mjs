@@ -52,7 +52,8 @@ for (const attempt of attempts) {
     }
   }
 }
-if (final) mkdirSync('audit/phase-07e-final/evidence/tests', { recursive: true });
-writeFileSync(final ? 'audit/phase-07e-final/evidence/tests/commercial-dice.json' : expanded ? 'audit/phase-07e/evidence/tests/commercial-dice.json'
+const testEvidence = (process.env.LUDO_QA_EVIDENCE ?? 'audit/phase-07e-final/evidence') + '/tests';
+if (final) mkdirSync(testEvidence, { recursive: true });
+writeFileSync(final ? testEvidence + '/commercial-dice.json' : expanded ? 'audit/phase-07e/evidence/tests/commercial-dice.json'
   : 'audit/gameplay-refinement/evidence/tests/commercial-dice.json',
   JSON.stringify({ colors, faces, attempts: attempts.length, observations, probabilityPerFace: 1 / 6 }, null, 2) + '\n');

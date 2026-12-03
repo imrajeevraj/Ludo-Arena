@@ -1,0 +1,49 @@
+Automatically searching for and using Vitest configuration file.
+> Building...
+√ Building...
+Initial chunk files                                               | Names                                                          |  Raw size
+spec-tests-regression-persistence-session-lifecycle.regression.js | spec-tests-regression-persistence-session-lifecycle.regression | 397.17 kB |
+chunk-GKALPOTW.js                                                 | -                                                              | 251.61 kB |
+chunk-RWMMM4B4.js                                                 | -                                                              | 102.94 kB |
+styles.css                                                        | styles                                                         |  30.75 kB |
+chunk-7CBLXCSL.js                                                 | -                                                              |  30.04 kB |
+chunk-3QPEQRQK.js                                                 | -                                                              |  30.02 kB |
+chunk-VGFAKBBO.js                                                 | -                                                              |  27.14 kB |
+chunk-55GNQ3SR.js                                                 | -                                                              |  19.81 kB |
+chunk-VO6UBJWG.js                                                 | -                                                              |  16.36 kB |
+chunk-NBJPHU44.js                                                 | -                                                              |  12.92 kB |
+chunk-FAAIQN3Y.js                                                 | -                                                              |  10.87 kB |
+chunk-EC6ZSFOW.js                                                 | -                                                              |   4.89 kB |
+chunk-RSTWSNOR.js                                                 | -                                                              |   4.75 kB |
+chunk-TAD7OVDA.js                                                 | -                                                              |   3.85 kB |
+init-testbed.js                                                   | init-testbed                                                   |   1.21 kB |
+chunk-LUDWZ33S.js                                                 | -                                                              |   1.09 kB |
+vitest-mock-patch.js                                              | vitest-mock-patch                                              | 974 bytes |
+chunk-QNQUK6XO.js                                                 | -                                                              | 848 bytes |
+chunk-HV6YFIWL.js                                                 | -                                                              | 124 bytes |
+
+                                                                  | Initial total                                                  | 947.38 kB
+
+Lazy chunk files                                                  | Names                                                          |  Raw size
+chunk-K2ZDS5IU.js                                                 | career-component                                               |  70.79 kB |
+chunk-WNWV5DCA.js                                                 | radial-board-component                                         |  56.87 kB |
+chunk-BM6OWVUV.js                                                 | -                                                              |  23.21 kB |
+chunk-H42KASA7.js                                                 | -                                                              |  16.79 kB |
+chunk-TDSJ5LBG.js                                                 | expert-strategy                                                |   8.36 kB |
+chunk-6F4FJOPA.js                                                 | ai-search-worker                                               |   2.27 kB |
+chunk-H37BYIEL.js                                                 | career-storage                                                 |   1.95 kB |
+chunk-WTO464RP.js                                                 | career-ledger                                                  | 594 bytes |
+chunk-ZTY4UC7F.js                                                 | capacitor-kv-driver                                            | 530 bytes |
+chunk-PKKM5UZT.js                                                 | ludo-board-component                                           | 406 bytes |
+chunk-4O3KFVNR.js                                                 | expectimax-engine                                              | 252 bytes |
+
+Application bundle generation complete. [67.554 seconds] - 2026-12-03T00:56:58.136Z
+
+
+ RUN  v4.1.12 D:/Ludo
+
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  06:26:59
+   Duration  11.47s (transform 1.39s, setup 1.27s, import 1.86s, tests 4.17s, environment 3.48s)

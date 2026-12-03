@@ -1,0 +1,29 @@
+1/3 Running 50,000-case Bulk Animation Path Verification...
+2/3 Running 36-Face Dice, Multi-Hz & Scheduler Microbenchmark...
+3/3 Running Memory & Resource Cleanup Stress Benchmark (1k dice / 2k hops / 500 captures / 100 restarts / 200 cancels / 100 resizes)...
+{
+  "pathVerification": {
+    "cases": 50000,
+    "skipped": 0,
+    "badPaths": 0,
+    "badFinals": 0
+  },
+  "dice36": {
+    "totalTested": 36,
+    "allPassed": true,
+    "maxAngleErrorDeg": 0,
+    "nominalDurationMs": 735
+  },
+  "schedulerP95Ms": 0.0323,
+  "memoryRetained": {
+    "activeSchedulerTracks": 0,
+    "activeFrameLoopRunning": false,
+    "pendingClockCallbacks": 0,
+    "activeFinishPopHandles": 0,
+    "activeVisualEffectHandles": 0,
+    "trailsRemaining": 0,
+    "pulsesRemaining": 0,
+    "burstsRemaining": 0
+  },
+  "heapDeltaKiB": 17525.2
+}

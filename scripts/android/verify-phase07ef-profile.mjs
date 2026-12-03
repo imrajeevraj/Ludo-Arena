@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createProfileMatch, waitFor } from './verify-phase07-career.mjs';
 
-const root = 'audit/phase-07e-final/evidence';
+const root = process.env.LUDO_QA_EVIDENCE ?? 'audit/phase-07e-final/evidence';
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const stageSelectors = {
   dice: '.dice-3d-stage.is-rolling',
@@ -289,6 +289,27 @@ export async function profileNativeGameplay({ adb, adbScreencap, connectWebViewC
       const page = await open();
       const profile = await createProfileMatch(page, count);
       const fresh = await waitFor(read, save => save.configuration.profileIds?.[0] === profile);
+      if (process.argv.includes('--phase08-bridge') && !report.nativeBridge) {
+        report.nativeBridge = await page.evaluate(async current => {
+          const cap = window.Capacitor;
+          const invoke = key => cap.nativePromise('DurableCheckpoint', 'getItem', { key });
+          const rejected = async key => {
+            try { await invoke(key); return false; } catch (error) { return error.message === 'INVALID_STORAGE_KEY'; }
+          };
+          const opposite = current === 'personal' ? 'commercial' : 'personal';
+          const checkpoint = await invoke('ludo-arena-save');
+          return { origin: location.origin, checkpointBackend: checkpoint.source,
+            unknownKeyRejected: await rejected('qualification-unknown-key'),
+            otherEditionKeyRejected: await rejected('ludo-arena-career-' + opposite),
+            preferencesPluginRegistered: cap.isPluginAvailable('Preferences'),
+            metaCspPresent: Boolean(document.querySelector('meta[http-equiv="Content-Security-Policy"]')) };
+        }, edition);
+        assert.equal(report.nativeBridge.origin, 'https://localhost');
+        assert.equal(report.nativeBridge.checkpointBackend, 'atomic-file');
+        assert.ok(report.nativeBridge.unknownKeyRejected && report.nativeBridge.otherEditionKeyRejected);
+        assert.equal(report.nativeBridge.preferencesPluginRegistered, false);
+        assert.ok(report.nativeBridge.metaCspPresent);
+      }
       const base = structuredClone(fresh);
       const finish = {4: 56, 6: 82, 8: 108}[count];
       await page.waitForSelector(count === 4 ? 'app-ludo-board' : 'app-radial-board');

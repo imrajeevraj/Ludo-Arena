@@ -37,7 +37,7 @@ const result = {
   finishedPlayerSkips: 0, persistenceMatches: 0, roundTrips: 0, aiDifferentialStates: 0, aiDiceChecks: 0,
   pathCases: 0, routeTransitions: 0, reverseCoordinates: 0
 };
-const reportFolder = process.argv.includes('--phase07ef')
+const reportFolder = process.env.LUDO_QA_EVIDENCE ? process.env.LUDO_QA_EVIDENCE + '/simulations' : process.argv.includes('--phase07ef')
   ? 'audit/phase-07e-final/evidence/simulations' : process.argv.includes('--board-correction')
   ? 'audit/board-correction/evidence/simulations' : 'audit/phase-07e/evidence/simulations';
 mkdirSync(reportFolder, { recursive: true });

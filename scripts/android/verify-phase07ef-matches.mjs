@@ -6,7 +6,7 @@ import { promisify } from 'node:util';
 import { createProfileMatch, waitFor } from './verify-phase07-career.mjs';
 
 const run = promisify(execFile);
-const root = 'audit/phase-07e-final/evidence';
+const root = process.env.LUDO_QA_EVIDENCE ?? 'audit/phase-07e-final/evidence';
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 export async function verifyFullMatches({ adb, adbScreencap, connectWebViewCdp, ADB, env, PKG, ACTIVITY }) {

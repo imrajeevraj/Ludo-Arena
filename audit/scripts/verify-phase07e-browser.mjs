@@ -9,9 +9,9 @@ const edition = process.argv[2] ?? 'personal';
 const final = process.argv.includes('--phase07ef');
 const corrected = final || process.argv.includes('--board-correction');
 assert.ok(['personal', 'commercial'].includes(edition));
-const evidence = final ? 'audit/phase-07e-final/evidence' : corrected ? 'audit/board-correction/evidence' : 'audit/phase-07e/evidence';
+const evidence = process.env.LUDO_QA_EVIDENCE ?? (final ? 'audit/phase-07e-final/evidence' : corrected ? 'audit/board-correction/evidence' : 'audit/phase-07e/evidence');
 for (const folder of ['screenshots', 'tests']) mkdirSync(path.join(evidence, folder), { recursive: true });
-const root = path.resolve(final ? 'dist/phase07ef-release' : corrected ? 'dist/board-correction' : 'dist/phase07e', edition, 'browser');
+const root = path.resolve(process.env.LUDO_QA_WEB_ROOT ?? (final ? 'dist/phase07ef-release' : corrected ? 'dist/board-correction' : 'dist/phase07e'), edition, 'browser');
 const references = corrected ? JSON.parse(readFileSync('ludo-board-geometry.json', 'utf8')) : [];
 const mime = { '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
   '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png',
@@ -223,6 +223,33 @@ try {
       legacyResumed, offlineFirstBoard: true,
       offlineReload: true, finalRanks: completed.engine.ranking,
       scenario: 'Actual setup plus prepared final exact-home roll', replay: true, exactlyOnceCareer: true });
+    if (count === 8 && process.argv.includes('--phase08-reliability')) {
+      const before = await read();
+      const started = performance.now();
+      const cdp = await context.newCDPSession(page);
+      await cdp.send('Performance.enable');
+      const samples = [];
+      for (let cycle = 0; cycle <= 80; cycle++) {
+        if (cycle > 0) {
+          await page.reload();
+          await board.waitFor();
+          const restored = await read();
+          assert.equal(restored.sessionId, before.sessionId);
+          assert.deepEqual(restored.engine, before.engine);
+        }
+        if (cycle % 20 === 0) {
+          await cdp.send('HeapProfiler.collectGarbage');
+          const { metrics } = await cdp.send('Performance.getMetrics');
+          const counters = Object.fromEntries(metrics.filter(m => ['JSHeapUsedSize', 'Nodes', 'JSEventListeners'].includes(m.name))
+            .map(metric => [metric.name, metric.value]));
+          samples.push({ cycle, counters });
+        }
+      }
+      assert.deepEqual(await archive(), ledger);
+      await cdp.detach();
+      writeFileSync(`${evidence}/stability/${edition}-offline-reloads.json`, JSON.stringify({ edition, count,
+        cycles: 80, stateChanges: 0, duplicateRewards: 0, durationMs: Math.round(performance.now() - started), samples }, null, 2) + '\n');
+    }
     await context.close();
   }
   assert.deepEqual(report.pageErrors, []);

@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "elapsedMs": 11442,
+  "seed": "0x18bb65e4",
+  "playerCounts": [
+    2,
+    3,
+    4,
+    6,
+    8
+  ],
+  "invalidSaveRejections": 10000,
+  "invalidCareerRejections": 10000,
+  "duplicateCompletionRejections": 10000,
+  "incompatibleCommercialSaveRejections": 1000,
+  "deletedProfileRedacted": true,
+  "deletedProfileResurrected": false,
+  "scope": "Deterministic local validator and ledger fixtures"
+}

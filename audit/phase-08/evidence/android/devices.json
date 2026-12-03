@@ -1,0 +1,16 @@
+[
+    {
+        "serial":  "emulator-5554",
+        "unit":  "emulator",
+        "android":  "16",
+        "webView":  "Current WebView package (name, version): (com.google.android.webview, 134.0.6998.135)",
+        "renderer":  "GLES: Google (NVIDIA Corporation), Android Emulator OpenGL ES Translator (NVIDIA GeForce RTX 3050 6GB Laptop GPU/PCIe/SSE2), OpenGL ES 3.1 (4.5.0 NVIDIA 621.40)"
+    },
+    {
+        "serial":  "emulator-5556",
+        "unit":  "emulator",
+        "android":  "16",
+        "webView":  "Current WebView package (name, version): (com.google.android.webview, 134.0.6998.135)",
+        "renderer":  "GLES: Google (NVIDIA Corporation), Android Emulator OpenGL ES Translator (NVIDIA GeForce RTX 3050 6GB Laptop GPU/PCIe/SSE2), OpenGL ES 3.1 (4.5.0 NVIDIA 621.40)"
+    }
+]

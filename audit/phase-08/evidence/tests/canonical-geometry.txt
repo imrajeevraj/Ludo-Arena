@@ -1,0 +1,1 @@
+6/8 seats: SVG tessellation, 18 equal cells per arm, safe cells, arrows, and JSON route/center agreement verified.

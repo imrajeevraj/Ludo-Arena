@@ -1,0 +1,41 @@
+{
+  "origins": {
+    "browser": "158.0.8127.89",
+    "oneBrowserContext": true,
+    "separateServiceWorkerScopes": [
+      "http://127.0.0.1:54006/",
+      "http://127.0.0.1:54007/"
+    ],
+    "exclusiveCareerDatabases": true,
+    "commercialDidNotReadPersonalCheckpoint": true,
+    "offlineCommercialClassicUi": true,
+    "copiedSave": {
+      "personalConsentRequired": true,
+      "taggedRefused": true,
+      "legacyUntaggedRefused": true
+    }
+  },
+  "dice": {
+    "colors": [
+      "red",
+      "green",
+      "yellow",
+      "blue",
+      "purple",
+      "orange",
+      "pink",
+      "teal"
+    ],
+    "faces": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "attempts": 5,
+    "observations": 540,
+    "probabilityPerFace": 0.16666666666666666
+  }
+}

@@ -12,10 +12,11 @@ const final = process.argv.includes('--phase07ef');
 const phase07e = final || process.argv.includes('--phase07e');
 const qualification = phase07e || process.argv.includes('--qualification');
 assert.ok(['personal', 'commercial'].includes(edition));
-const output = final ? 'audit/phase-07e-final/evidence/tests/career' : phase07e ? 'audit/phase-07e/evidence/tests/career' :
-  qualification ? 'audit/phase-07/qualification/evidence/browser' : 'audit/phase-07/evidence/browser';
+const output = process.env.LUDO_QA_EVIDENCE ? process.env.LUDO_QA_EVIDENCE + '/tests/career' :
+  final ? 'audit/phase-07e-final/evidence/tests/career' : phase07e ? 'audit/phase-07e/evidence/tests/career' :
+    qualification ? 'audit/phase-07/qualification/evidence/browser' : 'audit/phase-07/evidence/browser';
 mkdirSync(output, { recursive: true });
-const root = path.resolve(phase07e ? 'dist/' + (final ? 'phase07ef-release' : 'phase07e') + '/' + edition + '/browser'
+const root = path.resolve(phase07e ? (process.env.LUDO_QA_WEB_ROOT ?? ('dist/' + (final ? 'phase07ef-release' : 'phase07e'))) + '/' + edition + '/browser'
   : 'dist/' + (qualification ? 'phase07r/' : 'phase07-') + edition + '-web/browser');
 const mime = { '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
   '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png',

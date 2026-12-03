@@ -1,0 +1,22 @@
+{
+  "budgetKb": 500,
+  "preferredKb": 480,
+  "editions": [
+    {
+      "edition": "personal",
+      "beforeKb": 491.69,
+      "rawKb": 493.13,
+      "transferKb": 130.83,
+      "totalPackagedBytes": 981725,
+      "offlinePrefetchAssetBytes": 884457
+    },
+    {
+      "edition": "commercial",
+      "beforeKb": 491.26,
+      "rawKb": 492.69,
+      "transferKb": 130.79,
+      "totalPackagedBytes": 981292,
+      "offlinePrefetchAssetBytes": 884022
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+java.exe : DOES NOT VERIFY
+At D:\Ludo\audit\scripts\inspect-phase07-android.ps1:30 char:9
++         & $ludoJava -jar (Join-Path $ludoTools 'lib/apksigner.jar') v ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (DOES NOT VERIFY:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+ERROR: Missing META-INF/MANIFEST.MF

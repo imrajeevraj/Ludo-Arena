@@ -50,7 +50,7 @@ const ANGULAR_STUB_PLUGIN = {
 };
 
 const traditional = process.argv.includes('--traditional');
-const simOutDir = path.resolve(process.argv.includes('--phase07ef')
+const simOutDir = path.resolve(process.env.LUDO_QA_EVIDENCE ? process.env.LUDO_QA_EVIDENCE + '/simulations' : process.argv.includes('--phase07ef')
   ? 'audit/phase-07e-final/evidence/simulations' : process.argv.includes('--board-correction')
   ? 'audit/board-correction/evidence/simulations' : process.argv.includes('--phase07e')
   ? 'audit/phase-07e/evidence/simulations' : process.argv.includes('--phase07r')

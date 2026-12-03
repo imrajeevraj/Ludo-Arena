@@ -7,7 +7,7 @@ import { createProfileMatch, prepareTableFinish, waitFor } from './verify-phase0
 
 const run = promisify(execFile);
 const corrected = process.env.LUDO_BOARD_CORRECTION === '1';
-const root = corrected ? 'audit/board-correction/evidence' : 'audit/phase-07e/evidence';
+const root = process.env.LUDO_QA_EVIDENCE ?? (corrected ? 'audit/board-correction/evidence' : 'audit/phase-07e/evidence');
 
 export async function verifyExpandedAndroid({ adb, adbScreencap, connectWebViewCdp, ADB, env, PKG, ACTIVITY }) {
   const edition = PKG.endsWith('.commercial') ? 'commercial' : 'personal';

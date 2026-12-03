@@ -1,0 +1,229 @@
+{
+  "fixtures": {
+    "status": "PASS",
+    "elapsedMs": 11442,
+    "seed": "0x18bb65e4",
+    "playerCounts": [
+      2,
+      3,
+      4,
+      6,
+      8
+    ],
+    "invalidSaveRejections": 10000,
+    "invalidCareerRejections": 10000,
+    "duplicateCompletionRejections": 10000,
+    "incompatibleCommercialSaveRejections": 1000,
+    "deletedProfileRedacted": true,
+    "deletedProfileResurrected": false,
+    "scope": "Deterministic local validator and ledger fixtures"
+  },
+  "native": [
+    {
+      "edition": "personal",
+      "applicationId": "com.smvmsoftware.ludoarena",
+      "status": "passed",
+      "completed": [
+        {
+          "count": 4,
+          "board": "classic-square",
+          "offlineLaunch": true,
+          "portrait": true,
+          "landscape": true,
+          "nativeRestore": true,
+          "observedHomeCelebration": true,
+          "replay": true,
+          "careerExactlyOnce": true,
+          "samples": {},
+          "ranking": [
+            2,
+            3,
+            1,
+            4
+          ],
+          "scenario": "Game set up in UI and completed from a prepared final checkpoint",
+          "recording": "personal-4-finish.mp4"
+        },
+        {
+          "count": 6,
+          "board": "hexagonal-arena",
+          "offlineLaunch": true,
+          "portrait": true,
+          "landscape": true,
+          "nativeRestore": true,
+          "observedHomeCelebration": true,
+          "replay": true,
+          "careerExactlyOnce": true,
+          "samples": {
+            "diceMs": 1246.0999999996275,
+            "sixStepMs": 1489.2999999988824,
+            "forwardRecording": "personal-six-step-forward.mp4",
+            "reverseMs": 1953.300000000745,
+            "captureRecovery": true,
+            "reverseRecording": "personal-reverse-capture-and-recovery.mp4",
+            "podiumAnnouncements": [
+              {
+                "rank": 1,
+                "label": "Arena QA, 1st place winner, all 4 tokens home",
+                "stoppedDuringRankBanner": true,
+                "recording": "personal-rank-1.mp4"
+              },
+              {
+                "rank": 2,
+                "label": "Arena QA, 2nd place silver medalist, all 4 tokens home",
+                "stoppedDuringRankBanner": true,
+                "recording": "personal-rank-2.mp4"
+              },
+              {
+                "rank": 3,
+                "label": "Arena QA, 3rd place bronze medalist, all 4 tokens home",
+                "stoppedDuringRankBanner": true,
+                "recording": "personal-rank-3.mp4"
+              }
+            ]
+          },
+          "ranking": [
+            2,
+            3,
+            4,
+            5,
+            1,
+            6
+          ],
+          "scenario": "Game set up in UI and completed from a prepared final checkpoint",
+          "recording": "personal-6-finish.mp4"
+        },
+        {
+          "count": 8,
+          "board": "octagonal-arena",
+          "offlineLaunch": true,
+          "portrait": true,
+          "landscape": true,
+          "nativeRestore": true,
+          "observedHomeCelebration": true,
+          "replay": true,
+          "careerExactlyOnce": true,
+          "samples": {},
+          "ranking": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            1,
+            8
+          ],
+          "scenario": "Game set up in UI and completed from a prepared final checkpoint",
+          "recording": "personal-8-finish.mp4"
+        }
+      ],
+      "errors": [],
+      "airplaneMode": true,
+      "installedSha256": "0777d54bcac5abc9aa710e28bdab112683f8d0e9c460011610ac25c2a224bd5a"
+    },
+    {
+      "edition": "commercial",
+      "applicationId": "com.smvmsoftware.ludoarena.commercial",
+      "status": "passed",
+      "completed": [
+        {
+          "count": 4,
+          "board": "classic-square",
+          "offlineLaunch": true,
+          "portrait": true,
+          "landscape": true,
+          "nativeRestore": true,
+          "observedHomeCelebration": true,
+          "replay": true,
+          "careerExactlyOnce": true,
+          "samples": {},
+          "ranking": [
+            2,
+            3,
+            1,
+            4
+          ],
+          "scenario": "Game set up in UI and completed from a prepared final checkpoint",
+          "recording": "commercial-4-finish.mp4"
+        },
+        {
+          "count": 6,
+          "board": "hexagonal-arena",
+          "offlineLaunch": true,
+          "portrait": true,
+          "landscape": true,
+          "nativeRestore": true,
+          "observedHomeCelebration": true,
+          "replay": true,
+          "careerExactlyOnce": true,
+          "samples": {
+            "diceMs": 1471.5999999996275,
+            "sixStepMs": 1423.800000000745,
+            "forwardRecording": "commercial-six-step-forward.mp4",
+            "reverseMs": 2012,
+            "captureRecovery": true,
+            "reverseRecording": "commercial-reverse-capture-and-recovery.mp4",
+            "podiumAnnouncements": [
+              {
+                "rank": 1,
+                "label": "Arena QA, 1st place winner, all 4 tokens home",
+                "stoppedDuringRankBanner": true,
+                "recording": "commercial-rank-1.mp4"
+              },
+              {
+                "rank": 2,
+                "label": "Arena QA, 2nd place silver medalist, all 4 tokens home",
+                "stoppedDuringRankBanner": true,
+                "recording": "commercial-rank-2.mp4"
+              },
+              {
+                "rank": 3,
+                "label": "Arena QA, 3rd place bronze medalist, all 4 tokens home",
+                "stoppedDuringRankBanner": true,
+                "recording": "commercial-rank-3.mp4"
+              }
+            ]
+          },
+          "ranking": [
+            2,
+            3,
+            4,
+            5,
+            1,
+            6
+          ],
+          "scenario": "Game set up in UI and completed from a prepared final checkpoint",
+          "recording": "commercial-6-finish.mp4"
+        },
+        {
+          "count": 8,
+          "board": "octagonal-arena",
+          "offlineLaunch": true,
+          "portrait": true,
+          "landscape": true,
+          "nativeRestore": true,
+          "observedHomeCelebration": true,
+          "replay": true,
+          "careerExactlyOnce": true,
+          "samples": {},
+          "ranking": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            1,
+            8
+          ],
+          "scenario": "Game set up in UI and completed from a prepared final checkpoint",
+          "recording": "commercial-8-finish.mp4"
+        }
+      ],
+      "errors": [],
+      "airplaneMode": true,
+      "installedSha256": "1873cd7eacc69a7f31515db9fe4ea13e9beb32a6b8871c8f13745b9174537594"
+    }
+  ]
+}

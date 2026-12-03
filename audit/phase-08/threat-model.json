@@ -1,0 +1,122 @@
+[
+  {
+    "type": "Tampering",
+    "asset": "Saved match and pending rolls",
+    "boundary": "Web storage and Android checkpoint files",
+    "likelihood": "Medium",
+    "impact": "High",
+    "control": "Versioned schema, bounded parsing and durable validation",
+    "severity": "High",
+    "editions": [
+      "personal",
+      "commercial"
+    ],
+    "scope": "Web/PWA and Android as applicable to the trust boundary",
+    "residual": "Device-owner and platform trust remain outside app control"
+  },
+  {
+    "type": "Tampering",
+    "asset": "Career XP and receipts",
+    "boundary": "Concurrent tabs, retries and stale callbacks",
+    "likelihood": "Medium",
+    "impact": "Medium",
+    "control": "Transactional ledger, receipts and reset markers",
+    "severity": "Medium",
+    "editions": [
+      "personal",
+      "commercial"
+    ],
+    "scope": "Web/PWA and Android as applicable to the trust boundary",
+    "residual": "Device-owner and platform trust remain outside app control"
+  },
+  {
+    "type": "Information disclosure",
+    "asset": "Names, profiles and match data",
+    "boundary": "Native bridge, browser origins and backup",
+    "likelihood": "Low",
+    "impact": "High",
+    "control": "Scoped keys, edition isolation, backup exclusions and same-origin policy",
+    "severity": "Medium",
+    "editions": [
+      "personal",
+      "commercial"
+    ],
+    "scope": "Web/PWA and Android as applicable to the trust boundary",
+    "residual": "Device-owner and platform trust remain outside app control"
+  },
+  {
+    "type": "Spoofing",
+    "asset": "Packaged application origin",
+    "boundary": "WebView navigation and worker scopes",
+    "likelihood": "Low",
+    "impact": "High",
+    "control": "Local HTTPS origin, no remote server URL and enforced CSP",
+    "severity": "Medium",
+    "editions": [
+      "personal",
+      "commercial"
+    ],
+    "scope": "Web/PWA and Android as applicable to the trust boundary",
+    "residual": "Device-owner and platform trust remain outside app control"
+  },
+  {
+    "type": "Elevation of privilege",
+    "asset": "Browser script and bridge calls",
+    "boundary": "Angular template and module boundaries",
+    "likelihood": "Low",
+    "impact": "High",
+    "control": "Text interpolation, Trusted Types and packaged WebView controls",
+    "severity": "Medium",
+    "editions": [
+      "personal",
+      "commercial"
+    ],
+    "scope": "Web/PWA and Android as applicable to the trust boundary",
+    "residual": "Device-owner and platform trust remain outside app control"
+  },
+  {
+    "type": "Denial of service",
+    "asset": "Turn continuity and storage availability",
+    "boundary": "Untrusted save data and lifecycle transitions",
+    "likelihood": "Medium",
+    "impact": "Medium",
+    "control": "Size caps, explicit volatile mode and recovery checks",
+    "severity": "Medium",
+    "editions": [
+      "personal",
+      "commercial"
+    ],
+    "scope": "Web/PWA and Android as applicable to the trust boundary",
+    "residual": "Device-owner and platform trust remain outside app control"
+  },
+  {
+    "type": "Repudiation",
+    "asset": "Local match history",
+    "boundary": "Device owner or rooted device",
+    "likelihood": "High",
+    "impact": "Low",
+    "control": "Local statistics with no remote competitive trust claim",
+    "severity": "Medium",
+    "editions": [
+      "personal",
+      "commercial"
+    ],
+    "scope": "Web/PWA and Android as applicable to the trust boundary",
+    "residual": "Device-owner and platform trust remain outside app control"
+  },
+  {
+    "type": "Tampering",
+    "asset": "Build assets and future signing credentials",
+    "boundary": "Dependency registry and build runners",
+    "likelihood": "Low",
+    "impact": "High",
+    "control": "Lockfile, provenance and unsigned qualification artifacts",
+    "severity": "Medium",
+    "editions": [
+      "personal",
+      "commercial"
+    ],
+    "scope": "Web/PWA and Android as applicable to the trust boundary",
+    "residual": "Device-owner and platform trust remain outside app control"
+  }
+]

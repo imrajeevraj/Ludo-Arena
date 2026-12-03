@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Physical Android",
+    "reason": "No physical device was attached to the qualification host.",
+    "status": "BLOCKED"
+  },
+  {
+    "name": "Human TalkBack",
+    "reason": "Hands-on assistive-technology verification requires a supported physical device and tester.",
+    "status": "BLOCKED"
+  },
+  {
+    "name": "Hardware audio and haptics",
+    "reason": "Browser scheduling and bridge calls provide software timing. Physical playback and actuator timing are pending.",
+    "status": "BLOCKED"
+  },
+  {
+    "name": "Public signing and remote release governance",
+    "reason": "Only debug and unsigned release outputs were authorized during this phase.",
+    "status": "BLOCKED"
+  }
+]

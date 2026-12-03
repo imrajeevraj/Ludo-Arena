@@ -28,13 +28,14 @@ export async function verifyPhase09Lifecycle({ adb, connectWebViewCdp, PKG, ACTI
   const started = performance.now();
   let client;
   let soakLog;
+  let soakStarted;
   const totals = { completedMatches: 0, replays: 0, rolls: 0, captures: 0, foregrounds: 0 };
   mkdirSync(directory, { recursive: true });
   const originalAirplane = adb(['shell', 'settings', 'get', 'global', 'airplane_mode_on']);
   function log(status, extra = {}) {
     appendFileSync(soakLog, JSON.stringify({
       mode: 'android', edition, status, requiredMs: report.requiredMs,
-      elapsedMs: Math.round(performance.now() - started), timestamp: new Date().toISOString(),
+      elapsedMs: Math.round(performance.now() - (soakStarted ?? started)), timestamp: new Date().toISOString(),
       totals, ...extra
     }) + '\n');
   }
@@ -103,10 +104,11 @@ export async function verifyPhase09Lifecycle({ adb, connectWebViewCdp, PKG, ACTI
         };
         requestAnimationFrame(play);
       });
+      soakStarted = performance.now();
       let lastSeenState;
-      let lastProgress = performance.now();
+      let lastProgress = soakStarted;
       let lastLog = 0;
-      while (performance.now() - started < report.requiredMs) {
+      while (performance.now() - soakStarted < report.requiredMs) {
         assert.equal(pid(), processId);
         assert.deepEqual(pageErrors, []);
         assert.equal(adb(['shell', 'settings', 'get', 'global', 'airplane_mode_on']), '1');
@@ -130,6 +132,7 @@ export async function verifyPhase09Lifecycle({ adb, connectWebViewCdp, PKG, ACTI
           totals.replays++;
         }
         if (performance.now() - lastLog > 60_000) {
+          assert.doesNotMatch(adb(['shell', 'dumpsys', 'window', 'windows']), /Application Not Responding:|Application Error:/);
           log('RUNNING', { currentRolls: state.engine.stats.totalRolls, apkSha256: installedSha() });
           lastLog = performance.now();
         }
@@ -137,6 +140,7 @@ export async function verifyPhase09Lifecycle({ adb, connectWebViewCdp, PKG, ACTI
       }
       assert.ok(totals.completedMatches > 0, 'No full match finished during the elapsed workload');
       report.totals = totals;
+      report.soakElapsedMs = Math.round(performance.now() - soakStarted);
       log('PASS');
     }
     report.status = 'PASS';

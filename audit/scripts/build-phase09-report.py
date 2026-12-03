@@ -100,6 +100,12 @@ def maxima(rows):
                 ('estimatedDropRatio', lambda row: row.get('estimatedDropRatio'))]}
 
 
+def timing_status(observed, scenarios_completed):
+    if any(value is not None and value > limits[key] for key, value in observed.items()):
+        return 'FAIL'
+    return status(scenarios_completed and all(value is not None for value in observed.values()))
+
+
 before, after = maxima(baseline_phases), maxima(candidate_phases)
 worst_candidate_frame = max((row for row in candidate_phases if row['frame'].get('p95Ms') is not None),
                             key=lambda row: row['frame']['p95Ms'], default=None)
@@ -115,8 +121,8 @@ candidate_default = [row for row in candidate_phases if row['case'] == 'six-step
 def default_frame(rows, board, stage):
     sample = next((row for row in rows if row['board'] == board and row['stage'] == stage), None)
     return fmt_ms(sample['frame']['p95Ms'] if sample else None)
-performance_failed = any(value is not None and value > limits[key] for key, value in (after if candidate_phases else before).items())
-performance_status = 'FAIL' if performance_failed else status(candidate.get('status') == 'PASS')
+baseline_timing_status = timing_status(before, baseline.get('status') == 'PASS')
+performance_status = timing_status(after, candidate_pass)
 
 
 def relaxed_browser_work(profile):
@@ -143,7 +149,7 @@ write('baseline-reconciliation', {
     'phase08ProductionSource': 'e2425d6780145880c70ebb5a2ff6d1b2b18e5353',
     'originalAuditCommit': 'efbc038009f891fa463a60f184ae7afaa676abb5', 'startingProjectScorePct': 95.55
 })
-write('performance-baseline', {'status': performance_status, 'environment': host,
+write('performance-baseline', {'status': baseline_timing_status, 'environment': host,
     'apkSha256': baseline.get('installedSha256'), 'fixtures': len(baseline.get('results', [])),
     'scenarioExecution': baseline.get('status', 'NOT VERIFIED'), 'worst': before, 'thresholds': limits,
     'evidence': 'evidence/performance/phase09-baseline-host-native-profile.json'})
@@ -284,9 +290,11 @@ write('security-findings', {'status': status(pwa_pass and dependencies_pass and 
     'editionStorageRejections': bridge, 'persistenceFixtures': fixture_integrity,
     'freshDependencyAdvisories': dep_counts, 'remoteDeploymentSecurity': 'NOT VERIFIED'})
 lint = read(evidence / 'ci/actionlint.json')
+node22_reproduction = read(evidence / 'artifacts/web-node22-reproduction.json')
 write('ci-cd-verification', {'status': 'BLOCKED', 'localWorkflowLint': lint, 'remoteExecution': 'NOT VERIFIED',
     'branchProtectionAndReleaseEnvironment': 'BLOCKED', 'localAndroidBuilds': status(android_pass),
-    'localWebBuilds': status(web_pass), 'coverageGate': 'Enforced by reusable CI workflow'})
+    'localWebBuilds': status(web_pass), 'node22WebReproduction': node22_reproduction,
+    'coverageGate': 'Enforced by reusable CI workflow'})
 
 sim_dir = evidence / 'simulations'
 historical = read(sim_dir / 'phase06-simulations-summary.json')
@@ -542,7 +550,7 @@ document('19_CI_CD_ARCHITECTURE_REPORT', 'CI and release engineering architectur
 
 document('20_RELEASE_ENGINEERING_VERIFICATION', 'Release engineering verification', [
     'Local verification covered the PowerShell-compatible npm test alias, the coverage-gate parser, version consistency, four actionlint-validated workflows, Web/PWA archive generation and Android native builds and checks. The remote workflows and branch protection settings require repository owner verification. [CI evidence](ci-cd-verification.json) · [Governance files](../../CHANGELOG.md)',
-    f"The package manifests record checkout `{source_sha}` and agree on a clean checkout ({clean_packaging}). These artifacts used Node {web.get('node')}. CI and the Phase 09 dependency verification use Node 22. The runtime comparison records changes in the optimized payloads. [Web and PWA artifacts](web-artifacts.json) · [Android artifacts](android-artifacts.json) · [Runtime payload comparison](evidence/artifacts/runtime-comparison.json)"
+    f"The package manifests record checkout `{source_sha}` and agree on a clean checkout ({clean_packaging}). These artifacts used Node {web.get('node')}. The Node 22 Web rebuild reproduced the archived precache hashes for both editions. The runtime comparison records changes in the optimized payloads. [Web and PWA artifacts](web-artifacts.json) · [Android artifacts](android-artifacts.json) · [Node 22 reproduction](evidence/artifacts/web-node22-reproduction.json) · [Runtime payload comparison](evidence/artifacts/runtime-comparison.json)"
 ])
 
 document('21_ANDROID_SIGNING_REPORT', 'Android signing and certificate checks', [

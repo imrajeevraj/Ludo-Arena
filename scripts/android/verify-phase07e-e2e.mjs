@@ -139,10 +139,11 @@ export async function verifyExpandedAndroid({ adb, adbScreencap, connectWebViewC
             await watchMotion(page, scenario.face);
             if (scenario.stage === 'forward') await page.click('.move-choice');
             await waitFor(() => motion(page), effects => effects[scenario.stage]?.startMs);
-            const beforeStop = await waitFor(read, save => rolledOnce(save) &&
-              (scenario.stage === 'dice' ? save.engine.pendingRoll?.dice === scenario.face
-                : save.engine.phase === 'SELECTING_TOKEN' && save.engine.dice === scenario.face &&
-                  save.engine.players[0].tokens[0] === 12));
+            const beforeStop = await waitFor(read, save => scenario.stage === 'dice'
+              ? save.engine.pendingRoll?.dice === scenario.face &&
+                save.engine.stats.totalRolls === active.engine.stats.totalRolls
+              : rolledOnce(save) && save.engine.phase === 'SELECTING_TOKEN' &&
+                save.engine.dice === scenario.face && save.engine.players[0].tokens[0] === 12);
             assert.equal((await motion(page))[scenario.stage].endMs, undefined);
             page = await restart();
             await page.waitForSelector(field);

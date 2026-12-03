@@ -15,7 +15,7 @@ export async function verifyAllComputerMatches({ adb, connectWebViewCdp, PKG, AC
     return text.startsWith('{') ? JSON.parse(text) : null;
   };
   const checkpoint = () => read('ludo-arena-save');
-  const report = { edition, status: 'FAIL', scope: 'Two consecutive matches and one replay at default motion with all seats controlled by shipped AI.',
+  const report = { edition, status: 'IN PROGRESS', scope: 'Two consecutive matches and one replay at default motion with all seats controlled by shipped AI.',
     actualDice: true, matches: [], errors: [] };
   const output = root + '/android/' + edition + '-all-computer.json';
   const saveReport = () => writeFileSync(output, JSON.stringify(report, null, 2) + '\n');
@@ -85,6 +85,7 @@ export async function verifyAllComputerMatches({ adb, connectWebViewCdp, PKG, AC
     assert.equal(adb(['shell', 'settings', 'get', 'global', 'airplane_mode_on']), '1');
     report.status = 'PASS';
   } catch (error) {
+    report.status = 'FAIL';
     report.errors.push(error.message);
     throw error;
   } finally {

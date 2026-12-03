@@ -42,7 +42,9 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 function adb(args, allowFail = false) {
   try {
-    return execFileSync(ADB, args, { env, encoding: 'utf8', maxBuffer: 25 * 1024 * 1024 }).trim();
+    return execFileSync(ADB, args, {
+      env, encoding: 'utf8', maxBuffer: 25 * 1024 * 1024, timeout: 45_000
+    }).trim();
   } catch (err) {
     if (allowFail) return String(err.stdout || '') + String(err.stderr || '');
     throw err;

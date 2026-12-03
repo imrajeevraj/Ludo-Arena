@@ -79,9 +79,17 @@ export async function verifyPhase09Lifecycle({ adb, connectWebViewCdp, PKG, ACTI
       report.careerPreserved = true;
       report.nativeForegroundCycles = 0;
       if (process.argv.includes('--phase09-background-cycles')) {
+        const foreground = () => adb(['shell', 'dumpsys', 'activity', 'activities']).split(/\r?\n/)
+          .find(line => line.includes('topResumedActivity='));
         for (let cycle = 1; cycle <= 200; cycle++) {
+          if (cycle % 25 === 1) {
+            adb(['shell', 'input', 'keyevent', 'KEYCODE_WAKEUP']);
+            adb(['shell', 'wm', 'dismiss-keyguard']);
+          }
           adb(['shell', 'input', 'keyevent', 'KEYCODE_HOME']);
-          adb(['shell', 'am', 'start', '-W', '-n', ACTIVITY]);
+          await waitFor(foreground, activity => !activity.includes(PKG + '/'), 15_000);
+          adb(['shell', 'am', 'start', '-n', ACTIVITY]);
+          await waitFor(foreground, activity => activity.includes(PKG + '/'), 15_000);
           assert.equal(checkpoint().sessionId, original.sessionId);
           report.nativeForegroundCycles++;
         }

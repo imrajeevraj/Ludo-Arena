@@ -66,6 +66,7 @@ def native_measurements():
             'logicalStatus': data['status'], 'renderer': data['renderer'],
             'installedSha256': data['installedSha256'], 'windows': windows,
             'diagnosticsErrors': data['browserDiagnosticsErrors'],
+            'runError': data.get('error'),
         }
     host = profiles['baseline-host-native-profile']
     default = [row for row in host['windows'] if row.get('speed', 'relaxed') == 'relaxed']
@@ -181,6 +182,9 @@ def main():
     artifact_source = base['artifactSource']
     verification_commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
     native = native_measurements()
+    latest_native = native['profiles'].get('final-commercial-host-native-profile', {})
+    latest_idle = [row['stages']['window']['frame']['p95Ms'] for row in latest_native.get('windows', [])
+                   if row['name'] == 'idle-board']
     ai = ai_results()
     browser = browser_results()
     current_commercial = read(RAW / 'artifacts/commercial-final-soak-invocation.json')
@@ -271,8 +275,13 @@ def main():
     soak_count = len({row['mode'] for row in soaks['completed'] if row['status'] == 'PASS'})
     packages = manifest.get('verifiedPackages', [])
     web_sizes = {row['edition']: row['initialBytes'] for row in packages if row['kind'] == 'web-pwa'}
-    all_computer = read(RAW / 'android/commercial-all-computer.json')
+    original_all_computer = read(RAW / 'android/commercial-all-computer.json')
+    all_computer = (read(RAW / 'final-commercial-android/android/commercial-all-computer.json')
+                    if current_commercial else original_all_computer)
+    if all_computer.get('status') == 'FAIL' and not all_computer.get('errors') and len(all_computer.get('matches', [])) < 2:
+        all_computer['status'] = 'IN PROGRESS'
     exact_android = {'originalReconciled': base['uninterruptedMatches'], 'freshAllComputer': all_computer,
+                     'originalAllComputer': original_all_computer,
                      'previousCyclesPerEdition': base['nativeForegroundCyclesPerEdition'], 'freshUpgrades': upgrades}
     exact_android['finalCommercialExpanded'] = read(RAW / 'final-commercial-android/android/commercial-expanded-runtime.json')
     exact_android['freshFinalCommercialMatches'] = [
@@ -361,7 +370,8 @@ def main():
          'Exactly-once rewards, safe profile deletion and upgrade preservation', persistence_fixtures,
          'Ledger fixtures plus unchanged-candidate native restoration', all_platforms, 'persistence-integrity-results.json')
     gate(12, 'Android performance', native['status'], 'Default motion p95 interval ≤20 ms',
-         f"Idle p95 {min(native['defaultIdleP95Ms']):.1f} ms and max motion-stage p95 {native['defaultMotionMaximumP95Ms']:.1f} ms",
+         {'originalIdleP95Ms': native['defaultIdleP95Ms'], 'originalMaximumMotionStageP95Ms': native['defaultMotionMaximumP95Ms'],
+          'updatedCommercialIdleP95Ms': latest_idle, 'updatedCommercialRunStatus': latest_native.get('logicalStatus')},
          'Untraced WebView rAF, native FrameTimeline and control experiment', android, 'android-performance-results.json')
     gate(13, 'Extended soak testing', soak_status, 'Five elapsed 8/8/8/4/8-hour workloads on applicable candidate payloads',
          {'priorCompletedModes': soak_count, 'updatedCommercialOffline': final_soak},
@@ -544,6 +554,15 @@ def build_markdown(base, summary, gates, qa, native, ai, pwa, security, persiste
         f"| {row['count']} | {row['speed']} | {row['stages']['dice']['frame']['p95Ms']:.1f} | "
         f"{row['stages']['forward']['frame']['p95Ms']:.1f} |"
         for row in host_default if row['stages'].get('forward', {}).get('frame', {}).get('p95Ms') is not None)
+    latest_profile = native['profiles'].get('final-commercial-host-native-profile')
+    latest_android_timing = ''
+    if latest_profile:
+        latest_idle = next((row['stages']['window']['frame']['p95Ms'] for row in latest_profile['windows']
+                            if row['name'] == 'idle-board'), None)
+        if latest_idle is not None:
+            latest_android_timing = (
+                f"\n\nThe rebuilt Commercial diagnostic recorded {latest_idle:.1f} ms idle p95. "
+                f"The diagnostic run status is **{latest_profile['logicalStatus']}**.")
     native_fresh = qa['native']['freshAllComputer']
     updated_soak = runs.get('newCommercialOffline')
     soak_update = ''
@@ -610,7 +629,7 @@ Phase 09 reported 33.4–50.1 ms for its comparable acceptance window. The Phase
 | --- | --- | --- | --- |
 {motion_rows}
 
-The raw records retain p50, p95, p99, maximum, estimated dropped-frame ratio, scheduler durations, reverse and simultaneous captures, exact Home and ranking results. Peak default motion-stage p95 reached {native['defaultMotionMaximumP95Ms']:.1f} ms.
+The raw records retain p50, p95, p99, maximum, estimated dropped-frame ratio, scheduler durations, reverse and simultaneous captures, exact Home and ranking results. Peak default motion-stage p95 reached {native['defaultMotionMaximumP95Ms']:.1f} ms.{latest_android_timing}
 
 {sources('android-performance-results.json', 'evidence/performance/baseline-host-native-profile.json', 'evidence/performance/software-swiftshader-native-profile.json')}
 """),

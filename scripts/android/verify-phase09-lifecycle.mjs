@@ -9,7 +9,11 @@ export async function verifyPhase09Lifecycle({ adb, connectWebViewCdp, PKG, ACTI
   const edition = PKG.endsWith('.commercial') ? 'commercial' : 'personal';
   const root = process.env.LUDO_QA_EVIDENCE ?? 'audit/phase-09/evidence';
   const directory = path.join(root, 'android');
-  const apk = (phase) => path.join('dist', `${phase}-android-artifacts`, edition, 'LudoArena-1.0.0-beta.1-debug.apk');
+  const apk = (phase) => {
+    const folder = phase === 'phase09' ? process.env.LUDO_PHASE09_ANDROID_ARTIFACTS ?? 'phase09-android-artifacts'
+      : `${phase}-android-artifacts`;
+    return path.join('dist', folder, edition, 'LudoArena-1.0.0-beta.1-debug.apk');
+  };
   const sha256 = file => createHash('sha256').update(readFileSync(file)).digest('hex');
   const read = key => {
     const data = adb(['shell', 'run-as', PKG, 'cat', `files/ludo-arena-checkpoints/${key}.json`], true);

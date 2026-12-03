@@ -10,6 +10,12 @@ from zipfile import ZipFile
 ROOT = Path('audit/phase-09-r')
 PRIOR = Path('audit/phase-09/evidence/artifacts')
 EVIDENCE = ROOT / 'evidence/artifacts'
+UNEQUAL_ALGORITHMS = (
+    b'smartBoost must be a finite number',
+    b'Each dice probability must be a positive finite number',
+    b'Custom six probabilities must be finite numbers between 1 and 99',
+    b'normalizeFaceMap',
+)
 
 
 def read(path):
@@ -52,9 +58,20 @@ def compare_archives(original, rebuilt):
     }
 
 
+def verify_packaged_commercial_policy(file, prefix):
+    with ZipFile(file) as archive:
+        scripts = [name for name in archive.namelist() if name.startswith(prefix) and name.endswith('.js')]
+        assert scripts
+        for name in scripts:
+            content = archive.read(name)
+            assert not any(marker in content for marker in UNEQUAL_ALGORITHMS), name
+    return len(scripts)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--original-only', action='store_true')
+    parser.add_argument('--final-commercial', action='store_true')
     args = parser.parse_args()
     original = read(PRIOR / 'release-manifest.json')
     web = read(PRIOR / 'web-provenance.json')
@@ -119,10 +136,14 @@ def main():
                 'signingStatus': signing, 'verification': 'PASS', 'method': method,
             })
     assert len(packages) == 8 and len({row['sha256'] for row in packages}) == 8
+    final_source = original['checkoutHead']
+    if args.final_commercial:
+        final_source, packages = include_final_commercial(packages, web)
     write(ROOT / 'release-manifest.json', {
-        'sourceCommit': original['checkoutHead'], 'version': original['version'],
+        'sourceCommit': final_source, 'version': original['version'],
         'lockfileSha256': original['lockfileSha256'], 'verifiedPackages': packages,
-        'candidatePurpose': 'Exact Phase 09 optimized candidate used in elapsed qualification',
+        'candidatePurpose': 'Personal soaked package plus the rebuilt fair-only Commercial candidate'
+        if args.final_commercial else 'Exact Phase 09 optimized candidate used in elapsed qualification',
         'supplementarySboms': original['sboms'], 'distributionAuthorized': False,
     })
     (ROOT / 'SHA256SUMS.txt').write_text(
@@ -137,6 +158,56 @@ def main():
         if reproduction['status'] != 'PASS':
             raise SystemExit('One or more fresh builds differ from the original runtime payload')
     print(f'Verified {len(packages)} original archives')
+
+
+def include_final_commercial(packages, original_web):
+    web_root = Path('dist/phase09r-final-web')
+    android_root = Path('dist/phase09r-final-android/commercial')
+    web = read(web_root / 'build-provenance.json')
+    android = read(android_root / 'build-provenance.json')
+    verification = read(android_root / 'package-verification.json')
+    final_source = web['checkoutHead']
+    original_personal = next(row for row in original_web['artifacts'] if row['edition'] == 'personal')
+    current_personal = next(row for row in web['artifacts'] if row['edition'] == 'personal')
+    before = read(Path(original_personal['site'], 'ngsw.json'))
+    after = read(Path(current_personal['site'], 'ngsw.json'))
+    assert before['appData'] == after['appData'] and before['hashTable'] == after['hashTable']
+    final = read(EVIDENCE / 'commercial-final-soak-invocation.json')
+    assert final['sourceCommit'] == final_source == android['checkoutHead']
+    checks = {row['sha256']: row for row in verification}
+    outputs = [row for row in packages if row['edition'] == 'personal']
+    scanned = {}
+    for row in (item for item in packages if item['edition'] == 'commercial'):
+        kind = row['kind']
+        if kind == 'web-pwa':
+            web_artifact = next(item for item in web['artifacts'] if item['edition'] == 'commercial')
+            file = Path(web_artifact['archive'])
+            archive_sha = digest(file)
+            assert archive_sha == final['archiveSha256'] == web_artifact['sha256']
+            row['initialBytes'] = web_artifact['initialBytes']
+            assert row['initialBytes'] <= 500_000
+            built_at = web['builtAt']
+            scanned[kind] = verify_packaged_commercial_policy(file, '')
+        else:
+            artifact = next(item for item in android['artifacts'] if item['buildType'] == kind)
+            file = Path(artifact['distributionPath'])
+            archive_sha = digest(file)
+            assert archive_sha == artifact['sha256'] and file.stat().st_size == artifact['sizeBytes']
+            assert checks[archive_sha]['applicationId'] == row['applicationId']
+            assert kind != 'release-aab' or checks[archive_sha]['bundletoolValidation'] == 'PASS'
+            built_at = artifact['builtAt']
+            prefix = ('base/' if kind == 'release-aab' else '') + 'assets/public/'
+            scanned[kind] = verify_packaged_commercial_policy(file, prefix)
+        outputs.append({**row, 'path': file.as_posix(), 'sourceCommit': final_source, 'builtAt': built_at,
+                        'sha256': archive_sha, 'sizeBytes': file.stat().st_size, 'buildNode': web['node']})
+    write(EVIDENCE / 'final-commercial-android-verification.json', verification)
+    write(EVIDENCE / 'final-commercial-payload.json', {
+        'status': 'PASS', 'commit': final_source, 'node': web['node'],
+        'unchangedPersonalPrecacheAssets': len(before['hashTable']),
+        'commercialScriptsScanned': scanned, 'compiledUnequalProbabilityMarkersFound': 0,
+        'commercialArchives': [row for row in outputs if row['edition'] == 'commercial'],
+    })
+    return final_source, outputs
 
 
 if __name__ == '__main__':

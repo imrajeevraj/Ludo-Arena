@@ -5,8 +5,9 @@ import path from 'node:path';
 import { chromium } from 'playwright-core';
 
 const editions = ['personal', 'commercial'];
-const root = path.resolve('dist/phase09-web');
-const output = 'audit/phase-09-r/evidence/security/edition-isolation.json';
+const root = path.resolve(process.env.LUDO_QA_WEB_ROOT ?? 'dist/phase09-web');
+const output = process.env.LUDO_PHASE09R_ISOLATION_REPORT ??
+  'audit/phase-09-r/evidence/security/edition-isolation.json';
 const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css',
   '.json': 'application/json', '.webmanifest': 'application/manifest+json',
   '.svg': 'image/svg+xml', '.png': 'image/png' };
@@ -39,7 +40,19 @@ function buildChecks(edition, folder) {
   const worker = JSON.parse(readFileSync(path.join(folder, 'ngsw.json'), 'utf8'));
   assert.equal(worker.appData.edition, edition);
   assert.equal(personalPresets.length, edition === 'personal' ? 2 : 0);
-  return { workerEdition: worker.appData.edition, compiledUnequalPresets: personalPresets };
+  const unequalCalculationMarkers = [
+    'smartBoost must be a finite number',
+    'Each dice probability must be a positive finite number',
+    'Custom six probabilities must be finite numbers between 1 and 99',
+    'normalizeFaceMap'
+  ].filter(marker => bundle.includes(marker));
+  if (edition === 'personal') assert.equal(unequalCalculationMarkers.length, 4);
+  if (edition === 'commercial' && process.env.LUDO_PHASE09R_STRICT_ISOLATION === '1') {
+    assert.deepEqual(unequalCalculationMarkers, []);
+  }
+  return {
+    workerEdition: worker.appData.edition, compiledUnequalPresets: personalPresets, unequalCalculationMarkers
+  };
 }
 
 try {

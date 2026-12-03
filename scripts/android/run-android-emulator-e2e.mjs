@@ -21,7 +21,8 @@ const finalMatches = process.argv.includes('--phase07ef-matches');
 const finalProfile = process.argv.includes('--phase07ef-profile');
 const phase09Native = process.argv.includes('--phase09-native-upgrade') ? 'upgrade'
   : process.argv.includes('--phase09-native-soak') ? 'soak' : null;
-const phase07e = finalMatches || finalProfile || phase09Native || process.argv.includes('--phase07e');
+const allComputer = process.argv.includes('--phase09r-all-computer');
+const phase07e = finalMatches || finalProfile || phase09Native || allComputer || process.argv.includes('--phase07e');
 const phase07r = process.argv.includes('--phase07r');
 const phase07 = phase07e || phase07r || process.argv.includes('--phase07');
 const commercialRefinement = (phase07 || process.argv.includes('--gameplay-refinement')) && process.argv.includes('--commercial');
@@ -316,6 +317,12 @@ if (finalProfile) {
 if (phase09Native) {
   const { verifyPhase09Lifecycle } = await import('./verify-phase09-lifecycle.mjs');
   await verifyPhase09Lifecycle({ adb, connectWebViewCdp, PKG, ACTIVITY, CDP_PORT, mode: phase09Native });
+  process.exit(0);
+}
+
+if (allComputer) {
+  const { verifyAllComputerMatches } = await import('./verify-all-computer-matches.mjs');
+  await verifyAllComputerMatches({ adb, connectWebViewCdp, PKG, ACTIVITY, CDP_PORT });
   process.exit(0);
 }
 

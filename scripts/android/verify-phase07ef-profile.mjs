@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createProfileMatch, waitFor } from './verify-phase07-career.mjs';
+import { recordFrameTimeline } from './record-frame-timeline.mjs';
 
 const root = process.env.LUDO_QA_EVIDENCE ?? 'audit/phase-07e-final/evidence';
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -35,8 +36,8 @@ function summarize(stage, includeRaw = false) {
   };
 }
 
-async function installObserver(page, controlledFace, observeFeedback = false) {
-  await page.evaluate(({ selectors, face, feedback }) => {
+async function installObserver(page, controlledFace, observeFeedback = false, observeLongTasks = false) {
+  await page.evaluate(({ selectors, face, feedback, observeLongTasks }) => {
     window.ludoProfileCleanup?.();
     const frame = window.requestAnimationFrame.bind(window);
     const cancel = window.cancelAnimationFrame.bind(window);
@@ -48,6 +49,13 @@ async function installObserver(page, controlledFace, observeFeedback = false) {
       pendingSchedulerCallbacks: 0, face: null, animationFailures: [], audio: [], haptics: [], homeCelebrations: []
     };
     const pending = new Set();
+    const longTaskObserver = observeLongTasks && typeof PerformanceObserver === 'function' &&
+      PerformanceObserver.supportedEntryTypes.includes('longtask')
+      ? new PerformanceObserver(list => {
+        for (const entry of list.getEntries()) report.longTasks.push({ ms: entry.startTime, durationMs: entry.duration });
+      }) : null;
+    report.longTasks = [];
+    longTaskObserver?.observe({ type: 'longtask' });
     window.requestAnimationFrame = callback => {
       const scheduler = Function.prototype.toString.call(callback).includes('this.lastTimestamp');
       if (!scheduler) return frame(callback);
@@ -148,6 +156,7 @@ async function installObserver(page, controlledFace, observeFeedback = false) {
     }
     window.ludoProfileCleanup = () => {
       observer.disconnect();
+      longTaskObserver?.disconnect();
       cancel(sampler);
       window.requestAnimationFrame = frame;
       window.cancelAnimationFrame = cancel;
@@ -156,7 +165,7 @@ async function installObserver(page, controlledFace, observeFeedback = false) {
       if (startTone) oscillator.start = startTone;
       if (nativePromise) bridge.nativePromise = nativePromise;
     };
-  }, { selectors: stageSelectors, face: controlledFace, feedback: observeFeedback });
+  }, { selectors: stageSelectors, face: controlledFace, feedback: observeFeedback, observeLongTasks });
 }
 
 export async function profileNativeGameplay({ adb, adbScreencap, connectWebViewCdp, ADB, env, PKG, ACTIVITY }) {
@@ -168,7 +177,12 @@ export async function profileNativeGameplay({ adb, adbScreencap, connectWebViewC
   const counts = countArgument ? [Number(countArgument.split('=')[1])] : [4, 6, 8];
   const observeFeedback = process.argv.includes('--feedback');
   const measureBrowserWork = process.argv.includes('--diagnostics');
-  const focusedTrace = process.argv.includes('--phase09-render-trace');
+  const systemTrace = process.argv.includes('--phase09r-system-trace');
+  const cpuTrace = process.argv.includes('--phase09-render-trace');
+  const shadowProbe = process.argv.find(arg => arg.startsWith('--phase09r-static-shadows='))
+    ?.split('=')[1];
+  if (shadowProbe) assert.ok(['control', 'auto'].includes(shadowProbe), 'Unknown shadow probe treatment');
+  const focusedTrace = cpuTrace || systemTrace || Boolean(shadowProbe);
   const speedMatrix = measureBrowserWork || process.argv.includes('--all-speeds');
   const renderer = adb(['shell', 'dumpsys', 'SurfaceFlinger']).split(/\r?\n/).find(line => line.includes('GLES:'));
   const priorAirplane = adb(['shell', 'settings', 'get', 'global', 'airplane_mode_on']);
@@ -177,7 +191,7 @@ export async function profileNativeGameplay({ adb, adbScreencap, connectWebViewC
   const file = root + '/performance/' + profileName + '-native-profile.json';
   const report = { edition, renderer, installedSha256: null, results: [], errors: [],
     scope: 'Targeted native fixtures at real frame cadence. Controlled dice draws only in this profile.',
-    expectedFrameRateHz: 60, observeFeedback, measureBrowserWork, focusedTrace, browserDiagnosticsErrors: [],
+    expectedFrameRateHz: 60, observeFeedback, measureBrowserWork, focusedTrace, shadowProbe, browserDiagnosticsErrors: [],
     unobstructedWindowChecks: 0, status: 'FAIL' };
   for (const folder of ['performance', 'screenshots']) mkdirSync(root + '/' + folder, { recursive: true });
   let client;
@@ -240,16 +254,29 @@ export async function profileNativeGameplay({ adb, adbScreencap, connectWebViewC
       const unmute = '.game-topbar button[aria-label="Turn sound on"]';
       if (await page.locator(unmute).count()) await page.click(unmute);
     }
-    await installObserver(page, face, observeFeedback);
+    const shadowLayers = shadowProbe ? await page.evaluate(treatment => {
+      const shadows = [...document.querySelectorAll('.radial-token .token-ground-shadow')];
+      const hinted = () => shadows.filter(shadow => getComputedStyle(shadow).willChange !== 'auto').length;
+      const before = hinted();
+      if (treatment === 'auto') for (const shadow of shadows) shadow.style.willChange = 'auto';
+      return { staticShadows: shadows.length, before, after: hinted() };
+    }, shadowProbe) : undefined;
+    if (shadowProbe) assert.ok(shadowLayers.staticShadows > 0, 'Use a radial board for the static shadow probe');
+    await installObserver(page, face, observeFeedback, focusedTrace);
     const diagnosticReady = measureBrowserWork && await page.send('Performance.enable').then(() => true, error => {
       report.browserDiagnosticsErrors.push(String(error));
       return false;
     });
     const before = diagnosticReady ? await browserMetrics(page) : null;
-    if (focusedTrace) {
+    if (cpuTrace) {
       await page.send('Profiler.enable');
       await page.send('Profiler.start');
     }
+    const tracing = systemTrace
+      ? recordFrameTimeline({ ADB, env, adb, PKG, label: profileName + '-' + report.results.length })
+          .then(trace => ({ trace }), error => ({ error: String(error) }))
+      : null;
+    if (tracing) await sleep(400);
     await page.click('button[aria-label^="Roll dice for Arena QA"]:not([disabled])');
     if (face === 6) await page.click('.move-choice:not([disabled])');
     const committed = await waitFor(read, save => save.revision > setup.revision && save.engine.stats.totalMoves === 1);
@@ -257,11 +284,13 @@ export async function profileNativeGameplay({ adb, adbScreencap, connectWebViewC
     const observed = await waitFor(() => page.evaluate(() => window.ludoProfileQA), proof =>
       expectedStages.every(key => proof.stages[key].end !== null) && proof.pendingSchedulerCallbacks === 0);
     const after = before ? await browserMetrics(page) : null;
-    if (focusedTrace) {
+    if (cpuTrace) {
       const { profile } = await page.send('Profiler.stop');
       writeFileSync(root + '/performance/' + profileName + '-cpu-' + report.results.length + '.json', JSON.stringify(profile));
       await page.send('Profiler.disable');
     }
+    const systemCapture = tracing && await tracing;
+    if (systemCapture?.error) report.browserDiagnosticsErrors.push(systemCapture.error);
     checkVisibleWindow();
     assert.deepEqual(observed.animationFailures, []);
     if (speed !== 'reduced') assert.equal(observed.face, face);
@@ -281,7 +310,8 @@ export async function profileNativeGameplay({ adb, adbScreencap, connectWebViewC
       nodes: [before.Nodes, after.Nodes], heapBytes: [before.JSHeapUsedSize, after.JSHeapUsedSize]
     } : undefined;
     report.results.push({ count, name, speed, controlledFace: face, displayedFace: observed.face,
-      expectedFinalState: true, idleSchedulerCallbacks: observed.pendingSchedulerCallbacks, stages: measurements, feedback, browserWork });
+      expectedFinalState: true, idleSchedulerCallbacks: observed.pendingSchedulerCallbacks, stages: measurements, feedback, browserWork,
+      ...(focusedTrace ? { longTasks: observed.longTasks, systemTrace: systemCapture?.trace, shadowLayers } : {}) });
     flush();
     console.log(count, name, speed, JSON.stringify(measurements));
   }

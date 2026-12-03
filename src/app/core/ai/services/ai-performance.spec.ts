@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { GameEngine } from '../../engine/game-engine';
 import { AIDecisionService } from './ai-decision.service';
 
+declare const process: { stdout: { write(message: string): void } };
+
 function percentile(sorted: number[], p: number): number {
   if (sorted.length === 0) return 0;
   const idx = Math.min(sorted.length - 1, Math.max(0, Math.ceil((p / 100) * sorted.length) - 1));
@@ -65,6 +67,18 @@ describe('P03.11 — AI Computation Latency, Node Bounds & Cancellation Stress T
     mediumTimes.sort((a, b) => a - b);
     hardTimes.sort((a, b) => a - b);
     expertTimes.sort((a, b) => a - b);
+
+    process.stdout.write('AI_LATENCY_MEASUREMENTS ' + JSON.stringify(
+      Object.fromEntries(Object.entries({
+        easy: easyTimes, medium: mediumTimes, hard: hardTimes, expert: expertTimes
+      }).map(([difficulty, times]) => [difficulty, {
+        samples: times.length,
+        p50Ms: percentile(times, 50),
+        p95Ms: percentile(times, 95),
+        p99Ms: percentile(times, 99),
+        maxMs: times.at(-1)
+      }]))
+    ) + '\n');
 
     expect(percentile(easyTimes, 95)).toBeLessThanOrEqual(2.0);
     expect(percentile(mediumTimes, 95)).toBeLessThanOrEqual(10.0);

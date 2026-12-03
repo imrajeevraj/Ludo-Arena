@@ -67,7 +67,9 @@
               "fileReplacements": [
                 { "replace": "src/app/experimental-ai.ts", "with": "src/app/experimental-ai.production.ts" },
                 { "replace": "src/app/features/game/classic-board-renderer.ts", "with": "src/app/features/game/classic-board-renderer.production.ts" },
-                { "replace": "src/app/edition.ts", "with": "src/app/edition.commercial.ts" }
+                { "replace": "src/app/edition.ts", "with": "src/app/edition.commercial.ts" },
+                { "replace": "src/app/core/services/dice.service.ts", "with": "src/app/core/services/dice.service.commercial.ts" },
+                { "replace": "src/app/core/ai/engine/probability-analyzer.ts", "with": "src/app/core/ai/engine/probability-analyzer.commercial.ts" }
               ],
               "serviceWorker": "ngsw-config.commercial.json"
             },

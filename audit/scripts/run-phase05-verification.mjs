@@ -54,8 +54,12 @@ for (const sub of [
 
 async function startCurrentSetup(page) {
   await page.waitForSelector('.setup-screen');
-  const consent = page.getByRole('checkbox', { name: /all players accept/i });
-  if (await consent.count()) await consent.check();
+  await page.evaluate(() => {
+    const consent = Array.from(document.querySelectorAll('.setup-screen label'))
+      .find(label => /all players accept/i.test(label.textContent ?? ''))
+      ?.querySelector('input[type="checkbox"]');
+    if (consent && !consent.checked) consent.click();
+  });
   await page.click('.start-game-btn');
 }
 

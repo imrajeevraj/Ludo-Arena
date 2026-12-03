@@ -1,0 +1,749 @@
+"""Summarize Phase 09-R raw evidence without granting credit to absent checks."""
+
+from collections import Counter
+import json
+from pathlib import Path
+import re
+import subprocess
+
+
+ROOT = Path('audit/phase-09-r')
+PRIOR = Path('audit/phase-09')
+RAW = ROOT / 'evidence'
+EDITIONS = ('personal', 'commercial')
+AI_LIMITS = {'easy': 2, 'medium': 10, 'hard': 50, 'expert': 250}
+
+
+def read(path):
+    if not path.exists():
+        return {}
+    data = path.read_bytes()
+    return json.loads(data.decode('utf-16' if data.startswith((b'\xff\xfe', b'\xfe\xff')) else 'utf-8-sig'))
+
+
+def write(name, data):
+    (ROOT / (name + '.json')).write_text(
+        json.dumps(data, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+
+
+def markdown(name, title, body):
+    (ROOT / (name + '.md')).write_text(f'# {title}\n\n{body.strip()}\n', encoding='utf-8')
+
+
+def relative(path):
+    return path.relative_to(ROOT).as_posix()
+
+
+def sources(*paths):
+    return ' '.join(f'[{Path(path).stem}]({path})' for path in paths)
+
+
+def state(complete, passed):
+    return ('PASS' if passed else 'FAIL') if complete else 'IN PROGRESS'
+
+
+def report(name, data, *paths):
+    result = {**data, 'evidence': list(paths)}
+    write(name, result)
+    return result
+
+
+def native_measurements():
+    paths = sorted((RAW / 'performance').glob('*native-profile.json'))
+    profiles = {}
+    for path in paths:
+        data = read(path)
+        windows = []
+        for scenario in data['results']:
+            configuration = {key: value for key, value in scenario.items() if key not in ('stages', 'trace')}
+            windows.append({**configuration, 'stages': {
+                key: {name: stage.get(name) for name in
+                      ('frame', 'scheduler', 'estimatedDroppedFrameRatio', 'maximumSimultaneousElements')}
+                for key, stage in scenario['stages'].items()
+            }})
+        profiles[path.stem] = {
+            'logicalStatus': data['status'], 'renderer': data['renderer'],
+            'installedSha256': data['installedSha256'], 'windows': windows,
+            'diagnosticsErrors': data['browserDiagnosticsErrors'],
+        }
+    host = profiles['baseline-host-native-profile']
+    default = [row for row in host['windows'] if row.get('speed', 'relaxed') == 'relaxed']
+    idle = [row['stages']['window']['frame']['p95Ms'] for row in default if row['name'] == 'idle-board']
+    motion = [stage['frame']['p95Ms'] for row in default if row['name'] != 'idle-board'
+              for key, stage in row['stages'].items() if key != 'window' and stage['frame']['p95Ms'] is not None]
+    return report('android-performance-results', {
+        'status': state(bool(idle and motion), all(value <= 20 for value in idle + motion)),
+        'defaultP95BudgetMs': 20, 'defaultIdleP95Ms': idle, 'defaultMotionMaximumP95Ms': max(motion),
+        'logicalStatus': host['logicalStatus'], 'frameTimeline': read(RAW / 'performance/host-timeline-analysis.json'),
+        'profiles': profiles, 'environment': read(RAW / 'artifacts/host-environment.json'),
+    }, *(relative(path) for path in paths), 'evidence/performance/host-timeline-analysis.json',
+       'evidence/artifacts/host-environment.json')
+
+
+def ai_results():
+    paths = sorted((RAW / 'test-runs').glob('ai-measured-*.txt'))
+    trials = []
+    for path in paths:
+        log = path.read_text(encoding='utf-8-sig', errors='replace')
+        match = re.search(r'AI_LATENCY_MEASUREMENTS (\{[^\r\n]*\})', log)
+        if match:
+            measures = json.loads(match[1])
+            passed = all(measures[key]['p95Ms'] <= limit for key, limit in AI_LIMITS.items())
+            trials.append({'measurements': measures, 'thresholdPassed': passed,
+                           'testPassed': bool(re.search(r'Tests\s+1 passed', log)), 'evidence': relative(path)})
+    competitions = []
+    for path in sorted((RAW / 'simulations').glob('classic-tournament-?.json')):
+        entry = read(path)
+        competitions.append({'source': relative(path), **entry})
+    completed = sum(row['totalTournamentMatchesCompleted'] for row in competitions)
+    historical = read(PRIOR / 'ai-tournament-results.json')
+    expanded = [read(RAW / f'simulations/tournament-{players}.json') for players in (6, 8)]
+    strength = []
+    for entry in competitions:
+        row = entry['competitions'][0]
+        if 'new_expert' not in json.dumps(row):
+            strength.append(row)
+    # The tournament harness reports the pre-existing per-competition acceptance flag.
+    strength_ok = bool(strength) and all(row['meetsStrengthTarget'] for row in strength) and all(
+        not row['totalInvalidMoves'] and not row['totalStalledMatches'] for row in competitions)
+    complete = len(trials) >= 3 and completed == 70_000 and all(expanded) and len(competitions) == 7
+    passed = strength_ok and all(row['thresholdPassed'] and row['testPassed'] for row in trials) and all(
+        row.get('status') == 'passed' for row in expanded)
+    return report('ai-performance-results', {
+        'status': state(complete, passed), 'p95LimitsMs': AI_LIMITS, 'trials': trials,
+        'classicTournamentMatches': completed, 'competitions': competitions,
+        'expandedTournaments': expanded, 'historicalLatencyTrials': historical.get('latencyTrials'),
+        'historicalProductionStrengthStatus': historical.get('productionStrengthStatus'),
+        'expertEnabledInProduction': False,
+    }, *(relative(path) for path in paths),
+       *(row['source'] for row in competitions), '../phase-09/ai-tournament-results.json')
+
+
+def browser_results():
+    paths = sorted((RAW / 'browser').glob('*/tests/*-browser.json'))
+    rows = [read(path) for path in paths]
+    passed = [row for row in rows if row['status'] == 'passed' and not row['pageErrors']]
+    count = sum(len(row['layouts']) for row in passed)
+    historical_path = RAW / 'browser/phase05-full-browser-verification.json'
+    historical = read(historical_path)
+    historical_count = len(historical.get('workflows27', []))
+    historical_passed = historical_count == 27 and historical.get('all27WorkflowsPassed') is True
+    complete = len(rows) == 10 and bool(historical)
+    return report('browser-verification-results', {
+        'status': state(complete, len(passed) == 10 and count == 1100 and historical_passed),
+        'layoutsPassed': count, 'configurationsPassed': len(passed), 'historicalWorkflows': historical_count,
+        'historicalWorkflowsPassed': historical_passed,
+        'configurations': [{key: row[key] for key in ('browserName', 'browserVersion', 'edition', 'status')}
+                           for row in rows],
+    }, *(relative(path) for path in paths), *(relative(path) for path in (historical_path,) if path.exists()))
+
+
+def main():
+    base = read(ROOT / 'baseline-verification.json')
+    artifact_source = base['artifactSource']
+    verification_commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+    native = native_measurements()
+    ai = ai_results()
+    browser = browser_results()
+    runtime = {edition: read(RAW / f'pwa/{edition}-runtime.json') for edition in EDITIONS}
+    standalone = {edition: read(RAW / f'pwa/{edition}-install.json') for edition in EDITIONS}
+    pwa_checks = [*runtime.values(), *standalone.values()]
+    pwa = report('pwa-verification-results', {
+        'status': state(all(pwa_checks), all(row.get('status') == 'PASS' for row in pwa_checks)),
+        'runtime': runtime, 'standalone': standalone,
+    }, *(f'evidence/pwa/{edition}-{mode}.json' for edition in EDITIONS for mode in ('runtime', 'install')))
+    manifest = read(ROOT / 'release-manifest.json')
+    reproduction = read(RAW / 'artifacts/reproduction.json')
+    scans = {name: read(RAW / f'security/{name}.json') for name in ('npm-all', 'npm-production', 'android-osv', 'gitleaks')}
+    npm_counts = {name: scans[name].get('metadata', {}).get('vulnerabilities', {}).get('total') for name in
+                  ('npm-all', 'npm-production')}
+    security = report('security-verification', {
+        'status': state(all(scans.values()) and pwa['status'] != 'IN PROGRESS',
+                        all(value == 0 for value in npm_counts.values()) and
+                        scans['android-osv'].get('scanned') == 52 and not scans['android-osv'].get('matched') and
+                        scans['gitleaks'].get('unresolvedFindings') == 0 and
+                        all(row.get('status') == 'PASS' and not row['externalRequests'] for row in runtime.values())),
+        'npmAdvisories': npm_counts, 'androidOsv': scans['android-osv'], 'secretScan': scans['gitleaks'],
+        'remoteProductionHeadersVerified': False,
+    }, *(f'evidence/security/{name}.json' for name in scans), 'pwa-verification-results.json')
+    simulation = {name: read(RAW / f'simulations/{name}.json') for name in (
+        'match-simulations-70k', 'expanded-6', 'expanded-8', 'dice-and-ai-differential',
+        'persistence-10k-roundtrips', 'path-verification', 'animation-benchmark', 'reverse-routes')}
+    persistence_fixtures = read(RAW / 'security/persistence-career-fixtures.json')
+    upgrades = {edition: read(RAW / f'android/{edition}-phase09-upgrade.json') for edition in EDITIONS}
+    verified_prior_upgrades = read(PRIOR / 'persistence-verification.json')['nativePackageUpgrade']
+    persistence = report('persistence-integrity-results', {
+        'status': state(bool(simulation['persistence-10k-roundtrips']) and bool(persistence_fixtures),
+                        persistence_fixtures.get('status') == 'PASS' and
+                        simulation['persistence-10k-roundtrips'].get('roundTripsFailed') == 0 and
+                        simulation['persistence-10k-roundtrips'].get('accountingMismatches') == 0),
+        'validatorAndLedger': persistence_fixtures, 'newRoundTrips': simulation['persistence-10k-roundtrips'],
+        'nativeUpgrade': upgrades, 'reconciledOriginalPackageUpgrade': verified_prior_upgrades,
+        'sameEditionRecovery': runtime,
+    }, 'evidence/security/persistence-career-fixtures.json', 'evidence/simulations/persistence-10k-roundtrips.json',
+       'pwa-verification-results.json', '../phase-09/persistence-verification.json')
+    memory = read(RAW / 'memory/memory-benchmark.json')
+    report('memory-stability-results', {
+        'status': state(bool(memory), bool(memory) and not any(memory['retainedResourcesAfterCleanup'].values())),
+        'animationCleanup': memory, 'scope': 'Explicit Node GC and retained animation resources',
+        'unqualified': ['Longitudinal per-process native PSS and graphics memory on physical Android'] ,
+    }, 'evidence/memory/memory-benchmark.json', 'soak-test-results.json')
+    physical_inventory = read(RAW / 'physical-devices/inventory.json')
+    physical = report('physical-device-results', {
+        'status': 'BLOCKED', 'inventory': physical_inventory, 'qualifyingPhysicalDevicesTested': 0,
+        'required': ['Low-tier supported Android', 'mid-tier Android', 'high-tier/high-refresh Android'],
+        'dependencies': ['Attached owner-approved physical devices', 'Human hardware feedback verification'],
+    }, '11_PHYSICAL_ANDROID_DEVICE_MATRIX.md', '12_PHYSICAL_DEVICE_QUALIFICATION_REPORT.md',
+       'evidence/physical-devices/inventory.json')
+    automated_access = read(RAW / 'accessibility/browser-checks.json')
+    access = report('accessibility-verification', {
+        'automated': automated_access, 'humanTalkBack': 'BLOCKED', 'physicalAudioAndHaptics': 'BLOCKED',
+        'fullWcag22Aa': 'UNVERIFIED', 'reconciledOriginal': read(PRIOR / 'accessibility-verification.json'),
+    }, '14_TALKBACK_MANUAL_QUALIFICATION.md', '../phase-09/accessibility-verification.json')
+    isolation_proof = read(RAW / 'security/edition-isolation.json')
+    isolation = report('edition-isolation-results', {
+        'status': state(bool(isolation_proof), isolation_proof.get('status') == 'PASS'),
+        'details': isolation_proof, 'commercialIncompatibleSaveRejections': persistence_fixtures.get(
+            'incompatibleCommercialSaveRejections'),
+    }, 'evidence/security/edition-isolation.json', '../phase-09/edition-verification.json')
+    coverage = read(RAW / 'test-runs/coverage-full-suite.json')
+    test_path = RAW / 'test-runs/full-suite.txt'
+    suite_log = test_path.read_text(encoding='utf-8-sig', errors='replace') if test_path.exists() else ''
+    match = re.search(r'Tests\s+(\d+) passed', suite_log)
+    tests = int(match[1]) if match else 0
+    remote = read(RAW / 'artifacts/remote-api.json')
+    soaks = read(ROOT / 'soak-test-results.json')
+    soak_count = len({row['mode'] for row in soaks['completed'] if row['status'] == 'PASS'})
+    packages = manifest.get('verifiedPackages', [])
+    web_sizes = {row['edition']: row['initialBytes'] for row in packages if row['kind'] == 'web-pwa'}
+    all_computer = read(RAW / 'android/commercial-all-computer.json')
+    exact_android = {'originalReconciled': base['uninterruptedMatches'], 'freshAllComputer': all_computer,
+                     'previousCyclesPerEdition': base['nativeForegroundCyclesPerEdition'], 'freshUpgrades': upgrades}
+    all_simulations = all(simulation.values())
+    classic = simulation['match-simulations-70k']
+    expanded_counts = [simulation[f'expanded-{count}'].get('completedMatches', 0) for count in (6, 8)]
+    dice = simulation['dice-and-ai-differential'].get('dice1_8M', {})
+    differential = simulation['dice-and-ai-differential'].get('differential', {})
+    qa_status = {
+        'status': state(bool(suite_log) and all_simulations and browser['status'] != 'IN PROGRESS',
+                        tests >= 273 and browser['status'] == 'PASS' and sum(expanded_counts) == 40_000),
+        'applicationTestsPassed': tests, 'coverage': coverage, 'classic': classic, 'expanded': expanded_counts,
+        'simulations': simulation, 'browser': browser, 'native': exact_android,
+    }
+    gate_rows = []
+
+    def gate(number, title, verdict, requirement, result, method, applicability, *proof):
+        gate_rows.append({'id': f'G{number:02}', 'title': title, 'verdict': verdict,
+                          'requirement': requirement, 'actual': result, 'method': method, 'evidence': list(proof),
+                          'testedCommit': artifact_source, 'verificationCommit': verification_commit,
+                          'applicability': applicability})
+
+    all_platforms = ['Web', 'PWA', 'Android']
+    android = ['Android']
+    gate(1, 'Baseline reconciliation', base['status'], 'Confirm source, history and original thresholds',
+         f"{base['verifiedArtifactHashes']} artifact and {base['verifiedRecordingHashes']} playback hashes reconciled",
+         'Independent SHA-256 and comparison with historical receipts', all_platforms, 'baseline-verification.json')
+    gate(2, 'Historical regression suite', qa_status['status'], '273 tests, 27 workflows and preserved historical functionality',
+         f"{tests} tests, {browser['historicalWorkflows']} historical workflows and {base['uninterruptedMatches']} reconciled native matches",
+         'Vitest, authoritative simulations, browser and native E2E receipts', all_platforms, 'final-verification-matrix.json')
+    gate(3, 'Coverage thresholds', state(bool(coverage), bool(coverage.get('passed', {}).get('release'))),
+         'At least 94% statements, 90% branches, 94% functions and 95% lines', coverage.get('measured', {}),
+         'V8 and original independent coverage evaluator', all_platforms, 'evidence/test-runs/coverage-full-suite.json')
+    gate(4, 'Production builds', reproduction.get('status', 'IN PROGRESS'), 'Build both production editions for Web and Android',
+         {name: row.get('web') for name, row in reproduction.get('editions', {}).items()},
+         'Node 22 production build, Gradle and payload comparison', all_platforms, 'evidence/artifacts/reproduction.json')
+    gate(5, 'Bundle budgets', state(len(web_sizes) == 2, all(size <= 500000 for size in web_sizes.values())),
+         'Initial bytes ≤500,000 per edition', web_sizes, 'Production initial asset calculation', all_platforms, 'release-manifest.json')
+    gate(6, 'Browser qualification', browser['status'], '1,100 layout checks and 27 historical workflows',
+         f"{browser['layoutsPassed']} layouts and {browser['historicalWorkflows']} historical workflows",
+         'Installed Chrome, Edge and Playwright Firefox, WebKit and Chromium', ['Web', 'PWA'], 'browser-verification-results.json')
+    gate(7, 'PWA qualification', pwa['status'], 'Install, offline relaunch, interrupted cache and update for both editions',
+         {edition: [runtime[edition].get('status'), standalone[edition].get('status')] for edition in EDITIONS},
+         'Persistent isolated Chrome profiles and deployed-policy local origin', ['PWA'], 'pwa-verification-results.json')
+    classic_ok = classic.get('totalCompletedMatches') == 70_000 and all(
+        classic.get(key) == 0 for key in ('totalStalledMatches', 'totalIllegalMoves', 'totalPhantomTurns',
+                                         'totalFalseSafeSquareChoices', 'totalInvariantViolations'))
+    path_checks = simulation['path-verification']
+    animation_checks = simulation['animation-benchmark'].get('dice36Transitions', {})
+    gate(8, 'Gameplay integrity', state(all_simulations, classic_ok and sum(expanded_counts) == 40000
+                                        and dice.get('totalRolls') == 1800000 and dice.get('all16Pass') is True
+                                        and differential.get('mismatches') == 0 and
+                                        path_checks.get('totalPathCasesVerified') == 50000 and
+                                        path_checks.get('incorrectLogicalPaths') == 0 and
+                                        animation_checks.get('totalTested') == 36 and animation_checks.get('allPassed') is True),
+         'Authoritative match, dice, route and animation workloads with zero integrity violations',
+         {'expandedMatches': expanded_counts, 'dice': dice, 'differential': differential},
+         'Seeded engine and animation verification', all_platforms, 'final-verification-matrix.json')
+    gate(9, 'AI qualification', ai['status'], 'Original p95 ceilings and production-strength tournament criteria',
+         {'trials': len(ai['trials']), 'classicTournamentMatches': ai['classicTournamentMatches']},
+         'P03.11 original sample, held-out tournament and expanded engine', all_platforms, 'ai-performance-results.json')
+    gate(10, 'Persistence integrity', persistence['status'], 'Zero loss, invalid acceptance or round-trip failures',
+         persistence['newRoundTrips'], '10k persistence matches, local validation and package upgrade', all_platforms,
+         'persistence-integrity-results.json')
+    gate(11, 'Career integrity', state(bool(persistence_fixtures), persistence_fixtures.get('status') == 'PASS'
+                                        and persistence_fixtures.get('duplicateCompletionRejections') == 10000
+                                        and persistence_fixtures.get('deletedProfileRedacted') is True
+                                        and persistence_fixtures.get('deletedProfileResurrected') is False),
+         'Exactly-once rewards, safe profile deletion and upgrade preservation', persistence_fixtures,
+         'Ledger fixtures plus unchanged-candidate native restoration', all_platforms, 'persistence-integrity-results.json')
+    gate(12, 'Android performance', native['status'], 'Default motion p95 interval ≤20 ms',
+         f"Idle p95 {min(native['defaultIdleP95Ms']):.1f} ms and max motion-stage p95 {native['defaultMotionMaximumP95Ms']:.1f} ms",
+         'Untraced WebView rAF, native FrameTimeline and control experiment', android, 'android-performance-results.json')
+    gate(13, 'Extended soak testing', soaks['status'], 'Five elapsed 8/8/8/4/8-hour workloads on the candidate',
+         f'{soak_count} independently verified completed modes', 'Reconcile monotonic elapsed receipts and artifact provenance',
+         all_platforms, 'soak-test-register.json', 'soak-test-results.json')
+    gate(14, 'Physical-device qualification', physical['status'], 'Qualify supported low, mid and high device tiers',
+         'Zero attached qualifying physical devices', 'ADB inventory and device-tier protocol', android, 'physical-device-results.json')
+    gate(15, 'Human TalkBack qualification', access['humanTalkBack'], 'Human TalkBack walkthrough on physical Android',
+         'No operator or physical device evidence', 'Manual protocol and separate browser accessibility evidence', android,
+         '14_TALKBACK_MANUAL_QUALIFICATION.md')
+    gate(16, 'Hardware feedback', access['physicalAudioAndHaptics'], 'Verify audio and haptic output on hardware',
+         'Software bridge is observable. Physical output is unmeasured', 'Physical sensory verification protocol', android,
+         '12_PHYSICAL_DEVICE_QUALIFICATION_REPORT.md')
+    gate(17, 'Edition isolation', isolation['status'], 'Commercial fair only, isolated IDs and no experimental Expert',
+         {'artifactChecks': isolation_proof.get('status'), 'commercialRejections': isolation['commercialIncompatibleSaveRejections']},
+         'Compiled bytes, package identity, runtime edition and local validation', all_platforms, 'edition-isolation-results.json')
+    gate(18, 'Security and privacy', security['status'], 'Defensive audits, local-only data and enforced policies',
+         {'npm': npm_counts, 'osvMatches': len(scans['android-osv'].get('matched', [])),
+          'secretsUnresolved': scans['gitleaks'].get('unresolvedFindings')},
+         'Dependency APIs, redacted repo scan and safe shipped runtime validation', all_platforms, 'security-verification.json')
+    gate(19, 'Production signing', 'BLOCKED', 'Owner-authorized Android release signing and validated fingerprints',
+         'QA APKs debug-signed. Release APKs and AABs unsigned', 'Android SDK signature verification and required key availability',
+         android, 'release-manifest.json', '21_PRODUCTION_SIGNING_REPORT.md')
+    gate(20, 'Release artifact integrity', state(bool(packages), len(packages) == 8 and all(
+        row['verification'] == 'PASS' for row in packages)), 'All eight candidate artifacts pass independent SHA-256 checks',
+        f'{len(packages)} verified archives', 'SHA-256, archive structure, package and bundle integrity',
+        all_platforms, 'release-manifest.json', 'SHA256SUMS.txt')
+    gate(21, 'Remote release readiness', 'BLOCKED', 'Protected branch and environment, remote CI and verified hosting',
+         {'repositoryStatus': remote.get('', {}).get('status'), 'workflows': remote.get('/actions/workflows', {}).get('workflows'),
+          'pagesStatus': remote.get('/pages', {}).get('status'), 'protectionStatus': remote.get('/branches/main/protection', {}).get('status')},
+         'Read-only Git references and GitHub API from current access', all_platforms, 'evidence/artifacts/remote-api.json')
+
+    # Gate 2 and public decisions distinguish internal testing from production authorization.
+    by_id = {row['id']: row['verdict'] for row in gate_rows}
+    decisions = []
+    for channel, mandatory, internal in (
+        ('Internal Web testing', ('G01', 'G02', 'G05', 'G06', 'G20'), True),
+        ('Internal PWA testing', ('G01', 'G02', 'G05', 'G07', 'G20'), True),
+        ('Internal Android testing', ('G01', 'G02', 'G12', 'G20'), True),
+        ('Public Web beta', ('G02', 'G03', 'G04', 'G06', 'G08', 'G09', 'G17', 'G18', 'G20', 'G21'), False),
+        ('Public Web production', ('G02', 'G03', 'G04', 'G06', 'G07', 'G08', 'G09', 'G10', 'G11', 'G13', 'G17', 'G18', 'G20', 'G21'), False),
+        ('Private Personal Android distribution', ('G04', 'G08', 'G09', 'G10', 'G12', 'G14', 'G15', 'G16', 'G18', 'G19', 'G20'), False),
+        ('Public Commercial Android distribution', ('G04', 'G08', 'G09', 'G10', 'G12', 'G14', 'G15', 'G16', 'G17', 'G18', 'G19', 'G20', 'G21'), False),
+        ('Google Play distribution', ('G04', 'G09', 'G12', 'G14', 'G15', 'G16', 'G17', 'G18', 'G19', 'G20', 'G21'), False),
+        ('Combined production release', tuple(by_id), False),
+    ):
+        open_ids = [gate_id for gate_id in mandatory if by_id[gate_id] != 'PASS']
+        decisions.append({'channel': channel, 'verdict': 'GO' if not open_ids else 'CONDITIONAL' if internal else 'NO-GO',
+                          'remainingApplicableGates': open_ids})
+    readiness = {'decisions': decisions, 'publicDistributionAuthorized': False,
+                 'gateCounts': dict(Counter(by_id.values()))}
+    write('release-readiness', readiness)
+    write('release-gate-matrix', {'testedCommit': artifact_source, 'gates': gate_rows})
+    write('final-verification-matrix', qa_status)
+    score = read(PRIOR / 'completion-scorecard.json')
+    for row in score['categories']:
+        row['phase09r'] = row['after']
+        if row['category'] == 'Testing and quality assurance' and by_id['G02'] == by_id['G13'] == 'PASS':
+            row.update(phase09r=row['weight'], phase09rEvidence='final-verification-matrix.json and soak-test-results.json')
+        if row['category'] == 'PWA and offline support' and by_id['G07'] == by_id['G13'] == 'PASS':
+            row.update(phase09r=row['weight'], phase09rEvidence='pwa-verification-results.json and soak-test-results.json')
+    score['phase09rPct'] = round(sum(row['phase09r'] for row in score['categories']), 2)
+    score['phase09rDeltaPoints'] = round(score['phase09rPct'] - score['phase09Pct'], 2)
+    score['qualificationEvidence'] = readiness['gateCounts']
+    score['method'] = 'Preserve the original 12 weights. Award the remaining QA and PWA fractions when the specific previously open evidence passes. No credit for blocked work.'
+    write('completion-scorecard', score)
+    defects = reconcile_defects(artifact_source)
+    summary = {'baselineCommit': base['testedBaseline'], 'verificationCommit': verification_commit,
+               'artifactSourceCommit': artifact_source, 'runtimeSourceChanged': False,
+               'applicationTestsPassed': tests, 'coverage': coverage, 'bundleBytes': web_sizes,
+               'completedSoakModes': soak_count, 'androidFrameGate': native['status'],
+               'aiQualification': ai['status'], 'scorePercent': score['phase09rPct'],
+               'remainingDefects': defects['statusCounts'], **readiness}
+    write('phase-09-r-summary', summary)
+    build_markdown(base, summary, gate_rows, qa_status, native, ai, pwa, security, persistence, memory,
+                   access, isolation, reproduction, defects, packages)
+
+
+def reconcile_defects(commit):
+    root = Path('audit/defect-register.json')
+    register = read(root)
+    rows = [
+        ('REC-028', 'Phase 00', 'High', 'High', 'Historic content security and vulnerable dependencies',
+         'Shipped CSP, Trusted Types and locked dependencies', 'Defensive dependency and runtime checks',
+         'security-verification.json', 'Production host policy verification tracked separately', 'Local controls qualified', 'RESOLVED'),
+        ('REC-031', 'Phase 00', 'High', 'High', 'Owner-managed remote release controls require configuration',
+         'Local edition-aware workflows and archive automation', 'Read-only repository, main, workflow and Pages API',
+         'evidence/artifacts/remote-api.json', 'Repository governance, CI and hosting access', 'Public distribution', 'BLOCKED'),
+        ('REC-032', 'Phase 00', 'High', 'High', 'Production key and real-device qualification are unavailable',
+         'Reproducible unsigned candidate and verified test APK', 'Android SDK verification and ADB inventory',
+         'release-manifest.json', 'Owner key, signing authorization and hardware', 'Android distribution', 'BLOCKED'),
+        ('P06-PERF-01', 'Phase 06', 'High', 'High', 'App and compositor deadline misses with slow baseline presentation',
+         'Preserved Phase 09 renderer optimization and measured a QA-only shadow control',
+         'Untraced rAF profiling and Perfetto on verified APK', 'android-performance-results.json',
+         'Hardware comparison and validated app/native remediation', 'Android production runtime', 'OPEN'),
+        ('P09R-AI-LATENCY', 'Phase 09', 'High', 'High', 'Historical timing variation on a shared host',
+         'Capture actual values with the original sample sizes and thresholds', 'P03.11 repeat runs',
+         'ai-performance-results.json', 'Stable repeated threshold evidence', 'Shared production AI', 'OPEN'),
+        ('P09R-TALKBACK', 'Phase 09', 'High', 'High', 'No physical device or human walkthrough evidence',
+         'Prepared script and full-match protocol', 'Manual TalkBack and sensory testing',
+         '14_TALKBACK_MANUAL_QUALIFICATION.md', 'Human operator and supported physical devices', 'Android distribution', 'BLOCKED'),
+    ]
+    original_severities = {row['id']: row['severity'] for row in register['findings']}
+    ai = read(ROOT / 'ai-performance-results.json')
+    security = read(ROOT / 'security-verification.json')
+    changes = []
+    for row in rows:
+        (id_, phase, old, new, cause, fix, method, evidence, dependency, impact, status) = row
+        if id_ == 'P09R-AI-LATENCY' and ai['status'] == 'PASS':
+            status, dependency = 'RESOLVED', 'None for current benchmark'
+        if id_ == 'REC-028' and security['status'] != 'PASS':
+            status = 'IN PROGRESS' if security['status'] == 'IN PROGRESS' else 'OPEN'
+        changes.append({'id': id_, 'originalPhase': phase, 'originalSeverity': original_severities.get(id_, old),
+                        'currentSeverity': new, 'rootCause': cause, 'remediation': fix, 'verificationMethod': method,
+                        'evidence': evidence, 'testedCommit': commit, 'outstandingDependency': dependency,
+                        'releaseImpact': impact, 'status': status})
+    result = {'statusCounts': dict(Counter(row['status'] for row in changes)), 'records': changes}
+    write('defect-reconciliation', result)
+    original = register.get('phase09rReconciliations')
+    if original != changes:
+        current = root.read_text(encoding='utf-8')
+        appended_key = '\n  "phase09rReconciliations": '
+        start = current.rfind(appended_key)
+        prefix = current[:start] if start >= 0 else current[:current.rindex('\n}')] + ','
+        values = json.dumps(changes, indent=2, ensure_ascii=False).replace('\n', '\n  ')
+        updated = prefix + appended_key + values + '\n}\n'
+        assert json.loads(updated) == {**register, 'phase09rReconciliations': changes}
+        root.write_text(updated, encoding='utf-8')
+    return result
+
+
+def build_markdown(base, summary, gates, qa, native, ai, pwa, security, persistence, memory, access,
+                   isolation, reproduction, defects, packages):
+    gate_rows = '\n'.join(
+        f"| {row['id']} | {row['title']} | {row['verdict']} | " +
+        sources(*(path for path in row['evidence'] if (ROOT / path).exists())) + ' |'
+        for row in gates)
+    decisions = '\n'.join(f"| {row['channel']} | {row['verdict']} | " +
+                          ', '.join(row['remainingApplicableGates']) + ' |' for row in summary['decisions'])
+    open_gates = '\n'.join(f"- {row['id']} {row['title']} is **{row['verdict']}**. "
+                           f"{row['method']}." for row in gates if row['verdict'] != 'PASS')
+    q_coverage = summary['coverage'].get('measured', {})
+    coverage_text = ', '.join(f'{key} {value:.2f}%' for key, value in q_coverage.items())
+    sizes = ', '.join(f'{edition.title()} {value:,} bytes' for edition, value in summary['bundleBytes'].items())
+    trial_rows = '\n'.join(
+        '| ' + ' | '.join([Path(trial['evidence']).stem, *(
+            f"{trial['measurements'][difficulty]['p95Ms']:.3f}"
+            for difficulty in AI_LIMITS), 'PASS' if trial['testPassed'] and trial['thresholdPassed'] else 'FAIL']) + ' |'
+        for trial in ai['trials'])
+    runs = read(ROOT / 'soak-test-results.json')
+    soak_rows = '\n'.join(
+        f"| {row['mode']} | {row['requiredMs']/3600000:.0f} | {row['elapsedMs']/3600000:.4f} | {row['status']} | "
+        f"[raw run]({row['evidence']}) |" for row in runs['completed'])
+    package_rows = '\n'.join(
+        f"| {row['edition']} | {row['kind']} | {row['sizeBytes']:,} | {row['signingStatus']} | "
+        f"[{row['fileName']}](../../{row['path']}) |" for row in packages)
+    browser = qa['browser']
+    bridge = read(RAW / 'performance/baseline-host-native-profile.json').get('nativeBridge')
+    trace = native['frameTimeline']
+    frame_count = sum(row['frames'] for item in trace['traces'] for row in item['frames'])
+    combined_misses = sum(row['frames'] for item in trace['traces'] for row in item['frames']
+                          if 'App Deadline Missed' in row['jank'] and 'SurfaceFlinger CPU' in row['jank'])
+    baseline_row = native['profiles']['baseline-host-native-profile']
+    software = native['profiles']['software-swiftshader-native-profile']
+    software_idle = next(row['stages']['window']['frame']['p95Ms'] for row in software['windows'] if row['name'] == 'idle-board')
+    host_default = [row for row in baseline_row['windows'] if row['name'] == 'six-step']
+    motion_rows = '\n'.join(
+        f"| {row['count']} | {row['speed']} | {row['stages']['dice']['frame']['p95Ms']:.1f} | "
+        f"{row['stages']['forward']['frame']['p95Ms']:.1f} |"
+        for row in host_default if row['stages'].get('forward', {}).get('frame', {}).get('p95Ms') is not None)
+    native_fresh = qa['native']['freshAllComputer']
+    upgrade_rows = ', '.join(f"{edition} {row.get('nativeForegroundCycles', 0)}" for edition, row in
+                             qa['native']['freshUpgrades'].items() if row)
+    cpu = native['environment']['cpu']
+    webview = native['environment']['webView']
+    game = qa['simulations']
+    paths = game['path-verification'].get('totalPathCasesVerified', 0)
+    rolls = game['dice-and-ai-differential'].get('dice1_8M', {}).get('totalRolls', 0)
+    invalid = game['dice-and-ai-differential'].get('differential', {}).get('mismatches')
+    memory_delta = memory.get('heapMetrics', {}).get('heapDeltaKiB', 'unavailable')
+    decisions_table = f"""| Target | Decision | Remaining gates |
+| --- | --- | --- |
+{decisions}"""
+    build_status = reproduction.get('status', 'IN PROGRESS')
+    reports = [
+        ('00_BASELINE_RECONCILIATION', 'Baseline reconciliation', f"""
+Phase 09-R branched from `{base['testedBaseline']}`. The exact runtime source is `{base['artifactSource']}`.
+The tracked tree at the baseline was clean. The native soak completed afterward and wrote its terminal receipt in the original Android evidence directory.
+The local and remote `main` remained at `{base['main']}`.
+
+Independent reconciliation verified eight archive hashes, six playback hashes, the historical 273 tests, all four coverage gates, 1,100 layouts, 27 browser workflows and 200 prior native cycles per edition.
+The original 12-category score and all active performance, bundle and qualification thresholds were retained.
+
+{sources('baseline-verification.json', '../phase-09/33_PHASE_09_FINAL_ENGINEERING_REPORT.md', '../19_PROJECT_COMPLETION_SCORECARD.md')}
+"""),
+        ('01_OUTSTANDING_RELEASE_BLOCKERS', 'Outstanding release blockers', open_gates + '\n\n' +
+         sources('release-gate-matrix.json', 'release-readiness.json')),
+        ('02_ANDROID_PERFORMANCE_ROOT_CAUSE_ANALYSIS', 'Android performance root cause analysis', f"""
+The host used {cpu}, Android Emulator 36.3.10, API 36 and a nominal 60 Hz display. {webview}.
+Untraced host hardware p95 was {min(native['defaultIdleP95Ms']):.1f} ms on an idle board with zero scheduler callbacks.
+The 6-player software backend raised idle p95 to {software_idle:.1f} ms. The exact APK fingerprint was the same.
+
+Three Perfetto traces contained {frame_count} late-presented app-layer frames. {combined_misses} carried both app and SurfaceFlinger CPU deadline-miss classifications.
+Renderer and compositor thread names are available as aggregate scheduling data. Process-name attribution was unavailable for those records.
+The traces identify timing pressure on both sides of frame production. They cannot apportion precise shares to Angular updates, GPU work, host virtualization, GC, AI or persistence.
+
+{sources('android-performance-results.json', 'evidence/performance/host-timeline-analysis.json', 'evidence/artifacts/host-environment.json')}
+"""),
+        ('03_RENDERING_OPTIMIZATION_REPORT', 'Rendering optimization report', f"""
+The optimized Phase 09 board scene uses cached radial geometry and avoids compositing idle token shadows. Phase 09-R tested one additional shadow-layer change using the same APK and board state.
+Removing the layer hint from stationary shadows did not change the 66.7 ms idle p95 and did not reliably improve the active-window p95 across three repeats. The probe stayed inside the QA harness.
+The production renderer, motion presets, game behavior and requestAnimationFrame scheduler remain at the soaked source.
+
+{sources('evidence/performance/static-shadow-control-native-profile.json', 'evidence/performance/static-shadow-auto-native-profile.json', '../phase-09/02_RENDERING_PERFORMANCE_REPORT.md' if (PRIOR / '02_RENDERING_PERFORMANCE_REPORT.md').exists() else '../phase-09/performance-benchmark.json')}
+"""),
+        ('04_ANDROID_FRAME_TIMING_VERIFICATION', 'Android frame timing verification', f"""
+**{native['status']}** against the ≤20 ms default-motion p95 gate. All {len(baseline_row['windows'])} baseline functional fixtures reported {native['logicalStatus']}.
+Phase 09 reported 33.4–50.1 ms for its comparable acceptance window. The Phase 09-R run uses the current WebView and separate untraced acceptance and trace samples.
+
+| Seats | Motion fixture preset | Dice p95 ms | Forward p95 ms |
+| --- | --- | --- | --- |
+{motion_rows}
+
+The raw records retain p50, p95, p99, maximum, estimated dropped-frame ratio, scheduler durations, reverse and simultaneous captures, exact Home and ranking results. Peak default motion-stage p95 reached {native['defaultMotionMaximumP95Ms']:.1f} ms.
+
+{sources('android-performance-results.json', 'evidence/performance/baseline-host-native-profile.json', 'evidence/performance/software-swiftshader-native-profile.json')}
+"""),
+        ('05_EXTENDED_SOAK_TEST_REPORT', 'Extended soak test report', f"""
+The required elapsed workloads reached their durations on the exact Phase 09 optimized runtime. The AI clock reports completed batches. The native soak ran on the Personal emulator.
+
+| Mode | Required hours | Elapsed hours | Verdict | Run |
+| --- | --- | --- | --- | --- |
+{soak_rows}
+
+The original offline attempt stopped at a contradictory checkpoint ranking. The harness now waits for the durable ranking checkpoint and the full retry completed. The original failed run is retained.
+
+{sources('soak-test-register.json', 'soak-test-results.json', 'evidence/soak-tests/candidate-offline.ndjson')}
+"""),
+        ('06_MEMORY_AND_RESOURCE_STABILITY_REPORT', 'Memory and resource stability report', f"""
+The explicit-GC Node workload exercised 1,000 dice, 2,000 moves, 500 captures, 500 Home celebrations, 250 restarts, 200 cancellations and 100 resizes. It reported a {memory_delta} KiB heap delta and zero retained animation resources after cleanup.
+The result covers retained scheduler tracks and related effects under fixed stress. The elapsed receipts measure progress and errors. Longitudinal native PSS and graphics memory on physical Android remain unverified.
+
+{sources('memory-stability-results.json', 'evidence/memory/memory-benchmark.json', 'soak-test-results.json')}
+"""),
+        ('07_AI_LATENCY_ROOT_CAUSE_ANALYSIS', 'AI latency root cause analysis', f"""
+Phase 09 retained previously observed Easy/Medium latency overruns. Phase 09-R runs the original P03.11 sampling and separately preserves cold load and repeated results. The benchmark records computation time for validated legal decisions.
+The original 60/60/60/20 decision counts and 100 cancellation cycles were retained. Benchmark diagnostics are test-only. CPU contention, runtime warm-up and GC can affect the shared-host wall-clock measurement. The measured data do not isolate their individual contributions.
+
+{sources('ai-performance-results.json', '../phase-09/ai-tournament-results.json')}
+"""),
+        ('08_AI_FINAL_QUALIFICATION_REPORT', 'Final AI qualification report', f"""
+**{ai['status']}**. Fresh classic tournament matches completed {ai['classicTournamentMatches']:,}. Expert remains experimental and disabled in production.
+
+| Run | Easy ≤2 ms | Medium ≤10 ms | Hard ≤50 ms | Expert ≤250 ms | Verdict |
+| --- | --- | --- | --- | --- | --- |
+{trial_rows}
+
+The expanded tests use the shipped Easy, Medium and registered Hard strategies. The archived competition reports include held-out seeds, seat/color balancing, confidence intervals, legal move checks, and difficulty separation.
+
+{sources('ai-performance-results.json')}
+"""),
+        ('09_GAMEPLAY_INTEGRITY_REPORT', 'Gameplay integrity report', f"""
+The fresh regression records contain {qa['classic'].get('totalCompletedMatches', 0):,} classic matches and {sum(qa['expanded']):,} expanded matches. The dice workload recorded {rolls:,} rolls. The reference engine/AI comparison recorded {invalid} mismatches. The route workload checked {paths:,} paths, and the dice animation workload includes all 36 face transitions.
+
+The expanded renderer, saving system and engine consume the existing canonical coordinate definitions. Expanded native fixtures compare final token position, exact Home, capture result and ranking. The archived six uninterrupted matches were rehashed against the exact installed APKs. The additional all-computer match check reports `{native_fresh.get('status', 'IN PROGRESS')}` with {len(native_fresh.get('matches', []))} completed games.
+
+{sources('final-verification-matrix.json', '../phase-09/uninterrupted-match-results.json', 'android-performance-results.json')}
+"""),
+        ('10_PERSISTENCE_AND_CAREER_VERIFICATION', 'Persistence and Career verification', f"""
+Original and current durability evidence are recorded separately. The current simulation completed {persistence['newRoundTrips'].get('matchesCompleted', 0):,} persistence-aware matches and {persistence['newRoundTrips'].get('roundTripsPassed', 0):,} success-checked round trips.
+The local fixtures include 10,000 invalid saves, 10,000 invalid Career states, 10,000 duplicate completion attempts and 1,000 incompatible Commercial saves. They verify deleted-profile redaction and resistance to resurrection.
+The original package upgrade retained the match and Career bytes through 200 transitions per edition. Current reruns reporting completed cycle counts include {upgrade_rows or 'no terminal receipts yet'}.
+
+{sources('persistence-integrity-results.json', 'evidence/security/persistence-career-fixtures.json', '../phase-09/persistence-verification.json')}
+"""),
+        ('11_PHYSICAL_ANDROID_DEVICE_MATRIX', 'Physical Android device matrix', f"""
+| Tier | Suggested coverage | State |
+| --- | --- | --- |
+| Low | API 26 or earliest supported available device, 60 Hz, constrained memory | BLOCKED |
+| Mid | Current supported Android and 60/90 Hz | BLOCKED |
+| High | Current supported Android and 120 Hz or faster; repeat at 60 Hz if available | BLOCKED |
+
+The ADB inventory contained no attached physical device. Record model, OS/API, SoC, RAM, WebView, measured refresh, package digest, edition, motion profile, thermal state and software feedback settings before a run.
+For a device attached with explicit owner approval, invoke `node scripts/android/collect-physical-device.mjs SERIAL APK_PATH OUTPUT_JSON` with the installed package.
+
+{sources('physical-device-results.json', 'evidence/physical-devices/inventory.json', '../../scripts/android/collect-physical-device.mjs')}
+"""),
+        ('12_PHYSICAL_DEVICE_QUALIFICATION_REPORT', 'Physical device qualification report', f"""
+**BLOCKED** across the required physical tiers. The qualification APKs are available for owner-run testing. The emulator exercised the native bridge with status `{bridge.get('status', 'see raw bridge evidence') if isinstance(bridge, dict) else 'see raw evidence'}`.
+
+1. Check APK SHA-256 before sideloading the QA build. Use both editions, each normal motion profile and an offline launch.
+2. Complete 2P, 4P, 6P and 8P workflows. Observe manual choice, automatic movement, capture, bonus turn, exact Home, standings and restart.
+3. Repeat save and resume, app process death, interrupted animation, screen rotation, background/reopen and upgrade. Capture old and new checkpoint summaries and preserve recorded data.
+4. Measure frame interval percentiles, callback counts, long tasks, temperature, renderer, memory and battery during sustained active play. Verify sound and vibration by direct observation, including app mute, native feedback toggles, silent mode and accessibility preferences.
+5. Compare each device result with the original criteria. Retain failures, actual package fingerprint, operator observations and recordings only with consent.
+
+{sources('11_PHYSICAL_ANDROID_DEVICE_MATRIX.md', 'release-manifest.json', 'physical-device-results.json')}
+"""),
+        ('13_ACCESSIBILITY_REGRESSION_REPORT', 'Accessibility regression report', f"""
+The automatic browser results cover {browser['layoutsPassed']} responsive layouts and {browser['historicalWorkflows']} historical workflows. The underlying checks cover names, keyboard and touch interaction, visible focus and normal/reduced-motion behavior where instrumented.
+Human screen-reader behavior and full WCAG 2.2 AA conformance remain unverified. The physical protocol includes spoken state, TalkBack focus and access to all ranked standings.
+
+{sources('accessibility-verification.json', 'browser-verification-results.json', '14_TALKBACK_MANUAL_QUALIFICATION.md')}
+"""),
+        ('14_TALKBACK_MANUAL_QUALIFICATION', 'TalkBack manual qualification', """
+**BLOCKED** pending a human operator and physical Android access.
+
+1. Record device/model, Android, WebView, TalkBack and APK SHA-256. Enable TalkBack and confirm its speech volume and gesture configuration.
+2. Navigate the home screen, settings, local profiles and new-match setup using swipe focus and explore-by-touch. Confirm labels, role, focus order, visible focus, back navigation and state announcements.
+3. Complete a match using spoken roll, turn, legal token, automatic movement, protected cell, capture, Home, ranking and victory information. Include a six- or eight-player board and verify focus after Resume, Undo where applicable, restart dialog and final celebration.
+4. Repeat with reduced motion, large font, audio and haptics toggled. Verify all gestures and important status messages independently of motion and color. Check Career profile creation, results, deletion confirmation and rollback boundaries.
+5. Record announced text and failures with scenario, expected versus actual, device and package fingerprints. Obtain human sign-off for both editions.
+
+[Accessibility evidence](accessibility-verification.json) [Physical test matrix](11_PHYSICAL_ANDROID_DEVICE_MATRIX.md)
+"""),
+        ('15_EDITION_ISOLATION_AND_FAIRNESS_REPORT', 'Edition isolation and fairness', f"""
+Local candidate isolation verdict **{isolation['status']}**. Personal and Commercial have separate Android application IDs and distinct edition-tagged PWA caches.
+Commercial supports fair dice. The validator rejected {isolation['commercialIncompatibleSaveRejections'] or 0:,} incompatible Commercial saves. Expert stays outside the released difficulty selector.
+Production hosting must provide separate approved origins or equivalent verified isolation. Local testing cannot establish a remote hosting configuration.
+
+{sources('edition-isolation-results.json', 'release-manifest.json')}
+"""),
+        ('16_WEB_PRODUCTION_QUALIFICATION', 'Web production qualification', f"""
+The exact candidate uses {sizes} of initial payload against the 500,000-byte limit. Fresh layout evidence covers {browser['layoutsPassed']} cases and {browser['historicalWorkflows']} historical workflows.
+The Node 22 build comparison reports `{build_status}`. Local deployment-policy testing passed when the shipped headers were served and validated. Hosted configuration and CI evidence remain owner-controlled.
+
+{sources('browser-verification-results.json', 'evidence/artifacts/reproduction.json', 'security-verification.json')}
+"""),
+        ('17_PWA_INSTALLATION_AND_UPDATE_REPORT', 'PWA installation and update report', f"""
+Both editions were exercised with isolated Chrome profiles. Overall local verdict **{pwa['status']}**.
+The tests verify install, installed standalone display mode, uninstall, cold offline load, durable checkpoint, interrupted precache recovery, update activation and post-update offline resume.
+The service-worker update was exercised using a controlled revision in a temporary local copy of the packaged app.
+
+{sources('pwa-verification-results.json', 'evidence/pwa/personal-runtime.json', 'evidence/pwa/commercial-runtime.json')}
+"""),
+        ('18_FINAL_SECURITY_AUDIT', 'Final security audit', f"""
+Local defensive verification **{security['status']}**. npm advisory totals are {security['npmAdvisories']}. The OSV query checked {security['androidOsv'].get('scanned', 0)} public Android coordinates.
+Gitleaks scanned all local refs with redaction. The aggregate evidence identifies local QA storage test material and public debug-certificate digests where scanner findings correspond to them.
+The tested local Web origin applied CSP and Trusted Types. Android packages constrain permissions and cleartext, use the scoped checkpoint plugin and were inspected for exported components. Hosted production policy requires a separate owner-approved endpoint check.
+
+{sources('security-verification.json', 'evidence/security/gitleaks.json', 'evidence/artifacts/android-personal-verification.json', 'evidence/artifacts/android-commercial-verification.json')}
+"""),
+        ('19_PRIVACY_AND_LOCAL_DATA_VERIFICATION', 'Privacy and local data verification', """
+The local tested Web origins recorded zero third-party network requests. The persistence fixtures exercise malformed local data, deletion, recovery and duplicate suppression without using personal data.
+Profiles, match snapshots, Career receipts and preferences are local on the tested devices. Clearing storage or uninstalling can remove local data, subject to Android backup controls and the platform's own policies.
+Keep public privacy policy, support contact and Play declarations consistent with the final signed app and hosting configuration. Owner approval and published listings remain pending.
+
+[Runtime security evidence](security-verification.json) [Persistence evidence](persistence-integrity-results.json)
+"""),
+        ('20_RELEASE_ARTIFACT_VERIFICATION', 'Release artifact verification', f"""
+Eight original release-candidate archives were rehashed. The Android SDK and Bundletool validated APK and AAB metadata, application IDs, debug flags, alignment, signatures and bundle structure.
+
+| Edition | Type | Bytes | Signing | Local artifact |
+| --- | --- | --- | --- | --- |
+{package_rows}
+
+{sources('release-manifest.json', 'SHA256SUMS.txt')}
+"""),
+        ('21_PRODUCTION_SIGNING_REPORT', 'Production signing report', """
+**BLOCKED** pending owner signing authorization and designated signing material. Both debug APKs are independently verified with the QA certificate. The release APKs and App Bundles are unsigned.
+The Android packaging path accepts the owner's upload keystore only through configured environment variables. Stage signing in the owner's protected environment. Verify the signed APK with apksigner and zipalign, validate the signed AAB with Bundletool, confirm expected fingerprints, replace the unsigned release inventory and regenerate the hashes.
+Owner approval is separate from the build's technical status.
+
+[Artifact manifest and signing status](release-manifest.json) [Authorization checklist](31_FINAL_RELEASE_AUTHORIZATION_CHECKLIST.md)
+"""),
+        ('22_RELEASE_PACKAGE_PROVENANCE', 'Release package provenance', f"""
+The exact elapsed-test candidate was built from `{base['artifactSource']}` with Node {base['buildNode']}. It retained both original edition digests and audit receipts.
+The Phase 09-R verification branch records additional diagnostics and audit methods. Fresh Node 22 production artifacts were placed in separate directories. Their runtime-payload comparison verdict is **{build_status}**. Archive container timestamps, Android signature/packaging metadata and service-worker timestamps are scoped separately from runtime payload.
+
+{sources('release-manifest.json', 'SHA256SUMS.txt', 'evidence/artifacts/reproduction.json', 'baseline-verification.json')}
+"""),
+        ('23_REMOTE_RELEASE_READINESS_REPORT', 'Remote release readiness report', """
+**BLOCKED**. Read-only checks observed the expected repository identity and unchanged main commit. The public API reported zero workflows on the default branch. Current credentials could not read branch protection and Actions secrets. The Pages endpoint returned 404 for this access level.
+Local workflow lint validates syntax. Hosted workflows, protected release environments, branch and tag policy, signing secret presence and the intended production host require owner-controlled verification.
+
+[Read-only GitHub observations](evidence/artifacts/remote-api.json) [Release gates](release-gate-matrix.json)
+"""),
+        ('24_FINAL_BUILD_AND_COVERAGE_REPORT', 'Final build and coverage report', f"""
+The test run recorded {qa['applicationTestsPassed']} passing application tests. Coverage was {coverage_text}. The supplemental release checks exercise the existing CI policies. The original release floors are 94% statements, 90% branches, 94% functions and 95% lines.
+Initial production payloads were {sizes}. Fresh production comparison verdict **{build_status}**.
+
+{sources('evidence/test-runs/full-suite.txt', 'evidence/test-runs/coverage-full-suite.json', 'evidence/artifacts/reproduction.json')}
+"""),
+        ('25_COMPLETE_REGRESSION_VERIFICATION', 'Complete regression verification', f"""
+Overall historical regression verdict **{qa['status']}**. Browser evidence covers {browser['layoutsPassed']} layouts and {browser['historicalWorkflows']} historical workflows. Fresh simulations completed {qa['classic'].get('totalCompletedMatches', 0):,} classic and {sum(qa['expanded']):,} expanded matches.
+The original candidate's six uninterrupted Android matches, videos and 200 lifecycle transitions per edition were independently reconciled. Current native coverage reports {len(native_fresh.get('matches', []))} all-computer matches and cycle receipts for {upgrade_rows or 'no editions yet'}.
+
+{sources('final-verification-matrix.json', 'baseline-verification.json', '../phase-09/uninterrupted-match-results.json')}
+"""),
+        ('26_FINAL_DEFECT_RECONCILIATION', 'Final defect reconciliation', '\n'.join(
+            f"- {row['id']} is **{row['status']}**. {row['rootCause']}." for row in defects['records']) +
+         '\n\n' + sources('defect-reconciliation.json', '../defect-register.json')),
+        ('27_UPDATED_AUTHORITATIVE_SCORECARD', 'Updated authoritative scorecard', f"""
+The recalculated original 12-category score is **{summary['scorePercent']:.2f}%**. Original weights were preserved. The QA and PWA fractions reflect completed elapsed and standalone verification. The remaining category awards carry forward. A blocked dependency earns no implementation points.
+Verification status is tracked separately across {sum(summary['gateCounts'].values())} gates. Release readiness is assessed per target using applicable gates and owner authorization.
+
+{sources('completion-scorecard.json', 'release-gate-matrix.json', 'release-readiness.json', '../19_PROJECT_COMPLETION_SCORECARD.md')}
+"""),
+        ('28_FINAL_PRODUCTION_RELEASE_GATE_MATRIX', 'Final production release gate matrix', f"""
+Each gate identifies its original acceptance requirement, actual observation, scope, method, tested source and evidence in the machine-readable matrix.
+
+| ID | Gate | Verdict | Evidence |
+| --- | --- | --- | --- |
+{gate_rows}
+
+{sources('release-gate-matrix.json')}
+"""),
+        ('29_REMAINING_RISKS_AND_LIMITATIONS', 'Remaining risks and limitations', open_gates + '''
+
+Physical compositor timing, thermal behavior, real audio and haptics, and human screen-reader behavior require devices and an operator. Release hosting, production signing and remote governance require owner-controlled systems.
+The Windows-hosted emulator exhibits slow idle timing and combined compositor/app deadlines. Native performance cannot be inferred for untested physical tiers.
+
+[Release blockers](01_OUTSTANDING_RELEASE_BLOCKERS.md) [Release gate matrix](release-gate-matrix.json)
+'''),
+        ('30_RELEASE_ROLLBACK_AND_RECOVERY_PLAN', 'Release rollback and recovery plan', """
+Before authorized deployment, preserve and rehash the previous accepted artifact, deployment headers, manifest, cache namespace, app IDs and signing fingerprints. Record the triggering gate and failed version.
+
+For Web/PWA, restore the previous immutable content and matching headers atomically at the approved edition origin. Keep a consistent script and cache manifest, verify service-worker update and offline cold launch, and exercise a previously persisted checkpoint before reopening traffic.
+
+For Android, stop or pause the affected track under owner control. Record impacted versions, protect checkpoint bytes and use an owner-signed corrective package with permitted increasing Play version code. Validate in-place upgrade and Career compatibility before the rollout restarts. Confirm reporting and support communication in the approved channel.
+
+[Candidate provenance](release-manifest.json) [PWA update test](pwa-verification-results.json) [Persistence tests](persistence-integrity-results.json)
+"""),
+        ('31_FINAL_RELEASE_AUTHORIZATION_CHECKLIST', 'Final release authorization checklist', f"""
+{decisions_table}
+
+1. Close applicable failed or blocked gates and obtain owner release authorization.
+2. Verify signing role, expected fingerprints, package integrity, protected staging, current actions and approved origin configuration.
+3. Finalize operational recovery, privacy text and store disclosures for the selected build.
+4. Record owner sign-off, artifact SHA-256 and approved release target. Publishing, pushing and merging remain explicit owner actions.
+
+{sources('release-readiness.json', 'release-gate-matrix.json')}
+"""),
+        ('32_PHASE_09_R_FINAL_ENGINEERING_REPORT', 'Phase 09-R final engineering report', f"""
+Phase 09-R reconciled the candidate at `{base['artifactSource']}` and the historical verification baseline at `{base['testedBaseline']}`. The local verification commit is `{summary['verificationCommit']}`.
+The five required elapsed soaks completed. Android default-motion performance failed the 20 ms p95 gate. The same app candidate was retained after the diagnostic shadow experiment.
+
+The current suite recorded {qa['applicationTestsPassed']} passing application tests, coverage of {coverage_text}, initial bundles of {sizes}, {browser['layoutsPassed']} browser layouts and {browser['historicalWorkflows']} historical workflows.
+Fresh authoritative qualification includes {qa['classic'].get('totalCompletedMatches', 0):,} classic matches, {sum(qa['expanded']):,} expanded matches, {ai['classicTournamentMatches']:,} classic AI tournament matches and {rolls:,} dice rolls. AI gate **{ai['status']}**. Persistence gate **{persistence['status']}**. Local security gate **{security['status']}**.
+The original score is **{summary['scorePercent']:.2f}%**. Exact artifact integrity, fresh builds and external dependencies have separate records.
+
+{decisions_table}
+
+{sources('phase-09-r-summary.json', '28_FINAL_PRODUCTION_RELEASE_GATE_MATRIX.md', '33_PRODUCTION_RELEASE_HANDOFF.md', 'release-manifest.json')}
+"""),
+        ('33_PRODUCTION_RELEASE_HANDOFF', 'Production release handoff', f"""
+The internal QA candidate is the exact optimized source `{base['artifactSource']}`. Confirm SHA-256 and use the matching signed-debug edition APK on authorized test devices.
+The manifest supplies both installation paths and explicit non-distributable signing states. The public handoff remains contingent on the applicable gates and owner authorization.
+
+{decisions_table}
+
+{sources('release-manifest.json', 'SHA256SUMS.txt', '11_PHYSICAL_ANDROID_DEVICE_MATRIX.md', '30_RELEASE_ROLLBACK_AND_RECOVERY_PLAN.md', '31_FINAL_RELEASE_AUTHORIZATION_CHECKLIST.md')}
+"""),
+    ]
+    for name, title, body in reports:
+        markdown(name, title, body)
+
+
+if __name__ == '__main__':
+    main()

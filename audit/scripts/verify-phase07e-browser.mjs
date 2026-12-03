@@ -37,10 +37,10 @@ try {
     'C:/Program Files/Google/Chrome/Application/chrome.exe',
     'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
   ].find(existsSync);
-  const channel = { chrome: 'chrome', edge: 'msedge' }[browserName];
+  const channel = { chromium: 'chromium', chrome: 'chrome', edge: 'msedge' }[browserName];
   browser = await browserEngines[browserName].launch({
     executablePath: process.env.LUDO_QA_BROWSER ? undefined : executablePath,
-    channel, headless: true
+    channel: process.env.LUDO_QA_BROWSER ? channel : undefined, headless: true
   });
   report.browserVersion = browser.version();
   for (const [count, arena, finish, track] of [

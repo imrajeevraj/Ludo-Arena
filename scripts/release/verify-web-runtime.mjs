@@ -31,9 +31,22 @@ const mime = { '.js': 'text/javascript', '.css': 'text/css', '.json': 'applicati
 const next = structuredClone(original);
 next.timestamp++;
 next.appData.qualificationUpdate = true;
+const markerPath = '/qualification-update.txt';
+const markerBody = Buffer.from('Ludo Arena release qualification update');
+next.assetGroups.find(group => group.name === 'app').urls.push(markerPath);
+next.hashTable[markerPath] = createHash('sha1').update(markerBody).digest('hex');
 let manifest = original;
+let blockUpdateAsset = true;
+let interruptedAssetRequests = 0;
 const server = createServer((request, response) => {
   const pathname = new URL(request.url, 'http://localhost').pathname;
+  if (pathname === markerPath) {
+    if (blockUpdateAsset) {
+      interruptedAssetRequests++;
+      return response.destroy();
+    }
+    return response.writeHead(200, { 'Content-Type': 'text/plain' }).end(markerBody);
+  }
   const file = path.resolve(root, '.' + (pathname === '/' ? '/index.html' : pathname));
   if (!file.startsWith(root + path.sep)) return response.writeHead(404).end();
   try {
@@ -121,6 +134,13 @@ try {
   report.checks.offlineColdPageAndCheckpoint = true;
   await context.setOffline(false);
   manifest = next;
+  assert.equal(await checkUpdate().catch(() => false), false);
+  assert.ok(interruptedAssetRequests > 0);
+  assert.equal(await page.locator('.update-banner').count(), 0);
+  assert.equal((await checkpoint()).sessionId, before.sessionId);
+  report.checks.interruptedPrecachePreservedActiveCheckpoint = true;
+  report.interruptedAssetRequests = interruptedAssetRequests;
+  blockUpdateAsset = false;
   await page.evaluate(() => {
     window.ludoUpdateReady = false;
     navigator.serviceWorker.addEventListener('message', ({ data }) => {
@@ -130,7 +150,10 @@ try {
   await checkUpdate();
   await page.waitForFunction(() => window.ludoUpdateReady, undefined, { timeout: 40_000 });
   report.checks.updateDownloaded = true;
-  await page.reload();
+  await Promise.all([
+    page.waitForNavigation({ waitUntil: 'domcontentloaded' }),
+    page.getByRole('button', { name: 'Reload Update', exact: true }).click()
+  ]);
   await page.locator('.game-screen').waitFor();
   const after = await checkpoint();
   assert.equal(after.sessionId, before.sessionId);

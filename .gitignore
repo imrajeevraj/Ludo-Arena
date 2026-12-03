@@ -57,3 +57,4 @@ android/app/release/
 android/capacitor-cordova-android-plugins/
 /release-artifacts/
 /audit/phase-09/evidence/recordings/*.mp4
+/audit/phase-09/evidence/**/screenshots/*.png

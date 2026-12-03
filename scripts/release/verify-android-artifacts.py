@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+from xml.etree import ElementTree
 from zipfile import ZipFile
 
 
@@ -41,6 +42,21 @@ def verify_apk(file):
         java_bin = Path(os.environ['JAVA_HOME']) / 'bin/java.exe' if os.environ.get('JAVA_HOME') else 'java'
         return run(java_bin, '-jar', tools / 'lib/apksigner.jar', 'verify', '--print-certs', file, check=False)
     return run(apksigner, 'verify', '--print-certs', file, check=False)
+
+
+def apk_components(raw):
+    entries = []
+    for component in re.finditer(r'^ +E: (activity|activity-alias|receiver|provider|service)\b[^\n]*\n'
+                                 r'((?: +A:[^\n]*\n)*)', raw, re.MULTILINE):
+        kind, attributes = component.groups()
+        name = re.search(r'android:name\([^)]*\)="([^"]+)"', attributes)
+        access = re.search(r'android:exported\([^)]*\)=(true|false)\b', attributes)
+        permission = re.search(r'android:permission\([^)]*\)="([^"]+)"', attributes)
+        if name:
+            entries.append({'type': kind, 'name': name.group(1),
+                            'exported': bool(access and access.group(1) == 'true'),
+                            'permission': permission.group(1) if permission else None})
+    return entries
 
 
 inventory = []
@@ -93,10 +109,27 @@ for row in rows:
         details['permissions'] = permissions
         details['debuggable'] = 'application-debuggable' in badging
         require(details['debuggable'] == is_debug, f'Unexpected Android manifest debug flag: {name}')
+        raw_manifest = run(aapt, 'dump', 'xmltree', file, '--file', 'AndroidManifest.xml').stdout
+        require(re.search(r'android:usesCleartextTraffic\([^)]*\)=false\b', raw_manifest),
+                f'Cleartext traffic is not explicitly disabled: {name}')
+        details['cleartextTraffic'] = False
+        details['components'] = apk_components(raw_manifest)
+        exported = [component for component in details['components'] if component['exported']]
+        require(any(component['name'] == 'com.smvmsoftware.ludoarena.MainActivity' for component in exported) and
+                all(component['name'] == 'com.smvmsoftware.ludoarena.MainActivity' or
+                    component['permission'] == 'android.permission.DUMP' for component in exported),
+                f'Unexpected exported Android component: {name}')
         run(zipalign, '-c', '-P', '16', '4', file)
     jar = os.environ.get('LUDO_BUNDLETOOL_JAR')
     if is_bundle and jar:
         run('java', '-jar', jar, 'validate', f'--bundle={file}')
+        xml = ElementTree.fromstring(run('java', '-jar', jar, 'dump', 'manifest', f'--bundle={file}').stdout)
+        attr = '{http://schemas.android.com/apk/res/android}'
+        sdk_info = xml.find('uses-sdk')
+        require(xml.get('package') == app_id and xml.get(attr + 'versionCode') == '1' and
+                xml.get(attr + 'versionName') == manifest['version'] and sdk_info is not None and
+                sdk_info.get(attr + 'minSdkVersion') == '26' and sdk_info.get(attr + 'targetSdkVersion') == '36',
+                f'Unexpected Android App Bundle metadata: {name}')
         details['bundletoolValidation'] = 'PASS'
     inventory.append(details)
 

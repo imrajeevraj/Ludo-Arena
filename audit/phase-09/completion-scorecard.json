@@ -1,0 +1,103 @@
+{
+  "phase08Pct": 95.55,
+  "phase09Pct": 96.3,
+  "deltaPoints": 0.75,
+  "categories": [
+    {
+      "category": "Architecture and maintainability",
+      "weight": 10,
+      "before": 9.75,
+      "after": 9.75,
+      "evidence": "ci-cd-verification.json",
+      "rationale": "Build validation and hosted execution remain separate."
+    },
+    {
+      "category": "Core game engine",
+      "weight": 18,
+      "before": 17.9,
+      "after": 17.9,
+      "evidence": "regression-results.json",
+      "rationale": "Historical score retained while release qualification continues."
+    },
+    {
+      "category": "Dice probability and integrity",
+      "weight": 8,
+      "before": 8.0,
+      "after": 8.0,
+      "evidence": "regression-results.json",
+      "rationale": "Historical probability gates."
+    },
+    {
+      "category": "Computer AI",
+      "weight": 7,
+      "before": 6.85,
+      "after": 6.85,
+      "evidence": "ai-tournament-results.json",
+      "rationale": "Experimental Expert remains outside production."
+    },
+    {
+      "category": "Animation system",
+      "weight": 10,
+      "before": 9.75,
+      "after": 9.75,
+      "evidence": "performance-benchmark.json",
+      "rationale": "Frame-time gate remains open."
+    },
+    {
+      "category": "UI/UX and accessibility",
+      "weight": 10,
+      "before": 9.5,
+      "after": 9.5,
+      "evidence": "accessibility-verification.json",
+      "rationale": "Physical walkthrough and full AA audit remain open."
+    },
+    {
+      "category": "Persistence and state integrity",
+      "weight": 8,
+      "before": 8.0,
+      "after": 8.0,
+      "evidence": "persistence-verification.json",
+      "rationale": "Property checks and package upgrade have separate evidence."
+    },
+    {
+      "category": "Security",
+      "weight": 7,
+      "before": 6.7,
+      "after": 6.7,
+      "evidence": "security-findings.json",
+      "rationale": "Production hosting and release keys are external gates."
+    },
+    {
+      "category": "Testing and quality assurance",
+      "weight": 8,
+      "before": 7.95,
+      "after": 7.95,
+      "evidence": "coverage-results.json",
+      "rationale": "Extended testing remains open."
+    },
+    {
+      "category": "PWA and offline support",
+      "weight": 4,
+      "before": 3.9,
+      "after": 3.9,
+      "evidence": "pwa-verification.json",
+      "rationale": "Standalone and full soak validation remain open."
+    },
+    {
+      "category": "Native Android readiness",
+      "weight": 6,
+      "before": 4.75,
+      "after": 4.75,
+      "evidence": "android-device-matrix.json",
+      "rationale": "Native performance, hardware and signing remain open."
+    },
+    {
+      "category": "CI/CD and release engineering",
+      "weight": 4,
+      "before": 2.5,
+      "after": 3.25,
+      "evidence": "ci-cd-verification.json",
+      "rationale": "Credit for verified local dual-edition pipelines, unsigned artifact checks and provenance. Remote governance remains open."
+    }
+  ]
+}

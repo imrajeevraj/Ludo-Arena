@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "version": "1.0.0-beta.1",
+  "checkoutHead": "dd0686d920fae75064a126aecfb6975325a7c0f4",
+  "workingTreeDirty": false,
+  "node": "v20.20.0",
+  "builtAt": "2026-12-03T10:06:46.344Z",
+  "lockfileSha256": "89ff5626158dc304274669cc84f4a9f2d47b28cb04d993f136550ebf95f749ab",
+  "artifacts": [
+    {
+      "edition": "personal",
+      "site": "dist/phase09-web/personal/browser",
+      "archive": "dist/phase09-web/LudoArena-1.0.0-beta.1-personal-web-pwa.zip",
+      "initialBytes": 493230,
+      "sha256": "6266ef523cef3dbae3f1be1acabf28857759137bb9c0322b560ab919ed231f6f"
+    },
+    {
+      "edition": "commercial",
+      "site": "dist/phase09-web/commercial/browser",
+      "archive": "dist/phase09-web/LudoArena-1.0.0-beta.1-commercial-web-pwa.zip",
+      "initialBytes": 492800,
+      "sha256": "cc1ca3e12302ea5e817f0879cb85f943d2ed1f7608fe6ff2ab69afe05a0714ed"
+    }
+  ]
+}

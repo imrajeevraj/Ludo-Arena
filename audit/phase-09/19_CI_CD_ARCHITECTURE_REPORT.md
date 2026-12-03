@@ -1,0 +1,5 @@
+# CI and release engineering architecture
+
+The pull request workflow checks TypeScript, the complete test suite, measured coverage, lockfile-based npm installation and both npm audit scopes. A separate job builds both edition Web/PWA archives. Native matrix jobs build Personal and Commercial independently, verify their signatures and metadata, validate each bundle and generate SBOMs. Scheduled and manual extended qualification runs historical simulations, native-independent gameplay, browser regression and AI competitions.
+
+Release Candidate Qualification requires the Web, Android and extended workflows and uses a protected review environment for the final handoff. The review job checks package hashes, SBOMs, and common source provenance before creating a release manifest. Workflow permissions are read-only and checkout does not persist credentials. Production signing and publishing require separate authorization. Artifacts retain evidence for 14 days. [Workflow evidence](ci-cd-verification.json) · [Release manifest](evidence/artifacts/release-manifest.json) · [GitHub Actions security](https://docs.github.com/en/actions/reference/security/secure-use)

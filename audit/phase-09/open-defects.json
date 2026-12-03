@@ -1,0 +1,27 @@
+{
+  "items": [
+    {
+      "id": "REC-028",
+      "status": "RESOLVED",
+      "evidence": "security-findings.json"
+    },
+    {
+      "id": "REC-031",
+      "status": "PARTIALLY_RESOLVED",
+      "evidence": "ci-cd-verification.json",
+      "remaining": "Required remote workflow runs, branch protection and protected environment."
+    },
+    {
+      "id": "REC-032",
+      "status": "PARTIALLY_RESOLVED",
+      "evidence": "android-device-matrix.json",
+      "remaining": "Signed distribution and physical device acceptance."
+    },
+    {
+      "id": "P06-PERF-01",
+      "status": "UNRESOLVED",
+      "evidence": "performance-benchmark.json",
+      "remaining": "Prove default-profile frame gate on the required device classes."
+    }
+  ]
+}

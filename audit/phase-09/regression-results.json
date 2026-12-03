@@ -1,0 +1,315 @@
+{
+  "status": "PASS",
+  "suiteStatus": "PASS",
+  "applicationTestsPassed": 273,
+  "historic": {
+    "ruleset": "traditional-v2",
+    "dice1_8M": {
+      "totalRolls": 1800000,
+      "all16Pass": true,
+      "maxHistoryObserved": 250
+    },
+    "differential": {
+      "statesChecked": 52079,
+      "diceChecks": 312474,
+      "mismatches": 0
+    },
+    "match70k": {
+      "completed": 70000,
+      "stalled": 0,
+      "illegalMoves": 0,
+      "phantomTurns": 0,
+      "falseSafeSquareChoices": 0,
+      "invariantViolations": 0
+    },
+    "persistence10k": {
+      "matchesAttempted": 10000,
+      "matchesCompleted": 10000,
+      "roundTripsPassed": 182712,
+      "roundTripsFailed": 0,
+      "accountingMismatches": 0
+    },
+    "animation50kAnd36Dice": "PASS",
+    "workersCompleted": 10
+  },
+  "expanded": [
+    {
+      "boardId": "hexagonal-arena",
+      "count": 6,
+      "seed": 20261206,
+      "requestedMatches": 20000,
+      "completedMatches": 20000,
+      "mixedDifficultyMatches": 48,
+      "totalRolls": 19139317,
+      "totalMoves": 15795651,
+      "captures": 421858,
+      "maxRolls": 1852,
+      "exactHomeMoves": 452318,
+      "rankedSeats": 120000,
+      "finishedPlayerSkips": 1544098,
+      "persistenceMatches": 5000,
+      "roundTrips": 55000,
+      "aiDifferentialStates": 30000,
+      "aiDiceChecks": 180000,
+      "pathCases": 30000,
+      "routeTransitions": 131500,
+      "reverseCoordinates": 1092367,
+      "status": "passed",
+      "elapsedMs": 308178.8039,
+      "probability": [
+        {
+          "color": "red",
+          "faces": [
+            16582,
+            16581,
+            16836,
+            16631,
+            16526,
+            16844
+          ],
+          "chiSquare": 5.7412399999999995
+        },
+        {
+          "color": "green",
+          "faces": [
+            16618,
+            16624,
+            16738,
+            16559,
+            16903,
+            16558
+          ],
+          "chiSquare": 5.31188
+        },
+        {
+          "color": "yellow",
+          "faces": [
+            16516,
+            16689,
+            16643,
+            16792,
+            16676,
+            16684
+          ],
+          "chiSquare": 2.3913199999999994
+        },
+        {
+          "color": "blue",
+          "faces": [
+            16683,
+            16644,
+            16776,
+            16571,
+            16645,
+            16681
+          ],
+          "chiSquare": 1.3536799999999998
+        },
+        {
+          "color": "purple",
+          "faces": [
+            16758,
+            16833,
+            16535,
+            16439,
+            16694,
+            16741
+          ],
+          "chiSquare": 6.686959999999999
+        },
+        {
+          "color": "orange",
+          "faces": [
+            16698,
+            16571,
+            16726,
+            16802,
+            16731,
+            16472
+          ],
+          "chiSquare": 4.4402
+        }
+      ],
+      "ai": {
+        "easy": {
+          "seats": 96,
+          "wins": 0,
+          "ranks": 503,
+          "fallbacks": 0,
+          "decisions": 23343,
+          "p95Ms": 0.03839999999763677
+        },
+        "medium": {
+          "seats": 96,
+          "wins": 17,
+          "ranks": 273,
+          "fallbacks": 0,
+          "decisions": 18961,
+          "p95Ms": 0.13540000000011787
+        },
+        "hard": {
+          "seats": 96,
+          "wins": 31,
+          "ranks": 232,
+          "fallbacks": 3,
+          "decisions": 18282,
+          "p95Ms": 0.3868000000002212
+        }
+      },
+      "scope": "Mixed games use all three shipped strategies and registered Hard lookahead. Remaining games use seeded legal selection and the same authoritative engine."
+    },
+    {
+      "boardId": "octagonal-arena",
+      "count": 8,
+      "seed": 20261208,
+      "requestedMatches": 20000,
+      "completedMatches": 20000,
+      "mixedDifficultyMatches": 48,
+      "totalRolls": 36902758,
+      "totalMoves": 31380469,
+      "captures": 939759,
+      "maxRolls": 4844,
+      "exactHomeMoves": 612866,
+      "rankedSeats": 160000,
+      "finishedPlayerSkips": 3292148,
+      "persistenceMatches": 5000,
+      "roundTrips": 55000,
+      "aiDifferentialStates": 30000,
+      "aiDiceChecks": 180000,
+      "pathCases": 30000,
+      "routeTransitions": 132037,
+      "reverseCoordinates": 1479000,
+      "status": "passed",
+      "elapsedMs": 810869.2659,
+      "probability": [
+        {
+          "color": "red",
+          "faces": [
+            16904,
+            16697,
+            16487,
+            16566,
+            16595,
+            16751
+          ],
+          "chiSquare": 6.7145600000000005
+        },
+        {
+          "color": "green",
+          "faces": [
+            16429,
+            16578,
+            16786,
+            16760,
+            16808,
+            16639
+          ],
+          "chiSquare": 6.482359999999999
+        },
+        {
+          "color": "yellow",
+          "faces": [
+            16747,
+            16912,
+            16449,
+            16662,
+            16613,
+            16617
+          ],
+          "chiSquare": 7.163359999999998
+        },
+        {
+          "color": "blue",
+          "faces": [
+            16764,
+            16340,
+            16857,
+            16493,
+            16757,
+            16789
+          ],
+          "chiSquare": 12.341839999999998
+        },
+        {
+          "color": "purple",
+          "faces": [
+            16695,
+            16551,
+            16628,
+            16624,
+            16771,
+            16731
+          ],
+          "chiSquare": 1.95128
+        },
+        {
+          "color": "orange",
+          "faces": [
+            16737,
+            16575,
+            16589,
+            16768,
+            16663,
+            16668
+          ],
+          "chiSquare": 1.77992
+        },
+        {
+          "color": "pink",
+          "faces": [
+            16838,
+            16703,
+            16863,
+            16602,
+            16559,
+            16435
+          ],
+          "chiSquare": 8.319919999999998
+        },
+        {
+          "color": "teal",
+          "faces": [
+            16610,
+            16602,
+            16652,
+            16598,
+            16927,
+            16611
+          ],
+          "chiSquare": 4.99172
+        }
+      ],
+      "ai": {
+        "easy": {
+          "seats": 126,
+          "wins": 0,
+          "ranks": 869,
+          "fallbacks": 0,
+          "decisions": 54277,
+          "p95Ms": 0.04329999999754364
+        },
+        "medium": {
+          "seats": 132,
+          "wins": 18,
+          "ranks": 478,
+          "fallbacks": 0,
+          "decisions": 45937,
+          "p95Ms": 0.21280000000024302
+        },
+        "hard": {
+          "seats": 126,
+          "wins": 30,
+          "ranks": 381,
+          "fallbacks": 5,
+          "decisions": 42728,
+          "p95Ms": 0.6755999999950291
+        }
+      },
+      "scope": "Mixed games use all three shipped strategies and registered Hard lookahead. Remaining games use seeded legal selection and the same authoritative engine."
+    }
+  ],
+  "authoritativeMatches": 110000,
+  "browserHistoricalWorkflows": 27,
+  "browserHistoricalWorkflowsPassed": true,
+  "canonicalGeometrySource": "../../ludo-board-geometry.json"
+}

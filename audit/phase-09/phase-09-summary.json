@@ -1,0 +1,31 @@
+{
+  "organization": "SMVM Software",
+  "project": "Ludo Arena",
+  "phase": "Phase 09",
+  "verdict": "FAIL — REMEDIATION REQUIRED",
+  "branch": "feature/phase-09-production-release-engineering",
+  "baselineCommit": "8c961f1b1c1951fc8b2416d6fe837adafe7f62d0",
+  "artifactCheckoutCommit": "dd0686d920fae75064a126aecfb6975325a7c0f4",
+  "cleanPackaging": true,
+  "packageNodeVersion": "v20.20.0",
+  "scorePct": 96.3,
+  "previousScorePct": 95.55,
+  "passingApplicationTests": 273,
+  "coverage": {
+    "statements": 94.96658312447786,
+    "branches": 90.24701195219123,
+    "functions": 96.08856088560886,
+    "lines": 96.23704082938691
+  },
+  "regressionMatches": 110000,
+  "classicAiTournamentMatches": 70000,
+  "layouts": 1100,
+  "fullNativeMatches": 5,
+  "releaseDecisions": {
+    "Web": "NO-GO",
+    "PWA": "NO-GO",
+    "Personal Android": "NO-GO",
+    "Commercial Android": "NO-GO"
+  },
+  "evidenceSnapshotUtc": "2026-12-03T11:12:32.342217+00:00"
+}

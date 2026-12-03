@@ -1,0 +1,31 @@
+{
+  "status": "BLOCKED",
+  "local": [
+    {
+      "serial": "emulator-5556",
+      "gpu": "host NVIDIA",
+      "androidApi": 36,
+      "classification": "emulator"
+    },
+    {
+      "serial": "emulator-5554",
+      "gpu": "SwiftShader",
+      "androidApi": 36,
+      "classification": "emulator"
+    }
+  ],
+  "physical": [
+    {
+      "tier": "entry",
+      "status": "BLOCKED"
+    },
+    {
+      "tier": "midrange",
+      "status": "BLOCKED"
+    },
+    {
+      "tier": "high",
+      "status": "BLOCKED"
+    }
+  ]
+}

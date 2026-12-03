@@ -1,0 +1,167 @@
+{
+  "status": "PASS",
+  "manualFrameClock": {
+    "schemaVersion": "1.0.0",
+    "workloadsExecuted": {
+      "diceAnimations": 1000,
+      "tokenMovementAnimations": 2000,
+      "captureAnimations": 500,
+      "homeCelebrations": 500,
+      "matchRestartCycles": 250,
+      "cancellationCycles": 200,
+      "cancellationsClean": 200,
+      "boardResizeCycles": 100,
+      "resizeChecksPassed": 100
+    },
+    "retainedResourcesAfterCleanup": {
+      "activeSchedulerTracks": 0,
+      "activeFrameLoopRunning": false,
+      "pendingClockCallbacks": 0,
+      "activeFinishPopHandles": 0,
+      "activeVisualEffectHandles": 0,
+      "trailsRemaining": 0,
+      "pulsesRemaining": 0,
+      "burstsRemaining": 0
+    },
+    "heapMetrics": {
+      "heapBeforeBytes": 11394024,
+      "heapAfterBytes": 11612592,
+      "heapDeltaKiB": 213.45,
+      "samples": [
+        {
+          "stage": "initial",
+          "heapUsedBytes": 11394024
+        },
+        {
+          "stage": "dice-warmup",
+          "heapUsedBytes": 11384872
+        },
+        {
+          "stage": "after-cleanup",
+          "heapUsedBytes": 11612592
+        }
+      ],
+      "gcMethodologyNote": "V8 heapUsed after explicit GC at each sample. The first 100 dice cycles warm the scheduler."
+    },
+    "executionDurationMs": 1229.68
+  },
+  "browserCycles": {
+    "personal": {
+      "edition": "personal",
+      "count": 8,
+      "requested": 250,
+      "completed": 250,
+      "durationMs": 44600,
+      "samples": [
+        {
+          "cycle": 0,
+          "counters": {
+            "JSEventListeners": 86,
+            "Nodes": 1686,
+            "JSHeapUsedSize": 5406628
+          }
+        },
+        {
+          "cycle": 50,
+          "counters": {
+            "JSEventListeners": 81,
+            "Nodes": 1659,
+            "JSHeapUsedSize": 6832848
+          }
+        },
+        {
+          "cycle": 100,
+          "counters": {
+            "JSEventListeners": 81,
+            "Nodes": 1659,
+            "JSHeapUsedSize": 7083440
+          }
+        },
+        {
+          "cycle": 150,
+          "counters": {
+            "JSEventListeners": 81,
+            "Nodes": 1659,
+            "JSHeapUsedSize": 7146148
+          }
+        },
+        {
+          "cycle": 200,
+          "counters": {
+            "JSEventListeners": 81,
+            "Nodes": 1659,
+            "JSHeapUsedSize": 7256752
+          }
+        },
+        {
+          "cycle": 250,
+          "counters": {
+            "JSEventListeners": 81,
+            "Nodes": 1659,
+            "JSHeapUsedSize": 7360412
+          }
+        }
+      ]
+    },
+    "commercial": {
+      "edition": "commercial",
+      "count": 8,
+      "requested": 250,
+      "completed": 250,
+      "durationMs": 68401,
+      "samples": [
+        {
+          "cycle": 0,
+          "counters": {
+            "JSEventListeners": 86,
+            "Nodes": 1659,
+            "JSHeapUsedSize": 5399728
+          }
+        },
+        {
+          "cycle": 50,
+          "counters": {
+            "JSEventListeners": 81,
+            "Nodes": 1659,
+            "JSHeapUsedSize": 6840944
+          }
+        },
+        {
+          "cycle": 100,
+          "counters": {
+            "JSEventListeners": 81,
+            "Nodes": 1659,
+            "JSHeapUsedSize": 7065052
+          }
+        },
+        {
+          "cycle": 150,
+          "counters": {
+            "JSEventListeners": 81,
+            "Nodes": 1659,
+            "JSHeapUsedSize": 7146100
+          }
+        },
+        {
+          "cycle": 200,
+          "counters": {
+            "JSEventListeners": 81,
+            "Nodes": 1659,
+            "JSHeapUsedSize": 7252492
+          }
+        },
+        {
+          "cycle": 250,
+          "counters": {
+            "JSEventListeners": 81,
+            "Nodes": 1659,
+            "JSHeapUsedSize": 7350504
+          }
+        }
+      ]
+    }
+  },
+  "browserFreezeThawTransitions": 34,
+  "nativeForegroundCycles": 400,
+  "hardwareHeapAndGpuMemory": "NOT VERIFIED"
+}

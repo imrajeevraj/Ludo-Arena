@@ -1,0 +1,170 @@
+{
+  "status": "PASS",
+  "fixtures": {
+    "status": "PASS",
+    "elapsedMs": 5264,
+    "seed": "0x18bb65e4",
+    "playerCounts": [
+      2,
+      3,
+      4,
+      6,
+      8
+    ],
+    "invalidSaveRejections": 10000,
+    "invalidCareerRejections": 10000,
+    "duplicateCompletionRejections": 10000,
+    "incompatibleCommercialSaveRejections": 1000,
+    "deletedProfileRedacted": true,
+    "deletedProfileResurrected": false,
+    "scope": "Deterministic local validator and ledger fixtures"
+  },
+  "oldSavedRoutes": "See legacyResumed in canonical browser cases.",
+  "historicalSimulation": {
+    "matchesAttempted": 10000,
+    "matchesCompleted": 10000,
+    "roundTripsPassed": 182712,
+    "roundTripsFailed": 0,
+    "accountingMismatches": 0
+  },
+  "webCycles": {
+    "personal": {
+      "edition": "personal",
+      "count": 8,
+      "requested": 250,
+      "completed": 250,
+      "durationMs": 44600,
+      "samples": [
+        {
+          "cycle": 0,
+          "counters": {
+            "JSEventListeners": 86,
+            "Nodes": 1686,
+            "JSHeapUsedSize": 5406628
+          }
+        },
+        {
+          "cycle": 50,
+          "counters": {
+            "JSEventListeners": 81,
+            "Nodes": 1659,
+            "JSHeapUsedSize": 6832848
+          }
+        },
+        {
+          "cycle": 100,
+          "counters": {
+            "JSEventListeners": 81,
+            "Nodes": 1659,
+            "JSHeapUsedSize": 7083440
+          }
+        },
+        {
+          "cycle": 150,
+          "counters": {
+            "JSEventListeners": 81,
+            "Nodes": 1659,
+            "JSHeapUsedSize": 7146148
+          }
+        },
+        {
+          "cycle": 200,
+          "counters": {
+            "JSEventListeners": 81,
+            "Nodes": 1659,
+            "JSHeapUsedSize": 7256752
+          }
+        },
+        {
+          "cycle": 250,
+          "counters": {
+            "JSEventListeners": 81,
+            "Nodes": 1659,
+            "JSHeapUsedSize": 7360412
+          }
+        }
+      ]
+    },
+    "commercial": {
+      "edition": "commercial",
+      "count": 8,
+      "requested": 250,
+      "completed": 250,
+      "durationMs": 68401,
+      "samples": [
+        {
+          "cycle": 0,
+          "counters": {
+            "JSEventListeners": 86,
+            "Nodes": 1659,
+            "JSHeapUsedSize": 5399728
+          }
+        },
+        {
+          "cycle": 50,
+          "counters": {
+            "JSEventListeners": 81,
+            "Nodes": 1659,
+            "JSHeapUsedSize": 6840944
+          }
+        },
+        {
+          "cycle": 100,
+          "counters": {
+            "JSEventListeners": 81,
+            "Nodes": 1659,
+            "JSHeapUsedSize": 7065052
+          }
+        },
+        {
+          "cycle": 150,
+          "counters": {
+            "JSEventListeners": 81,
+            "Nodes": 1659,
+            "JSHeapUsedSize": 7146100
+          }
+        },
+        {
+          "cycle": 200,
+          "counters": {
+            "JSEventListeners": 81,
+            "Nodes": 1659,
+            "JSHeapUsedSize": 7252492
+          }
+        },
+        {
+          "cycle": 250,
+          "counters": {
+            "JSEventListeners": 81,
+            "Nodes": 1659,
+            "JSHeapUsedSize": 7350504
+          }
+        }
+      ]
+    }
+  },
+  "nativePackageUpgrade": {
+    "personal": {
+      "status": "PASS",
+      "edition": "personal",
+      "applicationId": "com.smvmsoftware.ludoarena",
+      "fromSha256": "0777d54bcac5abc9aa710e28bdab112683f8d0e9c460011610ac25c2a224bd5a",
+      "toSha256": "80e0b7ec82f9e8a079095b2521f080c7007d3a4e902c7bb00ec041ac2c8b56ea",
+      "checkpointPreserved": true,
+      "careerPreserved": true,
+      "nativeForegroundCycles": 200,
+      "elapsedMs": 89262
+    },
+    "commercial": {
+      "status": "PASS",
+      "edition": "commercial",
+      "applicationId": "com.smvmsoftware.ludoarena.commercial",
+      "fromSha256": "1873cd7eacc69a7f31515db9fe4ea13e9beb32a6b8871c8f13745b9174537594",
+      "toSha256": "dd5133b5f7e7c963f9b5fe12aa86571270be63b95bda1424a770a34994c9cd4b",
+      "checkpointPreserved": true,
+      "careerPreserved": true,
+      "nativeForegroundCycles": 200,
+      "elapsedMs": 216450
+    }
+  }
+}

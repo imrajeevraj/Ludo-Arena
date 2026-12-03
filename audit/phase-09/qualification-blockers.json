@@ -1,0 +1,29 @@
+{
+  "items": [
+    {
+      "gate": "Android performance",
+      "status": "FAIL",
+      "owner": "Engineering"
+    },
+    {
+      "gate": "Physical Android, TalkBack and perceived feedback",
+      "status": "BLOCKED",
+      "owner": "SMVM Software QA"
+    },
+    {
+      "gate": "Android signing and Play Console",
+      "status": "BLOCKED",
+      "owner": "SMVM Software"
+    },
+    {
+      "gate": "Remote workflows and protected environments",
+      "status": "BLOCKED",
+      "owner": "Repository owner"
+    },
+    {
+      "gate": "Elapsed soak qualification",
+      "status": "NOT VERIFIED",
+      "owner": "Engineering"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "edition": "personal",
+  "count": 8,
+  "requested": 250,
+  "completed": 250,
+  "durationMs": 44600,
+  "samples": [
+    {
+      "cycle": 0,
+      "counters": {
+        "JSEventListeners": 86,
+        "Nodes": 1686,
+        "JSHeapUsedSize": 5406628
+      }
+    },
+    {
+      "cycle": 50,
+      "counters": {
+        "JSEventListeners": 81,
+        "Nodes": 1659,
+        "JSHeapUsedSize": 6832848
+      }
+    },
+    {
+      "cycle": 100,
+      "counters": {
+        "JSEventListeners": 81,
+        "Nodes": 1659,
+        "JSHeapUsedSize": 7083440
+      }
+    },
+    {
+      "cycle": 150,
+      "counters": {
+        "JSEventListeners": 81,
+        "Nodes": 1659,
+        "JSHeapUsedSize": 7146148
+      }
+    },
+    {
+      "cycle": 200,
+      "counters": {
+        "JSEventListeners": 81,
+        "Nodes": 1659,
+        "JSHeapUsedSize": 7256752
+      }
+    },
+    {
+      "cycle": 250,
+      "counters": {
+        "JSEventListeners": 81,
+        "Nodes": 1659,
+        "JSHeapUsedSize": 7360412
+      }
+    }
+  ]
+}

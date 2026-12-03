@@ -1,0 +1,87 @@
+{
+  "status": "NOT VERIFIED",
+  "required": 6,
+  "complete": 5,
+  "matches": [
+    {
+      "edition": "commercial",
+      "board": 4,
+      "status": "PASS",
+      "recording": {
+        "file": "audit/phase-09/evidence/recordings/commercial-4-release-uninterrupted.mp4",
+        "bytes": 9187714,
+        "sha256": "b7a2ebda6a04d3861592ac4d43c8b073eb43decbc301902d1b2078083950b842"
+      },
+      "installedSha256": "dd5133b5f7e7c963f9b5fe12aa86571270be63b95bda1424a770a34994c9cd4b",
+      "matchesCandidate": true,
+      "evidence": "evidence/android/commercial-4-release-uninterrupted.json"
+    },
+    {
+      "edition": "commercial",
+      "board": 6,
+      "status": "PASS",
+      "recording": {
+        "file": "audit/phase-09/evidence/recordings/commercial-6-release-uninterrupted.mp4",
+        "bytes": 26500810,
+        "sha256": "1ae16f39610ff7fc9434539652ee245bb6d2a8ab63b6b6bbe6265569834bf2cd"
+      },
+      "installedSha256": "dd5133b5f7e7c963f9b5fe12aa86571270be63b95bda1424a770a34994c9cd4b",
+      "matchesCandidate": true,
+      "evidence": "evidence/android/commercial-6-release-uninterrupted.json"
+    },
+    {
+      "edition": "commercial",
+      "board": 8,
+      "status": "PASS",
+      "recording": {
+        "file": "audit/phase-09/evidence/recordings/commercial-8-release-uninterrupted.mp4",
+        "bytes": 47132230,
+        "sha256": "682eefe90016315e24a267e383ea7f952c47ab303a80d34e63e4fca8b0da4df4"
+      },
+      "installedSha256": "dd5133b5f7e7c963f9b5fe12aa86571270be63b95bda1424a770a34994c9cd4b",
+      "matchesCandidate": true,
+      "evidence": "evidence/android/commercial-8-release-uninterrupted.json"
+    },
+    {
+      "edition": "personal",
+      "board": 4,
+      "status": "PASS",
+      "recording": {
+        "file": "audit/phase-09/evidence/recordings/personal-4-release-uninterrupted.mp4",
+        "bytes": 8321460,
+        "sha256": "5b29c3cffc44f6cd76ce1c235a349ea2be8edb287802f411aed15f978ee16286"
+      },
+      "installedSha256": "80e0b7ec82f9e8a079095b2521f080c7007d3a4e902c7bb00ec041ac2c8b56ea",
+      "matchesCandidate": true,
+      "evidence": "evidence/android/personal-4-release-uninterrupted.json"
+    },
+    {
+      "edition": "personal",
+      "board": 6,
+      "status": "PASS",
+      "recording": {
+        "file": "audit/phase-09/evidence/recordings/personal-6-release-uninterrupted.mp4",
+        "bytes": 22938697,
+        "sha256": "be33f3d3aea459cac5d6dce393ba0125ac99d1eb9cc87206313fa33f5a76ed59"
+      },
+      "installedSha256": "80e0b7ec82f9e8a079095b2521f080c7007d3a4e902c7bb00ec041ac2c8b56ea",
+      "matchesCandidate": true,
+      "evidence": "evidence/android/personal-6-release-uninterrupted.json"
+    },
+    {
+      "edition": "personal",
+      "board": 8,
+      "status": "PASS",
+      "recording": {
+        "file": "audit/phase-09/evidence/recordings/personal-8-release-uninterrupted.mp4",
+        "bytes": 43053113,
+        "sha256": "dc5d5f60f798b06e73593e6f039070a6a412ad0f8fcad80e9eb22cfb814d0336"
+      },
+      "installedSha256": "5484196640b7f989b1feb57760db13ac0befa8b5f8f9db751f53d18e8068948f",
+      "matchesCandidate": false,
+      "evidence": "evidence/android/personal-8-release-uninterrupted.json"
+    }
+  ],
+  "playback": {},
+  "scope": "Fresh QA APKs, production dice and shipped AI, reduced motion."
+}

@@ -1,0 +1,131 @@
+{
+  "status": "PASS",
+  "qualifiedLayouts": 1100,
+  "historicalChromeLayouts": 220,
+  "historicalWorkflows": 27,
+  "historicalWorkflowsPassed": true,
+  "rows": [
+    {
+      "browser": "chrome",
+      "version": "158.0.8127.89",
+      "edition": "commercial",
+      "status": "PASS",
+      "candidateRun": true,
+      "layouts": 110,
+      "gameplayCases": 5,
+      "errors": [],
+      "error": null,
+      "evidence": "evidence/browser/chrome/tests/commercial-browser.json"
+    },
+    {
+      "browser": "chrome",
+      "version": "158.0.8127.89",
+      "edition": "personal",
+      "status": "PASS",
+      "candidateRun": true,
+      "layouts": 110,
+      "gameplayCases": 5,
+      "errors": [],
+      "error": null,
+      "evidence": "evidence/browser/chrome/tests/personal-browser.json"
+    },
+    {
+      "browser": "chromium",
+      "version": "159.0.8154.6",
+      "edition": "commercial",
+      "status": "PASS",
+      "candidateRun": true,
+      "layouts": 110,
+      "gameplayCases": 5,
+      "errors": [],
+      "error": null,
+      "evidence": "evidence/browser/chromium/tests/commercial-browser.json"
+    },
+    {
+      "browser": "chromium",
+      "version": "159.0.8154.6",
+      "edition": "personal",
+      "status": "PASS",
+      "candidateRun": true,
+      "layouts": 110,
+      "gameplayCases": 5,
+      "errors": [],
+      "error": null,
+      "evidence": "evidence/browser/chromium/tests/personal-browser.json"
+    },
+    {
+      "browser": "edge",
+      "version": "158.0.4370.45",
+      "edition": "commercial",
+      "status": "PASS",
+      "candidateRun": true,
+      "layouts": 110,
+      "gameplayCases": 5,
+      "errors": [],
+      "error": null,
+      "evidence": "evidence/browser/edge/tests/commercial-browser.json"
+    },
+    {
+      "browser": "edge",
+      "version": "158.0.4370.45",
+      "edition": "personal",
+      "status": "PASS",
+      "candidateRun": true,
+      "layouts": 110,
+      "gameplayCases": 5,
+      "errors": [],
+      "error": null,
+      "evidence": "evidence/browser/edge/tests/personal-browser.json"
+    },
+    {
+      "browser": "firefox",
+      "version": "159.0",
+      "edition": "commercial",
+      "status": "PASS",
+      "candidateRun": true,
+      "layouts": 110,
+      "gameplayCases": 5,
+      "errors": [],
+      "error": null,
+      "evidence": "evidence/browser/firefox/tests/commercial-browser.json"
+    },
+    {
+      "browser": "firefox",
+      "version": "159.0",
+      "edition": "personal",
+      "status": "PASS",
+      "candidateRun": true,
+      "layouts": 110,
+      "gameplayCases": 5,
+      "errors": [],
+      "error": null,
+      "evidence": "evidence/browser/firefox/tests/personal-browser.json"
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "edition": "commercial",
+      "status": "PASS",
+      "candidateRun": true,
+      "layouts": 110,
+      "gameplayCases": 5,
+      "errors": [],
+      "error": null,
+      "evidence": "evidence/browser/webkit/tests/commercial-browser.json"
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "edition": "personal",
+      "status": "PASS",
+      "candidateRun": true,
+      "layouts": 110,
+      "gameplayCases": 5,
+      "errors": [],
+      "error": null,
+      "evidence": "evidence/browser/webkit/tests/personal-browser.json"
+    }
+  ],
+  "safariOnAppleHardware": "NOT APPLICABLE",
+  "safariReason": "Genuine Safari is unavailable on the Windows host."
+}

@@ -1,0 +1,15 @@
+{
+  "status": "BLOCKED",
+  "testedOnPhysicalDevice": false,
+  "required": [
+    "setup and board focus order",
+    "dice result",
+    "legal moves",
+    "capture and Home",
+    "ranking",
+    "dialogs",
+    "settings",
+    "saved match",
+    "Career"
+  ]
+}

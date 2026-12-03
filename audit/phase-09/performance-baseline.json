@@ -1,0 +1,37 @@
+{
+  "status": "FAIL",
+  "environment": {
+    "cpu": "13th Gen Intel Core i5-13420H",
+    "logicalCpus": 12,
+    "memoryBytes": 16869122048,
+    "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "os": "Windows 11 Home 10.0.26300",
+    "emulator": "36.3.10.0 (14472402)",
+    "systemImage": "Android 16 BE4B.251210.005, x86_64 API 36",
+    "webView": "134.0.6998.135",
+    "widthPx": 1080,
+    "heightPx": 2400,
+    "densityDpi": 420,
+    "nominalRefreshHz": 60,
+    "reportedThermalStatus": 0,
+    "batteryCelsius": 30.2,
+    "skinCelsius": 30.1,
+    "powerAndHostBackground": "No continuous power or host activity samples",
+    "fixtureWarmup": "APK launch and settings interaction before measuring each scenario",
+    "benchmarkBuild": "Commercial QA APK with production Angular assets and QA debugging enabled"
+  },
+  "apkSha256": "1873cd7eacc69a7f31515db9fe4ea13e9beb32a6b8871c8f13745b9174537594",
+  "fixtures": 24,
+  "scenarioExecution": "PASS",
+  "worst": {
+    "frameP95Ms": 233.39999999999964,
+    "schedulerP95Ms": 13.100000001490116,
+    "estimatedDropRatio": 0.7659574468085106
+  },
+  "thresholds": {
+    "frameP95Ms": 20,
+    "schedulerP95Ms": 4,
+    "estimatedDropRatio": 0.02
+  },
+  "evidence": "evidence/performance/phase09-baseline-host-native-profile.json"
+}

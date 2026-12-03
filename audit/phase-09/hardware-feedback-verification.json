@@ -1,0 +1,7 @@
+{
+  "status": "BLOCKED",
+  "physicalAudio": "BLOCKED",
+  "physicalHaptics": "BLOCKED",
+  "emulatorFeedbackEvidence": "evidence/performance/phase09-baseline-host-native-profile.json",
+  "functionalScope": "Web Audio oscillator creation and native vibration dispatch are software observations."
+}

@@ -1,0 +1,208 @@
+{
+  "status": "NOT VERIFIED",
+  "elapsedAutomatedRuns": [
+    {
+      "mode": "ai",
+      "requiredMs": 28800000,
+      "elapsedMs": 1686947,
+      "timestamp": "2026-12-03T03:55:16.024Z",
+      "completedMatches": 2400,
+      "batches": 10,
+      "count": 8,
+      "seed": 91273009,
+      "sampleDurationMs": 214064.7203,
+      "log": "dist/phase09-soak/ai.ndjson",
+      "executionStatus": "RUNNING",
+      "status": "NOT VERIFIED",
+      "candidateRun": false
+    },
+    {
+      "mode": "ai",
+      "requiredMs": 28800000,
+      "elapsedMs": 2271678,
+      "timestamp": "2026-12-03T11:12:25.203Z",
+      "completedMatches": 10320,
+      "batches": 43,
+      "count": 6,
+      "seed": 91273042,
+      "sampleDurationMs": 6434.919599999999,
+      "log": "dist/phase09-soak/candidate-ai.ndjson",
+      "executionStatus": "RUNNING",
+      "status": "NOT VERIFIED",
+      "candidateRun": true
+    },
+    {
+      "edition": "personal",
+      "mode": "lifecycle",
+      "requiredMs": 14400000,
+      "elapsedMs": 2218856,
+      "timestamp": "2026-12-03T11:11:49.416Z",
+      "totals": {
+        "completedMatches": 1,
+        "restarts": 1,
+        "savedAndResumed": 34,
+        "foregrounds": 34,
+        "rolls": 2707,
+        "captures": 140
+      },
+      "currentRolls": 54,
+      "browserVersion": "158.0.8127.89",
+      "log": "dist/phase09-soak/candidate-lifecycle.ndjson",
+      "executionStatus": "RUNNING",
+      "status": "NOT VERIFIED",
+      "candidateRun": true
+    },
+    {
+      "edition": "commercial",
+      "mode": "offline",
+      "requiredMs": 28800000,
+      "elapsedMs": 1984167,
+      "timestamp": "2026-12-03T11:07:55.044Z",
+      "totals": {
+        "completedMatches": 1,
+        "restarts": 1,
+        "savedAndResumed": 30,
+        "foregrounds": 0,
+        "rolls": 1148,
+        "captures": 45
+      },
+      "error": "Expected values to be strictly equal:\n\n4 !== 6\n",
+      "log": "dist/phase09-soak/candidate-offline.ndjson",
+      "executionStatus": "FAIL",
+      "status": "FAIL",
+      "candidateRun": true
+    },
+    {
+      "edition": "personal",
+      "mode": "online",
+      "requiredMs": 28800000,
+      "elapsedMs": 2218474,
+      "timestamp": "2026-12-03T11:11:49.330Z",
+      "totals": {
+        "completedMatches": 0,
+        "restarts": 0,
+        "savedAndResumed": 33,
+        "foregrounds": 0,
+        "rolls": 0,
+        "captures": 0
+      },
+      "currentRolls": 2809,
+      "browserVersion": "158.0.8127.89",
+      "log": "dist/phase09-soak/candidate-online.ndjson",
+      "executionStatus": "RUNNING",
+      "status": "NOT VERIFIED",
+      "candidateRun": true
+    },
+    {
+      "edition": "personal",
+      "mode": "lifecycle",
+      "requiredMs": 14400000,
+      "elapsedMs": 2220966,
+      "timestamp": "2026-12-03T03:54:54.978Z",
+      "totals": {
+        "completedMatches": 0,
+        "restarts": 0,
+        "savedAndResumed": 33,
+        "foregrounds": 33,
+        "rolls": 0,
+        "captures": 0
+      },
+      "currentRolls": 2746,
+      "browserVersion": "158.0.8127.89",
+      "log": "dist/phase09-soak/lifecycle-retry.ndjson",
+      "executionStatus": "RUNNING",
+      "status": "NOT VERIFIED",
+      "candidateRun": false
+    },
+    {
+      "edition": "personal",
+      "mode": "lifecycle",
+      "requiredMs": 14400000,
+      "elapsedMs": 86737,
+      "timestamp": "2026-12-03T03:13:32.294Z",
+      "totals": {
+        "completedMatches": 0,
+        "restarts": 0,
+        "savedAndResumed": 0,
+        "foregrounds": 0,
+        "rolls": 0,
+        "captures": 0
+      },
+      "error": "page.waitForFunction: Timeout 20000ms exceeded.",
+      "log": "dist/phase09-soak/lifecycle.ndjson",
+      "executionStatus": "FAIL",
+      "status": "FAIL",
+      "candidateRun": false
+    },
+    {
+      "edition": "commercial",
+      "mode": "offline",
+      "requiredMs": 28800000,
+      "elapsedMs": 2218711,
+      "timestamp": "2026-12-03T03:54:54.556Z",
+      "totals": {
+        "completedMatches": 1,
+        "restarts": 1,
+        "savedAndResumed": 34,
+        "foregrounds": 0,
+        "rolls": 1265,
+        "captures": 45
+      },
+      "currentRolls": 1590,
+      "browserVersion": "158.0.8127.89",
+      "log": "dist/phase09-soak/offline-retry.ndjson",
+      "executionStatus": "RUNNING",
+      "status": "NOT VERIFIED",
+      "candidateRun": false
+    },
+    {
+      "edition": "commercial",
+      "mode": "offline",
+      "requiredMs": 28800000,
+      "elapsedMs": 81045,
+      "timestamp": "2026-12-03T03:13:26.516Z",
+      "totals": {
+        "completedMatches": 0,
+        "restarts": 0,
+        "savedAndResumed": 0,
+        "foregrounds": 0,
+        "rolls": 0,
+        "captures": 0
+      },
+      "error": "locator.waitFor: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.continue-button') to be visible\u001b[22m\n",
+      "log": "dist/phase09-soak/offline.ndjson",
+      "executionStatus": "FAIL",
+      "status": "FAIL",
+      "candidateRun": false
+    },
+    {
+      "edition": "personal",
+      "mode": "online",
+      "requiredMs": 28800000,
+      "elapsedMs": 2583618,
+      "timestamp": "2026-12-03T03:55:07.028Z",
+      "totals": {
+        "completedMatches": 1,
+        "restarts": 1,
+        "savedAndResumed": 40,
+        "foregrounds": 0,
+        "rolls": 2956,
+        "captures": 147
+      },
+      "currentRolls": 253,
+      "browserVersion": "158.0.8127.89",
+      "log": "dist/phase09-soak/online.ndjson",
+      "executionStatus": "RUNNING",
+      "status": "NOT VERIFIED",
+      "candidateRun": false
+    }
+  ],
+  "requirementsHours": {
+    "webExtendedGameplay": 8,
+    "pwaOffline": 8,
+    "androidUninterrupted": 8,
+    "mixedLifecycle": 4,
+    "aiLongDuration": 8
+  },
+  "androidAndAiElapsedCompletion": "NOT VERIFIED"
+}

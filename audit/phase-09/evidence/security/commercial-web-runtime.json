@@ -1,0 +1,16 @@
+{
+  "edition": "commercial",
+  "status": "PASS",
+  "releaseVersion": "1.0.0-beta.1",
+  "checks": {
+    "enforcedCspAndTrustedTypesHeader": true,
+    "manifestIconsAndPrecacheHashes": true,
+    "offlineColdPageAndCheckpoint": true,
+    "updateDownloaded": true,
+    "postUpdateOfflineCheckpoint": true
+  },
+  "externalRequests": [],
+  "exceptions": [],
+  "browserVersion": "158.0.8127.89",
+  "workerBeforeOffline": "NGSW Debug Info:\n\nDriver version: 21.2.26\nDriver state: NORMAL ((nominal))\nLatest manifest hash: fb4de9c435cb87250ba17d74699b766a05ede986\nLast update check: 11s900u\n\n=== Version fb4de9c435cb87250ba17d74699b766a05ede986 ===\n\nClients: c6da21ce-c381-42e1-9b95-3b386aee2f7b\n\n=== Idle Task Queue ===\nLast update tick: 443u\nLast update run: never\nTask queue:\n * init post-load (cleanup)\n * check-updates-on-navigation\n\nDebug log:\n\n\n"
+}

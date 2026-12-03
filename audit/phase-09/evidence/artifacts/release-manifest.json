@@ -1,0 +1,96 @@
+{
+  "version": "1.0.0-beta.1",
+  "checkoutHead": "dd0686d920fae75064a126aecfb6975325a7c0f4",
+  "lockfileSha256": "89ff5626158dc304274669cc84f4a9f2d47b28cb04d993f136550ebf95f749ab",
+  "webNode": "v20.20.0",
+  "archives": [
+    {
+      "fileName": "LudoArena-1.0.0-beta.1-personal-web-pwa.zip",
+      "sizeBytes": 454728,
+      "sha256": "6266ef523cef3dbae3f1be1acabf28857759137bb9c0322b560ab919ed231f6f",
+      "edition": "personal",
+      "kind": "web-pwa",
+      "initialBytes": 493230
+    },
+    {
+      "fileName": "LudoArena-1.0.0-beta.1-commercial-web-pwa.zip",
+      "sizeBytes": 454614,
+      "sha256": "cc1ca3e12302ea5e817f0879cb85f943d2ed1f7608fe6ff2ab69afe05a0714ed",
+      "edition": "commercial",
+      "kind": "web-pwa",
+      "initialBytes": 492800
+    },
+    {
+      "fileName": "LudoArena-1.0.0-beta.1-debug.apk",
+      "sizeBytes": 4377203,
+      "sha256": "80e0b7ec82f9e8a079095b2521f080c7007d3a4e902c7bb00ec041ac2c8b56ea",
+      "edition": "personal",
+      "kind": "debug",
+      "signingStatus": "DEBUG_SIGNED",
+      "applicationId": "com.smvmsoftware.ludoarena",
+      "node": "v20.20.0"
+    },
+    {
+      "fileName": "LudoArena-1.0.0-beta.1-release-unsigned.apk",
+      "sizeBytes": 3417901,
+      "sha256": "c40ca3d0e86b62dca810ee609e751a7675b5ec5512dacfbf33b9dbfa26dd370a",
+      "edition": "personal",
+      "kind": "release-apk",
+      "signingStatus": "UNSIGNED_NOT_DISTRIBUTABLE",
+      "applicationId": "com.smvmsoftware.ludoarena",
+      "node": "v20.20.0"
+    },
+    {
+      "fileName": "LudoArena-1.0.0-beta.1-release.aab",
+      "sizeBytes": 3291381,
+      "sha256": "ba3a3cc9f6a7d1a2d5432a3575d8442cac908487e66a89b6a085c500baa341d1",
+      "edition": "personal",
+      "kind": "release-aab",
+      "signingStatus": "UNSIGNED_REQUIRES_UPLOAD_KEY",
+      "applicationId": "com.smvmsoftware.ludoarena",
+      "node": "v20.20.0"
+    },
+    {
+      "fileName": "LudoArena-1.0.0-beta.1-debug.apk",
+      "sizeBytes": 4377095,
+      "sha256": "dd5133b5f7e7c963f9b5fe12aa86571270be63b95bda1424a770a34994c9cd4b",
+      "edition": "commercial",
+      "kind": "debug",
+      "signingStatus": "DEBUG_SIGNED",
+      "applicationId": "com.smvmsoftware.ludoarena.commercial",
+      "node": "v20.20.0"
+    },
+    {
+      "fileName": "LudoArena-1.0.0-beta.1-release-unsigned.apk",
+      "sizeBytes": 3417789,
+      "sha256": "034ee59bf0fcdab25c98172471c308b7f2536b7686d08ebd5e348c01b43e0c8b",
+      "edition": "commercial",
+      "kind": "release-apk",
+      "signingStatus": "UNSIGNED_NOT_DISTRIBUTABLE",
+      "applicationId": "com.smvmsoftware.ludoarena.commercial",
+      "node": "v20.20.0"
+    },
+    {
+      "fileName": "LudoArena-1.0.0-beta.1-release.aab",
+      "sizeBytes": 3291274,
+      "sha256": "b26e85262ecc794e5ae1a5c7040001b12ba0bfb9ffd7fa7dbaa999c6145ad5d9",
+      "edition": "commercial",
+      "kind": "release-aab",
+      "signingStatus": "UNSIGNED_REQUIRES_UPLOAD_KEY",
+      "applicationId": "com.smvmsoftware.ludoarena.commercial",
+      "node": "v20.20.0"
+    }
+  ],
+  "sboms": [
+    {
+      "fileName": "web-sbom.json",
+      "sha256": "4339e276f592269b82bb0565492e7f7f6c0eaf539f518af8acd03426706a6453",
+      "components": 105
+    },
+    {
+      "fileName": "android-sbom.json",
+      "sha256": "3311f053b42ab216dcde22ba56a154216c9717ccb4f29ef88a1de4576b5f00fb",
+      "components": 59
+    }
+  ]
+}

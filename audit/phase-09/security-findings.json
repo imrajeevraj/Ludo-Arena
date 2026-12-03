@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "enforcedWebCspHeader": "PASS",
+  "enforcedTrustedTypesDirective": "PASS",
+  "editionStorageRejections": null,
+  "persistenceFixtures": {
+    "status": "PASS",
+    "elapsedMs": 5264,
+    "seed": "0x18bb65e4",
+    "playerCounts": [
+      2,
+      3,
+      4,
+      6,
+      8
+    ],
+    "invalidSaveRejections": 10000,
+    "invalidCareerRejections": 10000,
+    "duplicateCompletionRejections": 10000,
+    "incompatibleCommercialSaveRejections": 1000,
+    "deletedProfileRedacted": true,
+    "deletedProfileResurrected": false,
+    "scope": "Deterministic local validator and ledger fixtures"
+  },
+  "freshDependencyAdvisories": {
+    "production": 0,
+    "all": 0
+  },
+  "remoteDeploymentSecurity": "NOT VERIFIED"
+}

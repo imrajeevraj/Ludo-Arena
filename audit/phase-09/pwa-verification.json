@@ -1,0 +1,219 @@
+{
+  "status": "PASS",
+  "editionResults": {
+    "personal": {
+      "edition": "personal",
+      "status": "PASS",
+      "releaseVersion": "1.0.0-beta.1",
+      "checks": {
+        "enforcedCspAndTrustedTypesHeader": true,
+        "manifestIconsAndPrecacheHashes": true,
+        "offlineColdPageAndCheckpoint": true,
+        "interruptedPrecachePreservedActiveCheckpoint": true,
+        "updateDownloaded": true,
+        "postUpdateOfflineCheckpoint": true
+      },
+      "externalRequests": [],
+      "exceptions": [],
+      "browserVersion": "158.0.8127.89",
+      "workerBeforeOffline": "NGSW Debug Info:\n\nDriver version: 21.2.26\nDriver state: NORMAL ((nominal))\nLatest manifest hash: ac46df9a1a984ea48a32b73214edb784863e3360\nLast update check: 3s451u\n\n=== Version ac46df9a1a984ea48a32b73214edb784863e3360 ===\n\nClients: e647e302-f281-401f-9225-b5b7512b5f58\n\n=== Idle Task Queue ===\nLast update tick: 565u\nLast update run: never\nTask queue:\n * init post-load (cleanup)\n * check-updates-on-navigation\n\nDebug log:\n\n\n",
+      "interruptedAssetRequests": 7
+    },
+    "commercial": {
+      "edition": "commercial",
+      "status": "PASS",
+      "releaseVersion": "1.0.0-beta.1",
+      "checks": {
+        "enforcedCspAndTrustedTypesHeader": true,
+        "manifestIconsAndPrecacheHashes": true,
+        "offlineColdPageAndCheckpoint": true,
+        "interruptedPrecachePreservedActiveCheckpoint": true,
+        "updateDownloaded": true,
+        "postUpdateOfflineCheckpoint": true
+      },
+      "externalRequests": [],
+      "exceptions": [],
+      "browserVersion": "158.0.8127.89",
+      "workerBeforeOffline": "NGSW Debug Info:\n\nDriver version: 21.2.26\nDriver state: NORMAL ((nominal))\nLatest manifest hash: 2047a7490bd2c5b6914d85ad83688624a6a1418d\nLast update check: 3s321u\n\n=== Version 2047a7490bd2c5b6914d85ad83688624a6a1418d ===\n\nClients: 7ce525ae-ea9d-4ef3-ae5d-f5edc01200d4\n\n=== Idle Task Queue ===\nLast update tick: 411u\nLast update run: never\nTask queue:\n * init post-load (cleanup)\n * check-updates-on-navigation\n\nDebug log:\n\n\n",
+      "interruptedAssetRequests": 7
+    }
+  },
+  "offlineSaveResume": {
+    "personal": {
+      "edition": "personal",
+      "count": 8,
+      "requested": 250,
+      "completed": 250,
+      "durationMs": 44600,
+      "samples": [
+        {
+          "cycle": 0,
+          "counters": {
+            "JSEventListeners": 86,
+            "Nodes": 1686,
+            "JSHeapUsedSize": 5406628
+          }
+        },
+        {
+          "cycle": 50,
+          "counters": {
+            "JSEventListeners": 81,
+            "Nodes": 1659,
+            "JSHeapUsedSize": 6832848
+          }
+        },
+        {
+          "cycle": 100,
+          "counters": {
+            "JSEventListeners": 81,
+            "Nodes": 1659,
+            "JSHeapUsedSize": 7083440
+          }
+        },
+        {
+          "cycle": 150,
+          "counters": {
+            "JSEventListeners": 81,
+            "Nodes": 1659,
+            "JSHeapUsedSize": 7146148
+          }
+        },
+        {
+          "cycle": 200,
+          "counters": {
+            "JSEventListeners": 81,
+            "Nodes": 1659,
+            "JSHeapUsedSize": 7256752
+          }
+        },
+        {
+          "cycle": 250,
+          "counters": {
+            "JSEventListeners": 81,
+            "Nodes": 1659,
+            "JSHeapUsedSize": 7360412
+          }
+        }
+      ]
+    },
+    "commercial": {
+      "edition": "commercial",
+      "count": 8,
+      "requested": 250,
+      "completed": 250,
+      "durationMs": 68401,
+      "samples": [
+        {
+          "cycle": 0,
+          "counters": {
+            "JSEventListeners": 86,
+            "Nodes": 1659,
+            "JSHeapUsedSize": 5399728
+          }
+        },
+        {
+          "cycle": 50,
+          "counters": {
+            "JSEventListeners": 81,
+            "Nodes": 1659,
+            "JSHeapUsedSize": 6840944
+          }
+        },
+        {
+          "cycle": 100,
+          "counters": {
+            "JSEventListeners": 81,
+            "Nodes": 1659,
+            "JSHeapUsedSize": 7065052
+          }
+        },
+        {
+          "cycle": 150,
+          "counters": {
+            "JSEventListeners": 81,
+            "Nodes": 1659,
+            "JSHeapUsedSize": 7146100
+          }
+        },
+        {
+          "cycle": 200,
+          "counters": {
+            "JSEventListeners": 81,
+            "Nodes": 1659,
+            "JSHeapUsedSize": 7252492
+          }
+        },
+        {
+          "cycle": 250,
+          "counters": {
+            "JSEventListeners": 81,
+            "Nodes": 1659,
+            "JSHeapUsedSize": 7350504
+          }
+        }
+      ]
+    }
+  },
+  "installedStandaloneLaunch": "PASS",
+  "standaloneResults": {
+    "personal": {
+      "edition": "personal",
+      "status": "PASS",
+      "browser": "Google Chrome persistent isolated headless profile",
+      "installSucceeded": true,
+      "launchedInstalledOrigin": true,
+      "standaloneDisplayMode": true,
+      "uninstalledAfterCheck": true
+    },
+    "commercial": {
+      "edition": "commercial",
+      "status": "PASS",
+      "browser": "Google Chrome persistent isolated headless profile",
+      "installSucceeded": true,
+      "launchedInstalledOrigin": true,
+      "standaloneDisplayMode": true,
+      "uninstalledAfterCheck": true
+    }
+  },
+  "interruptedDownload": "PASS",
+  "interruptionResults": {
+    "personal": {
+      "edition": "personal",
+      "status": "PASS",
+      "releaseVersion": "1.0.0-beta.1",
+      "checks": {
+        "enforcedCspAndTrustedTypesHeader": true,
+        "manifestIconsAndPrecacheHashes": true,
+        "offlineColdPageAndCheckpoint": true,
+        "interruptedPrecachePreservedActiveCheckpoint": true,
+        "updateDownloaded": true,
+        "postUpdateOfflineCheckpoint": true
+      },
+      "externalRequests": [],
+      "exceptions": [],
+      "browserVersion": "158.0.8127.89",
+      "workerBeforeOffline": "NGSW Debug Info:\n\nDriver version: 21.2.26\nDriver state: NORMAL ((nominal))\nLatest manifest hash: ac46df9a1a984ea48a32b73214edb784863e3360\nLast update check: 3s451u\n\n=== Version ac46df9a1a984ea48a32b73214edb784863e3360 ===\n\nClients: e647e302-f281-401f-9225-b5b7512b5f58\n\n=== Idle Task Queue ===\nLast update tick: 565u\nLast update run: never\nTask queue:\n * init post-load (cleanup)\n * check-updates-on-navigation\n\nDebug log:\n\n\n",
+      "interruptedAssetRequests": 7
+    },
+    "commercial": {
+      "edition": "commercial",
+      "status": "PASS",
+      "releaseVersion": "1.0.0-beta.1",
+      "checks": {
+        "enforcedCspAndTrustedTypesHeader": true,
+        "manifestIconsAndPrecacheHashes": true,
+        "offlineColdPageAndCheckpoint": true,
+        "interruptedPrecachePreservedActiveCheckpoint": true,
+        "updateDownloaded": true,
+        "postUpdateOfflineCheckpoint": true
+      },
+      "externalRequests": [],
+      "exceptions": [],
+      "browserVersion": "158.0.8127.89",
+      "workerBeforeOffline": "NGSW Debug Info:\n\nDriver version: 21.2.26\nDriver state: NORMAL ((nominal))\nLatest manifest hash: 2047a7490bd2c5b6914d85ad83688624a6a1418d\nLast update check: 3s321u\n\n=== Version 2047a7490bd2c5b6914d85ad83688624a6a1418d ===\n\nClients: 7ce525ae-ea9d-4ef3-ae5d-f5edc01200d4\n\n=== Idle Task Queue ===\nLast update tick: 411u\nLast update run: never\nTask queue:\n * init post-load (cleanup)\n * check-updates-on-navigation\n\nDebug log:\n\n\n",
+      "interruptedAssetRequests": 7
+    }
+  },
+  "offlineFirstLaunchWithoutCache": "NOT APPLICABLE",
+  "hostedOriginIsolation": "NOT VERIFIED"
+}

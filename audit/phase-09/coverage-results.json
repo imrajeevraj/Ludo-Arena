@@ -1,0 +1,35 @@
+{
+  "measured": {
+    "statements": 94.96658312447786,
+    "branches": 90.24701195219123,
+    "functions": 96.08856088560886,
+    "lines": 96.23704082938691
+  },
+  "thresholds": {
+    "historical": {
+      "statements": 92,
+      "branches": 88,
+      "functions": 90,
+      "lines": 94
+    },
+    "release": {
+      "statements": 94,
+      "branches": 90,
+      "functions": 94,
+      "lines": 95
+    }
+  },
+  "passed": {
+    "historical": true,
+    "release": true
+  },
+  "status": "PASS",
+  "phase09Proposal": {
+    "statements": 96,
+    "branches": 94,
+    "functions": 96,
+    "lines": 97
+  },
+  "phase09ProposalApplies": false,
+  "actualTestsPassed": 273
+}

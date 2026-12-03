@@ -53,9 +53,10 @@ describe('App & GameSessionFacade End-to-End Workflows — Radial Arenas, Career
     Array.from(rootEl.querySelectorAll<HTMLButtonElement>('.home-links button'))
       .find(b => b.textContent?.includes('Career'))!
       .click();
-    fixture.detectChanges();
-    await new Promise(resolve => setTimeout(resolve, 35));
-    fixture.detectChanges();
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(rootEl.querySelector('.career-header button')).not.toBeNull();
+    });
     expect(app.screen).toBe('career');
     rootEl.querySelector<HTMLButtonElement>('.career-header button')!.click();
     fixture.detectChanges();
@@ -151,9 +152,10 @@ describe('App & GameSessionFacade End-to-End Workflows — Radial Arenas, Career
 
     app.configureArena(6);
     app.startGame();
-    fixture.detectChanges();
-    await new Promise(resolve => setTimeout(resolve, 35));
-    fixture.detectChanges();
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(fixture.nativeElement.querySelector('app-radial-board')).not.toBeNull();
+    });
 
     expect(app.screen).toBe('game');
     expect(app.engine.boardId).toBe('hexagonal-arena');
@@ -343,8 +345,10 @@ describe('App & GameSessionFacade End-to-End Workflows — Radial Arenas, Career
     const winMove = app.selectToken(3, 'human', true);
     clock.flushAll(60, 4000);
     await winMove;
-    await new Promise(resolve => setTimeout(resolve, 25));
-    fixture.detectChanges();
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(app.careerRewards()).toContain('Captain Aria earned');
+    });
     expect(app.engine.phase).toBe('GAME_OVER');
     expect(app.careerRewards()).toContain('Captain Aria earned');
     app.sessionFacade.retryCareerCompletion();

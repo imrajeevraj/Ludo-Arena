@@ -1433,7 +1433,7 @@
       "phase09Remediation": {
         "status": "PARTIALLY_RESOLVED",
         "evidence": "phase-09/19_CI_CD_ARCHITECTURE_REPORT.md",
-        "remaining": ["Passing mandatory coverage", "Remote checks", "Protected branch and environment verification"]
+        "remaining": ["Remote checks", "Protected branch and environment verification"]
       },
       "phase01Remediation": {
         "status": "DEFERRED",

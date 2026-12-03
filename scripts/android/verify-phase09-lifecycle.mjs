@@ -40,7 +40,10 @@ export async function verifyPhase09Lifecycle({ adb, connectWebViewCdp, PKG, ACTI
   }
   try {
     const from = mode === 'upgrade' ? apk('phase08') : apk('phase09');
-    assert.ok(adb(['install', '-r', from]).includes('Success'));
+    // Preparing a QA fixture may replace a newer debug APK left by an earlier
+    // run. The install under test below omits the downgrade flag.
+    const prepareInstall = mode === 'upgrade' ? ['install', '-r', '-d', from] : ['install', '-r', from];
+    assert.ok(adb(prepareInstall).includes('Success'));
     adb(['shell', 'pm', 'clear', PKG]);
     adb(['shell', 'cmd', 'connectivity', 'airplane-mode', 'enable']);
     client = await start();

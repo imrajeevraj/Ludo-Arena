@@ -39,6 +39,8 @@ jobs:
       - run: |
           mkdir -p dist/release
           npm run test:ci | tee dist/release/test-suite.txt
+        env:
+          VITEST_MAX_WORKERS: '1'
       - run: node scripts/release/verify-coverage.mjs dist/release/coverage.json
       - name: Audit production and complete dependency trees
         if: ${{ !cancelled() }}

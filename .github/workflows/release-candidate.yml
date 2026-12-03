@@ -1,0 +1,27 @@
+name: Release Candidate Qualification
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-candidate-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  web:
+    uses: ./.github/workflows/ci.yml
+  android:
+    uses: ./.github/workflows/android-ci.yml
+  extended:
+    uses: ./.github/workflows/extended-qualification.yml
+  review-evidence:
+    needs: [web, android, extended]
+    runs-on: ubuntu-latest
+    environment: release-candidate
+    timeout-minutes: 5
+    steps:
+      - name: Record the automated qualification boundary
+        run: echo 'Unsigned CI artifacts passed automated gates. See the release authorization handoff for external gates.'

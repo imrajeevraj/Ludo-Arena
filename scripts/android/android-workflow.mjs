@@ -26,6 +26,19 @@ if (edition && !['personal', 'commercial'].includes(edition)) {
 if (!/^[a-z0-9][a-z0-9-]*$/.test(artifactFolder)) {
   throw new Error('Expected an artifact folder name under dist');
 }
+const signingVariables = [
+  'LUDO_UPLOAD_STORE_FILE', 'LUDO_UPLOAD_STORE_PASSWORD',
+  'LUDO_UPLOAD_KEY_ALIAS', 'LUDO_UPLOAD_KEY_PASSWORD'
+];
+const signingRequested = signingVariables.some(name => process.env[name]);
+if (process.env.LUDO_REQUIRE_UNSIGNED_RELEASE === '1' && signingRequested) {
+  throw new Error('Signing configuration is forbidden in an unsigned packaging environment.');
+}
+const buildsRelease = ['build:release', 'bundle', 'package-all'].includes(action);
+if (buildsRelease && signingRequested &&
+    (!signingVariables.every(name => process.env[name]) || !fs.existsSync(process.env.LUDO_UPLOAD_STORE_FILE))) {
+  throw new Error('Release signing configuration is incomplete or its keystore is unavailable.');
+}
 
 function resolveJdk21() {
   if (process.env.JAVA_HOME && fs.existsSync(path.join(process.env.JAVA_HOME, 'bin'))) {
@@ -127,13 +140,8 @@ function sha256File(filePath) {
 function exportDistributionArtifacts(buildTypes) {
   const outDir = path.join(ROOT, 'dist', artifactFolder, ...(edition ? [edition] : []));
   fs.mkdirSync(outDir, { recursive: true });
-  const versionName = '1.0.0-beta.1';
-  const hasReleaseSigning = Boolean(
-    process.env.LUDO_UPLOAD_STORE_FILE &&
-      process.env.LUDO_UPLOAD_STORE_PASSWORD &&
-      process.env.LUDO_UPLOAD_KEY_ALIAS &&
-      process.env.LUDO_UPLOAD_KEY_PASSWORD
-  );
+  const versionName = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version;
+  const hasReleaseSigning = buildsRelease && signingRequested;
 
   const candidates = [
     {
@@ -164,6 +172,7 @@ function exportDistributionArtifacts(buildTypes) {
   ];
 
   const commitSha = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+  const workingTreeDirty = Boolean(execFileSync('git', ['status', '--porcelain'], { encoding: 'utf8' }).trim());
   const builtAt = new Date().toISOString();
   const exported = [];
   const checksumLines = [];
@@ -186,7 +195,7 @@ function exportDistributionArtifacts(buildTypes) {
         sizeMB: Number((sizeBytes / (1024 * 1024)).toFixed(2)),
         sha256,
         checkoutHead: commitSha,
-        workingTreeDirty: Boolean(execFileSync('git', ['status', '--porcelain'], { encoding: 'utf8' }).trim()),
+        workingTreeDirty,
         builtAt
       });
     }
@@ -195,6 +204,17 @@ function exportDistributionArtifacts(buildTypes) {
   if (checksumLines.length > 0) {
     const sumsContent = checksumLines.join('\n') + '\n';
     fs.writeFileSync(path.join(outDir, 'SHA256SUMS.txt'), sumsContent, 'utf8');
+    if (action === 'package-all') {
+      fs.writeFileSync(path.join(outDir, 'build-provenance.json'), JSON.stringify({
+        edition: edition ?? 'personal',
+        version: versionName,
+        checkoutHead: commitSha,
+        workingTreeDirty,
+        node: process.version,
+        lockfileSha256: sha256File(path.join(ROOT, 'package-lock.json')),
+        artifacts: exported
+      }, null, 2) + '\n', 'utf8');
+    }
     const auditBuildDir = path.join(ROOT, 'audit/phase-06/evidence/android-build');
     if (!edition && fs.existsSync(auditBuildDir)) {
       fs.writeFileSync(path.join(auditBuildDir, 'SHA256SUMS.txt'), sumsContent, 'utf8');

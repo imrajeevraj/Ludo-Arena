@@ -21,7 +21,7 @@ function stats(samples) {
   return { samples: sorted.length, p50Ms: p(.5), p95Ms: p(.95), p99Ms: p(.99), maximumMs: sorted.at(-1) ?? null };
 }
 
-function summarize(stage) {
+function summarize(stage, includeRaw = false) {
   const missed = stage.intervals.reduce((total, interval) => total + Math.max(0, Math.round(interval * .06) - 1), 0);
   return {
     durationMs: stage.end === null ? null : stage.end - stage.start,
@@ -30,7 +30,8 @@ function summarize(stage) {
     schedulerSpanMs: stage.firstWork === null ? null : stage.lastWork - stage.firstWork,
     visibleBeforeSchedulerMs: stage.firstWork === null ? null : stage.firstWork - stage.start,
     estimatedDroppedFrameRatio: stage.intervals.length ? missed / (missed + stage.intervals.length) : null,
-    maximumSimultaneousElements: stage.peak
+    maximumSimultaneousElements: stage.peak,
+    ...(includeRaw ? { frameIntervalsMs: stage.intervals, schedulerWorkMs: stage.work } : {})
   };
 }
 
@@ -167,6 +168,7 @@ export async function profileNativeGameplay({ adb, adbScreencap, connectWebViewC
   const counts = countArgument ? [Number(countArgument.split('=')[1])] : [4, 6, 8];
   const observeFeedback = process.argv.includes('--feedback');
   const measureBrowserWork = process.argv.includes('--diagnostics');
+  const focusedTrace = process.argv.includes('--phase09-render-trace');
   const speedMatrix = measureBrowserWork || process.argv.includes('--all-speeds');
   const renderer = adb(['shell', 'dumpsys', 'SurfaceFlinger']).split(/\r?\n/).find(line => line.includes('GLES:'));
   const priorAirplane = adb(['shell', 'settings', 'get', 'global', 'airplane_mode_on']);
@@ -175,7 +177,7 @@ export async function profileNativeGameplay({ adb, adbScreencap, connectWebViewC
   const file = root + '/performance/' + profileName + '-native-profile.json';
   const report = { edition, renderer, installedSha256: null, results: [], errors: [],
     scope: 'Targeted native fixtures at real frame cadence. Controlled dice draws only in this profile.',
-    expectedFrameRateHz: 60, observeFeedback, measureBrowserWork, browserDiagnosticsErrors: [],
+    expectedFrameRateHz: 60, observeFeedback, measureBrowserWork, focusedTrace, browserDiagnosticsErrors: [],
     unobstructedWindowChecks: 0, status: 'FAIL' };
   for (const folder of ['performance', 'screenshots']) mkdirSync(root + '/' + folder, { recursive: true });
   let client;
@@ -244,6 +246,10 @@ export async function profileNativeGameplay({ adb, adbScreencap, connectWebViewC
       return false;
     });
     const before = diagnosticReady ? await browserMetrics(page) : null;
+    if (focusedTrace) {
+      await page.send('Profiler.enable');
+      await page.send('Profiler.start');
+    }
     await page.click('button[aria-label^="Roll dice for Arena QA"]:not([disabled])');
     if (face === 6) await page.click('.move-choice:not([disabled])');
     const committed = await waitFor(read, save => save.revision > setup.revision && save.engine.stats.totalMoves === 1);
@@ -251,11 +257,16 @@ export async function profileNativeGameplay({ adb, adbScreencap, connectWebViewC
     const observed = await waitFor(() => page.evaluate(() => window.ludoProfileQA), proof =>
       expectedStages.every(key => proof.stages[key].end !== null) && proof.pendingSchedulerCallbacks === 0);
     const after = before ? await browserMetrics(page) : null;
+    if (focusedTrace) {
+      const { profile } = await page.send('Profiler.stop');
+      writeFileSync(root + '/performance/' + profileName + '-cpu-' + report.results.length + '.json', JSON.stringify(profile));
+      await page.send('Profiler.disable');
+    }
     checkVisibleWindow();
     assert.deepEqual(observed.animationFailures, []);
     if (speed !== 'reduced') assert.equal(observed.face, face);
     const measurements = Object.fromEntries(Object.entries(observed.stages)
-      .filter(([, stage]) => stage.start !== null).map(([key, stage]) => [key, summarize(stage)]));
+      .filter(([, stage]) => stage.start !== null).map(([key, stage]) => [key, summarize(stage, focusedTrace)]));
     const feedback = observeFeedback ? {
       audio: observed.audio, haptics: observed.haptics, homeCelebrations: observed.homeCelebrations,
       stageBoundariesMs: Object.fromEntries(Object.entries(observed.stages)
@@ -321,6 +332,13 @@ export async function profileNativeGameplay({ adb, adbScreencap, connectWebViewC
       assert.equal(idle.pendingSchedulerCallbacks, 0);
       report.results.push({ count, name: 'idle-board', idleSchedulerCallbacks: idle.pendingSchedulerCallbacks,
         stages: { window: summarize(idle.stages.window) } });
+      if (focusedTrace) {
+        for (let iteration = 0; iteration < 3; iteration++) {
+          await measure(base, count, 'six-step', 'relaxed', 6, [12, -1, -1, -1],
+            ['dice', 'forward'], save => assert.equal(save.engine.players[0].tokens[0], 18));
+        }
+        continue;
+      }
       for (const speed of speedMatrix && count === 6 ? ['fast', 'normal', 'relaxed', 'cinematic', 'reduced'] : ['relaxed']) {
         await measure(base, count, 'six-step', speed, 6, [12, -1, -1, -1],
           speed === 'reduced' ? [] : ['dice', 'forward'], save => assert.equal(save.engine.players[0].tokens[0], 18));

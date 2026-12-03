@@ -1434,7 +1434,10 @@ function runPersistenceCheckpointSimulations() {
 // ============================================================================
 if (process.argv.includes('--traditional-tournament')) {
   const competition = process.argv.find(value => value.startsWith('--competition='))?.split('=')[1];
-  const output = path.resolve(competition !== undefined ? 'dist/phase07e/classic-tournament-' + Number(competition) + '.json'
+  const evidence = process.env['LUDO_QA_EVIDENCE'];
+  const output = path.resolve(evidence ? path.join(evidence, 'simulations', competition !== undefined
+    ? 'classic-tournament-' + Number(competition) + '.json' : 'ai-tournament-results.json')
+    : competition !== undefined ? 'dist/phase07e/classic-tournament-' + Number(competition) + '.json'
     : process.argv.includes('--phase07e')
     ? 'audit/phase-07e/evidence/simulations/ai-tournament-results.json' : process.argv.includes('--phase07')
     ? 'audit/phase-07/evidence/simulations/ai-tournament-results.json'

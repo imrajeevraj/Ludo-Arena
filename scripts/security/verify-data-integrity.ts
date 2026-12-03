@@ -82,7 +82,7 @@ assert.equal(removed.history[0].seats[0].xp, 0);
 assert.equal(recordCompletion(removed, record), false);
 assert.equal(removed.profiles.length, 0);
 
-writeFileSync('audit/phase-08/evidence/security/persistence-career-fixtures.json', JSON.stringify({
+writeFileSync((process.env['LUDO_QA_EVIDENCE'] ?? 'audit/phase-08/evidence') + '/security/persistence-career-fixtures.json', JSON.stringify({
   status: 'PASS', elapsedMs: Math.round(performance.now() - started), seed: '0x18bb65e4', playerCounts: sizes,
   invalidSaveRejections: 10_000, invalidCareerRejections: 10_000, duplicateCompletionRejections: 10_000,
   incompatibleCommercialSaveRejections: 1_000, deletedProfileRedacted: true, deletedProfileResurrected: false,

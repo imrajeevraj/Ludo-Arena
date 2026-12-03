@@ -1,90 +1,76 @@
-name: Android Build & Artifact Verification
+name: Android Build and Artifact Verification
 
 on:
   push:
-    branches:
-      - main
-      - 'feature/phase-06**'
-      - 'feature/phase-09**'
+    branches: [main, 'feature/**']
   pull_request:
-    branches:
-      - main
+    branches: [main]
+  workflow_call:
 
 permissions:
   contents: read
 
+concurrency:
+  group: android-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 env:
   CI: 'true'
   NG_CLI_ANALYTICS: 'false'
-  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+  LUDO_REQUIRE_UNSIGNED_RELEASE: '1'
 
 jobs:
   android-verify:
-    name: Web Gate, Capacitor Sync, Gradle Lint/Tests & Unsigned APK/AAB Verification
     runs-on: ubuntu-latest
-    timeout-minutes: 25
-
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        edition: [personal, commercial]
+    env:
+      LUDO_EDITION: ${{ matrix.edition }}
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Configure Node.js 20 LTS
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
-          node-version: '20.20.0'
-          cache: 'npm'
-
-      - name: Configure Java JDK 21 LTS
-        uses: actions/setup-java@v4
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
-          distribution: 'temurin'
+          node-version: '22.23.5'
+          cache: npm
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
           java-version: '21'
-          cache: 'gradle'
-
-      - name: Install required Android platform and build tools
-        run: sdkmanager 'platforms;android-36' 'build-tools;36.1.0'
-
-      - name: Install npm dependencies reproducibly
-        run: npm ci
-
-      - name: TypeScript checks (application & specs)
-        run: |
-          npx tsc --noEmit -p tsconfig.app.json
-          npx tsc --noEmit -p tsconfig.spec.json
-
-      - name: Execute complete blocking web & platform test suite
-        run: npx ng test --watch=false --coverage
-
-      - name: Build Angular production bundle & sync Capacitor Android
-        run: npm run android:sync
-
-      - name: Generate deterministic Android launcher & splash resources
-        run: node scripts/android/generate-android-branding.mjs
-
-      - name: Execute native Gradle unit tests & Android lint
+      - run: sdkmanager 'platforms;android-36' 'build-tools;36.1.0'
+      - run: npm ci
+      - run: chmod +x android/gradlew
+      - run: node scripts/android/android-workflow.mjs package-all "$LUDO_EDITION" release-android
+      - name: Run Android unit tests and lint
         working-directory: android
         run: |
-          chmod +x gradlew
-          ./gradlew testDebugUnitTest lintDebug
-
-      - name: Build Debug APK, Unsigned Release APK & Unsigned Release AAB (zero PR secrets exposed)
-        run: node scripts/android/android-workflow.mjs package-all
-
-      - name: Validate generated artifacts & checksums
+          if [[ "$LUDO_EDITION" == commercial ]]; then
+            ./gradlew testDebugUnitTest lintDebug -PludoCommercialEdition=true
+          else
+            ./gradlew testDebugUnitTest lintDebug
+          fi
+      - name: Verify the unsigned release artifacts
+        run: python scripts/release/verify-android-artifacts.py "dist/release-android/$LUDO_EDITION"
+      - name: Generate runtime dependency inventory and SBOMs
+        shell: bash
         run: |
-          test -f dist/android-artifacts/LudoArena-1.0.0-beta.1-debug.apk
-          test -f dist/android-artifacts/LudoArena-1.0.0-beta.1-release-unsigned.apk
-          test -f dist/android-artifacts/LudoArena-1.0.0-beta.1-release.aab
-          test -f dist/android-artifacts/SHA256SUMS.txt
-          (cd dist/android-artifacts && sha256sum --check SHA256SUMS.txt)
-
-      - name: Upload Android build verification artifacts
+          mkdir -p audit/phase-09/evidence/dependencies
+          (cd android && ./gradlew :app:dependencies --configuration releaseRuntimeClasspath --console=plain) \
+            > audit/phase-09/evidence/dependencies/gradle-release-final.txt
+          node scripts/security/generate-sboms.mjs phase-09
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: always()
-        uses: actions/upload-artifact@v4
         with:
-          name: ludo-arena-android-verification-artifacts
+          name: ludo-android-${{ matrix.edition }}
           retention-days: 14
+          if-no-files-found: error
           path: |
-            dist/android-artifacts/
+            dist/release-android/${{ matrix.edition }}/
             android/app/build/reports/lint-results-debug.html
             android/app/build/reports/tests/testDebugUnitTest/
+            audit/phase-09/evidence/sbom/
+            audit/phase-09/evidence/dependencies/gradle-release-final.txt

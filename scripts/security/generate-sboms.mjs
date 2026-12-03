@@ -11,6 +11,9 @@ import * as path from 'node:path';
  */
 
 const ROOT = process.cwd();
+const phase = process.argv[2] ?? 'phase-08';
+if (!/^phase-\d+$/.test(phase)) throw new Error('Expected a Phase audit directory name');
+const audit = `audit/${phase}`;
 const pkgJson = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
 const lockJson = JSON.parse(fs.readFileSync(path.join(ROOT, 'package-lock.json'), 'utf8'));
 function readTextSmart(filePath) {
@@ -23,11 +26,11 @@ function readTextSmart(filePath) {
 
 const gradleDepsPath = path.join(
   ROOT,
-  'audit/phase-08/evidence/dependencies/gradle-release-final.txt'
+  audit, 'evidence/dependencies/gradle-release-final.txt'
 );
 const gradleLintPath = path.join(
   ROOT,
-  'audit/phase-08/evidence/dependencies/gradle-lint-debug.txt'
+  audit, 'evidence/dependencies/gradle-lint-debug.txt'
 );
 const gradleDepsTxt = readTextSmart(gradleDepsPath);
 fs.writeFileSync(gradleDepsPath, gradleDepsTxt, 'utf8');
@@ -272,7 +275,7 @@ const androidSbom = {
   components: androidComponents
 };
 
-for (const dir of ['audit/phase-08', 'audit/phase-08/evidence/sbom']) {
+for (const dir of [audit + '/evidence/sbom', ...(phase === 'phase-08' ? [audit] : [])]) {
   fs.mkdirSync(path.join(ROOT, dir), { recursive: true });
   fs.writeFileSync(path.join(ROOT, dir, 'web-sbom.json'), JSON.stringify(webSbom, null, 2));
   fs.writeFileSync(path.join(ROOT, dir, 'android-sbom.json'), JSON.stringify(androidSbom, null, 2));

@@ -4,6 +4,7 @@ import { createServer } from 'node:http';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright-core';
+import { waitForPrecache } from './wait-for-precache.mjs';
 
 const [edition, directory, reportPath] = process.argv.slice(2);
 assert.ok(['personal', 'commercial'].includes(edition));
@@ -79,14 +80,7 @@ try {
   const response = await page.goto(origin);
   assert.equal((await response.allHeaders())['content-security-policy'], headers['content-security-policy']);
   report.checks.enforcedCspAndTrustedTypesHeader = true;
-  await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), undefined, { timeout: 45_000 });
-  await page.waitForFunction(async assets => {
-    const cached = new Set();
-    for (const name of await caches.keys()) {
-      for (const request of await (await caches.open(name)).keys()) cached.add(new URL(request.url).pathname);
-    }
-    return assets.every(asset => cached.has(asset));
-  }, Object.keys(original.hashTable), { timeout: 60_000 });
+  await waitForPrecache(page, Object.keys(original.hashTable));
   await page.reload();
   await page.locator('.home-screen').waitFor();
   const webManifest = await page.locator('link[rel="manifest"]').getAttribute('href');

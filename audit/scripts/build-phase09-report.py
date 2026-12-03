@@ -63,6 +63,7 @@ clean_packaging = all(build.get('checkoutHead') == source_sha and build.get('wor
 debug_sha = {edition: next(row['sha256'] for row in build['artifacts'] if row['buildType'] == 'debug')
              for edition, build in android.items()}
 candidate_pass = candidate.get('status') == 'PASS' and candidate.get('installedSha256') == debug_sha['commercial']
+web_built_at = datetime.fromisoformat(web['builtAt'].replace('Z', '+00:00')).timestamp()
 host = {
     'cpu': '13th Gen Intel Core i5-13420H', 'logicalCpus': 12, 'memoryBytes': 16869122048,
     'gpu': 'NVIDIA GeForce RTX 3050 6GB Laptop GPU', 'os': 'Windows 11 Home 10.0.26300',
@@ -100,6 +101,13 @@ def maxima(rows):
 
 
 before, after = maxima(baseline_phases), maxima(candidate_phases)
+worst_candidate_frame = max((row for row in candidate_phases if row['frame'].get('p95Ms') is not None),
+                            key=lambda row: row['frame']['p95Ms'], default=None)
+worst_frame_detail = ''
+if worst_candidate_frame:
+    row = worst_candidate_frame
+    worst_frame_detail = (f"The largest candidate p95 came from the {row['stage']} stage of the {row['board']}-player "
+                          f"{row['case']} fixture, with {row['frame']['samples']} observed frame intervals. ")
 baseline_default = [row for row in baseline_phases if row['case'] == 'six-step' and row['speed'] == 'relaxed']
 candidate_default = [row for row in candidate_phases if row['case'] == 'six-step' and row['speed'] == 'relaxed']
 
@@ -140,7 +148,8 @@ write('performance-baseline', {'status': performance_status, 'environment': host
     'scenarioExecution': baseline.get('status', 'NOT VERIFIED'), 'worst': before, 'thresholds': limits,
     'evidence': 'evidence/performance/phase09-baseline-host-native-profile.json'})
 write('performance-benchmark', {'status': performance_status, 'applicationOptimization': 'Implemented at the artifact checkout',
-    'before': before, 'after': after, 'candidateFixtureCount': len(candidate.get('results', [])),
+    'before': before, 'after': after, 'worstCandidateFrameStage': worst_candidate_frame,
+    'candidateFixtureCount': len(candidate.get('results', [])),
     'candidateApkSha256': candidate.get('installedSha256'), 'candidateExecution': candidate.get('status', 'NOT VERIFIED'),
     'candidateArtifactMatched': candidate_pass,
     'limitations': ['QA WebView build', 'Controlled dice values', 'No physical device telemetry',
@@ -166,21 +175,26 @@ compiled_memory = read(evidence / 'memory/memory-benchmark.json')
 save_cycles = {edition: read(evidence / f'browser/chrome/stability/{edition}-offline-save-resume.json') for edition in editions}
 soaks = []
 for file in sorted((dist / 'phase09-soak').glob('*.ndjson')):
-    lines = file.read_text(encoding='utf-8').splitlines()
-    if lines:
-        entry = json.loads(lines[-1])
+    for line in reversed(file.read_text(encoding='utf-8').splitlines()):
+        try:
+            entry = json.loads(line)
+        except json.JSONDecodeError:
+            continue
         entry['log'] = file.as_posix()
         entry['executionStatus'] = entry.pop('status')
         entry['status'] = entry['executionStatus'] if entry['executionStatus'] in ('PASS', 'FAIL') else 'NOT VERIFIED'
+        entry['candidateRun'] = datetime.fromisoformat(entry['timestamp'].replace('Z', '+00:00')).timestamp() >= web_built_at
         soaks.append(entry)
-foregrounds = max((row.get('totals', {}).get('foregrounds', 0) for row in soaks), default=0)
+        break
+foregrounds = max((row.get('totals', {}).get('foregrounds', 0) for row in soaks if row['candidateRun']), default=0)
 upgrades = {edition: read(evidence / f'android/{edition}-phase09-upgrade.json') for edition in editions}
 native_foregrounds = sum(row.get('nativeForegroundCycles', 0) for row in upgrades.values())
 write('memory-benchmark', {'status': status(bool(compiled_memory) and all(not v for v in
     compiled_memory.get('retainedResourcesAfterCleanup', {}).values())), 'manualFrameClock': compiled_memory,
     'browserCycles': save_cycles, 'browserFreezeThawTransitions': foregrounds, 'nativeForegroundCycles': native_foregrounds,
     'hardwareHeapAndGpuMemory': 'NOT VERIFIED'})
-complete_soaks = {row['mode'] for row in soaks if row['status'] == 'PASS' and row['elapsedMs'] >= row['requiredMs']}
+complete_soaks = {row['mode'] for row in soaks
+                  if row['candidateRun'] and row['status'] == 'PASS' and row['elapsedMs'] >= row['requiredMs']}
 soak_status = status(complete_soaks >= {'online', 'offline', 'lifecycle', 'android', 'ai'})
 write('soak-test-results', {'status': soak_status, 'elapsedAutomatedRuns': soaks, 'requirementsHours': {
     'webExtendedGameplay': 8, 'pwaOffline': 8, 'androidUninterrupted': 8, 'mixedLifecycle': 4, 'aiLongDuration': 8
@@ -191,16 +205,18 @@ for file in sorted((evidence / 'browser').glob('*/tests/*-browser.json')):
     result = read(file)
     browser_rows.append({'browser': result.get('browserName'), 'version': result.get('browserVersion'),
         'edition': result.get('edition'), 'status': 'PASS' if result.get('status') == 'passed' else 'FAIL',
+        'candidateRun': file.stat().st_mtime >= web_built_at,
         'layouts': len(result.get('layouts', [])), 'gameplayCases': len(result.get('gameplay', [])),
         'errors': result.get('pageErrors', []), 'error': result.get('error'),
         'evidence': file.relative_to(audit).as_posix()})
 legacy = read(evidence / 'browser/phase05-full-browser-verification.json') or read(
     dist / 'phase09-historical-browser/evidence/browser/phase05-full-browser-verification.json')
-chrome_layouts = sum(row['layouts'] for row in browser_rows if row['browser'] == 'chrome' and row['status'] == 'PASS')
-total_layouts = sum(row['layouts'] for row in browser_rows if row['status'] == 'PASS')
+candidate_browsers = [row for row in browser_rows if row['candidateRun']]
+chrome_layouts = sum(row['layouts'] for row in candidate_browsers if row['browser'] == 'chrome' and row['status'] == 'PASS')
+total_layouts = sum(row['layouts'] for row in candidate_browsers if row['status'] == 'PASS')
 legacy_workflows = len(legacy.get('workflows27', []))
 legacy_passed = legacy.get('all27WorkflowsPassed', False)
-browser_status = 'FAIL' if any(row['status'] == 'FAIL' for row in browser_rows) else status(len(browser_rows) == 10)
+browser_status = 'FAIL' if any(row['status'] == 'FAIL' for row in candidate_browsers) else status(len(candidate_browsers) == 10)
 write('browser-verification', {'status': browser_status, 'qualifiedLayouts': total_layouts, 'historicalChromeLayouts': chrome_layouts,
     'historicalWorkflows': legacy_workflows, 'historicalWorkflowsPassed': legacy_passed, 'rows': browser_rows,
     'safariOnAppleHardware': 'NOT APPLICABLE', 'safariReason': 'Genuine Safari is unavailable on the Windows host.'})
@@ -285,21 +301,27 @@ production_strength = [row for row in competitions if row.get('targetWinRatePct'
 strength_pass = tournament_matches == 70000 and all(row.get('meetsStrengthTarget') for row in production_strength)
 write('ai-tournament-results', {'status': status(strength_pass), 'classicMatches': tournament_matches, 'competitions': competitions,
     'productionStrengthStatus': status(strength_pass), 'expanded': arena_ai, 'expertInProduction': False})
-gameplay_tests = next((dist / name for name in (
-    'phase09-node22-final-test-ci.txt', 'phase09-node22-controlled-test-ci.txt', 'phase09-test-ci.txt')
-    if (dist / name).is_file()), dist / 'phase09-test-ci.txt')
-test_log = re.sub(r'\x1b\[[0-?]*[ -/]*[@-~]', '', read_text(gameplay_tests)) if gameplay_tests.is_file() else ''
-suite_line = re.search(r'^\s*Tests\s+(.+)$', test_log, re.MULTILINE)
-suite_result = suite_line[1] if suite_line else ''
+suite_result = ''
+for name in ['phase09-node22-coverage-evidence-test-ci.txt', 'phase09-node22-final-test-ci.txt',
+             'phase09-node22-controlled-test-ci.txt', 'phase09-test-ci.txt']:
+    if (dist / name).is_file():
+        test_log = re.sub(r'\x1b\[[0-?]*[ -/]*[@-~]', '', read_text(dist / name))
+        suite_line = re.search(r'^\s*Tests\s+(.+)$', test_log, re.MULTILINE)
+        if suite_line:
+            suite_result = suite_line[1]
+            break
 passed_tests = int((re.search(r'(\d+) passed', suite_result) or [0, 0])[1])
 tests_status = 'FAIL' if 'failed' in suite_result else status(passed_tests >= 255)
 latency_trials = []
-for run in ['phase09-node22-controlled-test-ci.txt', 'phase09-node22-isolated-ai-test.txt', 'phase09-node22-final-test-ci.txt']:
+limits_by_difficulty = {'2': 'Easy', '10': 'Medium', '50': 'Hard', '250': 'Expert'}
+for run in ['phase09-node22-controlled-test-ci.txt', 'phase09-node22-isolated-ai-test.txt',
+            'phase09-node22-final-test-ci.txt', 'phase09-node22-coverage-evidence-test-ci.txt']:
     log = dist / run
     if log.is_file():
-        failure = re.search(r'expected ([\d.]+) to be less than or equal to 2(?:\.0)?\s', read_text(log))
+        failure = re.search(r'expected ([\d.]+) to be less than or equal to (2|10|50|250)(?:\.0)?\s', read_text(log))
         if failure:
-            latency_trials.append({'log': log.as_posix(), 'easyP95Ms': float(failure[1]), 'limitMs': 2})
+            latency_trials.append({'log': log.as_posix(), 'difficulty': limits_by_difficulty[failure[2]],
+                                   'p95Ms': float(failure[1]), 'limitMs': int(failure[2])})
 generated['ai-tournament-results']['latencyTrials'] = latency_trials
 write('ai-tournament-results', generated['ai-tournament-results'])
 write('regression-results', {'status': status(tests_status == 'PASS' and regression_matches >= 110000),
@@ -357,6 +379,7 @@ blockers = [
     {'gate': 'Remote workflows and protected environments', 'status': 'BLOCKED', 'owner': 'Repository owner'},
     {'gate': 'Elapsed soak qualification', 'status': soak_status, 'owner': 'Engineering'}
 ]
+blockers = [row for row in blockers if row['status'] != 'PASS']
 write('open-defects', {'items': defects})
 write('qualification-blockers', {'items': blockers})
 gates = {
@@ -451,9 +474,10 @@ document('08_MEMORY_AND_RESOURCE_REPORT', 'Memory and resource verification', [
 
 document('09_EXTENDED_SOAK_TEST_REPORT', 'Extended elapsed-time soak tests', [
     'The requirements are eight hours each for Web gameplay, offline PWA, Android continuity and AI, and four hours for mixed lifecycle. Only actual elapsed runtime contributes to these gates. The simulation reports account for seeded workloads independently.',
-    '| Workload | Actual elapsed minutes | Target minutes | Status |\n| --- | ---: | ---: | --- |\n' +
-    ('\n'.join(f"| {row['mode']} | {row['elapsedMs']/60000:.2f} | {row['requiredMs']/60000:.0f} | {row['status']} |" for row in soaks)
-     if soaks else '| Local elapsed-time runs | 0 | 480 | NOT VERIFIED |'),
+    '| Workload | Build | Actual elapsed minutes | Target minutes | Status |\n| --- | --- | ---: | ---: | --- |\n' +
+    ('\n'.join(f"| {row['mode']} | {'Optimized candidate' if row['candidateRun'] else 'Earlier build'} | "
+               f"{row['elapsedMs']/60000:.2f} | {row['requiredMs']/60000:.0f} | {row['status']} |" for row in soaks)
+     if soaks else '| Local elapsed-time runs | Optimized candidate | 0 | 480 | NOT VERIFIED |'),
     '[Soak evidence with log paths and retry results](soak-test-results.json)'
 ])
 
@@ -465,12 +489,12 @@ document('10_POST_IMPLEMENTATION_PERFORMANCE_REPORT', 'Candidate performance com
     '\n'.join(f"| {board} players | {default_frame(baseline_default, board, 'dice')} | "
               f"{default_frame(baseline_default, board, 'forward')} | {default_frame(candidate_default, board, 'dice')} | "
               f"{default_frame(candidate_default, board, 'forward')} |" for board in (4, 6, 8)),
-    f"The observed gap remains a release blocker with status {performance_status}. Both profiles use Commercial QA APKs and the host GPU. The candidate APK digest matches the optimized build. These are emulator measurements with controlled dice and variation in host scheduling. [Per-stage evidence](frame-timing-results.json) · [Runtime payload comparison](evidence/artifacts/runtime-comparison.json)"
+    f"The observed gap remains a release blocker with status {performance_status}. {worst_frame_detail}Both profiles use Commercial QA APKs and the host GPU. The candidate APK digest matches the optimized build. These are emulator measurements with controlled dice and variation in host scheduling. [Per-stage evidence](frame-timing-results.json) · [Runtime payload comparison](evidence/artifacts/runtime-comparison.json)"
 ])
 
 document('11_BROWSER_COMPATIBILITY_MATRIX', 'Browser compatibility matrix', [
     '| Browser | Binary version | Edition | Layouts | Gameplay fixtures | Result |\n| --- | --- | --- | ---: | ---: | --- |\n' +
-    '\n'.join(f"| {row['browser']} | {row['version'] or 'Unavailable'} | {row['edition']} | {row['layouts']} | {row['gameplayCases']} | {row['status']} |" for row in browser_rows) +
+    '\n'.join(f"| {row['browser']} | {row['version'] or 'Unavailable'} | {row['edition']} | {row['layouts']} | {row['gameplayCases']} | {row['status'] if row['candidateRun'] else 'Earlier build'} |" for row in browser_rows) +
     '\n| Safari on Apple hardware | Unavailable | Both | 0 | 0 | NOT APPLICABLE |',
     f"The historical browser suite reported {legacy_workflows} workflows and aggregate pass status {legacy_passed}. Screen layouts cover narrow phones, landscape phones, tablets and wide desktop, in both themes. Expanded scenarios add keyboard roll and touch selection. The browser-level matrices preserve any individual failures. [Browser matrix](browser-verification.json)"
 ])
@@ -513,7 +537,7 @@ document('18_SECURITY_AND_SBOM_REPORT', 'Security audit and software bills of ma
 
 document('19_CI_CD_ARCHITECTURE_REPORT', 'CI and release engineering architecture', [
     'The pull request workflow checks TypeScript, the complete test suite, measured coverage, lockfile-based npm installation and both npm audit scopes. A separate job builds both edition Web/PWA archives. Native matrix jobs build Personal and Commercial independently, verify their signatures and metadata, validate each bundle and generate SBOMs. Scheduled and manual extended qualification runs historical simulations, native-independent gameplay, browser regression and AI competitions.',
-    'Release Candidate Qualification requires the Web, Android and extended workflows and uses a protected review environment for the final handoff. Workflow permissions are read-only and checkout does not persist credentials. Production signing and publishing require separate authorization. Artifacts retain evidence for 14 days. [Workflow evidence](ci-cd-verification.json) · [GitHub Actions security](https://docs.github.com/en/actions/reference/security/secure-use)'
+    'Release Candidate Qualification requires the Web, Android and extended workflows and uses a protected review environment for the final handoff. The review job checks package hashes, SBOMs, and common source provenance before creating a release manifest. Workflow permissions are read-only and checkout does not persist credentials. Production signing and publishing require separate authorization. Artifacts retain evidence for 14 days. [Workflow evidence](ci-cd-verification.json) · [Release manifest](evidence/artifacts/release-manifest.json) · [GitHub Actions security](https://docs.github.com/en/actions/reference/security/secure-use)'
 ])
 
 document('20_RELEASE_ENGINEERING_VERIFICATION', 'Release engineering verification', [
@@ -560,8 +584,9 @@ document('27_AI_AND_PROBABILITY_VERIFICATION', 'AI and probability verification'
     f"The historical tournament completed {tournament_matches:,} games in {len(competitions)} recorded competitions. The probability runner measured {historical.get('dice1_8M', {}).get('totalRolls', 0):,} rolls and {historical.get('differential', {}).get('statesChecked', 0):,} AI differential states. Expanded mixed-difficulty results are in the separate workload records.",
     '| Competition | Completed | Focal wins | Target |\n| --- | ---: | ---: | ---: |\n' +
     '\n'.join(f"| {row['id']} | {row['matchesCompleted']:,} | {row['focalWinRatePct']:.2f}% | {str(row['targetWinRatePct']) + '%' if row['targetWinRatePct'] else 'N/A'} |" for row in competitions),
-    ('The Node 22 Easy AI latency check exceeded 2 ms p95 in recorded reruns. Measurements were ' +
-     ', '.join(f"{row['easyP95Ms']:.3f} ms" for row in latency_trials) + '. ' if latency_trials else '') +
+    ('The Node 22 latency reruns exceeded inherited gates. Measurements were ' +
+     ', '.join(f"{row['difficulty']} {row['p95Ms']:.3f} ms against {row['limitMs']} ms"
+               for row in latency_trials) + '. ' if latency_trials else '') +
     'Expert remains experimental. The production difficulty gates cover shipped levels. [Tournament and latency detail](ai-tournament-results.json) · [Probability and parity](evidence/simulations/dice-and-ai-differential.json)'
 ])
 

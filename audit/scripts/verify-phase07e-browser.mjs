@@ -4,6 +4,7 @@ import { existsSync, readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { chromium, firefox, webkit } from 'playwright-core';
 import { prepareTableFinish, waitFor } from '../../scripts/android/verify-phase07-career.mjs';
+import { waitForPrecache } from '../../scripts/release/wait-for-precache.mjs';
 
 const edition = process.argv[2] ?? 'personal';
 const final = process.argv.includes('--phase07ef');
@@ -15,6 +16,7 @@ assert.ok(['personal', 'commercial'].includes(edition));
 const evidence = process.env.LUDO_QA_EVIDENCE ?? (final ? 'audit/phase-07e-final/evidence' : corrected ? 'audit/board-correction/evidence' : 'audit/phase-07e/evidence');
 for (const folder of ['screenshots', 'tests']) mkdirSync(path.join(evidence, folder), { recursive: true });
 const root = path.resolve(process.env.LUDO_QA_WEB_ROOT ?? (final ? 'dist/phase07ef-release' : corrected ? 'dist/board-correction' : 'dist/phase07e'), edition, 'browser');
+const precachePaths = Object.keys(JSON.parse(readFileSync(path.join(root, 'ngsw.json'), 'utf8')).hashTable);
 const references = corrected ? JSON.parse(readFileSync('ludo-board-geometry.json', 'utf8')) : [];
 const mime = { '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
   '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png',
@@ -70,7 +72,7 @@ try {
     await page.locator('.career-card button[type="submit"]').click();
     await page.locator('#profile-title').waitFor();
     await page.locator('.career-header button').click();
-    await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), undefined, { timeout: 45_000 });
+    await waitForPrecache(page, precachePaths);
     await context.setOffline(true);
     await page.reload();
     await page.locator('.home-screen').waitFor();

@@ -54,7 +54,15 @@ jobs:
             ./gradlew testDebugUnitTest lintDebug
           fi
       - name: Verify the unsigned release artifacts
-        run: python scripts/release/verify-android-artifacts.py "dist/release-android/$LUDO_EDITION"
+        shell: bash
+        run: |
+          curl -fsSL --retry 3 --max-time 120 \
+            https://github.com/google/bundletool/releases/download/1.18.3/bundletool-all-1.18.3.jar \
+            -o "$RUNNER_TEMP/ludo-bundletool.jar"
+          printf '%s  %s\n' a099cfa1543f55593bc2ed16a70a7c67fe54b1747bb7301f37fdfd6d91028e29 \
+            "$RUNNER_TEMP/ludo-bundletool.jar" | sha256sum --check
+          LUDO_BUNDLETOOL_JAR="$RUNNER_TEMP/ludo-bundletool.jar" \
+            python scripts/release/verify-android-artifacts.py "dist/release-android/$LUDO_EDITION"
       - name: Generate runtime dependency inventory and SBOMs
         shell: bash
         run: |

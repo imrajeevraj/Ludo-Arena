@@ -1430,6 +1430,11 @@
       "rootCause": "Initial repository commit contained only Angular CLI application files.",
       "recommendedCorrection": "Add test:ci/typecheck scripts, LICENSE, CHANGELOG.md, SECURITY.md, and enforce ci.yml on main.",
       "assignedPhase": "Phase 09",
+      "phase09Remediation": {
+        "status": "PARTIALLY_RESOLVED",
+        "evidence": "phase-09/19_CI_CD_ARCHITECTURE_REPORT.md",
+        "remaining": ["Passing mandatory coverage", "Remote checks", "Protected branch and environment verification"]
+      },
       "phase01Remediation": {
         "status": "DEFERRED",
         "assignedPhase": "Phase 09"
@@ -1572,5 +1577,12 @@
     "unresolved": ["P06-PERF-01"],
     "evidence": "phase-08/security-findings.json",
     "qualificationBlockers": "phase-08/qualification-blockers.json"
+  },
+  "phase09Reconciliation": {
+    "resolvedInPriorScope": ["REC-028"],
+    "partiallyResolved": ["REC-031", "REC-032"],
+    "unresolved": ["P06-PERF-01"],
+    "evidence": "phase-09/open-defects.json",
+    "qualificationBlockers": "phase-09/qualification-blockers.json"
   }
 }

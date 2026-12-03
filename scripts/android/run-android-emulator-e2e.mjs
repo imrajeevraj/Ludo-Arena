@@ -19,7 +19,9 @@ const EMULATOR = path.join(SDK, 'emulator', 'emulator.exe');
 const AVD_NAME = 'LudoArena_API36_Phone';
 const finalMatches = process.argv.includes('--phase07ef-matches');
 const finalProfile = process.argv.includes('--phase07ef-profile');
-const phase07e = finalMatches || finalProfile || process.argv.includes('--phase07e');
+const phase09Native = process.argv.includes('--phase09-native-upgrade') ? 'upgrade'
+  : process.argv.includes('--phase09-native-soak') ? 'soak' : null;
+const phase07e = finalMatches || finalProfile || phase09Native || process.argv.includes('--phase07e');
 const phase07r = process.argv.includes('--phase07r');
 const phase07 = phase07e || phase07r || process.argv.includes('--phase07');
 const commercialRefinement = (phase07 || process.argv.includes('--gameplay-refinement')) && process.argv.includes('--commercial');
@@ -309,6 +311,12 @@ if (finalProfile) {
   const { profileNativeGameplay } = await import('./verify-phase07ef-profile.mjs');
   await profileNativeGameplay({ adb, adbScreencap, connectWebViewCdp, ADB, env, PKG, ACTIVITY });
   process.exit(process.exitCode ?? 0);
+}
+
+if (phase09Native) {
+  const { verifyPhase09Lifecycle } = await import('./verify-phase09-lifecycle.mjs');
+  await verifyPhase09Lifecycle({ adb, connectWebViewCdp, PKG, ACTIVITY, CDP_PORT, mode: phase09Native });
+  process.exit(0);
 }
 
 if (phase07e) {

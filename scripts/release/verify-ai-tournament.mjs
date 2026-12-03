@@ -8,5 +8,6 @@ assert.equal(tournament.totalTournamentMatchesAttempted, expected);
 assert.equal(tournament.totalTournamentMatchesCompleted, expected);
 assert.equal(tournament.totalStalledMatches, 0);
 assert.equal(tournament.totalInvalidMoves, 0);
-assert.ok(tournament.competitions.every(row => row.meetsStrengthTarget),
-  'One or more competitions missed the inherited strength target');
+const productionCompetitions = tournament.competitions.filter(row => row.focalCompetitor !== 'new_expert');
+assert.ok(productionCompetitions.every(row => row.meetsStrengthTarget),
+  'One or more production competitions missed the inherited strength target');

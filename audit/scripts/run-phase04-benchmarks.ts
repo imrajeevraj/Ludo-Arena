@@ -261,6 +261,9 @@ async function runAnimationEngineBenchmark() {
 // 3. MEMORY & RESOURCE CLEANUP STRESS BENCHMARK (P04.12)
 // ============================================================================
 async function runMemoryStressBenchmark() {
+  const phase09 = process.argv.includes('--phase09-stress');
+  const homeCelebrations = phase09 ? 500 : 0;
+  const restartCycles = phase09 ? 250 : 100;
   const t0 = performance.now();
   const clock = new ManualFrameClock(0);
   const scheduler = new AnimationScheduler(clock);
@@ -269,13 +272,21 @@ async function runMemoryStressBenchmark() {
   const tokenAnim = new TokenAnimationService(scheduler, quality);
   const effects = new VisualEffectsService(scheduler, quality);
 
-  const heapBeforeBytes = process.memoryUsage().heapUsed;
+  const samples: { stage: string; heapUsedBytes: number }[] = [];
+  const sampleHeap = (stage: string) => {
+    if (phase09 && typeof global.gc === 'function') global.gc();
+    const heapUsedBytes = process.memoryUsage().heapUsed;
+    samples.push({ stage, heapUsedBytes });
+    return heapUsedBytes;
+  };
+  const heapBeforeBytes = sampleHeap('initial');
 
   // 1,000 dice animations
   for (let i = 0; i < 1_000; i++) {
     const p = diceAnim.animateRoll(1, ((i % 6) + 1) as ValidDiceValue);
     clock.flushAll(60, 2000);
     await p;
+    if (i === 99) sampleHeap('dice-warmup');
   }
 
   // 2,000 token movement animations
@@ -307,8 +318,25 @@ async function runMemoryStressBenchmark() {
     await p;
   }
 
-  // 100 match restart cycles
-  for (let i = 0; i < 100; i++) {
+  for (let i = 0; i < homeCelebrations; i++) {
+    const p = tokenAnim.animateTokenHops({
+      playerId: 1,
+      tokenIndex: i % 4,
+      color: 'red',
+      startDisplayCoord: [7, 3],
+      stepDisplayCoords: [[7, 4], [7, 5], [7, 6]],
+      isHomeRelease: false,
+      finishedCount: i % 4 + 1,
+      isHomeLaneCell: () => true,
+      isFinalHomeCell: (row, col) => row === 7 && col === 6,
+      effects
+    });
+    clock.flushAll(60, 2000);
+    await p;
+    clock.flushAll(60, 2000);
+  }
+
+  for (let i = 0; i < restartCycles; i++) {
     const p = diceAnim.animateRoll(1, 6);
     clock.advance(80);
     diceAnim.reset();
@@ -364,7 +392,7 @@ async function runMemoryStressBenchmark() {
   effects.clearAll();
   scheduler.cancelAll();
 
-  const heapAfterBytes = process.memoryUsage().heapUsed;
+  const heapAfterBytes = sampleHeap('after-cleanup');
 
   return {
     schemaVersion: '1.0.0',
@@ -372,7 +400,8 @@ async function runMemoryStressBenchmark() {
       diceAnimations: 1000,
       tokenMovementAnimations: 2000,
       captureAnimations: 500,
-      matchRestartCycles: 100,
+      homeCelebrations,
+      matchRestartCycles: restartCycles,
       cancellationCycles: 200,
       cancellationsClean,
       boardResizeCycles: 100,
@@ -392,8 +421,10 @@ async function runMemoryStressBenchmark() {
       heapBeforeBytes,
       heapAfterBytes,
       heapDeltaKiB: Number(((heapAfterBytes - heapBeforeBytes) / 1024).toFixed(2)),
-      gcMethodologyNote:
-        'Measured via Node V8 process.memoryUsage().heapUsed without forced --expose-gc; temporary nursery growth is expected prior to major GC.'
+      samples,
+      gcMethodologyNote: phase09 && typeof global.gc === 'function'
+        ? 'V8 heapUsed after explicit GC at each sample. The first 100 dice cycles warm the scheduler.'
+        : 'V8 heapUsed without forced GC. Temporary allocation growth is expected prior to major GC.'
     },
     executionDurationMs: Number((performance.now() - t0).toFixed(2))
   };
@@ -452,7 +483,7 @@ async function verifyReverseRoutes() {
 
 const rootDir = process.cwd();
 const traditional = process.argv.includes('--traditional');
-const outPhase04 = traditional ? rootDir : path.join(rootDir, 'audit/phase-04');
+const outPhase04 = process.env['LUDO_ANIMATION_OUTPUT'] ?? (traditional ? rootDir : path.join(rootDir, 'audit/phase-04'));
 fs.mkdirSync(path.join(outPhase04, 'evidence/memory'), { recursive: true });
 fs.mkdirSync(path.join(outPhase04, 'evidence/performance'), { recursive: true });
 
@@ -465,7 +496,7 @@ const animBench = await runAnimationEngineBenchmark();
 fs.writeFileSync(path.join(outPhase04, 'animation-benchmark.json'), JSON.stringify(animBench, null, 2));
 fs.writeFileSync(path.join(outPhase04, 'evidence/performance/animation-benchmark.json'), JSON.stringify(animBench, null, 2));
 
-console.log('3/3 Running Memory & Resource Cleanup Stress Benchmark (1k dice / 2k hops / 500 captures / 100 restarts / 200 cancels / 100 resizes)...');
+console.log('3/3 Running Memory & Resource Cleanup Stress Benchmark...');
 const memBench = await runMemoryStressBenchmark();
 fs.writeFileSync(path.join(outPhase04, 'memory-benchmark.json'), JSON.stringify(memBench, null, 2));
 fs.writeFileSync(path.join(outPhase04, 'evidence/memory/memory-benchmark.json'), JSON.stringify(memBench, null, 2));

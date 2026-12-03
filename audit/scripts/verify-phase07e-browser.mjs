@@ -2,12 +2,15 @@ import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { existsSync, readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { chromium } from 'playwright-core';
+import { chromium, firefox, webkit } from 'playwright-core';
 import { prepareTableFinish, waitFor } from '../../scripts/android/verify-phase07-career.mjs';
 
 const edition = process.argv[2] ?? 'personal';
 const final = process.argv.includes('--phase07ef');
 const corrected = final || process.argv.includes('--board-correction');
+const browserName = process.env.LUDO_QA_BROWSER ?? 'chromium';
+const browserEngines = { chromium, chrome: chromium, edge: chromium, firefox, webkit };
+assert.ok(Object.hasOwn(browserEngines, browserName), 'Unknown browser family');
 assert.ok(['personal', 'commercial'].includes(edition));
 const evidence = process.env.LUDO_QA_EVIDENCE ?? (final ? 'audit/phase-07e-final/evidence' : corrected ? 'audit/board-correction/evidence' : 'audit/phase-07e/evidence');
 for (const folder of ['screenshots', 'tests']) mkdirSync(path.join(evidence, folder), { recursive: true });
@@ -27,14 +30,19 @@ await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 const origin = 'http://127.0.0.1:' + server.address().port;
 const viewportMatrix = [[320, 568], [360, 800], [390, 844], [430, 932], [568, 320], [844, 390],
   [768, 1024], [1024, 768], [1366, 768], [1920, 1080], [2560, 1440]];
-const report = { edition, status: 'failed', layouts: [], gameplay: [], pageErrors: [] };
+const report = { edition, browserName, status: 'failed', layouts: [], gameplay: [], pageErrors: [] };
 let browser;
 try {
   const executablePath = [
     'C:/Program Files/Google/Chrome/Application/chrome.exe',
     'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
   ].find(existsSync);
-  browser = await chromium.launch({ executablePath, headless: true });
+  const channel = { chrome: 'chrome', edge: 'msedge' }[browserName];
+  browser = await browserEngines[browserName].launch({
+    executablePath: process.env.LUDO_QA_BROWSER ? undefined : executablePath,
+    channel, headless: true
+  });
+  report.browserVersion = browser.version();
   for (const [count, arena, finish, track] of [
     ...(final ? [[2, 'classic-square', 56, 52], [3, 'classic-square', 56, 52]] : []),
     [4, 'classic-square', 56, 52], [6, 'hexagonal-arena', corrected ? 82 : 83, 78],
@@ -223,7 +231,43 @@ try {
       legacyResumed, offlineFirstBoard: true,
       offlineReload: true, finalRanks: completed.engine.ranking,
       scenario: 'Actual setup plus prepared final exact-home roll', replay: true, exactlyOnceCareer: true });
-    if (count === 8 && process.argv.includes('--phase08-reliability')) {
+    if (count === 8 && process.argv.includes('--phase09-reliability')) {
+      mkdirSync(`${evidence}/stability`, { recursive: true });
+      const before = await read();
+      const started = performance.now();
+      const cdp = await context.newCDPSession(page);
+      await cdp.send('Performance.enable');
+      const cycles = 250;
+      const samples = [];
+      let completed = 0;
+      try {
+        while (completed <= cycles) {
+          if (completed % 50 === 0) {
+            await cdp.send('HeapProfiler.collectGarbage');
+            const { metrics } = await cdp.send('Performance.getMetrics');
+            const counters = Object.fromEntries(metrics
+              .filter(({ name }) => ['JSHeapUsedSize', 'Nodes', 'JSEventListeners'].includes(name))
+              .map(({ name, value }) => [name, value]));
+            samples.push({ cycle: completed, counters });
+          }
+          if (completed === cycles) break;
+          await page.getByRole('button', { name: 'Save and exit', exact: true }).click();
+          await page.locator('.continue-button').click();
+          await board.waitFor();
+          const restored = await read();
+          assert.equal(restored.sessionId, before.sessionId);
+          assert.deepEqual(restored.engine, before.engine);
+          completed++;
+        }
+        assert.deepEqual(await archive(), ledger);
+      } finally {
+        writeFileSync(`${evidence}/stability/${edition}-offline-save-resume.json`, JSON.stringify({
+          edition, count, requested: cycles, completed,
+          durationMs: Math.round(performance.now() - started), samples
+        }, null, 2) + '\n');
+        await cdp.detach();
+      }
+    } else if (count === 8 && process.argv.includes('--phase08-reliability')) {
       const before = await read();
       const started = performance.now();
       const cdp = await context.newCDPSession(page);

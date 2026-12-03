@@ -61,9 +61,8 @@ jobs:
           node scripts/release/package-web.mjs
           for edition in personal commercial; do
             node audit/scripts/verify-phase07e-browser.mjs "$edition" --phase07ef
-            LUDO_EDITION="$edition" LUDO_WEB_DIST="$LUDO_QA_WEB_ROOT/$edition/browser" \
-              LUDO_CSP_OUT="$LUDO_QA_EVIDENCE/security/$edition-csp-pwa.json" \
-              node scripts/security/verify-csp-and-pwa.mjs
+            node scripts/release/verify-web-runtime.mjs "$edition" "$LUDO_QA_WEB_ROOT/$edition/browser" \
+              "$LUDO_QA_EVIDENCE/security/$edition-web-runtime.json"
           done
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: always()

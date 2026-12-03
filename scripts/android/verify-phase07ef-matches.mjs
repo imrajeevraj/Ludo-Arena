@@ -14,6 +14,7 @@ export async function verifyFullMatches({ adb, adbScreencap, connectWebViewCdp, 
   const selected = process.argv.find(arg => arg.startsWith('--players='));
   const finalStandings = process.argv.includes('--final-standings');
   const cleanRecording = finalStandings || process.argv.includes('--clean-recordings');
+  const recordClassic = process.argv.includes('--phase09-record-classic');
   const counts = selected ? [Number(selected.split('=')[1])] : finalStandings || !cleanRecording ? [4, 6, 8] : [6, 8];
   assert.ok(counts.every(count => [4, 6, 8].includes(count)));
   for (const directory of ['android', 'recordings', 'screenshots']) mkdirSync(root + '/' + directory, { recursive: true });
@@ -80,7 +81,7 @@ export async function verifyFullMatches({ adb, adbScreencap, connectWebViewCdp, 
       if (existsSync(reportFile)) {
         const completed = JSON.parse(readFileSync(reportFile, 'utf8'));
         if (completed.status === 'PASS' && completed.installedSha256 === installedSha256 &&
-            (count === 4 || completed.recording?.file && existsSync(completed.recording.file))) {
+            ((count === 4 && !recordClassic) || completed.recording?.file && existsSync(completed.recording.file))) {
           console.log(name, 'reusing completed run for the same APK digest');
           continue;
         }
@@ -139,7 +140,7 @@ export async function verifyFullMatches({ adb, adbScreencap, connectWebViewCdp, 
         assert.ok(initial.engine.players.slice(1).every(player => player.type === 'computer'));
         report.initialCheckpoint = initial;
         await page.waitForSelector(count === 4 ? 'app-ludo-board' : 'app-radial-board');
-        if (count > 4) {
+        if (count > 4 || recordClassic) {
           if (cleanRecording) checkVisibleWindow();
           recording = startRecording(name);
           await delay(1000);

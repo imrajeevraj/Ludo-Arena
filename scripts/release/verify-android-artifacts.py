@@ -85,7 +85,7 @@ for row in rows:
                     'Expected APK signature absence')
         badging = run(aapt, 'dump', 'badging', file).stdout
         expected = f"package: name='{app_id}' versionCode='1' versionName='{manifest['version']}'"
-        require(expected in badging and "sdkVersion:'26'" in badging and "targetSdkVersion:'36'" in badging,
+        require(expected in badging and "minSdkVersion:'26'" in badging and "targetSdkVersion:'36'" in badging,
                 f'Unexpected APK metadata: {name}')
         permissions = sorted(set(re.findall(r"^uses-permission(?:-sdk-23)?: name='([^']+)'", badging, re.MULTILINE)))
         require(set(permissions) <= {'android.permission.VIBRATE', app_id + '.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'},

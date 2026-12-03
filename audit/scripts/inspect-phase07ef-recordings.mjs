@@ -5,10 +5,11 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright-core';
 
-const root = 'audit/phase-07e-final/evidence';
+const root = process.env.LUDO_QA_EVIDENCE ?? 'audit/phase-07e-final/evidence';
 const obscured = process.argv.includes('--obscured');
 const folder = obscured ? 'dist/phase07ef-obscured-recordings' : root + '/recordings';
-const sampleFolder = 'dist/phase07ef-recording-playback';
+const sampleFolder = process.env.LUDO_QA_PLAYBACK_FRAMES ?? 'dist/phase07ef-recording-playback';
+const expectedRecordings = Number(process.env.LUDO_QA_RECORDINGS ?? 4);
 const chrome = ['C:/Program Files/Google/Chrome/Application/chrome.exe',
   'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(existsSync);
 const digest = data => createHash('sha256').update(data).digest('hex');
@@ -42,7 +43,7 @@ try {
     recordings.push({ file, sha256: digest(readFileSync(file)), ...media, frames });
     console.log(name, media);
   }
-  assert.equal(recordings.length, 4);
+  assert.equal(recordings.length, expectedRecordings);
   writeFileSync(root + '/android/' + (obscured ? 'obscured' : 'clean') + '-recording-playback.json',
     JSON.stringify({ browser: browser.version(), recordings }, null, 2) + '\n');
 } finally {

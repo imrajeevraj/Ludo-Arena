@@ -25,15 +25,13 @@ import { TokenHighlightComponent } from './token-highlight.component';
 
       <app-token-highlight [active]="state() === 'SELECTABLE' || state() === 'SELECTED'" [color]="color()" />
 
-      <svg class="token-svg" viewBox="0 0 36 48" focusable="false">
-        <ellipse
-          cx="18"
-          [attr.cy]="39.5 - liftCells() * 26"
-          [attr.rx]="9.8 * shadowScale()"
-          [attr.ry]="4.6 * shadowScale()"
-          fill="#090d16"
-          [attr.opacity]="shadowOpacity()"/>
+      <span
+        class="token-ground-shadow"
+        aria-hidden="true"
+        [style.transform]="groundShadowTransform()"
+        [style.opacity]="shadowOpacity()"></span>
 
+      <svg class="token-svg" viewBox="0 0 36 48" focusable="false">
         <circle
           cx="18"
           cy="37"
@@ -129,10 +127,23 @@ import { TokenHighlightComponent } from './token-highlight.component';
     }
 
     .token-svg {
+      position: relative;
       width: 100%;
       height: 100%;
       overflow: visible;
       display: block;
+    }
+
+    .token-ground-shadow {
+      position: absolute;
+      left: 50%;
+      top: 82.29%;
+      width: 54.44%;
+      height: 19.17%;
+      border-radius: 50%;
+      background: #090d16;
+      pointer-events: none;
+      will-change: transform, opacity;
     }
 
     .token-marker.state-selectable {
@@ -221,5 +232,9 @@ export class TokenComponent {
 
   readonly palette = computed(() => PIN_PALETTE[this.color()]);
   readonly liftPercent = computed(() => `${(this.liftCells() * 78).toFixed(2)}%`);
+  readonly groundShadowTransform = computed(
+    () =>
+      `translate3d(-50%, calc(-50% + ${(-this.liftCells() * 282.61).toFixed(2)}%), 0) scale(${this.shadowScale().toFixed(3)})`
+  );
   readonly stackLayout = computed(() => computeStackTokenLayout(this.stackIndex(), this.stackCount()));
 }

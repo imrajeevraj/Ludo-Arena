@@ -1,44 +1,42 @@
 <div class="arena">
   <div class="radial-field" role="group" [attr.aria-label]="title() + ' board'">
     @let geometry = board();
+    @let selectableMap = selectableCells();
     <svg class="surface" viewBox="0 0 1000 1000" aria-hidden="true">
-      @if (geometry.artwork; as artwork) {
-        <polygon class="arena-outline" [attr.points]="polygon(artwork.outline)" />
-        @for (seat of geometry.seats; track seat.id) {
-          @if (seat.artwork; as design) {
-            <polygon class="yard-outer" [attr.points]="polygon(design.yard)" [attr.fill]="design.color" />
-            <polygon class="yard-inset" [attr.points]="polygon(design.inset)" />
-            @for (slot of seat.yardSlots; track $index) {
-              <circle class="yard-slot" [attr.cx]="slot.x" [attr.cy]="slot.y" [attr.r]="artwork.slotRadius" />
-            }
-            @let badge = design.badge;
-            <g [attr.transform]="cellTransform(badge.center, badge.rotation)">
-              <rect class="yard-badge" [attr.x]="-badge.width / 2" [attr.y]="-badge.height / 2"
-                [attr.width]="badge.width" [attr.height]="badge.height" rx=".13" [attr.fill]="design.color" />
-              <text class="yard-label" dominant-baseline="central" text-anchor="middle"
-                [attr.transform]="badge.rotation > 90 && badge.rotation < 270 ? 'rotate(180)' : null">
-                {{ seat.color.toUpperCase() }}
-              </text>
-            </g>
-            <polygon class="home-section" [attr.points]="polygon(design.home)" [attr.fill]="design.color" />
-            <circle class="finish-spot" [attr.data-finish-id]="seat.finishCell.id"
-              [attr.cx]="seat.finishCell.point.x" [attr.cy]="seat.finishCell.point.y" [attr.r]="geometry.cellPitch * .22" />
-            @for (cell of seat.homeLane; track cell.id) {
-              <rect class="arena-cell home-lane-cell" x="-.5" y="-.5" width="1" height="1"
-                [attr.transform]="cellTransform(cell.point, seat.angleDeg)" [attr.data-cell-id]="cell.id"
-                [class.selectable-cell]="selectableCells().get(cell.id) != null" (click)="selectCell(cell.id)"
-                [attr.fill]="design.color" />
-            }
+      @if (renderedArtwork(); as art) {
+        <polygon class="arena-outline" [attr.points]="art.outlinePoints" />
+        @for (seat of art.seats; track seat.id) {
+          <polygon class="yard-outer" [attr.points]="seat.yardPoints" [attr.fill]="seat.fill" />
+          <polygon class="yard-inset" [attr.points]="seat.insetPoints" />
+          @for (slot of seat.yardSlots; track $index) {
+            <circle class="yard-slot" [attr.cx]="slot.x" [attr.cy]="slot.y" [attr.r]="art.slotRadius" />
+          }
+          <g [attr.transform]="seat.badgeTransform">
+            <rect class="yard-badge" [attr.x]="seat.badgeX" [attr.y]="seat.badgeY"
+              [attr.width]="seat.badgeWidth" [attr.height]="seat.badgeHeight" rx=".13" [attr.fill]="seat.fill" />
+            <text class="yard-label" dominant-baseline="central" text-anchor="middle"
+              [attr.transform]="seat.labelTransform">
+              {{ seat.label }}
+            </text>
+          </g>
+          <polygon class="home-section" [attr.points]="seat.homePoints" [attr.fill]="seat.fill" />
+          <circle class="finish-spot" [attr.data-finish-id]="seat.finishId"
+            [attr.cx]="seat.finishX" [attr.cy]="seat.finishY" [attr.r]="art.finishRadius" />
+          @for (cell of seat.homeLane; track cell.id) {
+            <rect class="arena-cell home-lane-cell" x="-.5" y="-.5" width="1" height="1"
+              [attr.transform]="cell.transform" [attr.data-cell-id]="cell.id"
+              [class.selectable-cell]="selectableMap.get(cell.id) != null" (click)="selectCell(cell.id)"
+              [attr.fill]="seat.fill" />
           }
         }
-        <polygon class="dice-hub" [attr.points]="polygon(artwork.hub)" />
+        <polygon class="dice-hub" [attr.points]="art.hubPoints" />
         @for (mark of marks(); track mark.cell.id) {
           @let cell = mark.cell;
           @let color = mark.seat.artwork?.color;
-          <g [attr.transform]="cellTransform(cell.point, mark.seat.angleDeg)">
+          <g [attr.transform]="mark.transform">
             <rect class="arena-cell shared-cell" x="-.5" y="-.5" width="1" height="1"
               [attr.data-cell-id]="cell.id" [class.protected]="cell.safe"
-              [class.selectable-cell]="selectableCells().get(cell.id) != null" (click)="selectCell(cell.id)"
+              [class.selectable-cell]="selectableMap.get(cell.id) != null" (click)="selectCell(cell.id)"
               [attr.fill]="cell.startForColor ? color : null" />
             @if (cell.isStar) {
               <path class="arena-star" [class.start-star]="cell.startForColor"
@@ -106,14 +104,14 @@
       }
     }
     <app-active-motion-overlay bottomLeftColor="red" [tokenScale]="geometry.cellPitch * .015" />
-    @let presentation = dice();
-    <div class="central-dice" [class.dice-rolling]="presentation.rolling">
-      <app-dice-3d [value]="presentation.value" [label]="'Roll dice for ' + current().player.name"
-        [disabled]="!current().canRoll" [rolling]="presentation.rolling" [rotation]="presentation.rotation"
-        [scale]="presentation.scale" [liftPx]="presentation.liftPx" [shadowScale]="presentation.shadowScale"
-        [shadowBlurPx]="presentation.shadowBlurPx" [shadowOpacity]="presentation.shadowOpacity"
-        (roll)="rollRequest.emit(current().player.id)" />
-    </div>
+    @let active = current();
+    <app-radial-central-dice
+      [playerId]="active.player.id"
+      [playerName]="active.player.name"
+      [canRoll]="active.canRoll"
+      [rolling]="rolling()"
+      [restingValue]="diceResults()[active.player.id] ?? 1"
+      (rollRequest)="rollRequest.emit($event)" />
   </div>
   @for (side of sides(); track $index; let index = $index) {
     <section class="roster" [class.left]="index === 0" [class.expanded]="expanded()"

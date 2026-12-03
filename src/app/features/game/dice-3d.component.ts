@@ -26,9 +26,8 @@ export const PIP_PATTERNS: Readonly<Record<number, readonly number[]>> = {
       <span
         class="dice-ground-shadow"
         aria-hidden="true"
-        [style.transform]="'translateX(-50%) scale(' + shadowScale() + ')'"
-        [style.opacity]="shadowOpacity()"
-        [style.filter]="'blur(' + shadowBlurPx() + 'px)'"></span>
+        [style.transform]="groundShadowTransform()"
+        [style.opacity]="shadowOpacity()"></span>
 
       <span
         class="dice-lift-wrapper"
@@ -91,10 +90,15 @@ export const PIP_PATTERNS: Readonly<Record<number, readonly number[]>> = {
       position: absolute;
       bottom: 4%;
       left: 50%;
-      width: 78%;
-      height: 22%;
+      width: 82%;
+      height: 24%;
       border-radius: 50%;
-      background: radial-gradient(ellipse at center, rgba(9, 13, 28, 0.72) 0%, rgba(9, 13, 28, 0) 75%);
+      background: radial-gradient(
+        ellipse at center,
+        rgba(9, 13, 28, 0.70) 0%,
+        rgba(9, 13, 28, 0.30) 46%,
+        rgba(9, 13, 28, 0) 76%
+      );
       pointer-events: none;
     }
 
@@ -186,6 +190,12 @@ export class Dice3DComponent {
     const customRot = this.rotation();
     const rot = customRot ?? DICE_FACE_ROTATIONS[this.value()] ?? DICE_FACE_ROTATIONS[1];
     return `rotateX(${rot.x.toFixed(1)}deg) rotateY(${rot.y.toFixed(1)}deg) rotateZ(${rot.z.toFixed(1)}deg)`;
+  });
+
+  readonly groundShadowTransform = computed(() => {
+    const spread = 1 + Math.max(0, this.shadowBlurPx() - 4) * 0.03;
+    const combinedScale = (this.shadowScale() * spread).toFixed(3);
+    return `translate3d(-50%, 0, 0) scale(${combinedScale})`;
   });
 
   pipsForFace(faceNumber: number): readonly number[] {

@@ -1,6 +1,6 @@
 {
   "baselineCommit": "57ce6f9db0a9221bc1320d4799d36853f6882f71",
-  "verificationCommit": "f5d332f3a568d4de5b2e1772d80bc5c1f163a1a1",
+  "verificationCommit": "beec554e5a2555d6e85b54b254dbc824c2b65b66",
   "artifactSourceCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
   "originalArtifactSourceCommit": "dd0686d920fae75064a126aecfb6975325a7c0f4",
   "runtimeSourceChanged": true,
@@ -54,21 +54,21 @@
       "mode": "offline",
       "status": "RUNNING",
       "requiredMs": 28800000,
-      "elapsedMs": 19828335,
-      "timestamp": "2026-12-04T01:46:09.480Z",
+      "elapsedMs": 22111928,
+      "timestamp": "2026-12-04T02:24:13.073Z",
       "totals": {
-        "completedMatches": 19,
-        "restarts": 19,
-        "savedAndResumed": 290,
+        "completedMatches": 21,
+        "restarts": 21,
+        "savedAndResumed": 326,
         "foregrounds": 0,
-        "rolls": 26035,
-        "captures": 1107
+        "rolls": 28594,
+        "captures": 1211
       },
-      "currentRolls": 592,
+      "currentRolls": 1017,
       "browserVersion": "159.0.8154.6"
     },
     "earliestCompletion": "2026-12-04T09:45:39.842089+05:30",
-    "heartbeatsAndTerminalRecords": 330,
+    "heartbeatsAndTerminalRecords": 368,
     "evidence": "evidence/soak-tests/final-commercial-offline.ndjson"
   },
   "androidFrameGate": "FAIL",

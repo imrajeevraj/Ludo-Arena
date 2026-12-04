@@ -83,7 +83,7 @@
     }
   ],
   "commercialOfflineHostProcessMemory": {
-    "samples": 56,
+    "samples": 64,
     "first": {
       "observedAt": "2026-12-03T21:07:18.7627853+00:00",
       "sourceCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
@@ -99,21 +99,113 @@
       "privateMemoryBytes": 475217920
     },
     "last": {
-      "observedAt": "2026-12-04T01:42:43.0688022+00:00",
+      "observedAt": "2026-12-04T02:22:48.8007398+00:00",
       "sourceCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
       "archiveSha256": "dcabc8d1344c57e1952eda65a080fd45a4465a44e2f62e1db5558da239b789b9",
-      "elapsedMs": 19623227,
+      "elapsedMs": 22028959,
       "processCount": 7,
       "processNames": [
         "node",
         "conhost",
         "chrome-headless-shell"
       ],
-      "workingSetBytes": 465743872,
-      "privateMemoryBytes": 584208384
+      "workingSetBytes": 542531584,
+      "privateMemoryBytes": 684085248
     },
     "minPrivateBytes": 386969600,
-    "maxPrivateBytes": 647684096,
+    "maxPrivateBytes": 684085248,
+    "hourlyPrivateBytes": [
+      {
+        "elapsedHour": 0,
+        "samples": 2,
+        "median": 482375680.0
+      },
+      {
+        "elapsedHour": 1,
+        "samples": 12,
+        "median": 488964096.0
+      },
+      {
+        "elapsedHour": 2,
+        "samples": 12,
+        "median": 545544192.0
+      },
+      {
+        "elapsedHour": 3,
+        "samples": 12,
+        "median": 571303936.0
+      },
+      {
+        "elapsedHour": 4,
+        "samples": 12,
+        "median": 564017152.0
+      },
+      {
+        "elapsedHour": 5,
+        "samples": 12,
+        "median": 630077440.0
+      },
+      {
+        "elapsedHour": 6,
+        "samples": 2,
+        "median": 680773632.0
+      }
+    ],
+    "roleSnapshots": [
+      {
+        "observedAt": "2026-12-04T02:16:47.9251076+00:00",
+        "sourceCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
+        "archiveSha256": "dcabc8d1344c57e1952eda65a080fd45a4465a44e2f62e1db5558da239b789b9",
+        "elapsedMs": 21668094,
+        "processCount": 7,
+        "processNames": [
+          "node",
+          "conhost",
+          "chrome-headless-shell"
+        ],
+        "workingSetBytes": 567177216,
+        "privateMemoryBytes": 685252608,
+        "roles": [
+          {
+            "role": "node",
+            "count": 1,
+            "workingSetBytes": 109002752,
+            "privateMemoryBytes": 145924096
+          },
+          {
+            "role": "conhost",
+            "count": 1,
+            "workingSetBytes": 1445888,
+            "privateMemoryBytes": 2129920
+          },
+          {
+            "role": "browser",
+            "count": 1,
+            "workingSetBytes": 32968704,
+            "privateMemoryBytes": 26025984
+          },
+          {
+            "role": "gpu-process",
+            "count": 1,
+            "workingSetBytes": 15491072,
+            "privateMemoryBytes": 27848704
+          },
+          {
+            "role": "utility",
+            "count": 2,
+            "workingSetBytes": 19968000,
+            "privateMemoryBytes": 28762112
+          },
+          {
+            "role": "renderer",
+            "count": 1,
+            "workingSetBytes": 388300800,
+            "privateMemoryBytes": 454561792
+          }
+        ]
+      }
+    ],
+    "roleEvidence": "evidence/memory/final-commercial-offline-process-roles.ndjson",
     "scope": "Host process tree totals including the local QA Node and browser processes",
     "evidence": "evidence/memory/final-commercial-offline-process-samples.ndjson"
   },
@@ -233,6 +325,183 @@
       ]
     }
   },
+  "commercialExtendedHeapDiagnostic": {
+    "edition": "commercial",
+    "count": 8,
+    "requested": 1000,
+    "completed": 1000,
+    "durationMs": 240033,
+    "samples": [
+      {
+        "cycle": 0,
+        "counters": {
+          "JSEventListeners": 86,
+          "Nodes": 1659,
+          "JSHeapUsedSize": 5403652
+        }
+      },
+      {
+        "cycle": 50,
+        "counters": {
+          "JSEventListeners": 81,
+          "Nodes": 1659,
+          "JSHeapUsedSize": 6832260
+        }
+      },
+      {
+        "cycle": 100,
+        "counters": {
+          "JSEventListeners": 81,
+          "Nodes": 1659,
+          "JSHeapUsedSize": 7053516
+        }
+      },
+      {
+        "cycle": 150,
+        "counters": {
+          "JSEventListeners": 81,
+          "Nodes": 1659,
+          "JSHeapUsedSize": 7125572
+        }
+      },
+      {
+        "cycle": 200,
+        "counters": {
+          "JSEventListeners": 81,
+          "Nodes": 1659,
+          "JSHeapUsedSize": 7245940
+        }
+      },
+      {
+        "cycle": 250,
+        "counters": {
+          "JSEventListeners": 81,
+          "Nodes": 1659,
+          "JSHeapUsedSize": 7344200
+        }
+      },
+      {
+        "cycle": 300,
+        "counters": {
+          "JSEventListeners": 81,
+          "Nodes": 1659,
+          "JSHeapUsedSize": 7608360
+        }
+      },
+      {
+        "cycle": 350,
+        "counters": {
+          "JSEventListeners": 81,
+          "Nodes": 1659,
+          "JSHeapUsedSize": 7631152
+        }
+      },
+      {
+        "cycle": 400,
+        "counters": {
+          "JSEventListeners": 81,
+          "Nodes": 1659,
+          "JSHeapUsedSize": 7650132
+        }
+      },
+      {
+        "cycle": 450,
+        "counters": {
+          "JSEventListeners": 81,
+          "Nodes": 1659,
+          "JSHeapUsedSize": 7726108
+        }
+      },
+      {
+        "cycle": 500,
+        "counters": {
+          "JSEventListeners": 81,
+          "Nodes": 1659,
+          "JSHeapUsedSize": 7777636
+        }
+      },
+      {
+        "cycle": 550,
+        "counters": {
+          "JSEventListeners": 81,
+          "Nodes": 1659,
+          "JSHeapUsedSize": 8042820
+        }
+      },
+      {
+        "cycle": 600,
+        "counters": {
+          "JSEventListeners": 81,
+          "Nodes": 1659,
+          "JSHeapUsedSize": 8043420
+        }
+      },
+      {
+        "cycle": 650,
+        "counters": {
+          "JSEventListeners": 81,
+          "Nodes": 1659,
+          "JSHeapUsedSize": 8050776
+        }
+      },
+      {
+        "cycle": 700,
+        "counters": {
+          "JSEventListeners": 81,
+          "Nodes": 1659,
+          "JSHeapUsedSize": 8054748
+        }
+      },
+      {
+        "cycle": 750,
+        "counters": {
+          "JSEventListeners": 81,
+          "Nodes": 1659,
+          "JSHeapUsedSize": 8055376
+        }
+      },
+      {
+        "cycle": 800,
+        "counters": {
+          "JSEventListeners": 81,
+          "Nodes": 1659,
+          "JSHeapUsedSize": 8062164
+        }
+      },
+      {
+        "cycle": 850,
+        "counters": {
+          "JSEventListeners": 81,
+          "Nodes": 1659,
+          "JSHeapUsedSize": 8069952
+        }
+      },
+      {
+        "cycle": 900,
+        "counters": {
+          "JSEventListeners": 81,
+          "Nodes": 1659,
+          "JSHeapUsedSize": 8067916
+        }
+      },
+      {
+        "cycle": 950,
+        "counters": {
+          "JSEventListeners": 81,
+          "Nodes": 1659,
+          "JSHeapUsedSize": 8062852
+        }
+      },
+      {
+        "cycle": 1000,
+        "counters": {
+          "JSEventListeners": 81,
+          "Nodes": 1659,
+          "JSHeapUsedSize": 8068864
+        }
+      }
+    ]
+  },
   "unqualified": [
     "Longitudinal per-process native PSS and graphics memory on physical Android"
   ],
@@ -243,6 +512,8 @@
     "evidence/web-reliability/stability/commercial-offline-save-resume.json",
     "evidence/memory/final-commercial-native-active-sample.json",
     "evidence/memory/final-commercial-native-late-sample.json",
-    "evidence/memory/final-commercial-offline-process-samples.ndjson"
+    "evidence/memory/final-commercial-offline-process-samples.ndjson",
+    "evidence/memory/final-commercial-offline-process-roles.ndjson",
+    "evidence/web-retained-heap/stability/commercial-offline-save-resume.json"
   ]
 }

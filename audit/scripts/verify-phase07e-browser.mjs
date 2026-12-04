@@ -239,7 +239,8 @@ try {
       const started = performance.now();
       const cdp = await context.newCDPSession(page);
       await cdp.send('Performance.enable');
-      const cycles = 250;
+      const cycles = Number(process.env.LUDO_QA_RELIABILITY_CYCLES ?? 250);
+      assert.ok(Number.isSafeInteger(cycles) && cycles >= 250, 'Expected at least 250 reliability cycles');
       const samples = [];
       let completed = 0;
       try {

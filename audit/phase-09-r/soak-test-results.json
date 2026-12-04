@@ -134,23 +134,27 @@
       "mode": "offline",
       "status": "RUNNING",
       "requiredMs": 28800000,
-      "elapsedMs": 19828335,
-      "timestamp": "2026-12-04T01:46:09.480Z",
+      "elapsedMs": 22111928,
+      "timestamp": "2026-12-04T02:24:13.073Z",
       "totals": {
-        "completedMatches": 19,
-        "restarts": 19,
-        "savedAndResumed": 290,
+        "completedMatches": 21,
+        "restarts": 21,
+        "savedAndResumed": 326,
         "foregrounds": 0,
-        "rolls": 26035,
-        "captures": 1107
+        "rolls": 28594,
+        "captures": 1211
       },
-      "currentRolls": 592,
+      "currentRolls": 1017,
       "browserVersion": "159.0.8154.6"
     },
     "earliestCompletion": "2026-12-04T09:45:39.842089+05:30",
-    "heartbeatsAndTerminalRecords": 330,
+    "heartbeatsAndTerminalRecords": 368,
     "evidence": "evidence/soak-tests/final-commercial-offline.ndjson"
   },
   "finalCandidateStatus": "IN PROGRESS",
-  "priorCandidateStatus": "PASS"
+  "priorCandidateStatus": "PASS",
+  "measurementLimits": [
+    "The original elapsed records contain progress and recovery counters. They do not contain aggregate movement counters or process-memory time series.",
+    "The rebuilt Commercial heartbeat counts rolls and captures. Separate host process snapshots cover only the observed part of that run."
+  ]
 }

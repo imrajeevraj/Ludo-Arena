@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import re
 import shutil
+from statistics import median
 import subprocess
 
 
@@ -148,6 +149,15 @@ def browser_results():
     }, *(relative(path) for path in paths), *(relative(path) for path in (historical_path,) if path.exists()))
 
 
+def retain_ndjson(source, destination):
+    if source.exists():
+        shutil.copyfile(source, destination)
+    if not destination.exists():
+        return []
+    content = destination.read_text(encoding='utf-8-sig')
+    return [json.loads(line) for line in content.splitlines(keepends=True) if line.endswith('\n')]
+
+
 def final_soak_status(soaks):
     invocation = read(RAW / 'artifacts/commercial-final-soak-invocation.json')
     if not invocation:
@@ -160,13 +170,7 @@ def final_soak_status(soaks):
                for name, digest in assets.items())
     source = Path(invocation['log'])
     retained = RAW / 'soak-tests/final-commercial-offline.ndjson'
-    if source.exists():
-        shutil.copyfile(source, retained)
-    rows = []
-    if retained.exists():
-        content = retained.read_text(encoding='utf-8')
-        # Only complete NDJSON lines can be used while the job appends new heartbeats.
-        rows = [json.loads(line) for line in content.splitlines(keepends=True) if line.endswith('\n')]
+    rows = retain_ndjson(source, retained)
     if rows:
         assert all(row['edition'] == 'commercial' and row['mode'] == 'offline' for row in rows)
         assert all(row['requiredMs'] == invocation['durationSeconds'] * 1000 for row in rows)
@@ -184,6 +188,10 @@ def final_soak_status(soaks):
     soaks['newCommercialOffline'] = update
     soaks.setdefault('priorCandidateStatus', soaks['status'])
     soaks['status'] = soaks['finalCandidateStatus'] = status
+    soaks['measurementLimits'] = [
+        'The original elapsed records contain progress and recovery counters. They do not contain aggregate movement counters or process-memory time series.',
+        'The rebuilt Commercial heartbeat counts rolls and captures. Separate host process snapshots cover only the observed part of that run.',
+    ]
     write('soak-test-results', soaks)
     registry = read(ROOT / 'soak-test-register.json')
     registry['requiredFinalCommercialOffline'] = update
@@ -196,19 +204,22 @@ def sample_soak_memory(invocation):
         return {}
     source = Path('dist/phase09r-final-offline-memory-tree.ndjson')
     destination = RAW / 'memory/final-commercial-offline-process-samples.ndjson'
-    if source.exists():
-        shutil.copyfile(source, destination)
-    if not destination.exists():
-        return {}
-    samples = [json.loads(line) for line in destination.read_text(encoding='utf-8-sig').splitlines(keepends=True)
-               if line.endswith('\n')]
+    samples = retain_ndjson(source, destination)
     if not samples:
         return {}
+    roles_file = RAW / 'memory/final-commercial-offline-process-roles.ndjson'
+    roles = retain_ndjson(Path('dist/phase09r-final-offline-memory-roles.ndjson'), roles_file)
     assert all(row['archiveSha256'] == invocation['archiveSha256'] and
-               row['sourceCommit'] == invocation['sourceCommit'] for row in samples)
+               row['sourceCommit'] == invocation['sourceCommit'] for row in samples + roles)
     private_bytes = [row['privateMemoryBytes'] for row in samples]
+    hourly_samples = {}
+    for row in samples:
+        hourly_samples.setdefault(row['elapsedMs'] // 3_600_000, []).append(row['privateMemoryBytes'])
     return {'samples': len(samples), 'first': samples[0], 'last': samples[-1],
             'minPrivateBytes': min(private_bytes), 'maxPrivateBytes': max(private_bytes),
+            'hourlyPrivateBytes': [{'elapsedHour': hour, 'samples': len(values), 'median': median(values)}
+                                   for hour, values in sorted(hourly_samples.items())],
+            'roleSnapshots': roles, 'roleEvidence': relative(roles_file) if roles else None,
             'scope': 'Host process tree totals including the local QA Node and browser processes',
             'evidence': relative(destination)}
 
@@ -271,6 +282,8 @@ def main():
     active_native_paths = [RAW / f'memory/final-commercial-native-{label}-sample.json' for label in ('active', 'late')]
     active_native_samples = [read(path) for path in active_native_paths if path.exists()]
     sustained_memory = sample_soak_memory(current_commercial)
+    heap_diagnostic_path = RAW / 'web-retained-heap/stability/commercial-offline-save-resume.json'
+    heap_diagnostic = read(heap_diagnostic_path)
     web_reliability = {edition: read(RAW / f'web-reliability/stability/{edition}-offline-save-resume.json')
                        for edition in EDITIONS}
     report('memory-stability-results', {
@@ -280,12 +293,14 @@ def main():
         'emulatorActiveEightPlayerProcessSnapshots': active_native_samples,
         'commercialOfflineHostProcessMemory': sustained_memory,
         'browserSaveResumeCycles': web_reliability,
+        'commercialExtendedHeapDiagnostic': heap_diagnostic,
         'unqualified': ['Longitudinal per-process native PSS and graphics memory on physical Android'] ,
     }, 'evidence/memory/memory-benchmark.json', 'soak-test-results.json',
        'evidence/web-reliability/stability/personal-offline-save-resume.json',
        'evidence/web-reliability/stability/commercial-offline-save-resume.json',
        *(relative(path) for path in active_native_paths if path.exists()),
-       *((sustained_memory['evidence'],) if sustained_memory else ()))
+       *(path for path in (sustained_memory.get('evidence'), sustained_memory.get('roleEvidence'),
+                           relative(heap_diagnostic_path) if heap_diagnostic else None) if path))
     physical_inventory = read(RAW / 'physical-devices/inventory.json')
     physical = report('physical-device-results', {
         'status': 'BLOCKED', 'inventory': physical_inventory, 'qualifyingPhysicalDevicesTested': 0,
@@ -639,16 +654,29 @@ def build_markdown(base, summary, gates, qa, native, ai, pwa, security, persiste
     latest_profile = native['profiles'].get('final-commercial-confirmation-native-profile') or native['profiles'].get(
         'final-commercial-host-native-profile')
     latest_android_timing = ''
+    rendering_work = ''
     if latest_profile:
         latest_idle = next((row['stages']['window']['frame']['p95Ms'] for row in latest_profile['windows']
                             if row['name'] == 'idle-board'), None)
-        latest_forward = next((row['stages']['forward']['frame']['p95Ms'] for row in latest_profile['windows']
-                               if row['name'] == 'six-step' and row['speed'] == 'relaxed'), None)
+        latest_step = next((row for row in latest_profile['windows'] if row['name'] == 'six-step' and
+                            row['speed'] == 'relaxed'), None)
+        latest_forward = latest_step['stages']['forward']['frame']['p95Ms'] if latest_step else None
         if latest_idle is not None:
             latest_android_timing = (
                 f"\n\nThe rebuilt Commercial diagnostic recorded {latest_idle:.1f} ms idle p95. "
                 f"The functional fixtures reported **{latest_profile['logicalStatus']}**. "
                 + (f"Default six-step movement p95 was {latest_forward:.1f} ms." if latest_forward is not None else ''))
+        if latest_step and latest_step.get('browserWork') and latest_forward is not None:
+            browser_work = latest_step['browserWork']
+            layout = browser_work['timingMs']
+            scheduler = latest_step['stages']['forward']['scheduler']['p95Ms']
+            rendering_work = (
+                f"\n\nOver the rebuilt six-player dice and movement window, WebView recorded "
+                f"{layout['LayoutDuration']:.1f} ms of layout, {layout['RecalcStyleDuration']:.1f} ms of style "
+                f"recalculation and {layout['ScriptDuration']:.1f} ms of script execution across "
+                f"{browser_work['elapsedMs'] / 1000:.2f} seconds. Forward scheduler callback p95 was "
+                f"{scheduler:.1f} ms alongside {latest_forward:.1f} ms forward frame interval p95. "
+                "The aggregate counters leave individual frame attribution unresolved.")
     native_fresh = qa['native']['freshAllComputer']
     current_native_matches = qa['native']['currentCandidateUninterruptedMatches']
     updated_soak = runs.get('newCommercialOffline')
@@ -677,8 +705,29 @@ def build_markdown(base, summary, gates, qa, native, ai, pwa, security, persiste
     sustained_note = ''
     if memory_scope['commercialOfflineHostProcessMemory']:
         tracked = memory_scope['commercialOfflineHostProcessMemory']
-        sustained_note = (f" Host sampling recorded {tracked['samples']} measurements of the Commercial soak process "
-                          "and its Chrome children. Those measurements started after the soak was already underway.")
+        mib = 1024 ** 2
+        sustained_note = (
+            f" Host sampling recorded {tracked['samples']} measurements of the Commercial soak process and its children, "
+            f"starting at {tracked['first']['elapsedMs'] / 60000:.1f} elapsed minutes. Private memory ranged from "
+            f"{tracked['minPrivateBytes'] / mib:.1f} to {tracked['maxPrivateBytes'] / mib:.1f} MiB. "
+            f"The first and last samples were {tracked['first']['privateMemoryBytes'] / mib:.1f} and "
+            f"{tracked['last']['privateMemoryBytes'] / mib:.1f} MiB. These totals include browser allocations and the QA runner.")
+        if tracked['roleSnapshots']:
+            largest = max(tracked['roleSnapshots'][-1]['roles'], key=lambda row: row['privateMemoryBytes'])
+            sustained_note += f" The largest private-memory bucket in the last role snapshot was {largest['role']} at {largest['privateMemoryBytes'] / mib:.1f} MiB."
+    if memory_scope['commercialExtendedHeapDiagnostic'].get('samples'):
+        diagnostic = memory_scope['commercialExtendedHeapDiagnostic']
+        first_counter = diagnostic['samples'][0]['counters']
+        last_counter = diagnostic['samples'][-1]['counters']
+        final_heaps = [row['counters']['JSHeapUsedSize'] / 1024**2 for row in diagnostic['samples'][-5:]]
+        sustained_note += (
+            f" The separate Chromium diagnostic completed {diagnostic['completed']:,} cycles. Post-collection "
+            f"JS heap changed from {first_counter['JSHeapUsedSize'] / 1024**2:.2f} to "
+            f"{last_counter['JSHeapUsedSize'] / 1024**2:.2f} MiB, DOM nodes from "
+            f"{first_counter['Nodes']} to {last_counter['Nodes']}, and event listeners from "
+            f"{first_counter['JSEventListeners']} to {last_counter['JSEventListeners']}. "
+            f"The last five heap samples ranged from {min(final_heaps):.2f} to {max(final_heaps):.2f} MiB. "
+            "This diagnostic covers repeated recovery. The cause of the live run's private-memory growth remains unresolved.")
     decisions_table = f"""| Target | Decision | Remaining gates |
 | --- | --- | --- |
 {decisions}"""
@@ -703,7 +752,7 @@ The 6-player software backend raised idle p95 to {software_idle:.1f} ms. The exa
 
 Three Perfetto traces contained {frame_count} late-presented app-layer frames. {combined_misses} carried both app and SurfaceFlinger CPU deadline-miss classifications.
 Renderer and compositor thread names are available as aggregate scheduling data. Process-name attribution was unavailable for those records.
-The traces identify timing pressure on both sides of frame production. They cannot apportion precise shares to Angular updates, GPU work, host virtualization, GC, AI or persistence.
+The traces identify timing pressure on both sides of frame production. Exact shares of Angular updates, GPU work, host virtualization, GC, AI and persistence remain unmeasured.{rendering_work}
 
 {sources('android-performance-results.json', 'evidence/performance/host-timeline-analysis.json', 'evidence/artifacts/host-environment.json')}
 """),
@@ -734,6 +783,8 @@ The required elapsed workloads reached their durations on the exact Phase 09 opt
 {soak_rows}
 
 The original offline attempt stopped at a contradictory checkpoint ranking. The harness now waits for the durable ranking checkpoint and the full retry completed. The original failed run is retained.{soak_update}
+
+The elapsed receipts retain the recorded roll, capture, replay and recovery counts. Aggregate moves and original per-process memory histories were unavailable. A separate sampled memory record covers the observed part of the rebuilt Commercial run.
 
 {sources('soak-test-register.json', 'soak-test-results.json', 'evidence/soak-tests/candidate-offline.ndjson')}
 """),

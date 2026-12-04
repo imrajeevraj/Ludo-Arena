@@ -81,6 +81,7 @@
 .quadrant-yellow { background: linear-gradient(145deg, #FACC15 0%, #D99B06 100%); }
 .quadrant-red    { background: linear-gradient(145deg, #EF4444 0%, #B91C1C 100%); }
 .quadrant-blue   { background: linear-gradient(145deg, #2589E8 0%, #0369A1 100%); }
+.quadrant-inactive { filter: grayscale(0.75) brightness(0.78); }
 
 .quadrant-label {
   position: absolute;

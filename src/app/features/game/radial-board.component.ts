@@ -193,13 +193,28 @@ export class RadialBoardComponent {
       };
     });
   });
+  readonly inactiveSeatColors = computed<ReadonlySet<string>>(() => {
+    this.revision();
+    const activeColors = new Set(
+      this.engine()
+        .players.filter(player => player.status !== 'forfeited')
+        .map(player => player.color)
+    );
+    return new Set(
+      this.board()
+        .seats.filter(seat => !activeColors.has(seat.color))
+        .map(seat => seat.color)
+    );
+  });
+
   readonly seats = computed(() => {
     this.revision();
     const game = this.engine();
     return this.board()
-      .seats.map(seat => {
-        const player = game.players.find(value => value.color === seat.color)!;
-        return {
+      .seats.flatMap(seat => {
+        const player = game.players.find(value => value.color === seat.color);
+        if (!player) return [];
+        return [{
           seat,
           player,
           difficulty: this.seatDescriptors().find(descriptor => descriptor.id === player.id)?.difficulty,
@@ -209,7 +224,7 @@ export class RadialBoardComponent {
             game.phase === 'GAME_OVER',
             game.players.length
           )
-        };
+        }];
       })
       .sort((a, b) => a.seat.yardCenter.y - b.seat.yardCenter.y);
   });
@@ -225,11 +240,16 @@ export class RadialBoardComponent {
   readonly choices = computed(() => {
     this.revision();
     const game = this.engine();
-    return game.phase === 'SELECTING_TOKEN' && game.currentPlayer.type === 'human' ? this.validTokens() : [];
+    return game.phase === 'SELECTING_TOKEN' &&
+      game.currentPlayer.type === 'human' &&
+      game.currentPlayer.status !== 'forfeited'
+      ? this.validTokens()
+      : [];
   });
   readonly selectableCells = computed(() => {
     const { player } = this.current();
     const targets = new Map<string, number | null>();
+    if (!player || player.status === 'forfeited') return targets;
     for (const token of this.choices()) {
       const coord = this.engine().getCoordinate(player.color, player.tokens[token]);
       const cell = coord && radialCell(this.board(), ...coord);
@@ -246,6 +266,7 @@ export class RadialBoardComponent {
       { key: string; player: Player; number: number; inYard: boolean; finished: boolean }[]
     >();
     for (const { seat, player, rank } of this.seats()) {
+      if (player.status === 'forfeited') continue;
       for (const [index, position] of player.tokens.entries()) {
         const key = player.id + '-' + index;
         if (active === key || captured.has(key) || (position < 0 && rank)) continue;
@@ -277,6 +298,7 @@ export class RadialBoardComponent {
     return (
       this.engine().currentPlayer.id === player.id &&
       player.type === 'human' &&
+      player.status !== 'forfeited' &&
       this.engine().phase === 'WAITING_FOR_ROLL' &&
       !this.rolling() &&
       !this.animatingMove()

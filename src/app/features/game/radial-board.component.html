@@ -2,32 +2,36 @@
   <div class="radial-field" role="group" [attr.aria-label]="title() + ' board'">
     @let geometry = board();
     @let selectableMap = selectableCells();
+    @let inactiveSeats = inactiveSeatColors();
     <svg class="surface" viewBox="0 0 1000 1000" aria-hidden="true">
       @if (renderedArtwork(); as art) {
         <polygon class="arena-outline" [attr.points]="art.outlinePoints" />
         @for (seat of art.seats; track seat.id) {
-          <polygon class="yard-outer" [attr.points]="seat.yardPoints" [attr.fill]="seat.fill" />
-          <polygon class="yard-inset" [attr.points]="seat.insetPoints" />
-          @for (slot of seat.yardSlots; track $index) {
-            <circle class="yard-slot" [attr.cx]="slot.x" [attr.cy]="slot.y" [attr.r]="art.slotRadius" />
-          }
-          <g [attr.transform]="seat.badgeTransform">
-            <rect class="yard-badge" [attr.x]="seat.badgeX" [attr.y]="seat.badgeY"
-              [attr.width]="seat.badgeWidth" [attr.height]="seat.badgeHeight" rx=".13" [attr.fill]="seat.fill" />
-            <text class="yard-label" dominant-baseline="central" text-anchor="middle"
-              [attr.transform]="seat.labelTransform">
-              {{ seat.label }}
-            </text>
+          @let isInactive = inactiveSeats.has(seat.color);
+          <g [class.seat-inactive]="isInactive" [attr.data-seat-inactive]="isInactive ? 'true' : null">
+            <polygon class="yard-outer" [attr.points]="seat.yardPoints" [attr.fill]="seat.fill" />
+            <polygon class="yard-inset" [attr.points]="seat.insetPoints" />
+            @for (slot of seat.yardSlots; track $index) {
+              <circle class="yard-slot" [attr.cx]="slot.x" [attr.cy]="slot.y" [attr.r]="art.slotRadius" />
+            }
+            <g [attr.transform]="seat.badgeTransform">
+              <rect class="yard-badge" [attr.x]="seat.badgeX" [attr.y]="seat.badgeY"
+                [attr.width]="seat.badgeWidth" [attr.height]="seat.badgeHeight" rx=".13" [attr.fill]="seat.fill" />
+              <text class="yard-label" dominant-baseline="central" text-anchor="middle"
+                [attr.transform]="seat.labelTransform">
+                {{ seat.label }}
+              </text>
+            </g>
+            <polygon class="home-section" [attr.points]="seat.homePoints" [attr.fill]="seat.fill" />
+            <circle class="finish-spot" [attr.data-finish-id]="seat.finishId"
+              [attr.cx]="seat.finishX" [attr.cy]="seat.finishY" [attr.r]="art.finishRadius" />
+            @for (cell of seat.homeLane; track cell.id) {
+              <rect class="arena-cell home-lane-cell" x="-.5" y="-.5" width="1" height="1"
+                [attr.transform]="cell.transform" [attr.data-cell-id]="cell.id"
+                [class.selectable-cell]="selectableMap.get(cell.id) != null" (click)="selectCell(cell.id)"
+                [attr.fill]="seat.fill" />
+            }
           </g>
-          <polygon class="home-section" [attr.points]="seat.homePoints" [attr.fill]="seat.fill" />
-          <circle class="finish-spot" [attr.data-finish-id]="seat.finishId"
-            [attr.cx]="seat.finishX" [attr.cy]="seat.finishY" [attr.r]="art.finishRadius" />
-          @for (cell of seat.homeLane; track cell.id) {
-            <rect class="arena-cell home-lane-cell" x="-.5" y="-.5" width="1" height="1"
-              [attr.transform]="cell.transform" [attr.data-cell-id]="cell.id"
-              [class.selectable-cell]="selectableMap.get(cell.id) != null" (click)="selectCell(cell.id)"
-              [attr.fill]="seat.fill" />
-          }
         }
         <polygon class="dice-hub" [attr.points]="art.hubPoints" />
         @for (mark of marks(); track mark.cell.id) {

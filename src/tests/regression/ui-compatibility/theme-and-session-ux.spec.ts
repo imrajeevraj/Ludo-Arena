@@ -97,13 +97,18 @@ describe('P05.1, P05.4 & P05.8 — Theme Persistence Isolation, Visual Quality, 
     const qualitySelect = host.querySelector<HTMLSelectElement>('select[name="visualQuality"]')!;
     qualitySelect.value = 'LOW';
     qualitySelect.dispatchEvent(new Event('change'));
-    const volumeSelect = host.querySelector<HTMLSelectElement>('select[name="audioVolume"]')!;
-    volumeSelect.value = '50';
-    volumeSelect.dispatchEvent(new Event('change'));
+    const volumeSlider = host.querySelector<HTMLInputElement>('input[name="audioVolume"]')!;
+    expect(volumeSlider.type).toBe('range');
+    expect(volumeSlider.classList.contains('arena-slider')).toBe(true);
+    expect(host.querySelector('.modal-sticky-header .modal-close')).not.toBeNull();
+    expect(document.documentElement.classList.contains('dark-theme')).toBe(app.darkTheme);
+    volumeSlider.value = '50';
+    volumeSlider.dispatchEvent(new Event('input'));
     fixture.detectChanges();
 
     expect(app.visualQuality).toBe('LOW');
     expect(app.audioVolumePercent).toBe(50);
+    expect(volumeSlider.style.getPropertyValue('--slider-pct')).toBe('50%');
     expect(JSON.parse(localStorage.getItem(SAVE_STORAGE_KEY)!)).toEqual({ sentinel: 'untouched' });
 
     // Reload preferences & external sync with stored visualQuality & volume

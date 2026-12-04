@@ -8,6 +8,12 @@ export const LEGACY_MUTED_KEY = 'ludo-arena-muted';
 
 export type ThemePreference = 'light' | 'dark';
 
+export const DEFAULT_MASTER_VOLUME = 0.8;
+export const DEFAULT_GAMEPLAY_GAIN = 2.5;
+export const DEFAULT_MUSIC_VOLUME = 0.4;
+export const MIN_GAMEPLAY_GAIN = 0;
+export const MAX_GAMEPLAY_GAIN = 3;
+
 export interface UserPreferences {
   version: 1;
   theme: ThemePreference;
@@ -17,6 +23,8 @@ export interface UserPreferences {
   visualQuality?: VisualQualityMode;
   animationSpeed?: AnimationSpeed;
   volume?: number;
+  gameplayGain?: number;
+  musicVolume?: number;
   hapticsEnabled?: boolean;
 }
 

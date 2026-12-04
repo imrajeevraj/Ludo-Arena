@@ -632,6 +632,9 @@ export class TokenAnimationService {
               name: 'capture-yard-return',
               stage: 'ACTIVE_MOTION',
               durationMs: duration,
+              onEnter: () => {
+                audio?.play('reverse-capture');
+              },
               onUpdate: progress => {
                 const elapsed = progress * duration;
                 this.capturedMotions.set(captures.map((token, index) => {

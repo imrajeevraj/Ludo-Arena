@@ -61,7 +61,7 @@ export class BoardAnalyzer {
     if (!player || !Array.isArray(player.tokens) || player.tokens.length !== 4) {
       return [];
     }
-    if (player.finished >= 4 || snapshot.ranking.includes(player.id)) {
+    if (player.status === 'forfeited' || player.finished >= 4 || snapshot.ranking.includes(player.id)) {
       return [];
     }
     const legal: number[] = [];
@@ -107,7 +107,7 @@ export class BoardAnalyzer {
     const captured: TacticalCaptureTarget[] = [];
 
     for (const opponent of snapshot.players) {
-      if (opponent.id === player.id) continue;
+      if (opponent.id === player.id || opponent.status === 'forfeited') continue;
       for (let i = 0; i < 4; i++) {
         const oppPos = opponent.tokens[i];
         if (!isValidTokenPosition(oppPos, route.finish) || oppPos < 0 || oppPos >= route.homeStart) continue;
@@ -151,7 +151,7 @@ export class BoardAnalyzer {
     let bestId: number | null = null;
     let bestScore = -1;
     for (const p of snapshot.players) {
-      if (p.id === activePlayerId || p.finished >= 4 || snapshot.ranking.includes(p.id)) {
+      if (p.id === activePlayerId || p.status === 'forfeited' || p.finished >= 4 || snapshot.ranking.includes(p.id)) {
         continue;
       }
       const progressScore = p.finished * 60 + BoardAnalyzer.calculatePlayerProgress(p);
@@ -218,7 +218,7 @@ export class BoardAnalyzer {
     const [row, col] = coord;
     if (!route.safeCoordSet.has(`${row},${col}`)) return false;
     for (const opponent of snapshot.players) {
-      if (opponent.id === playerId) continue;
+      if (opponent.id === playerId || opponent.status === 'forfeited') continue;
       for (let i = 0; i < 4; i++) {
         const oppPos = opponent.tokens[i];
         if (oppPos < 0 || oppPos >= route.homeStart) continue;

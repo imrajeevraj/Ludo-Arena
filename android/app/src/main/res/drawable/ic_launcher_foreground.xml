@@ -1,47 +1,118 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Outer warm-gold Ludo Arena crest inside 66dp safe zone (24..84) -->
+    <!-- Official Ludo Arena Crest strictly inside Android 66dp adaptive safe circle (28..80, max corner radius 32.8dp <= 33dp) -->
     <path
-        android:fillColor="#F3C56C"
-        android:pathData="M34,24L74,24A10,10 0 0,1 84,34L84,74A10,10 0 0,1 74,84L34,84A10,10 0 0,1 24,74L24,34A10,10 0 0,1 34,24Z" />
-    <!-- Inner Midnight Arena board field (27..81) -->
-    <path
-        android:fillColor="#0F1B33"
-        android:pathData="M35,27L73,27A8,8 0 0,1 81,35L81,73A8,8 0 0,1 73,81L35,81A8,8 0 0,1 27,73L27,35A8,8 0 0,1 35,27Z" />
-    <!-- Red Yard (TL) -->
-    <path
-        android:fillColor="#E15555"
-        android:pathData="M35,31L46,31A4,4 0 0,1 50,35L50,46A4,4 0 0,1 46,50L35,50A4,4 0 0,1 31,46L31,35A4,4 0 0,1 35,31Z" />
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M40.5,40.5m-3.6,0a3.6,3.6 0 1,0 7.2,0a3.6,3.6 0 1,0 -7.2,0" />
-    <!-- Green Yard (TR) -->
+        android:pathData="M39.7,28L68.3,28A11.7,11.7 0 0,1 80,39.7L80,68.3A11.7,11.7 0 0,1 68.3,80L39.7,80A11.7,11.7 0 0,1 28,68.3L28,39.7A11.7,11.7 0 0,1 39.7,28Z"
+        android:strokeWidth="2.0">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="30"
+                android:startY="28"
+                android:endX="78"
+                android:endY="80"
+                android:type="linear">
+                <item android:color="#1E3152" android:offset="0.0" />
+                <item android:color="#0C1528" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:startX="31"
+                android:startY="30"
+                android:endX="77"
+                android:endY="78"
+                android:type="linear">
+                <item android:color="#FDE68A" android:offset="0.0" />
+                <item android:color="#F3C56C" android:offset="0.52" />
+                <item android:color="#C88D2A" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Green Quadrant Shield (Top-Left) -->
     <path
         android:fillColor="#38AE76"
-        android:pathData="M62,31L73,31A4,4 0 0,1 77,35L77,46A4,4 0 0,1 73,50L62,50A4,4 0 0,1 58,46L58,35A4,4 0 0,1 62,31Z" />
+        android:strokeColor="#0C1528"
+        android:strokeWidth="1.1"
+        android:pathData="M39.27,35.37L47.07,35.37A3.9,3.9 0 0,1 50.97,39.27L50.97,47.07A3.9,3.9 0 0,1 47.07,50.97L39.27,50.97A3.9,3.9 0 0,1 35.37,47.07L35.37,39.27A3.9,3.9 0 0,1 39.27,35.37Z" />
     <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M67.5,40.5m-3.6,0a3.6,3.6 0 1,0 7.2,0a3.6,3.6 0 1,0 -7.2,0" />
-    <!-- Blue Yard (BL) -->
-    <path
-        android:fillColor="#408BE5"
-        android:pathData="M35,58L46,58A4,4 0 0,1 50,62L50,73A4,4 0 0,1 46,77L35,77A4,4 0 0,1 31,73L31,62A4,4 0 0,1 35,58Z" />
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M40.5,67.5m-3.6,0a3.6,3.6 0 1,0 7.2,0a3.6,3.6 0 1,0 -7.2,0" />
-    <!-- Yellow Yard (BR) -->
+        android:fillColor="#EDF2FA"
+        android:strokeColor="#0C1528"
+        android:strokeWidth="0.9"
+        android:pathData="M43.17,43.17m-4.12,0a4.12,4.12 0 1,0 8.24,0a4.12,4.12 0 1,0 -8.24,0" />
+
+    <!-- Yellow Quadrant Shield (Top-Right) -->
     <path
         android:fillColor="#E2B949"
-        android:pathData="M62,58L73,58A4,4 0 0,1 77,62L77,73A4,4 0 0,1 73,77L62,77A4,4 0 0,1 58,73L58,62A4,4 0 0,1 62,58Z" />
+        android:strokeColor="#0C1528"
+        android:strokeWidth="1.1"
+        android:pathData="M60.93,35.37L68.73,35.37A3.9,3.9 0 0,1 72.63,39.27L72.63,47.07A3.9,3.9 0 0,1 68.73,50.97L60.93,50.97A3.9,3.9 0 0,1 57.03,47.07L57.03,39.27A3.9,3.9 0 0,1 60.93,35.37Z" />
     <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M67.5,67.5m-3.6,0a3.6,3.6 0 1,0 7.2,0a3.6,3.6 0 1,0 -7.2,0" />
-    <!-- Central Home Diamond -->
+        android:fillColor="#EDF2FA"
+        android:strokeColor="#0C1528"
+        android:strokeWidth="0.9"
+        android:pathData="M64.83,43.17m-4.12,0a4.12,4.12 0 1,0 8.24,0a4.12,4.12 0 1,0 -8.24,0" />
+
+    <!-- Red Quadrant Shield (Bottom-Left) -->
     <path
-        android:fillColor="#F3C56C"
-        android:pathData="M54,46L62,54L54,62L46,54Z" />
+        android:fillColor="#E15555"
+        android:strokeColor="#0C1528"
+        android:strokeWidth="1.1"
+        android:pathData="M39.27,57.03L47.07,57.03A3.9,3.9 0 0,1 50.97,60.93L50.97,68.73A3.9,3.9 0 0,1 47.07,72.63L39.27,72.63A3.9,3.9 0 0,1 35.37,68.73L35.37,60.93A3.9,3.9 0 0,1 39.27,57.03Z" />
+    <path
+        android:fillColor="#EDF2FA"
+        android:strokeColor="#0C1528"
+        android:strokeWidth="0.9"
+        android:pathData="M43.17,64.83m-4.12,0a4.12,4.12 0 1,0 8.24,0a4.12,4.12 0 1,0 -8.24,0" />
+
+    <!-- Blue Quadrant Shield (Bottom-Right) -->
+    <path
+        android:fillColor="#408BE5"
+        android:strokeColor="#0C1528"
+        android:strokeWidth="1.1"
+        android:pathData="M60.93,57.03L68.73,57.03A3.9,3.9 0 0,1 72.63,60.93L72.63,68.73A3.9,3.9 0 0,1 68.73,72.63L60.93,72.63A3.9,3.9 0 0,1 57.03,68.73L57.03,60.93A3.9,3.9 0 0,1 60.93,57.03Z" />
+    <path
+        android:fillColor="#EDF2FA"
+        android:strokeColor="#0C1528"
+        android:strokeWidth="0.9"
+        android:pathData="M64.83,64.83m-4.12,0a4.12,4.12 0 1,0 8.24,0a4.12,4.12 0 1,0 -8.24,0" />
+
+    <!-- Central Arena Gold Star Medallion -->
+    <path
+        android:fillColor="#0C1528"
+        android:strokeWidth="1.35"
+        android:pathData="M54,54m-7.37,0a7.37,7.37 0 1,0 14.74,0a7.37,7.37 0 1,0 -14.74,0">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:startX="46"
+                android:startY="46"
+                android:endX="62"
+                android:endY="62"
+                android:type="linear">
+                <item android:color="#FDE68A" android:offset="0.0" />
+                <item android:color="#F3C56C" android:offset="0.52" />
+                <item android:color="#C88D2A" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:pathData="M54,48.37L55.52,51.94L59.42,52.27L56.49,54.87L57.36,58.66L54,56.60L50.64,58.66L51.51,54.87L48.58,52.27L52.48,51.94Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="48"
+                android:startY="48"
+                android:endX="60"
+                android:endY="60"
+                android:type="linear">
+                <item android:color="#FDE68A" android:offset="0.0" />
+                <item android:color="#F3C56C" android:offset="0.52" />
+                <item android:color="#C88D2A" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
 </vector>

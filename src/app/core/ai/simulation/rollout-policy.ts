@@ -41,6 +41,7 @@ export class RolloutPolicy {
 
     for (let idx = 0; idx < snapshot.players.length; idx++) {
       const p = snapshot.players[idx];
+      if (p.status === 'forfeited') continue;
       const val = RolloutPolicy.evaluateSinglePlayerFast(snapshot, idx, p);
       if (p.id === rootPlayerId) {
         rootValue = val;
@@ -116,7 +117,7 @@ export class RolloutPolicy {
       for (let oppIdx = 0; oppIdx < snapshot.players.length; oppIdx++) {
         if (oppIdx === playerIndex) continue;
         const opp = snapshot.players[oppIdx];
-        if (opp.finished >= 4) continue;
+        if (opp.status === 'forfeited' || opp.finished >= 4) continue;
         const oppOffset = route.startOffsets[opp.color];
         for (let ot = 0; ot < 4; ot++) {
           const oppPos = opp.tokens[ot];
@@ -252,7 +253,7 @@ export class RolloutPolicy {
     for (let oppIdx = 0; oppIdx < snapshot.players.length; oppIdx++) {
       if (oppIdx === playerIndex) continue;
       const opp = snapshot.players[oppIdx];
-      if (opp.finished >= 4) continue;
+      if (opp.status === 'forfeited' || opp.finished >= 4) continue;
       const oppOffset = route.startOffsets[opp.color];
       for (let ot = 0; ot < 4; ot++) {
         const oppPos = opp.tokens[ot];
@@ -273,7 +274,7 @@ export class RolloutPolicy {
   ): number {
     const route = boardRoute(snapshot.ruleset, snapshot.boardId, snapshot.boardVersion);
     const player = snapshot.players[rootPlayerIndex];
-    if (!player || player.finished >= 4) return 0;
+    if (!player || player.status === 'forfeited' || player.finished >= 4) return 0;
 
     let expectedOpportunity = 0;
     for (const face of VALID_DICE_FACES) {

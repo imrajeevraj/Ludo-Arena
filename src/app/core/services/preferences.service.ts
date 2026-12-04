@@ -3,9 +3,14 @@ import { VisualQualityMode } from '../animation/animation-quality.service';
 import type { AnimationSpeed } from '../animation/animation-speed.service';
 import { Difficulty } from '../models/game.models';
 import {
+  DEFAULT_GAMEPLAY_GAIN,
+  DEFAULT_MASTER_VOLUME,
+  DEFAULT_MUSIC_VOLUME,
   DEFAULT_USER_PREFERENCES,
   LEGACY_MUTED_KEY,
   LEGACY_THEME_KEY,
+  MAX_GAMEPLAY_GAIN,
+  MIN_GAMEPLAY_GAIN,
   PREFS_STORAGE_KEY,
   ThemePreference,
   UserPreferences
@@ -34,6 +39,15 @@ function sanitizeCleanPrefs(parsed: UserPreferences): UserPreferences {
   if (typeof parsed.volume === 'number' && Number.isFinite(parsed.volume)) {
     clean.volume = Math.min(1, Math.max(0, Number(parsed.volume.toFixed(2))));
   }
+  if (typeof parsed.gameplayGain === 'number' && Number.isFinite(parsed.gameplayGain)) {
+    clean.gameplayGain = Math.min(
+      MAX_GAMEPLAY_GAIN,
+      Math.max(MIN_GAMEPLAY_GAIN, Number(parsed.gameplayGain.toFixed(2)))
+    );
+  }
+  if (typeof parsed.musicVolume === 'number' && Number.isFinite(parsed.musicVolume)) {
+    clean.musicVolume = Math.min(1, Math.max(0, Number(parsed.musicVolume.toFixed(2))));
+  }
   if (typeof parsed.hapticsEnabled === 'boolean') {
     clean.hapticsEnabled = parsed.hapticsEnabled;
   }
@@ -59,7 +73,13 @@ export class PreferencesService {
   readonly animationSpeed = computed<AnimationSpeed>(
     () => this.prefsState().animationSpeed ?? 'relaxed'
   );
-  readonly volume = computed<number>(() => this.prefsState().volume ?? 0.8);
+  readonly volume = computed<number>(() => this.prefsState().volume ?? DEFAULT_MASTER_VOLUME);
+  readonly gameplayGain = computed<number>(
+    () => this.prefsState().gameplayGain ?? DEFAULT_GAMEPLAY_GAIN
+  );
+  readonly musicVolume = computed<number>(
+    () => this.prefsState().musicVolume ?? DEFAULT_MUSIC_VOLUME
+  );
   readonly hapticsEnabled = computed<boolean>(() => this.prefsState().hapticsEnabled ?? true);
 
   constructor(@Optional() storage?: ResilientStorageAdapter) {
@@ -167,6 +187,38 @@ export class PreferencesService {
     const next: UserPreferences = { ...this.prefsState(), volume: clamped };
     this.prefsState.set(next);
     this.persistCurrent(next);
+  }
+
+  updateGameplayGain(gain: number): void {
+    if (typeof gain !== 'number' || !Number.isFinite(gain)) return;
+    const clamped = Math.min(
+      MAX_GAMEPLAY_GAIN,
+      Math.max(MIN_GAMEPLAY_GAIN, Number(gain.toFixed(2)))
+    );
+    const next: UserPreferences = { ...this.prefsState(), gameplayGain: clamped };
+    this.prefsState.set(next);
+    this.persistCurrent(next);
+  }
+
+  updateMusicVolume(volume: number): void {
+    if (typeof volume !== 'number' || !Number.isFinite(volume)) return;
+    const clamped = Math.min(1, Math.max(0, Number(volume.toFixed(2))));
+    const next: UserPreferences = { ...this.prefsState(), musicVolume: clamped };
+    this.prefsState.set(next);
+    this.persistCurrent(next);
+  }
+
+  restoreAudioDefaults(): UserPreferences {
+    const next: UserPreferences = {
+      ...this.prefsState(),
+      muted: false,
+      volume: DEFAULT_MASTER_VOLUME,
+      gameplayGain: DEFAULT_GAMEPLAY_GAIN,
+      musicVolume: DEFAULT_MUSIC_VOLUME
+    };
+    this.prefsState.set(next);
+    this.persistCurrent(next);
+    return next;
   }
 
   updateHapticsEnabled(enabled: boolean): void {

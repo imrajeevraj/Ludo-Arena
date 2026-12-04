@@ -1,12 +1,14 @@
 import type { Player, PlayerColor } from './game.models';
 
-export type RankTierStatus = 'GOLD' | 'SILVER' | 'BRONZE' | 'FINISHER' | 'DEFEATED';
+export type RankTierStatus = 'GOLD' | 'SILVER' | 'BRONZE' | 'FINISHER' | 'DEFEATED' | 'FORFEITED';
 
 export interface PlayerRankDescriptor {
   readonly rank: number;
   readonly ordinal: string;
   readonly status: RankTierStatus;
   readonly isDefeated: boolean;
+  readonly isForfeited?: boolean;
+  readonly isForfeitWin?: boolean;
   readonly iconSrc: string;
   readonly crownSrc: string | null;
   readonly yardLabel: string;
@@ -61,6 +63,27 @@ export function resolvePlayerRankDescriptor(
 ): PlayerRankDescriptor | null {
   if (!player) return null;
   const idx = ranking.indexOf(player.id);
+
+  if (player.status === 'forfeited') {
+    const forfeitRank = idx >= 0 ? idx + 1 : Math.max(2, totalPlayers);
+    const ord = formatOrdinal(forfeitRank);
+    return {
+      rank: forfeitRank,
+      ordinal: ord,
+      status: 'FORFEITED',
+      isDefeated: true,
+      isForfeited: true,
+      iconSrc: 'assets/effects/rank-defeated.svg',
+      crownSrc: null,
+      yardLabel: 'FORFEITED',
+      yardSubLabel: 'LEFT MATCH',
+      panelBadge: 'FORFEITED',
+      announcementHeading: 'FORFEITED',
+      announcementSub: `${player.name.toUpperCase()} · LEFT MATCH`,
+      ariaDescription: `${player.name}, forfeited and left the match`
+    };
+  }
+
   if (idx < 0) {
     if (isGameOver && player.finished < 4) {
       const fallbackRank = Math.max(2, totalPlayers);
@@ -87,6 +110,44 @@ export function resolvePlayerRankDescriptor(
   const ord = formatOrdinal(rank);
 
   if (player.finished < 4) {
+    if (isGameOver && rank < totalPlayers) {
+      if (rank === 1) {
+        return {
+          rank: 1,
+          ordinal: '1ST',
+          status: 'GOLD',
+          isDefeated: false,
+          isForfeitWin: true,
+          iconSrc: 'assets/effects/rank-gold-trophy.svg',
+          crownSrc: 'assets/effects/victory-crown.svg',
+          yardLabel: 'WINNER (FORFEIT)',
+          yardSubLabel: `${player.finished} / 4 HOME`,
+          panelBadge: '🏆 1ST (FORFEIT)',
+          announcementHeading: '🏆 VICTORY BY FORFEIT',
+          announcementSub: `${player.name.toUpperCase()} WINS!`,
+          ariaDescription: `${player.name}, 1st place winner by forfeit`
+        };
+      }
+      return {
+        rank,
+        ordinal: ord,
+        status: rank === 2 ? 'SILVER' : rank === 3 ? 'BRONZE' : 'FINISHER',
+        isDefeated: false,
+        iconSrc:
+          rank === 2
+            ? 'assets/effects/rank-silver-medal.svg'
+            : rank === 3
+              ? 'assets/effects/rank-bronze-medal.svg'
+              : 'assets/effects/rank-finisher.svg',
+        crownSrc: null,
+        yardLabel: `${ord} PLACE`,
+        yardSubLabel: `${player.finished} / 4 HOME`,
+        panelBadge: `${ord} PLACE`,
+        announcementHeading: `${ord} PLACE`,
+        announcementSub: player.name.toUpperCase(),
+        ariaDescription: `${player.name}, ${ord} place (${player.finished} of 4 tokens home)`
+      };
+    }
     return {
       rank,
       ordinal: ord,

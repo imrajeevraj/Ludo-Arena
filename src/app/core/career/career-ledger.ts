@@ -66,23 +66,24 @@ function validProfile(v: unknown, edition: CareerEdition): v is CareerProfile {
     new Set(v['achievements']).size === v['achievements'].length &&
     validTotals(v['totals']) && isObject(v['categories']) &&
     Object.entries(v['categories']).every(([k, x]) =>
-      CATEGORY.has(k.replace(/\/(2|3|4|6|8)$/, '')) && (edition === 'personal' || k.includes('/classic/')) && validTotals(x));
+      CATEGORY.has(k.replace(/\/(2|3|4|5|6|7|8)$/, '')) && (edition === 'personal' || k.includes('/classic/')) && validTotals(x));
 }
 
 function validResultSeat(v: unknown): v is ResultSeat {
-  if (!isObject(v) || !allowedKeys(v, ['rank', 'color', 'type', 'profileId', 'captures', 'finishes', 'events', 'xp', 'unlocks'])) return false;
+  if (!isObject(v) || !allowedKeys(v, ['rank', 'color', 'type', 'profileId', 'captures', 'finishes', 'events', 'forfeited', 'xp', 'unlocks'])) return false;
   return count(v['rank']) && v['rank'] >= 1 && v['rank'] <= 8 &&
     includes(OCTAGONAL_PLAYER_COLORS, v['color']) && includes(['human', 'computer'], v['type']) &&
     (v['profileId'] === null || (v['type'] === 'human' && validProfileId(v['profileId']))) &&
     count(v['captures']) && count(v['finishes']) && v['finishes'] <= 4 &&
     (v['events'] === undefined || validEvents(v['events'])) &&
+    (v['forfeited'] === undefined || typeof v['forfeited'] === 'boolean') &&
     count(v['xp']) && Array.isArray(v['unlocks']) && v['unlocks'].every(validAchievement) &&
     new Set(v['unlocks']).size === v['unlocks'].length;
 }
 
 function validRecord(v: unknown, edition: CareerEdition): v is CompletedMatch {
   if (!isObject(v) || !allowedKeys(v, ['id','completedAt','edition','ruleset','mode','opponents','probabilities','rolls','seats',
-    'rewardPolicy','hardAiEligible','boardId','boardVersion','playerCount'])) return false;
+    'rewardPolicy','hardAiEligible','boardId','boardVersion','playerCount','completionReason'])) return false;
   const id = v['id'];
   const mode = v['mode'];
   const seats = v['seats'];
@@ -93,6 +94,7 @@ function validRecord(v: unknown, edition: CareerEdition): v is CompletedMatch {
     (v['rolls'] === null || count(v['rolls'])) &&
     (v['rewardPolicy'] === undefined || v['rewardPolicy'] === XP_POLICY_VERSION) &&
     (v['hardAiEligible'] === undefined || typeof v['hardAiEligible'] === 'boolean') &&
+    (v['completionReason'] === undefined || includes(['standard', 'forfeit', 'abandoned'], v['completionReason'])) &&
     (mode !== 'custom' ? probabilities === undefined : isObject(probabilities) &&
       allowedKeys(probabilities, ['blueGreenSixPercent','redYellowSixPercent']) &&
       ['blueGreenSixPercent', 'redYellowSixPercent'].every(k => typeof probabilities[k] === 'number' &&
@@ -219,6 +221,8 @@ export function buildRecord(snapshot: PersistedGameV2, edition: CareerEdition): 
     throw new Error('A final checkpoint for this edition is required.');
   }
   const mode = cfg.gameMode === 'classic' ? 'classic' : cfg.advantagePreset;
+  const hasForfeit = engine.players.some(p => p.status === 'forfeited');
+  const allForfeited = engine.players.every(p => p.status === 'forfeited');
   const record: CompletedMatch = {
     id: snapshot.sessionId, completedAt: metadata.completedAt, edition,
     ruleset: cfg.ruleset ?? LEGACY_RULESET, mode,
@@ -227,6 +231,7 @@ export function buildRecord(snapshot: PersistedGameV2, edition: CareerEdition): 
     opponents: engine.players.some(p => p.type === 'computer') ? cfg.difficulty : 'local',
     rewardPolicy: XP_POLICY_VERSION,
     hardAiEligible: cfg.careerHardAi === true,
+    ...(hasForfeit ? { completionReason: allForfeited ? 'abandoned' : 'forfeit' } : {}),
     ...(mode === 'custom' && cfg.customProbabilities ? { probabilities: { ...cfg.customProbabilities } } : {}),
     rolls: engine.accounting?.reduce((total, seat) => total + seat.rolls, 0) ?? null,
     seats: engine.ranking.map((id, rank) => {
@@ -236,7 +241,9 @@ export function buildRecord(snapshot: PersistedGameV2, edition: CareerEdition): 
       return {
         rank: rank + 1, color: player.color, type: player.type,
         profileId: cfg.profileIds?.[index] ?? null, finishes: player.finished, captures: player.captured,
-        ...(events ? { events: { ...events } } : {}), xp: 0, unlocks: []
+        ...(events ? { events: { ...events } } : {}),
+        ...(player.status === 'forfeited' ? { forfeited: true } : {}),
+        xp: 0, unlocks: []
       };
     })
   };
@@ -275,30 +282,43 @@ export function recordCompletion(ledger: CareerLedger, record: CompletedMatch): 
   }
   const category = [record.ruleset, record.mode, record.opponents, ...(record.playerCount ? [record.playerCount] : [])].join('/');
   const latest = { ...record, seats: record.seats.map(seat => ({ ...seat, xp: 0, unlocks: [] as AchievementId[] })) };
+  const isForfeitEnd = record.completionReason === 'forfeit' || record.completionReason === 'abandoned';
+  const trackedMoves = record.seats.reduce(
+    (sum, s) => sum + (s.events ? s.events.manual + s.events.automatic + s.events.computer : 0),
+    0
+  );
+  const preventForfeitFarming =
+    record.completionReason === 'abandoned' ||
+    (isForfeitEnd && (record.rolls === 0 || (record.seats.every(s => s.events !== undefined) && trackedMoves === 0)));
+
   for (const seat of latest.seats) {
     const profile = ledger.profiles.find(p => p.id === seat.profileId);
     if (!profile) {
       seat.profileId = null;
       continue;
     }
+    if (preventForfeitFarming) {
+      continue;
+    }
+    const isEffectiveWin = seat.rank === 1 && !seat.forfeited;
     const streak = profile.streak ??= readStreak(ledger, profile);
-    streak.current = seat.rank === 1 ? add(streak.current, 1) : 0;
+    streak.current = isEffectiveWin ? add(streak.current, 1) : 0;
     streak.best = Math.max(streak.current, streak.best);
     const expanded = record.seats.length > 4;
     accumulate(profile.totals, seat, record.rolls, false, expanded);
     accumulate(profile.categories[category] ??= emptyTotals(), seat, record.rolls, true, expanded);
-    if (record.completedAt <= (ledger.progressionResetAt ?? -1)) continue;
+    if (seat.forfeited || record.completedAt <= (ledger.progressionResetAt ?? -1)) continue;
     seat.xp = Math.min(xpFor(seat), Number.MAX_SAFE_INTEGER - profile.xp);
     profile.xp += seat.xp;
-    const classicWin = seat.rank === 1 && record.mode === 'classic';
+    const classicWin = isEffectiveWin && record.mode === 'classic';
     const earned: [AchievementId, boolean][] = [
       ['first-match', true],
-      ['first-victory', seat.rank === 1],
+      ['first-victory', isEffectiveWin],
       ['hard-classic', classicWin && record.hardAiEligible === true && record.opponents === 'hard' &&
         record.seats.slice(1).every(opponent => opponent.type === 'computer')],
       ['capture-ten', profile.totals.captures >= 10],
       ['reach-level-five', levelFor(profile.xp) >= 5],
-      ['safe-victory', seat.rank === 1 && seat.events?.captured === 0],
+      ['safe-victory', isEffectiveWin && seat.events?.captured === 0],
       ['match-ten', profile.totals.matches >= 10],
       ['finish-twenty', profile.totals.finishes >= 20],
       ['win-three', streak.current >= 3],

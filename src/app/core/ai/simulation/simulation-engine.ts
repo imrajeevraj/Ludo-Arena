@@ -66,7 +66,7 @@ export class SimulationEngine {
     }
 
     const player = snapshot.players[snapshot.currentPlayerIndex];
-    if (!player || player.finished >= 4 || snapshot.ranking.includes(player.id)) {
+    if (!player || player.status === 'forfeited' || player.finished >= 4 || snapshot.ranking.includes(player.id)) {
       return {
         state: SimulationEngine.nextTurn(snapshot),
         outcome: 'NO_LEGAL_MOVES'
@@ -78,7 +78,7 @@ export class SimulationEngine {
     if (SimulationEngine.wouldExceedConsecutiveSixes(withDice, dice)) {
       const resolving = cloneAIStateSnapshot(withDice, { phase: 'RESOLVING_TURN' });
       return {
-        state: SimulationEngine.resolveTurn(resolving, dice, 0, false),
+        state: SimulationEngine.resolveTurn(resolving, dice, 0, false, false),
         outcome: 'CONSECUTIVE_SIXES_FORFEIT'
       };
     }
@@ -87,7 +87,7 @@ export class SimulationEngine {
     if (moves.length === 0) {
       const resolving = cloneAIStateSnapshot(withDice, { phase: 'RESOLVING_TURN' });
       return {
-        state: SimulationEngine.resolveTurn(resolving, dice, 0, false),
+        state: SimulationEngine.resolveTurn(resolving, dice, 0, false, false),
         outcome: 'NO_LEGAL_MOVES'
       };
     }
@@ -119,7 +119,7 @@ export class SimulationEngine {
 
     const playerIndex = snapshot.currentPlayerIndex;
     const player = snapshot.players[playerIndex];
-    if (!player || player.finished >= 4 || snapshot.ranking.includes(player.id)) {
+    if (!player || player.status === 'forfeited' || player.finished >= 4 || snapshot.ranking.includes(player.id)) {
       throw new Error('Current player is not eligible to move');
     }
     if (!SimulationEngine.legalMoves(snapshot, dice, playerIndex).includes(tokenIndex)) {
@@ -134,7 +134,7 @@ export class SimulationEngine {
     let captures = 0;
 
     const nextPlayers: AIPlayerSnapshot[] = snapshot.players.map((p, idx) => {
-      if (idx === playerIndex || !canCaptureAtDest) {
+      if (idx === playerIndex || p.status === 'forfeited' || !canCaptureAtDest) {
         return p;
       }
       let opponentHit = false;
@@ -170,7 +170,10 @@ export class SimulationEngine {
       ...player,
       tokens: movedTokens,
       finished: newFinished,
-      captured: player.captured + captures
+      captured: player.captured + captures,
+      ...(player.status !== undefined || newFinished === 4
+        ? { status: newFinished === 4 ? 'finished' : player.status }
+        : {})
     };
 
     const nextRanking =
@@ -193,7 +196,8 @@ export class SimulationEngine {
     snapshot: AIStateSnapshot,
     dice: number,
     captures: number,
-    reachedHome = false
+    reachedHome = false,
+    moveCommitted = true
   ): AIStateSnapshot {
     if (snapshot.phase === 'GAME_OVER') {
       return cloneAIStateSnapshot(snapshot, { dice: null });
@@ -209,9 +213,14 @@ export class SimulationEngine {
     if (
       SimulationEngine.isMatchComplete(snapshot) ||
       !activePlayer ||
+      activePlayer.status === 'forfeited' ||
       activePlayer.finished >= 4 ||
       snapshot.ranking.includes(activePlayer.id)
     ) {
+      return SimulationEngine.nextTurn(cloneAIStateSnapshot(snapshot, { consecutiveSixes: 0 }));
+    }
+
+    if (!moveCommitted) {
       return SimulationEngine.nextTurn(cloneAIStateSnapshot(snapshot, { consecutiveSixes: 0 }));
     }
 
@@ -258,7 +267,7 @@ export class SimulationEngine {
     for (let offset = 1; offset <= count; offset++) {
       const candidateIdx = (baseIndex + offset) % count;
       const candidate = snapshot.players[candidateIdx];
-      if (candidate && candidate.finished < 4 && !snapshot.ranking.includes(candidate.id)) {
+      if (candidate && candidate.status !== 'forfeited' && candidate.finished < 4 && !snapshot.ranking.includes(candidate.id)) {
         return cloneAIStateSnapshot(snapshot, {
           currentPlayerIndex: candidateIdx,
           consecutiveSixes: 0,
@@ -272,9 +281,8 @@ export class SimulationEngine {
   }
 
   static isMatchComplete(snapshot: AIStateSnapshot): boolean {
-    if (snapshot.ranking.length >= snapshot.players.length - 1) return true;
     const activeEligible = snapshot.players.filter(
-      p => p.finished < 4 && !snapshot.ranking.includes(p.id)
+      p => p.status !== 'forfeited' && p.finished < 4 && !snapshot.ranking.includes(p.id)
     );
     return activeEligible.length <= 1;
   }
@@ -282,7 +290,12 @@ export class SimulationEngine {
   static finalizeGameOver(snapshot: AIStateSnapshot): AIStateSnapshot {
     const finalRanking = [...snapshot.ranking];
     for (const p of snapshot.players) {
-      if (!finalRanking.includes(p.id)) {
+      if (p.status !== 'forfeited' && !finalRanking.includes(p.id)) {
+        finalRanking.push(p.id);
+      }
+    }
+    for (const p of snapshot.players) {
+      if (p.status === 'forfeited' && !finalRanking.includes(p.id)) {
         finalRanking.push(p.id);
       }
     }

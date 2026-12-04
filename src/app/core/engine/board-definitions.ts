@@ -411,7 +411,7 @@ export const CLASSIC_SQUARE_BOARD: BoardDefinition = buildClassicSquareBoardDefi
 const LEGACY_HEXAGONAL_ARENA_BOARD = buildRadialBoardDefinition({
   id: 'hexagonal-arena',
   sectorCount: 6,
-  supportedPlayerCounts: Object.freeze([6] as const),
+  supportedPlayerCounts: Object.freeze([5, 6] as const),
   colors: HEXAGONAL_PLAYER_COLORS,
   baseAngleDeg: 120,
   innerRadius: 152,
@@ -426,7 +426,7 @@ const LEGACY_HEXAGONAL_ARENA_BOARD = buildRadialBoardDefinition({
 const LEGACY_OCTAGONAL_ARENA_BOARD = buildRadialBoardDefinition({
   id: 'octagonal-arena',
   sectorCount: 8,
-  supportedPlayerCounts: Object.freeze([8] as const),
+  supportedPlayerCounts: Object.freeze([7, 8] as const),
   colors: OCTAGONAL_PLAYER_COLORS,
   baseAngleDeg: 112.5,
   innerRadius: 156,

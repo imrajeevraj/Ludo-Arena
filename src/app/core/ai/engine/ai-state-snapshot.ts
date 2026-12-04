@@ -146,7 +146,8 @@ export function createAIStateSnapshot(source: {
       type: p.type,
       tokens: tokensTuple,
       finished: finishedCount,
-      captured: typeof p.captured === 'number' && Number.isSafeInteger(p.captured) && p.captured >= 0 ? p.captured : 0
+      captured: typeof p.captured === 'number' && Number.isSafeInteger(p.captured) && p.captured >= 0 ? p.captured : 0,
+      ...(p.status !== undefined ? { status: p.status } : {})
     });
   });
 
@@ -230,7 +231,8 @@ export function hydrateDetachedEngineFromSnapshot(snapshot: AIStateSnapshot): Ga
     type: p.type,
     tokens: [p.tokens[0], p.tokens[1], p.tokens[2], p.tokens[3]],
     finished: p.finished,
-    captured: p.captured
+    captured: p.captured,
+    ...(p.status !== undefined ? { status: p.status } : {})
   }));
   engine.currentPlayerIndex = snapshot.currentPlayerIndex;
   engine.phase = snapshot.phase;

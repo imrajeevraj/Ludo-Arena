@@ -1,4 +1,4 @@
-﻿:host {
+:host {
   display: block;
   --career-bg: #f5f0e6;
   --career-card: #fffdf7;
@@ -82,6 +82,28 @@ summary { cursor: pointer; min-height: 35px; }
   place-items: center;
   background: #071020c9;
 }
-.career-modal .career-card { width: min(36rem, 100%); max-height: 100%; overflow: auto; }
+.career-modal .career-card {
+  width: min(36rem, 100%);
+  max-height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+}
+.career-modal-header {
+  position: sticky;
+  top: calc(-1 * clamp(.8rem, 3vw, 1.4rem));
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  margin: calc(-1 * clamp(.8rem, 3vw, 1.4rem)) calc(-1 * clamp(.8rem, 3vw, 1.4rem)) .8rem;
+  padding: clamp(.8rem, 3vw, 1.15rem) clamp(.8rem, 3vw, 1.4rem) .7rem;
+  background: var(--career-card);
+  border-bottom: 1px solid var(--career-border);
+}
+.career-modal-header h2 { margin: 0; }
+.career-modal-close { width: 44px; height: 44px; flex: none; border-radius: 50%; padding: 0; font-size: 1.2rem; }
 .standings { padding-inline-start: 1.4rem; }
 .standings p { font-size: .92rem; }

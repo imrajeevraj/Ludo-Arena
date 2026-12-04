@@ -113,6 +113,25 @@ function validatePlayersAndCrossFieldInvariants(
     ) {
       return { valid: false, reason: 'INVALID_CAPTURED_COUNTER' };
     }
+    if (
+      p.status !== undefined &&
+      p.status !== 'active' &&
+      p.status !== 'finished' &&
+      p.status !== 'forfeited'
+    ) {
+      return { valid: false, reason: 'INVALID_PLAYER_STATUS' };
+    }
+    if (p.status === 'forfeited') {
+      if (p.finished >= 4) {
+        return { valid: false, reason: 'FORFEITED_PLAYER_ALREADY_FINISHED' };
+      }
+      if (p.tokens.some(pos => pos >= 0 && pos < finish)) {
+        return { valid: false, reason: 'FORFEITED_PLAYER_HAS_ACTIVE_TOKENS' };
+      }
+    }
+    if (p.status === 'finished' && p.finished !== 4) {
+      return { valid: false, reason: 'INVALID_PLAYER_STATUS' };
+    }
 
     const cleanPlayer: Player = {
       id: p.id,
@@ -121,7 +140,8 @@ function validatePlayersAndCrossFieldInvariants(
       type: p.type,
       tokens: [p.tokens[0], p.tokens[1], p.tokens[2], p.tokens[3]],
       finished: p.finished,
-      captured: p.captured ?? 0
+      captured: p.captured ?? 0,
+      ...(p.status !== undefined ? { status: p.status } : {})
     };
 
     playerIds.add(cleanPlayer.id);
@@ -156,18 +176,27 @@ function validatePlayersAndCrossFieldInvariants(
   }
   const ranking = (rankingInput as number[]).slice();
 
-  const finishedPlayers = sanitizedPlayers.filter(p => p.finished === 4);
+  const finishedPlayers = sanitizedPlayers.filter(p => p.finished === 4 && p.status !== 'forfeited');
+  const forfeitedPlayers = sanitizedPlayers.filter(p => p.status === 'forfeited');
+  const activeEligible = sanitizedPlayers.filter(p => p.status !== 'forfeited' && p.finished < 4);
   const playerCount = sanitizedPlayers.length;
 
   if (phase === 'GAME_OVER') {
-    if (boardId !== 'classic-square' &&
-        (finishedPlayers.length !== playerCount - 1 || ranking.length !== playerCount)) {
+    if (
+      forfeitedPlayers.length === 0 &&
+      boardId !== 'classic-square' &&
+      (finishedPlayers.length !== playerCount - 1 || ranking.length !== playerCount)
+    ) {
       return { valid: false, reason: 'INVALID_RADIAL_FINAL_STANDINGS' };
     }
-    if (finishedPlayers.length < playerCount - 1) {
+    if (activeEligible.length > 1) {
       return { valid: false, reason: 'GAME_OVER_INSUFFICIENT_FINISHED_PLAYERS' };
     }
-    if (ranking.length < playerCount - 1 || ranking.length > playerCount) {
+    if (
+      (forfeitedPlayers.length > 0 && ranking.length !== playerCount) ||
+      ranking.length < playerCount - 1 ||
+      ranking.length > playerCount
+    ) {
       return { valid: false, reason: 'GAME_OVER_INCOMPLETE_RANKING' };
     }
     for (const fp of finishedPlayers) {
@@ -175,14 +204,25 @@ function validatePlayersAndCrossFieldInvariants(
         return { valid: false, reason: 'GAME_OVER_MISSING_FINISHED_PLAYER_IN_RANKING' };
       }
     }
+    let seenUnfinishedNonForfeited = false;
+    let seenForfeited = false;
     for (let i = 0; i < ranking.length; i++) {
       const rankedPlayer = playersById.get(ranking[i])!;
-      if (rankedPlayer.finished < 4 && i !== ranking.length - 1) {
-        return { valid: false, reason: 'GAME_OVER_UNFINISHED_PLAYER_RANKED_AHEAD_OF_FINISHED' };
+      if (rankedPlayer.status === 'forfeited') {
+        seenForfeited = true;
+      } else if (rankedPlayer.finished < 4) {
+        if (seenForfeited) {
+          return { valid: false, reason: 'GAME_OVER_FORFEITED_PLAYER_RANKED_AHEAD' };
+        }
+        seenUnfinishedNonForfeited = true;
+      } else {
+        if (seenUnfinishedNonForfeited || seenForfeited) {
+          return { valid: false, reason: 'GAME_OVER_UNFINISHED_PLAYER_RANKED_AHEAD_OF_FINISHED' };
+        }
       }
     }
   } else {
-    if (finishedPlayers.length >= playerCount - 1 || ranking.length >= playerCount - 1) {
+    if (activeEligible.length <= 1 || ranking.length >= playerCount - 1) {
       return { valid: false, reason: 'ACTIVE_PHASE_MATCH_ALREADY_COMPLETE' };
     }
     for (const fp of finishedPlayers) {
@@ -192,12 +232,12 @@ function validatePlayersAndCrossFieldInvariants(
     }
     for (const id of ranking) {
       const rankedPlayer = playersById.get(id)!;
-      if (rankedPlayer.finished !== 4) {
+      if (rankedPlayer.finished !== 4 || rankedPlayer.status === 'forfeited') {
         return { valid: false, reason: 'RANKED_UNFINISHED_PLAYER_IN_ACTIVE_MATCH' };
       }
     }
     const activePlayer = sanitizedPlayers[rawCurrentPlayerIndex];
-    if (activePlayer.finished >= 4 || ranking.includes(activePlayer.id)) {
+    if (activePlayer.status === 'forfeited' || activePlayer.finished >= 4 || ranking.includes(activePlayer.id)) {
       return { valid: false, reason: 'INELIGIBLE_ACTIVE_PLAYER' };
     }
   }
@@ -209,7 +249,8 @@ function validatePlayersAndCrossFieldInvariants(
     if (!isValidDiceValue(rawDice)) {
       return { valid: false, reason: 'SELECTING_TOKEN_MISSING_DICE' };
     }
-    const probeEngine = new GameEngine(3, true, ruleset);
+    const resolvedBoard = boardId ?? boardTypeForPlayerCount(playerCount);
+    const probeEngine = new GameEngine(3, true, ruleset, resolvedBoard, boardVersion);
     probeEngine.players = sanitizedPlayers.map(p => ({ ...p, tokens: [...p.tokens] }));
     probeEngine.currentPlayerIndex = rawCurrentPlayerIndex;
     probeEngine.ranking = [...ranking];

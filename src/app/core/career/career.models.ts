@@ -1,4 +1,4 @@
-﻿import type { RulesetVersion } from '../engine/board-routes';
+import type { RulesetVersion } from '../engine/board-routes';
 import type { BoardType, Difficulty, PlayerColor, PlayerType, SupportedPlayerCount } from '../models/game.models';
 import type { AdvantagePreset, CareerEdition, CustomDiceConfiguration, SeatMetrics } from '../models/session.models';
 
@@ -38,6 +38,7 @@ export interface ResultSeat {
   captures: number;
   finishes: number;
   events?: SeatMetrics;
+  forfeited?: boolean;
   xp: number;
   unlocks: AchievementId[];
 }
@@ -56,6 +57,7 @@ export interface CompletedMatch {
   rolls: number | null;
   rewardPolicy?: 1;
   hardAiEligible?: boolean;
+  completionReason?: 'standard' | 'forfeit' | 'abandoned';
   seats: ResultSeat[];
 }
 

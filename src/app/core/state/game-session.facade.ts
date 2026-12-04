@@ -1,7 +1,8 @@
 import { CareerService, CURRENT_CAREER_EDITION } from '../career/career.service';
 import { ALLOW_ADVANTAGE } from '../../edition';
 import { boardRoute, LEGACY_RULESET, TRADITIONAL_RULESET } from '../engine/board-routes';
-import { boardTypeForPlayerCount, colorsForBoardType, isSupportedPlayerCount } from '../models/game.models';
+import { resolveAutomaticBoard, TOKENS_PER_PLAYER } from '../engine/board-selection';
+import { isSupportedPlayerCount } from '../models/game.models';
 import { DestroyRef, Injectable, OnDestroy, Optional, inject } from '@angular/core';
 import { Difficulty, Player } from '../models/game.models';
 import {
@@ -137,11 +138,16 @@ export class GameSessionFacade implements OnDestroy {
     options?: { allowOverwriteUnsupported?: boolean }
   ): SaveSessionResult {
     const count = config.players.length;
-    const boardId = boardTypeForPlayerCount(count);
-    if (!isSupportedPlayerCount(count) || (config.boardId !== undefined && config.boardId !== boardId) ||
+    if (!isSupportedPlayerCount(count)) {
+      return { ok: false, reason: 'VALIDATION_FAILED', detail: 'INVALID_BOARD_CONFIGURATION',
+        durable: false, mode: this.persistence.storageHealth().mode };
+    }
+    const autoBoard = resolveAutomaticBoard(count);
+    const boardId = autoBoard.boardId;
+    if ((config.boardId !== undefined && config.boardId !== boardId) ||
         (config.boardVersion !== undefined && config.boardVersion !== boardRoute(TRADITIONAL_RULESET, boardId).boardVersion) ||
-        config.players.some(player => !colorsForBoardType(boardId).includes(player.color)) ||
-        (boardId !== 'classic-square' && config.gameMode !== 'classic')) {
+        config.players.some(player => !autoBoard.availableColors.includes(player.color)) ||
+        (!autoBoard.allowAdvantageModes && config.gameMode !== 'classic')) {
       return { ok: false, reason: 'VALIDATION_FAILED', detail: 'INVALID_BOARD_CONFIGURATION',
         durable: false, mode: this.persistence.storageHealth().mode };
     }
@@ -188,7 +194,7 @@ export class GameSessionFacade implements OnDestroy {
       name: desc.name.trim(),
       color: desc.color,
       type: desc.type,
-      tokens: [-1, -1, -1, -1],
+      tokens: Array<number>(TOKENS_PER_PLAYER).fill(-1),
       finished: 0,
       captured: 0
     }));
@@ -306,7 +312,8 @@ export class GameSessionFacade implements OnDestroy {
       type: p.type,
       tokens: [...p.tokens],
       finished: p.finished,
-      captured: p.captured ?? 0
+      captured: p.captured ?? 0,
+      ...(p.status !== undefined ? { status: p.status } : {})
     }));
     const hydratedHistory = snapshot.engine.history.map(entry => ({ ...entry }));
     const hydratedRanking = [...snapshot.engine.ranking];

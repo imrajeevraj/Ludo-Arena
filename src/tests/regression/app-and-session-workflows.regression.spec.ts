@@ -62,11 +62,22 @@ describe('App & GameSessionFacade End-to-End Workflows — Radial Arenas, Career
     fixture.detectChanges();
     expect(app.screen).toBe('home');
 
-    // Click Home arena card button (e.g., 6-player Hexagonal Arena)
-    rootEl.querySelectorAll<HTMLButtonElement>('.home-arenas button')[3].click();
+    // Verify Home screen omits the removed arena selection cards and exposes only the 3 primary game modes
+    expect(rootEl.querySelector('.home-arenas')).toBeNull();
+    expect(rootEl.querySelector('.arena-mode-row')).toBeNull();
+    expect(rootEl.querySelectorAll('.home-actions button')).toHaveLength(3);
+
+    // Click Play Offline and select 6 Players via Players at Table
+    rootEl.querySelector<HTMLButtonElement>('.home-actions button')!.click();
     fixture.detectChanges();
     expect(app.screen).toBe('setup');
+    expect(rootEl.querySelector('.arena-mode-row')).toBeNull();
+    const countSelect = rootEl.querySelector<HTMLSelectElement>('select[name="playerCount"]')!;
+    countSelect.value = '6';
+    countSelect.dispatchEvent(new Event('change'));
+    fixture.detectChanges();
     expect(app.playerCount).toBe(6);
+    expect(app.resolvedBoard.boardId).toBe('hexagonal-arena');
 
     // Friends pass-and-play & Quick Duel preset
     app.setupFriendsPassAndPlay();
@@ -76,9 +87,10 @@ describe('App & GameSessionFacade End-to-End Workflows — Radial Arenas, Career
     expect(app.playerCount).toBe(2);
     expect(app.selectedColors.slice(0, 2)).toEqual(['yellow', 'red']);
 
-    // Configure 6-player Hexagonal Arena with Career profile + per-seat computer skill via DOM selects
+    // Configure 6-player table with Career profile + per-seat computer skill via DOM selects
     await app.career.refresh();
-    app.configureArena(6);
+    app.setup(0);
+    app.setPlayerCount(6);
     app.onPlayerTypeChange(1, 'computer');
     fixture.detectChanges();
 
@@ -150,7 +162,8 @@ describe('App & GameSessionFacade End-to-End Workflows — Radial Arenas, Career
     const app = fixture.componentInstance;
     fixture.detectChanges();
 
-    app.configureArena(6);
+    app.setup(0);
+    app.setPlayerCount(6);
     app.startGame();
     await vi.waitFor(() => {
       fixture.detectChanges();

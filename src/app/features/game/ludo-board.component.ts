@@ -168,10 +168,16 @@ const EMPTY_CELL_STATE: MemoizedCellRenderState = {
         }
 
         @for (quad of quadrantSlots(); track quad.slot) {
-          <div class="quadrant" [class]="'quadrant-' + quad.color + ' pos-' + quad.slot">
+          @let quadPlayer = getPlayer(quad.color);
+          @let isInactiveQuad = !quadPlayer || quadPlayer.status === 'forfeited';
+          <div
+            class="quadrant"
+            [class]="'quadrant-' + quad.color + ' pos-' + quad.slot"
+            [class.quadrant-inactive]="isInactiveQuad"
+            [attr.data-seat-inactive]="isInactiveQuad ? 'true' : null">
             @if (quad.slot === 'top-left' || quad.slot === 'top-right') {
               <div class="quadrant-label label-top">
-                @if (getPlayer(quad.color); as player) {
+                @if (quadPlayer; as player) {
                   <span>{{ player.name }}</span>
                 }
               </div>
@@ -455,6 +461,7 @@ export class LudoBoardComponent implements AfterViewInit, OnDestroy {
     const grouped = new Map<string, RenderToken[]>();
 
     for (const player of eng.players) {
+      if (player.status === 'forfeited') continue;
       for (let tokenIndex = 0; tokenIndex < player.tokens.length; tokenIndex++) {
         const position = player.tokens[tokenIndex];
         if (position < 0) continue;
@@ -642,7 +649,7 @@ export class LudoBoardComponent implements AfterViewInit, OnDestroy {
 
   yardTokenAt(color: PlayerColor, slotIndex: number): RenderToken | null {
     const player = this.getPlayer(color);
-    if (!player || player.tokens[slotIndex] >= 0) return null;
+    if (!player || player.status === 'forfeited' || player.tokens[slotIndex] >= 0) return null;
     const key = `${player.id}-${slotIndex}`;
     if (this.isTransientHiddenKey(key)) return null;
     return {
@@ -724,6 +731,7 @@ export class LudoBoardComponent implements AfterViewInit, OnDestroy {
       this.engine().currentPlayer?.id === player.id &&
       this.engine().phase === 'WAITING_FOR_ROLL' &&
       player.type === 'human' &&
+      player.status !== 'forfeited' &&
       !this.rolling()
     );
   }

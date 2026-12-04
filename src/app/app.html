@@ -126,42 +126,26 @@
       }
 
       <div class="home-actions">
-        @if (hasResumableMatch()) {
-          <button class="secondary-button" type="button" (click)="setup(0)">
-            <span>♟</span>
-            <span class="btn-label">New Custom Match</span>
-            <small>2, 3, 4, 6 or 8 players · Offline</small>
-          </button>
-        } @else {
-          <button class="primary-button" type="button" (click)="setup(0)">
-            <span>♟</span>
-            <span class="btn-label">Play Offline</span>
-            <small>Custom table · 2, 3, 4, 6 or 8 players</small>
-          </button>
-        }
+        <button
+          [class]="hasResumableMatch() ? 'secondary-button' : 'primary-button'"
+          type="button"
+          (click)="setup(0)">
+          <span aria-hidden="true">♟</span>
+          <span class="btn-label">Play Offline</span>
+          <small>Custom human &amp; AI game · 2 to 8 players</small>
+        </button>
         <div class="home-mode-pair">
           <button class="secondary-button" type="button" (click)="setupFriendsPassAndPlay()">
-            <span>♧</span>
+            <span aria-hidden="true">♧</span>
             <span class="btn-label">Play with Friends</span>
             <small>Local Pass &amp; Play</small>
           </button>
-          <button class="secondary-button" type="button" (click)="setup(1)">
-            <span>✦</span>
+          <button class="secondary-button" type="button" (click)="setupVsComputer()">
+            <span aria-hidden="true">✦</span>
             <span class="btn-label">Play vs Computer</span>
             <small>Solo vs Tactical AI</small>
           </button>
         </div>
-      </div>
-
-      <div class="arena-mode-row home-arenas" role="group" aria-label="Configure a table">
-        @for (count of playerCounts; track count) {
-          <button type="button" (click)="configureArena(count)" [attr.aria-label]="'Configure ' + arenas[count]">
-            <img [src]="'assets/modes/mode-' + count + 'p.svg'" alt="" />
-            <strong>{{ arenas[count] }}</strong>
-            <small>{{ count }} players · {{ count * 4 }} tokens</small>
-            <small>{{ arenaDescriptions[count] }}</small>
-          </button>
-        }
       </div>
 
       @if (pwaInstall.showManualInstallGuidance()) {
@@ -222,7 +206,7 @@
       <header class="setup-header">
         <button class="back-button" type="button" (click)="backHome()" aria-label="Back to home">←</button>
         <div class="setup-title">
-          <p class="eyebrow">CONFIGURE YOUR TABLE</p>
+          <p class="eyebrow">{{ setupModeSubtitle }}</p>
           <h2>Match Setup</h2>
         </div>
         <button
@@ -239,7 +223,7 @@
       </div>
 
       <div class="setup-grid-row">
-        <label class="field-label">Players at table
+        <label class="field-label">Players at Table
           <select [value]="playerCount" name="playerCount" (change)="setPlayerCount(+onSelectValue($event))">
             @for (count of playerCounts; track count) {
               <option [value]="count" [selected]="playerCount === count">{{ count }} Players</option>
@@ -269,16 +253,7 @@
         </label>
       </div>
 
-      <div class="arena-mode-row" role="group" aria-label="Board and table size">
-        @for (count of playerCounts; track count) {
-          <button type="button" [attr.aria-pressed]="playerCount === count" (click)="setPlayerCount(count)">
-            <img [src]="'assets/modes/mode-' + count + 'p.svg'" alt="" />
-            <span>{{ arenas[count] }}</span><small>{{ count }} players · {{ count * 4 }} tokens</small>
-          </button>
-        }
-      </div>
-
-      <div class="mode-grid" role="group" aria-label="Dice mode">
+      <div class="mode-grid" [class.single-mode]="!allowAdvantageModes" role="group" aria-label="Dice mode">
         <button
           type="button"
           [class.selected]="gameMode === 'classic'"
@@ -327,10 +302,12 @@
                 <label for="custom-blue-six-input">Blue / Green six chance (%)</label>
                 <input
                   type="range"
+                  class="arena-slider"
                   min="1"
                   max="99"
                   aria-label="Blue and Green six chance slider"
                   [value]="customBlueSix"
+                  [style.--slider-pct.%]="((customBlueSix - 1) / 98) * 100"
                   (input)="onCustomBlueInput(onSelectValue($event))" />
                 <input
                   id="custom-blue-six-input"
@@ -346,10 +323,12 @@
                 <label for="custom-red-six-input">Red / Yellow six chance (%)</label>
                 <input
                   type="range"
+                  class="arena-slider"
                   min="1"
                   max="99"
                   aria-label="Red and Yellow six chance slider"
                   [value]="customRedSix"
+                  [style.--slider-pct.%]="((customRedSix - 1) / 98) * 100"
                   (input)="onCustomRedInput(onSelectValue($event))" />
                 <input
                   id="custom-red-six-input"
@@ -450,6 +429,16 @@
       </div>
 
       <div class="setup-review-card" aria-label="Match summary">
+        <div class="setup-board-preview" aria-live="polite">
+          <img
+            [src]="resolvedBoard.previewAsset"
+            alt=""
+            aria-hidden="true"
+            width="28"
+            height="28"
+            class="setup-board-preview-icon" />
+          <span class="setup-board-preview-copy">{{ resolvedBoard.layoutSummary }}</span>
+        </div>
         <div class="review-chips">
           <span>{{ playerCount }} Players ({{ humanSeatCount }} Human, {{ computerSeatCount }} AI)</span>
           <span>·</span>
@@ -520,7 +509,6 @@
           <button
             type="button"
             class="game-icon-btn"
-            [disabled]="rolling || animatingMove"
             (click)="openSettings()"
             aria-label="Game settings">⚙</button>
         </div>
@@ -559,26 +547,12 @@
         </button>
       </footer>
 
-      <app-rank-announcement-banner
-        [celebration]="activeRankBanner()"
-        (dismiss)="dismissRankBanner()" />
+      @if (activeRankBanner()) {
+        <ng-container #rankBannerHost></ng-container>
+      }
 
       @if (engine.phase === 'GAME_OVER' && !winnerOverlayDismissed) {
-        <app-winner-celebration
-          [ranking]="engine.ranking"
-          [players]="engine.players"
-          [stats]="engine.stats"
-          [accounting]="engine.accounting"
-          [careerRecord]="activeCareerRecord()"
-          [durationMs]="matchDurationMs()"
-          [careerStatus]="hasPendingCareerCompletion() ? (career.error() || 'Recording match rewards?') : careerRewards()"
-          [careerPending]="hasPendingCareerCompletion()"
-          [careerRetry]="hasPendingCareerCompletion() && !!career.error()"
-          (retryCareer)="sessionFacade.retryCareerCompletion()"
-          (playAgain)="replayMatch()"
-          (newSetup)="restart()"
-          (returnHome)="backHome()"
-          (dismissOverlay)="winnerOverlayDismissed = true" />
+        <ng-container #winnerHost></ng-container>
       }
     </section>
   }
@@ -665,6 +639,37 @@
     </div>
   }
 
+  @if (pendingForfeitPlayer; as forfeitTarget) {
+    <div class="modal-backdrop" (click)="cancelPlayerForfeit()">
+      <section
+        class="settings-modal confirm-modal forfeit-confirm-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="forfeit-confirm-title"
+        appAccessibleDialog
+        (requestClose)="cancelPlayerForfeit()"
+        (click)="$event.stopPropagation()">
+        <p class="eyebrow">CONFIRM PLAYER EXIT</p>
+        <h2 id="forfeit-confirm-title">{{ forfeitActionLabel(forfeitTarget) }}: {{ forfeitTarget.name }}?</h2>
+        <p class="confirm-copy">
+          Are you sure you want to remove this player? Their remaining tokens will be removed, and the match will continue with the other participants.
+        </p>
+        <div class="confirm-actions">
+          <button
+            type="button"
+            class="primary-button"
+            data-dialog-autofocus
+            (click)="confirmPlayerForfeit()">
+            Confirm {{ forfeitActionLabel(forfeitTarget) }}
+          </button>
+          <button type="button" class="secondary-button" (click)="cancelPlayerForfeit()">
+            Cancel
+          </button>
+        </div>
+      </section>
+    </div>
+  }
+
   @if (showRules || showSettings) {
     <div class="modal-backdrop" (click)="closeModal()">
       <section
@@ -675,17 +680,21 @@
         appAccessibleDialog
         (requestClose)="closeModal()"
         (click)="$event.stopPropagation()">
-        <button
-          type="button"
-          class="modal-close"
-          data-dialog-autofocus
-          aria-label="Close dialog"
-          (click)="closeModal()">×</button>
+        <header class="modal-sticky-header">
+          <div>
+            <p class="eyebrow">{{ showRules ? 'OFFICIAL ARENA GUIDE' : 'PREFERENCES &amp; SESSION' }}</p>
+            <h2>{{ showRules ? 'How to play' : 'Game settings' }}</h2>
+          </div>
+          <button
+            type="button"
+            class="modal-close"
+            data-dialog-autofocus
+            aria-label="Close dialog"
+            (click)="closeModal()">×</button>
+        </header>
 
         @if (showRules) {
           @let board = rulesBoard;
-          <p class="eyebrow">OFFICIAL ARENA GUIDE</p>
-          <h2>How to play</h2>
 
           <div class="rules-visual-legend" aria-hidden="true">
             <div class="legend-chip">
@@ -707,9 +716,6 @@
             <li><b>Exact Finish &amp; Fair Modes:</b> Reach final Home by exact roll. Captures and final-home arrivals earn one extra roll in a new match. A player who finishes all four tokens takes no further turns.</li>
           </ul>
         } @else {
-          <p class="eyebrow">PREFERENCES &amp; SESSION</p>
-          <h2>Game settings</h2>
-
           <div class="settings-section">
             <h3 class="settings-heading">Appearance</h3>
             <label class="setting-row">Theme
@@ -744,27 +750,76 @@
 
           <div class="settings-section">
             <h3 class="settings-heading">Audio</h3>
-            <label class="setting-row">Sound effects
+            <label class="setting-row">Mute all
               <button type="button" class="setting-choice" (click)="toggleSound()">
                 {{ muted ? 'Muted' : 'On' }} · Change
               </button>
             </label>
-            <label class="setting-row">Sound volume
-              <select
-                [value]="audioVolumePercent"
+            <label class="setting-row setting-slider-row">
+              <span class="slider-label-row">
+                <span>Master volume</span>
+                <b class="slider-value">{{ audioVolumePercent }}%</b>
+              </span>
+              <input
+                type="range"
+                class="arena-slider"
                 name="audioVolume"
-                (change)="onAudioVolumeChange(onSelectValue($event))">
-                <option value="100" [selected]="audioVolumePercent === 100">100%</option>
-                <option value="80" [selected]="audioVolumePercent === 80">80%</option>
-                <option value="50" [selected]="audioVolumePercent === 50">50%</option>
-                <option value="25" [selected]="audioVolumePercent === 25">25%</option>
-              </select>
+                min="0"
+                max="100"
+                step="5"
+                [value]="audioVolumePercent"
+                [style.--slider-pct.%]="audioVolumePercent"
+                aria-label="Master volume percentage"
+                (input)="onAudioVolumeChange(onSelectValue($event))"
+                (change)="onAudioVolumeChange(onSelectValue($event))" />
+            </label>
+            <label class="setting-row setting-slider-row">
+              <span class="slider-label-row">
+                <span>Gameplay sound gain</span>
+                <b class="slider-value">{{ gameplayGainPercent }}%</b>
+              </span>
+              <input
+                type="range"
+                class="arena-slider"
+                name="gameplayGain"
+                min="0"
+                max="300"
+                step="10"
+                [value]="gameplayGainPercent"
+                [style.--slider-pct.%]="(gameplayGainPercent / 300) * 100"
+                aria-label="Gameplay sound gain percentage"
+                (input)="onGameplayGainChange(onSelectValue($event))"
+                (change)="onGameplayGainChange(onSelectValue($event))" />
+            </label>
+            <label class="setting-row setting-slider-row">
+              <span class="slider-label-row">
+                <span>Background music</span>
+                <b class="slider-value">{{ musicVolumePercent }}%</b>
+              </span>
+              <input
+                type="range"
+                class="arena-slider"
+                name="musicVolume"
+                min="0"
+                max="100"
+                step="5"
+                [value]="musicVolumePercent"
+                [style.--slider-pct.%]="musicVolumePercent"
+                aria-label="Background music volume percentage"
+                (input)="onMusicVolumeChange(onSelectValue($event))"
+                (change)="onMusicVolumeChange(onSelectValue($event))" />
             </label>
             <label class="setting-row">Haptic feedback
               <button type="button" class="setting-choice" (click)="toggleHaptics()">
                 {{ hapticsEnabled ? 'On' : 'Off' }} · Change
               </button>
             </label>
+            <div class="setting-row">
+              <span>Audio defaults</span>
+              <button type="button" class="setting-choice" (click)="restoreAudioDefaults()">
+                Restore Defaults
+              </button>
+            </div>
           </div>
 
           <div class="settings-section">
@@ -789,6 +844,36 @@
               </select>
             </label>
           </div>
+
+          @if (screen === 'game' && engine.players.length > 0) {
+            <div class="settings-section" aria-label="Manage match players">
+              <h3 class="settings-heading">Players in Match</h3>
+              <div class="match-players-list">
+                @for (p of engine.players; track p.id) {
+                  <div class="match-player-row">
+                    <span class="match-player-name">
+                      <span class="match-player-dot" [class]="'dot-' + p.color"></span>
+                      <b>{{ p.name }}</b>
+                      <small>{{ p.type === 'computer' ? 'AI' : 'Human' }}</small>
+                    </span>
+                    @if (canForfeitPlayer(p)) {
+                      <button
+                        type="button"
+                        class="setting-choice forfeit-action-btn"
+                        [attr.data-forfeit-player-id]="p.id"
+                        (click)="requestPlayerForfeit(p.id)">
+                        {{ forfeitActionLabel(p) }}
+                      </button>
+                    } @else if (p.status === 'forfeited') {
+                      <span class="player-state-pill state-forfeited">Forfeited</span>
+                    } @else if (p.finished >= 4) {
+                      <span class="player-state-pill">Finished</span>
+                    }
+                  </div>
+                }
+              </div>
+            </div>
+          }
 
           <div class="settings-section">
             <h3 class="settings-heading">Session</h3>

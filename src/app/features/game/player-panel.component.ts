@@ -78,7 +78,7 @@ import { TurnIndicatorComponent } from './turn-indicator.component';
             [attr.aria-label]="rank.ariaDescription">
             <img [src]="rank.iconSrc" alt="" class="panel-rank-icon" aria-hidden="true" />
             <span class="panel-rank-badge">{{ rank.ordinal }}</span>
-            <span class="panel-rank-lbl">{{ rank.isDefeated ? 'DEFEATED' : rank.yardLabel }}</span>
+            <span class="panel-rank-lbl">{{ rank.isForfeited ? 'FORFEITED' : rank.isDefeated ? 'DEFEATED' : rank.yardLabel }}</span>
           </div>
         } @else if (finished() >= 4) {
           <div class="rank-emblem-box rank-box-finisher" aria-label="All 4 tokens home">
@@ -187,6 +187,7 @@ export class PlayerPanelComponent implements OnDestroy {
 
   readonly turnStatusText = computed<string | null>(() => {
     const rank = this.rankDescriptor();
+    if (rank?.isForfeited) return 'FORFEITED';
     if (rank?.isDefeated) return 'DEFEATED';
     if (this.finished() >= 4) {
       return rank ? `${rank.panelBadge} · FINISHED ✓` : 'FINISHED ✓';

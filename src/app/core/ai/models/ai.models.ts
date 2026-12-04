@@ -5,6 +5,7 @@ import {
   Difficulty,
   EnginePhase,
   PlayerColor,
+  PlayerStatus,
   PlayerType,
   ValidDiceValue
 } from '../../models/game.models';
@@ -43,6 +44,7 @@ export interface AIPlayerSnapshot {
   readonly tokens: readonly [number, number, number, number];
   readonly finished: number;
   readonly captured: number;
+  readonly status?: PlayerStatus;
 }
 
 /**

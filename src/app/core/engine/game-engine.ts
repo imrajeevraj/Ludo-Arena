@@ -35,6 +35,17 @@ export function isValidTokenIndex(index: unknown): index is number {
   return typeof index === 'number' && Number.isInteger(index) && index >= 0 && index <= 3;
 }
 
+export interface ForfeitOutcome {
+  readonly ok: boolean;
+  readonly reason?: 'MATCH_ALREADY_OVER' | 'PLAYER_NOT_FOUND' | 'ALREADY_FORFEITED' | 'ALREADY_FINISHED';
+  readonly player?: Player;
+  readonly wasCurrentPlayer: boolean;
+  readonly matchEnded: boolean;
+  readonly completionReason?: 'forfeit' | 'abandoned';
+  readonly removedTokensCount: number;
+  readonly legalMovesAfter: number[];
+}
+
 export class GameEngine {
   players: Player[] = [];
   currentPlayerIndex = 0;
@@ -70,10 +81,145 @@ export class GameEngine {
   automaticToken(): number | undefined {
     if (this.ruleset === LEGACY_RULESET || this.phase !== 'SELECTING_TOKEN' ||
         !isValidDiceValue(this.dice) || this.dice === 6 ||
-        this.currentPlayer?.type !== 'human') return undefined;
+        !this.isPlayerActiveEligible(this.currentPlayer) ||
+        this.currentPlayer.type !== 'human') return undefined;
     const active = this.currentPlayer.tokens.flatMap((position, index) =>
       position >= 0 && position < this.route.finish ? [index] : []);
     return active.length === 1 && this.legalMoves().includes(active[0]) ? active[0] : undefined;
+  }
+
+  isPlayerActiveEligible(player: Player | undefined): boolean {
+    return Boolean(
+      player &&
+        player.status !== 'forfeited' &&
+        player.finished < 4 &&
+        !this.ranking.includes(player.id)
+    );
+  }
+
+  activeEligiblePlayers(): Player[] {
+    return this.players.filter(p => this.isPlayerActiveEligible(p));
+  }
+
+  /**
+   * Atomically forfeits an active participant mid-match:
+   * - Marks the player as `forfeited` without changing board geometry or deleting committed history.
+   * - Removes all unfinished tokens from active board occupancy (preventing blockades/captures).
+   * - Clears active dice / bonus streak if they held the current turn.
+   * - Finalizes GAME_OVER cleanly when <= 1 eligible active participant remains, placing forfeited
+   *   participants strictly after finished and surviving participants.
+   * - Otherwise advances the turn (if they were current) or recalculates legal moves for the active player.
+   */
+  forfeitPlayer(playerId: number): ForfeitOutcome {
+    if (this.phase === 'GAME_OVER') {
+      return {
+        ok: false,
+        reason: 'MATCH_ALREADY_OVER',
+        wasCurrentPlayer: false,
+        matchEnded: false,
+        removedTokensCount: 0,
+        legalMovesAfter: []
+      };
+    }
+
+    const player = this.players.find(p => p.id === playerId);
+    if (!player) {
+      return {
+        ok: false,
+        reason: 'PLAYER_NOT_FOUND',
+        wasCurrentPlayer: false,
+        matchEnded: false,
+        removedTokensCount: 0,
+        legalMovesAfter: []
+      };
+    }
+
+    if (player.status === 'forfeited') {
+      return {
+        ok: false,
+        reason: 'ALREADY_FORFEITED',
+        player,
+        wasCurrentPlayer: false,
+        matchEnded: false,
+        removedTokensCount: 0,
+        legalMovesAfter: []
+      };
+    }
+
+    if (player.finished >= 4 || this.ranking.includes(player.id)) {
+      return {
+        ok: false,
+        reason: 'ALREADY_FINISHED',
+        player,
+        wasCurrentPlayer: false,
+        matchEnded: false,
+        removedTokensCount: 0,
+        legalMovesAfter: []
+      };
+    }
+
+    const wasCurrentPlayer = this.currentPlayer?.id === player.id;
+    let removedTokensCount = 0;
+    const finishPos = this.route.finish;
+    for (let i = 0; i < player.tokens.length; i++) {
+      if (player.tokens[i] !== finishPos) {
+        if (player.tokens[i] >= 0) {
+          removedTokensCount++;
+        }
+        player.tokens[i] = -1;
+      }
+    }
+    player.finished = player.tokens.filter(pos => pos === finishPos).length;
+    player.status = 'forfeited';
+
+    if (wasCurrentPlayer) {
+      this.dice = null;
+      this.consecutiveSixes = 0;
+    }
+
+    const remainingEligible = this.activeEligiblePlayers();
+    if (remainingEligible.length <= 1) {
+      const hasNonForfeited = this.players.some(p => p.status !== 'forfeited');
+      this.finalizeGameOver();
+      return {
+        ok: true,
+        player,
+        wasCurrentPlayer,
+        matchEnded: true,
+        completionReason: hasNonForfeited ? 'forfeit' : 'abandoned',
+        removedTokensCount,
+        legalMovesAfter: []
+      };
+    }
+
+    if (wasCurrentPlayer) {
+      this.nextTurn();
+      return {
+        ok: true,
+        player,
+        wasCurrentPlayer: true,
+        matchEnded: (this.phase as EnginePhase) === 'GAME_OVER',
+        removedTokensCount,
+        legalMovesAfter: []
+      };
+    }
+
+    let legalMovesAfter: number[] = [];
+    if (this.phase === 'SELECTING_TOKEN' && isValidDiceValue(this.dice)) {
+      legalMovesAfter = this.legalMoves(this.dice, this.currentPlayer);
+      if (legalMovesAfter.length === 0) {
+        this.nextTurn();
+      }
+    }
+
+    return {
+      ok: true,
+      player,
+      wasCurrentPlayer: false,
+      matchEnded: (this.phase as EnginePhase) === 'GAME_OVER',
+      removedTokensCount,
+      legalMovesAfter
+    };
   }
 
   get history(): TurnHistoryEntry[] {
@@ -93,7 +239,7 @@ export class GameEngine {
    */
   start(players: Player[], explicitBoardId?: BoardType): void {
     if (!Array.isArray(players) || !isSupportedPlayerCount(players.length)) {
-      throw new RangeError('Ludo requires 2, 3, 4, 6, or 8 players');
+      throw new RangeError('Ludo requires between 2 and 8 players');
     }
 
     const resolvedBoardId = explicitBoardId ?? boardTypeForPlayerCount(players.length);
@@ -136,7 +282,8 @@ export class GameEngine {
         name: trimmedName,
         tokens: [-1, -1, -1, -1],
         finished: 0,
-        captured: 0
+        captured: 0,
+        status: 'active'
       });
     }
 
@@ -228,7 +375,7 @@ export class GameEngine {
       coordinate: [number, number];
     }[] = [];
     for (const opponent of this.players) {
-      if (opponent.id === player.id) continue;
+      if (opponent.id === player.id || opponent.status === 'forfeited') continue;
       for (let i = 0; i < opponent.tokens.length; i++) {
         const oppPos = opponent.tokens[i];
         if (!isValidTokenPosition(oppPos, this.route.finish) || oppPos < 0 || oppPos >= this.route.homeStart) continue;
@@ -251,7 +398,7 @@ export class GameEngine {
     if (!isValidDiceValue(dice) || !player || !Array.isArray(player.tokens) || player.tokens.length !== 4) {
       return [];
     }
-    if (player.finished >= 4 || this.ranking.includes(player.id)) {
+    if (!this.isPlayerActiveEligible(player)) {
       return [];
     }
     const legal: number[] = [];
@@ -279,7 +426,7 @@ export class GameEngine {
       throw new RangeError('Dice roll must be an integer between 1 and 6');
     }
     const player = this.currentPlayer;
-    if (!player || player.finished >= 4 || this.ranking.includes(player.id)) {
+    if (!this.isPlayerActiveEligible(player)) {
       this.nextTurn();
       return 'NO_LEGAL_MOVES';
     }
@@ -293,14 +440,14 @@ export class GameEngine {
 
     if (this.wouldExceedConsecutiveSixes(dice)) {
       this.phase = 'RESOLVING_TURN';
-      this.resolveTurn(dice, 0, false);
+      this.resolveTurn(dice, 0, false, false);
       return 'CONSECUTIVE_SIXES_FORFEIT';
     }
 
     const moves = this.legalMoves(dice, player);
     if (moves.length === 0) {
       this.phase = 'RESOLVING_TURN';
-      this.resolveTurn(dice, 0, false);
+      this.resolveTurn(dice, 0, false, false);
       return 'NO_LEGAL_MOVES';
     }
 
@@ -326,7 +473,7 @@ export class GameEngine {
     }
 
     const player = this.currentPlayer;
-    if (!player || player.finished >= 4 || this.ranking.includes(player.id)) {
+    if (!this.isPlayerActiveEligible(player)) {
       throw new Error('Current player is not eligible to move');
     }
     if (!this.legalMoves(dice, player).includes(tokenIndex)) {
@@ -376,6 +523,7 @@ export class GameEngine {
     this.stats.totalMoves = Math.min(Number.MAX_SAFE_INTEGER, this.stats.totalMoves + 1);
     this.stats.totalCaptures = Math.min(Number.MAX_SAFE_INTEGER, this.stats.totalCaptures + captures);
     if (player.finished === 4 && !this.ranking.includes(player.id)) {
+      player.status = 'finished';
       this.ranking.push(player.id);
     }
     this.phase = 'RESOLVING_TURN';
@@ -392,7 +540,7 @@ export class GameEngine {
    * 6. Evaluate eligible bonus turn (rolling 6 or capture)
    * 7. Advance to next eligible player
    */
-  resolveTurn(dice: number, captures: number, reachedHome: boolean): void {
+  resolveTurn(dice: number, captures: number, reachedHome: boolean, moveCommitted = true): void {
     if (this.phase === 'GAME_OVER') {
       this.dice = null;
       return;
@@ -410,15 +558,23 @@ export class GameEngine {
     }
 
     const player = this.currentPlayer;
-    if (player) {
+    if (player && player.status !== 'forfeited') {
       player.finished = player.tokens.filter(pos => pos === this.route.finish).length;
       if (player.finished === 4 && !this.ranking.includes(player.id)) {
+        player.status = 'finished';
         this.ranking.push(player.id);
       }
     }
 
-    // Check match completion or finished active player BEFORE any bonus-turn evaluation (REC-005)
-    if (this.isMatchComplete() || !player || player.finished >= 4 || this.ranking.includes(player.id)) {
+    // Check match completion or finished/forfeited active player BEFORE any bonus-turn evaluation (REC-005)
+    if (this.isMatchComplete() || !this.isPlayerActiveEligible(player)) {
+      this.consecutiveSixes = 0;
+      this.nextTurn();
+      return;
+    }
+
+    // An invalid/unusable roll (including an unplayable 6) never grants a bonus roll or extends a streak
+    if (!moveCommitted) {
       this.consecutiveSixes = 0;
       this.nextTurn();
       return;
@@ -470,8 +626,10 @@ export class GameEngine {
       }
     }
     for (const p of this.players) {
+      if (p.status === 'forfeited') continue;
       p.finished = p.tokens.filter(pos => pos === this.route.finish).length;
       if (p.finished === 4 && !dedupedRanking.includes(p.id)) {
+        p.status = 'finished';
         dedupedRanking.push(p.id);
       }
     }
@@ -491,7 +649,7 @@ export class GameEngine {
     for (let offset = 1; offset <= count; offset++) {
       const candidateIdx = (baseIndex + offset) % count;
       const candidate = this.players[candidateIdx];
-      if (candidate && candidate.finished < 4 && !this.ranking.includes(candidate.id)) {
+      if (this.isPlayerActiveEligible(candidate)) {
         nextIndex = candidateIdx;
         break;
       }
@@ -514,20 +672,25 @@ export class GameEngine {
     }
     this.dice = dice;
     if (this.legalMoves(dice).length === 0) {
-      this.resolveTurn(dice, 0, false);
+      this.resolveTurn(dice, 0, false, false);
     }
   }
 
   private isMatchComplete(): boolean {
     if (this.players.length < 2) return false;
-    if (this.ranking.length >= this.players.length - 1) return true;
-    const activeEligible = this.players.filter(p => p.finished < 4 && !this.ranking.includes(p.id));
+    const activeEligible = this.players.filter(p => this.isPlayerActiveEligible(p));
     return activeEligible.length <= 1;
   }
 
   private finalizeGameOver(): void {
+    // Non-forfeited surviving participants precede forfeited participants
     for (const p of this.players) {
-      if (!this.ranking.includes(p.id)) {
+      if (p.status !== 'forfeited' && !this.ranking.includes(p.id)) {
+        this.ranking.push(p.id);
+      }
+    }
+    for (const p of this.players) {
+      if (p.status === 'forfeited' && !this.ranking.includes(p.id)) {
         this.ranking.push(p.id);
       }
     }

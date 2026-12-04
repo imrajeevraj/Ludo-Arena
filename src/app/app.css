@@ -5,11 +5,6 @@
 }
 
 .app-shell {
-  --surface: var(--color-surface);
-  --surface-soft: var(--color-surface-elevated);
-  --ink: var(--color-text-primary);
-  --muted: var(--color-text-secondary);
-  --line: var(--color-border);
   min-height: 100svh;
   min-height: 100dvh;
   background-color: #EEF2F8;
@@ -67,12 +62,12 @@
 }
 
 .home-topbar-controls { display: flex; align-items: center; gap: 8px; }
-.hero-stage { margin-top: 12px; display: flex; flex-direction: column; align-items: center; }
+.hero-stage { margin-top: clamp(12px, 3vh, 28px); display: flex; flex-direction: column; align-items: center; }
 
 .brand-crest {
-  width: clamp(76px, 10.5vw, 100px);
-  height: clamp(76px, 10.5vw, 100px);
-  margin-bottom: 12px;
+  width: clamp(80px, 11vw, 108px);
+  height: clamp(80px, 11vw, 108px);
+  margin-bottom: 14px;
   filter: drop-shadow(0 14px 28px rgba(12, 21, 40, 0.25));
 }
 
@@ -83,7 +78,7 @@
 
 .subtitle {
   max-width: 440px;
-  margin: 10px 0 18px;
+  margin: 12px 0 24px;
   color: var(--muted);
   font-size: clamp(14px, 1.8vw, 16px);
   line-height: 1.45;
@@ -91,9 +86,9 @@
 
 .resume-card {
   display: grid;
-  width: min(100%, 460px);
+  width: min(100%, 480px);
   gap: 8px;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
   padding: 14px;
   border: 1.5px solid var(--line);
   border-radius: 18px;
@@ -121,12 +116,12 @@
   cursor: pointer;
 }
 
-.home-actions { display: grid; width: min(100%, 460px); gap: 10px; }
-.home-mode-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.home-actions { display: grid; width: min(100%, 480px); gap: 12px; }
+.home-mode-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
 .install-hint-card {
-  width: min(100%, 460px);
-  margin-top: 10px;
+  width: min(100%, 480px);
+  margin-top: 12px;
   padding: 10px 12px;
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -138,7 +133,7 @@
   gap: 8px;
 }
 
-.home-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin-top: 14px; }
+.home-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin-top: 20px; }
 .home-links button, .text-control {
   min-height: 44px;
   padding: 0 8px;
@@ -187,6 +182,7 @@
 }
 
 .mode-grid { display: grid; width: 100%; grid-template-columns: 1fr 1fr; gap: 10px; }
+.mode-grid.single-mode { grid-template-columns: 1fr; }
 .mode-grid button {
   min-height: 96px;
   padding: 10px 12px;
@@ -222,7 +218,10 @@
 .seat-avatar { width: 36px; height: 36px; display: block; }
 .color-dot { position: absolute; right: -2px; bottom: -2px; width: 13px; height: 13px; border: 2px solid #FFFFFF; border-radius: 50%; }
 
-.setup-review-card { width: 100%; padding: 10px 14px; border: 1px solid var(--line); border-radius: 13px; background: var(--surface-soft); font-size: 12px; font-weight: 750; color: var(--muted); }
+.setup-review-card { width: 100%; display: grid; gap: 6px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 13px; background: var(--surface-soft); font-size: 12px; font-weight: 750; color: var(--muted); }
+.setup-board-preview { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 28px; color: var(--ink); font-size: 12px; font-weight: 800; }
+.setup-board-preview-icon { width: 28px; height: 28px; flex: none; display: block; }
+.setup-board-preview-copy { line-height: 1.3; }
 .review-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
 .replace-hint { margin: 4px 0 0; color: #B45309; font-weight: 800; }
 .app-shell.dark-theme .replace-hint { color: #FDE68A; }
@@ -268,15 +267,6 @@
 .game-icon-btn:disabled { opacity: 0.48; cursor: default; }
 
 .board-stage { display: flex; width: 100%; flex: 1; align-items: center; justify-content: center; }
-.arena-mode-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr)); gap: .5rem; }
-.arena-mode-row button {
-  display: grid; justify-items: center; gap: .3rem; text-align: center; color: inherit;
-  border: 1px solid #8a9bb4; background: transparent; border-radius: .75rem; padding: .5rem; min-width: 0;
-}
-.arena-mode-row button[aria-pressed='true'] { box-shadow: inset 0 0 0 2px #b18646; }
-.arena-mode-row img { width: 2.25rem; height: 2.25rem; }
-.home-arenas { width: min(100%, 41rem); }
-.home-arenas button:focus-visible { outline: 3px solid #c48c38; outline-offset: 2px; }
 .game-footer { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; width: min(100%, 1280px); min-height: 36px; padding: 0 48px; text-align: center; }
 .announcement { margin: 0; color: #E2E8F0; font-size: 12.5px; font-weight: 700; }
 .reopen-results-btn { min-height: 32px; padding: 0 12px; border: 1.5px solid #F3C56C; border-radius: 999px; background: #1A2943; color: #FDE68A; font-size: 11.5px; font-weight: 800; cursor: pointer; }
@@ -288,7 +278,7 @@
   .home-mode-pair, .setup-grid-row { grid-template-columns: 1fr; }
   .prob-control-row { grid-template-columns: 1fr 76px; }
   .prob-control-row input[type="range"] { display: none; }
-  .player-row { grid-template-columns: 34px minmax(0, 1fr) 74px 78px; gap: 5px; padding: 5px 6px; }
+  .player-row { grid-template-columns: 34px minmax(0, 1fr) 70px 96px; gap: 5px; padding: 5px 6px; }
   .player-row input, .player-row select { padding-inline: 6px; font-size: 11.5px; }
   .game-topbar { min-height: 36px; padding: 0 4px; }
   .game-icon-btn { width: 34px; height: 34px; font-size: 14px; }
@@ -298,6 +288,11 @@
 }
 
 @media (orientation: landscape) and (max-height: 520px) {
+  .home-screen { padding-block: 8px; }
+  .hero-stage { margin-top: 4px; }
+  .brand-crest { width: 56px; height: 56px; margin-bottom: 6px; }
+  .subtitle { margin: 6px 0 12px; font-size: 13px; }
+  .home-links { margin-top: 10px; }
   .game-screen { padding-block: 2px; }
   .game-topbar { min-height: 30px; padding: 0 6px; }
   .game-icon-btn { width: 30px; height: 30px; font-size: 13px; }

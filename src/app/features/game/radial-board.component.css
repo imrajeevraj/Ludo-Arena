@@ -43,6 +43,7 @@
 .entry-arrow { fill: none; stroke-width: .10; stroke-linecap: round; stroke-linejoin: round; }
 .arena-star, .entry-arrow { pointer-events: none; }
 .arena-cell.selectable-cell { cursor: pointer; }
+.seat-inactive { opacity: 0.34; filter: grayscale(0.85); pointer-events: none; }
 .central-dice {
   position: absolute; z-index: 10; inset: 50% auto auto 50%; translate: -50% -50%;
   width: max(44px, 11cqw); aspect-ratio: 1; --pod-cube-size: clamp(18px, 6.5cqw, 38px);
@@ -57,6 +58,8 @@
 .yard-rank-emblem {
   display: grid; place-items: center; z-index: 3; position: absolute; transform: translate(-50%, -50%);
   color: #fff1d4; font-size: clamp(.47rem, 1vw, .8rem); text-align: center; line-height: 1.05;
+  padding: 4px 7px; border-radius: 10px; background: rgba(12, 21, 40, 0.88);
+  border: 1px solid rgba(243, 197, 108, 0.5); box-shadow: 0 4px 12px rgba(2, 6, 23, 0.55);
 }
 .yard-rank-emblem img { width: clamp(1rem, 4vw, 2.2rem); }
 .yard-rank-emblem span { max-width: 8ch; }

@@ -1,6 +1,10 @@
 import type { VisualQualityMode } from '../animation/animation-quality.service';
 import type { AnimationSpeed } from '../animation/animation-speed.service';
-import type { UserPreferences } from '../models/preferences.models';
+import {
+  MAX_GAMEPLAY_GAIN,
+  MIN_GAMEPLAY_GAIN,
+  type UserPreferences
+} from '../models/preferences.models';
 import { hasDangerousPrototypeKeys } from './game-save-validator';
 
 export const VALID_QUALITY_MODES = new Set<VisualQualityMode>([
@@ -29,6 +33,18 @@ export function isValidPreferencesObject(value: unknown): value is UserPreferenc
   const validOptionalVolume =
     p.volume === undefined ||
     (typeof p.volume === 'number' && Number.isFinite(p.volume) && p.volume >= 0 && p.volume <= 1);
+  const validOptionalGameplayGain =
+    p.gameplayGain === undefined ||
+    (typeof p.gameplayGain === 'number' &&
+      Number.isFinite(p.gameplayGain) &&
+      p.gameplayGain >= MIN_GAMEPLAY_GAIN &&
+      p.gameplayGain <= MAX_GAMEPLAY_GAIN);
+  const validOptionalMusicVolume =
+    p.musicVolume === undefined ||
+    (typeof p.musicVolume === 'number' &&
+      Number.isFinite(p.musicVolume) &&
+      p.musicVolume >= 0 &&
+      p.musicVolume <= 1);
   const validOptionalHaptics =
     p.hapticsEnabled === undefined || typeof p.hapticsEnabled === 'boolean';
   return (
@@ -45,6 +61,8 @@ export function isValidPreferencesObject(value: unknown): value is UserPreferenc
     validOptionalQuality &&
     validOptionalSpeed &&
     validOptionalVolume &&
+    validOptionalGameplayGain &&
+    validOptionalMusicVolume &&
     validOptionalHaptics
   );
 }

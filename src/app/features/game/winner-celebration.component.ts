@@ -41,7 +41,15 @@ export interface PodiumStandingEntry {
           (click)="dismissOverlay.emit()">×</button>
 
         <p class="eyebrow">FINAL ARENA STANDINGS</p>
-        <h2 id="winner-title">{{ winnerName() }} wins!</h2>
+        <h2 id="winner-title">
+          @if (allForfeited()) {
+            Match ended by forfeit
+          } @else if (wonByForfeit()) {
+            {{ winnerName() }} wins by forfeit!
+          } @else {
+            {{ winnerName() }} wins!
+          }
+        </h2>
         @if (formattedDuration(); as dur) {
           <p class="duration-chip">⏱ Match Duration: <b>{{ dur }}</b> · {{ players().length }} Players</p>
         }
@@ -63,7 +71,7 @@ export interface PodiumStandingEntry {
               <span class="podium-name">{{ second.player.name }}</span>
               <div class="pedestal ped-silver">
                 <span class="ped-rank">2ND</span>
-                <span class="ped-lbl">{{ second.descriptor.isDefeated ? 'FINAL' : 'SILVER' }}</span>
+                <span class="ped-lbl">{{ second.descriptor.isForfeited ? 'FORFEITED' : second.descriptor.isDefeated ? 'FINAL' : 'SILVER' }}</span>
               </div>
             </div>
           }
@@ -80,7 +88,7 @@ export interface PodiumStandingEntry {
               <span class="podium-name name-gold">{{ first.player.name }}</span>
               <div class="pedestal ped-gold">
                 <span class="ped-rank">1ST</span>
-                <span class="ped-lbl">GOLD</span>
+                <span class="ped-lbl">{{ first.descriptor.isForfeited ? 'FORFEITED' : first.descriptor.isForfeitWin ? 'FORFEIT WIN' : 'GOLD' }}</span>
               </div>
             </div>
           }
@@ -96,7 +104,7 @@ export interface PodiumStandingEntry {
               <span class="podium-name">{{ third.player.name }}</span>
               <div class="pedestal ped-bronze">
                 <span class="ped-rank">3RD</span>
-                <span class="ped-lbl">{{ third.descriptor.isDefeated ? 'FINAL' : 'BRONZE' }}</span>
+                <span class="ped-lbl">{{ third.descriptor.isForfeited ? 'FORFEITED' : third.descriptor.isDefeated ? 'FINAL' : 'BRONZE' }}</span>
               </div>
             </div>
           }
@@ -140,7 +148,7 @@ export interface PodiumStandingEntry {
                   <span class="rank-name">{{ entry.player.name }}</span>
                 </span>
                 <span class="rank-status-tag" [class.tag-defeated]="entry.descriptor.isDefeated">
-                  {{ entry.descriptor.isDefeated ? 'DEFEATED' : entry.descriptor.yardLabel }}
+                  {{ entry.descriptor.isForfeited ? 'FORFEITED' : entry.descriptor.isDefeated ? 'DEFEATED' : entry.descriptor.yardLabel }}
                 </span>
               </div>
 
@@ -226,6 +234,9 @@ export interface PodiumStandingEntry {
       width: min(100%, 490px);
       max-height: calc(100dvh - 20px);
       overflow-y: auto;
+      overflow-x: hidden;
+      scrollbar-gutter: stable;
+      overscroll-behavior: contain;
       padding: 18px 16px;
       border: 2px solid #F3C56C;
       border-radius: 22px;
@@ -552,6 +563,10 @@ export class WinnerCelebrationComponent {
   });
 
   readonly firstPlace = computed(() => this.orderedStandings()[0] ?? null);
+  readonly wonByForfeit = computed(() => Boolean(this.firstPlace()?.descriptor.isForfeitWin));
+  readonly allForfeited = computed(
+    () => this.players().length > 0 && this.players().every(p => p.status === 'forfeited')
+  );
   readonly secondPlace = computed(() => this.orderedStandings()[1] ?? null);
   readonly thirdPlace = computed(() =>
     this.orderedStandings().length >= 3 ? this.orderedStandings()[2] ?? null : null

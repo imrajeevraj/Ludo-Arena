@@ -241,6 +241,7 @@ export class DiceAnimationService {
 
     if (effectiveReduced || this.timeScale <= 0) {
       this.commitSettledFace(playerId, storedResult, targetBaseRot);
+      this.safePlay(audio, 'dice-settle');
       this.rollingLock = false;
       this.lastOutcome.set('COMPLETED');
       return Promise.resolve(storedResult);

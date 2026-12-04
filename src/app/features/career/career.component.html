@@ -120,7 +120,8 @@
           <select (change)="playerCount.set($any($event.target).value)">
             <option value="">Any player count</option>
             <option value="2">Two players</option><option value="3">Three players</option><option value="4">Four players</option>
-            <option value="6">Six players</option><option value="8">Eight players</option>
+            <option value="5">Five players</option><option value="6">Six players</option>
+            <option value="7">Seven players</option><option value="8">Eight players</option>
           </select>
         </label>
         @if (selected()) {
@@ -158,9 +159,12 @@
 
 @if (selectedMatch(); as match) {
   <div class="career-modal">
-    <section class="career-card" role="dialog" aria-modal="true" appAccessibleDialog
+    <section class="career-card arena-scroll" role="dialog" aria-modal="true" appAccessibleDialog
       aria-labelledby="match-detail-title" (requestClose)="selectedMatch.set(null)">
-      <h2 id="match-detail-title">Match details</h2>
+      <header class="career-modal-header">
+        <h2 id="match-detail-title">Match details</h2>
+        <button type="button" class="career-modal-close" aria-label="Close match details dialog" (click)="selectedMatch.set(null)">×</button>
+      </header>
       <p>{{ label(match.edition) }} · {{ label(match.mode) }} · {{ match.ruleset === 'legacy-v1' ? 'Legacy rules' : 'Traditional rules' }}</p>
       <p>{{ match.seats.length }} players · {{ match.boardId === 'hexagonal-arena' ? 'Hexagonal Arena' : match.boardId === 'octagonal-arena' ? 'Octagonal Grand Arena' : 'Classic Arena' }}</p>
       <p>{{ label(match.opponents) }} · {{ matchDate(match.completedAt) }} · {{ match.rolls ?? 'Unknown' }} rolls</p>
@@ -171,7 +175,7 @@
         @for (seat of match.seats; track seat.color) {
           <li>
             <strong>{{ seatLabel(seat) }} · {{ label(seat.color) }}</strong>
-            <p>{{ seat.finishes }}/4 home · {{ seat.captures }} captures @if (seat.xp) { · {{ seat.xp }} XP }</p>
+            <p>{{ seat.finishes }}/4 home · {{ seat.captures }} captures @if (seat.forfeited) { · Forfeited } @if (seat.xp) { · {{ seat.xp }} XP }</p>
             @if (seat.events; as ev) {
               <p>{{ ev.rolls }} rolls · {{ ev.automatic }} automatic / {{ ev.manual }} manual / {{ ev.computer }} computer moves · {{ ev.distance }} steps</p>
               <p>Bonus rolls earned {{ ev.captureBonuses }} capture, {{ ev.homeBonuses }} home, {{ ev.sixBonuses }} six</p>

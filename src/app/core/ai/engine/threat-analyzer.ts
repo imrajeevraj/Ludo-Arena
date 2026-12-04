@@ -178,6 +178,7 @@ export class ThreatAnalyzer {
       if (
         !opponent ||
         opponent.id === player.id ||
+        opponent.status === 'forfeited' ||
         opponent.finished >= 4 ||
         snapshot.ranking.includes(opponent.id)
       ) {

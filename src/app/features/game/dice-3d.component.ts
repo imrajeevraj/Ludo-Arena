@@ -38,8 +38,8 @@ export const PIP_PATTERNS: Readonly<Record<number, readonly number[]>> = {
           [style.transform]="cubeTransform()">
           @for (face of faces; track face.num) {
             <span class="cube-face" [class]="'face-' + face.pos">
-              @for (pip of ninePips; track pip) {
-                <i [class.visible]="pipsForFace(face.num).includes(pip)"></i>
+              @for (pip of pipsForFace(face.num); track pip) {
+                <i class="visible" [style.gridRow]="pipRows[pip]" [style.gridColumn]="pipColumns[pip]"></i>
               }
             </span>
           }
@@ -176,7 +176,8 @@ export class Dice3DComponent {
   shadowOpacity = input(0.35);
   roll = output<void>();
 
-  readonly ninePips = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+  readonly pipRows = [0, 1, 1, 1, 2, 2, 2, 3, 3, 3];
+  readonly pipColumns = [0, 1, 2, 3, 1, 2, 3, 1, 2, 3];
   readonly faces = [
     { num: 1, pos: 'front' },
     { num: 2, pos: 'back' },

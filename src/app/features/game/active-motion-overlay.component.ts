@@ -45,7 +45,7 @@ export interface LegacyMovingToken {
         aria-hidden="true">
         <app-token
           [color]="motion.color"
-          [tokenNumber]="tokenScale() === 1 ? null : motion.tokenIndex + 1"
+          [tokenNumber]="motion.tokenIndex + 1"
           [state]="motionVisualState(motion)"
           [inYard]="false"
           [liftCells]="motion.liftCells"

@@ -18,13 +18,17 @@ import {
   viewChild
 } from '@angular/core';
 import type { LudoBoardComponent } from './features/game/ludo-board.component';
-import { eagerClassicBoard } from './features/game/classic-board-renderer';
-import { PIP_PATTERNS } from './features/game/dice-3d.component';
 import {
+  eagerClassicBoard,
+  eagerRankBanner,
+  eagerWinnerCelebration
+} from './features/game/classic-board-renderer';
+import { PIP_PATTERNS } from './features/game/dice-3d.component';
+import type {
   ActiveRankCelebration,
   RankAnnouncementBannerComponent
 } from './features/game/rank-announcement-banner.component';
-import { WinnerCelebrationComponent } from './features/game/winner-celebration.component';
+import type { WinnerCelebrationComponent } from './features/game/winner-celebration.component';
 import {
   AnimationQualityService,
   VisualQualityMode
@@ -38,7 +42,6 @@ import {
   AnimationSpeedService
 } from './core/animation/animation-speed.service';
 import {
-  CLOCKWISE_COLORS,
   getPlayerYardSlotDisplayCoord,
   isDisplayCenterCell,
   isDisplayHomeLaneCell,
@@ -60,13 +63,21 @@ import { VisualEffectsService } from './core/services/visual-effects.service';
 import { GameSessionFacade } from './core/state/game-session.facade';
 import { GameSessionStore } from './core/state/game-session.store';
 import { isValidDiceValue, isValidTokenIndex } from './core/engine/game-engine';
-import { getBoardDefinition, pointToOverlayCoord, radialCell } from './core/engine/board-definitions';
+import { pointToOverlayCoord, radialCell } from './core/engine/board-definitions';
+import {
+  AutomaticBoardConfig,
+  SetupEntryMode,
+  defaultPlayerNameForColor,
+  defaultSeatTypesForMode,
+  reconcileSetupState,
+  resolveAutomaticBoard,
+  resolveAutomaticBoardDefinition
+} from './core/engine/board-selection';
 import {
   ActionOrigin,
-  boardTypeForPlayerCount,
-  colorsForBoardType,
   isSupportedPlayerCount,
   SUPPORTED_PLAYER_COUNTS,
+  SupportedPlayerCount,
   Difficulty,
   GameMode,
   Player,
@@ -94,11 +105,7 @@ import { AccessibleDialogDirective } from './shared/directives/accessible-dialog
 @Component({
   selector: 'app-root',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [
-    RankAnnouncementBannerComponent,
-    WinnerCelebrationComponent,
-    AccessibleDialogDirective
-  ],
+  imports: [AccessibleDialogDirective],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
@@ -130,9 +137,15 @@ export class App implements OnInit, OnDestroy {
   private readonly careerPanel = signal<Type<CareerComponent> | null>(null);
   private readonly radialHost = viewChild('radialHost', { read: ViewContainerRef });
   private readonly classicHost = viewChild('classicHost', { read: ViewContainerRef });
+  private readonly winnerHost = viewChild('winnerHost', { read: ViewContainerRef });
+  private readonly rankBannerHost = viewChild('rankBannerHost', { read: ViewContainerRef });
   private readonly classicBoard = signal<Type<LudoBoardComponent> | null>(eagerClassicBoard);
   readonly classicLoadError = signal(false);
   private classicLoading = false;
+  private readonly winnerCelebration = signal<Type<WinnerCelebrationComponent> | null>(eagerWinnerCelebration);
+  private winnerLoading = false;
+  private readonly rankBannerComponent = signal<Type<RankAnnouncementBannerComponent> | null>(eagerRankBanner);
+  private rankBannerLoading = false;
   private readonly radialBoard = signal<Type<RadialBoardComponent> | null>(null);
   readonly radialLoadError = signal(false);
   private radialLoading = false;
@@ -186,6 +199,66 @@ export class App implements OnInit, OnDestroy {
       const subscription = component.instance.close.subscribe(() => this.backHome());
       component.onDestroy(() => subscription.unsubscribe());
     });
+    effect(() => {
+      const host = this.winnerHost();
+      const panel = this.winnerCelebration();
+      if (!host) return;
+      if (!panel) {
+        if (!this.winnerLoading) {
+          this.winnerLoading = true;
+          void import('./features/game/winner-celebration.component')
+            .then(m => this.winnerCelebration.set(m.WinnerCelebrationComponent), () => undefined)
+            .finally(() => { this.winnerLoading = false; });
+        }
+        return;
+      }
+      host.clear();
+      host.createComponent(panel, {
+        bindings: [
+          inputBinding('ranking', refresh(() => this.engine.ranking)),
+          inputBinding('players', refresh(() => this.engine.players)),
+          inputBinding('stats', refresh(() => this.engine.stats)),
+          inputBinding('accounting', refresh(() => this.engine.accounting)),
+          inputBinding('careerRecord', () => { this.revision(); this.career.ledger(); return this.activeCareerRecord(); }),
+          inputBinding('durationMs', refresh(() => this.matchDurationMs())),
+          inputBinding('careerStatus', () => {
+            this.revision();
+            this.career.ledger();
+            return this.hasPendingCareerCompletion()
+              ? (this.career.error() || 'Recording match rewards?')
+              : this.careerRewards();
+          }),
+          inputBinding('careerPending', () => { this.revision(); return this.hasPendingCareerCompletion(); }),
+          inputBinding('careerRetry', () => { this.revision(); return this.hasPendingCareerCompletion() && !!this.career.error(); }),
+          outputBinding<void>('retryCareer', () => this.sessionFacade.retryCareerCompletion()),
+          outputBinding<void>('playAgain', () => this.replayMatch()),
+          outputBinding<void>('newSetup', () => this.restart()),
+          outputBinding<void>('returnHome', () => this.backHome()),
+          outputBinding<void>('dismissOverlay', () => { this.winnerOverlayDismissed = true; this.refresh(); })
+        ]
+      });
+    });
+    effect(() => {
+      const host = this.rankBannerHost();
+      const panel = this.rankBannerComponent();
+      if (!host) return;
+      if (!panel) {
+        if (!this.rankBannerLoading) {
+          this.rankBannerLoading = true;
+          void import('./features/game/rank-announcement-banner.component')
+            .then(m => this.rankBannerComponent.set(m.RankAnnouncementBannerComponent), () => undefined)
+            .finally(() => { this.rankBannerLoading = false; });
+        }
+        return;
+      }
+      host.clear();
+      host.createComponent(panel, {
+        bindings: [
+          inputBinding('celebration', this.activeRankBanner),
+          outputBinding<void>('dismiss', () => this.dismissRankBanner())
+        ]
+      });
+    });
   }
 
   loadClassicBoard(): void {
@@ -212,18 +285,24 @@ export class App implements OnInit, OnDestroy {
 
   readonly appVersion = '1.0.0-beta.1';
   screen: 'home' | 'setup' | 'game' | 'career' = 'home';
+  setupEntryMode: SetupEntryMode = 'offline';
   playerCount = 4;
   gameMode: GameMode = 'classic';
-  get allowAdvantageModes(): boolean { return ALLOW_ADVANTAGE && this.playerCount <= 4; }
+  get resolvedBoard(): AutomaticBoardConfig {
+    return resolveAutomaticBoard(isSupportedPlayerCount(this.playerCount) ? this.playerCount : 4);
+  }
+  get allowAdvantageModes(): boolean { return ALLOW_ADVANTAGE && this.resolvedBoard.allowAdvantageModes; }
   get rulesBoard() {
-    return this.screen === 'game' ? this.engine.boardDefinition : getBoardDefinition(boardTypeForPlayerCount(this.playerCount));
+    return this.screen === 'game'
+      ? this.engine.boardDefinition
+      : resolveAutomaticBoardDefinition(this.resolvedBoard.playerCount);
+  }
+  get setupModeSubtitle(): string {
+    if (this.setupEntryMode === 'friends') return 'PLAY WITH FRIENDS · LOCAL PASS & PLAY';
+    if (this.setupEntryMode === 'computer') return 'PLAY VS COMPUTER · SOLO VS TACTICAL AI';
+    return 'PLAY OFFLINE · CONFIGURE YOUR TABLE';
   }
   readonly playerCounts = SUPPORTED_PLAYER_COUNTS;
-  readonly arenas = { 2: 'Head-to-Head', 3: 'Triple Challenge', 4: 'Classic Arena', 6: 'Hexagonal Arena', 8: 'Grand Arena' };
-  readonly arenaDescriptions = {
-    2: 'A quick duel', 3: 'Three-way tactics', 4: 'The traditional table',
-    6: 'A six-sided track', 8: 'The longest race'
-  };
   private acceptedSharedRules: string | null = null;
   advantagePreset: AdvantagePreset = 'strong';
   difficulty: Difficulty = this.preferences.defaultDifficulty();
@@ -236,6 +315,8 @@ export class App implements OnInit, OnDestroy {
   showSettings = false;
   showReplaceSaveConfirm = false;
   pendingConfirmAction: 'discard-save' | 'restart-match' | 'save-and-exit' | null = null;
+  pendingForfeitPlayerId: number | null = null;
+  private pendingForfeitQueue: number[] = [];
   winnerOverlayDismissed = false;
   isFullscreen = false;
   profileIds: (string | null)[] = [null, null, null, null];
@@ -243,7 +324,7 @@ export class App implements OnInit, OnDestroy {
   selectedColors: PlayerColor[] = ['red', 'green', 'yellow', 'blue'];
   types: PlayerType[] = ['human', 'human', 'human', 'human'];
   seatDifficulties: (Difficulty | undefined)[] = [];
-  get colors(): readonly PlayerColor[] { return colorsForBoardType(boardTypeForPlayerCount(this.playerCount)); }
+  get colors(): readonly PlayerColor[] { return this.resolvedBoard.availableColors; }
   validTokens: number[] = [];
   rolling = false;
   animatingMove = false;
@@ -291,6 +372,19 @@ export class App implements OnInit, OnDestroy {
     return Math.round(this.preferences.volume() * 100);
   }
 
+  get gameplayGainPercent(): number {
+    return Math.round(this.preferences.gameplayGain() * 100);
+  }
+
+  get musicVolumePercent(): number {
+    return Math.round(this.preferences.musicVolume() * 100);
+  }
+
+  get pendingForfeitPlayer(): Player | null {
+    if (this.pendingForfeitPlayerId === null) return null;
+    return this.engine.players.find(p => p.id === this.pendingForfeitPlayerId) ?? null;
+  }
+
   get hapticsEnabled(): boolean {
     return this.preferences.hapticsEnabled();
   }
@@ -336,6 +430,8 @@ export class App implements OnInit, OnDestroy {
     const prefs = this.preferences.loadAndMigrate();
     this.audio.muted = prefs.muted;
     this.audio.volume = prefs.volume ?? 0.8;
+    this.audio.gameplayGain = prefs.gameplayGain ?? 2.5;
+    this.audio.musicVolume = prefs.musicVolume ?? 0.4;
     this.audio.hapticsEnabled = prefs.hapticsEnabled ?? true;
     if (prefs.visualQuality) {
       this.animationQuality.setMode(prefs.visualQuality);
@@ -434,12 +530,16 @@ export class App implements OnInit, OnDestroy {
   openRules(): void {
     this.showSettings = false;
     this.showRules = true;
+    this.audio.warmUp();
+    this.safePlaySound('ui-tap');
     this.refresh();
   }
 
   openSettings(): void {
     this.showRules = false;
     this.showSettings = true;
+    this.audio.warmUp();
+    this.safePlaySound('ui-tap');
     this.refresh();
   }
 
@@ -489,9 +589,25 @@ export class App implements OnInit, OnDestroy {
   }
 
   setup(opponents: number): void {
-    this.profileIds = [null, null, null, null];
-    this.seatDifficulties = [];
+    const entryMode: SetupEntryMode = opponents > 0 ? 'computer' : 'offline';
+    const initialCount: SupportedPlayerCount =
+      opponents > 0
+        ? (Math.min(4, Math.max(2, opponents + 1)) as SupportedPlayerCount)
+        : 4;
+    this.openSetupForMode(entryMode, initialCount);
+  }
+
+  setupFriendsPassAndPlay(): void {
+    this.openSetupForMode('friends', 4);
+  }
+
+  setupVsComputer(count: SupportedPlayerCount = 2): void {
+    this.openSetupForMode('computer', count);
+  }
+
+  private openSetupForMode(entryMode: SetupEntryMode, initialCount: SupportedPlayerCount): void {
     void this.career.refresh();
+    this.setupEntryMode = entryMode;
     this.acceptedSharedRules = null;
     this.sessionInitiated = true;
     this.audio.warmUp();
@@ -502,26 +618,18 @@ export class App implements OnInit, OnDestroy {
     this.screen = 'setup';
     this.difficulty = this.preferences.defaultDifficulty();
     this.maxConsecutiveSixes = this.preferences.defaultMaxConsecutiveSixes();
-    this.types = Array<PlayerType>(Math.max(4, this.playerCount)).fill('human');
-    if (opponents > 0) {
-      this.playerCount = Math.min(4, opponents + 1);
-      this.types = ['human', 'computer', 'computer', 'computer'];
+    const board = resolveAutomaticBoard(initialCount);
+    this.playerCount = board.playerCount;
+    this.selectedColors = [...board.defaultColors];
+    this.playerNames = board.defaultColors.map(color => defaultPlayerNameForColor(color));
+    this.types = defaultSeatTypesForMode(entryMode, board.playerCount);
+    this.profileIds = Array<string | null>(board.playerCount).fill(null);
+    this.seatDifficulties = [];
+    if (!board.allowAdvantageModes) {
+      this.gameMode = 'classic';
     }
-    this.resetDefaultColors();
+    this.applyDicePreset();
     this.refresh();
-  }
-
-  setupFriendsPassAndPlay(): void {
-    this.setup(0);
-    this.playerCount = 4;
-    this.types = ['human', 'human', 'human', 'human'];
-    this.resetDefaultColors();
-    this.refresh();
-  }
-
-  configureArena(count: number): void {
-    this.setup(0);
-    this.setPlayerCount(count);
   }
 
   setSeatDifficulty(index: number, value: string): void {
@@ -546,11 +654,13 @@ export class App implements OnInit, OnDestroy {
   }
 
   applyYellowVsRedPreset(): void {
+    this.setupEntryMode = 'computer';
     this.playerCount = 2;
+    this.profileIds = [null, null];
     this.seatDifficulties = [];
-    this.selectedColors = ['yellow', 'red', 'green', 'blue'];
-    this.playerNames = ['You', 'Bot', 'Green Player', 'Blue Player'];
-    this.types = ['human', 'computer', 'computer', 'computer'];
+    this.selectedColors = ['yellow', 'red'];
+    this.playerNames = ['You', 'Bot'];
+    this.types = ['human', 'computer'];
     this.refresh();
   }
 
@@ -563,17 +673,25 @@ export class App implements OnInit, OnDestroy {
 
   setPlayerCount(count: number): void {
     if (!isSupportedPlayerCount(count)) return;
-    const solo = this.playerCount > 1 && this.types[0] === 'human' &&
-      this.types.slice(1, this.playerCount).every(type => type === 'computer');
-    this.types = Array.from({ length: Math.max(4, count) }, (_, i) => this.types[i] ?? (solo ? 'computer' : 'human'));
-    this.profileIds = this.profileIds.slice(0, count);
-    this.seatDifficulties = this.seatDifficulties.slice(0, count);
-    this.playerCount = count;
-    if (count > 4) {
-      this.gameMode = 'classic';
-      this.applyDicePreset();
-    }
-    this.resetDefaultColors();
+    const reconciled = reconcileSetupState({
+      previousCount: this.playerCount,
+      nextCount: count,
+      entryMode: this.setupEntryMode,
+      selectedColors: this.selectedColors,
+      playerNames: this.playerNames,
+      types: this.types,
+      profileIds: this.profileIds,
+      seatDifficulties: this.seatDifficulties,
+      gameMode: this.gameMode
+    });
+    this.playerCount = reconciled.playerCount;
+    this.selectedColors = reconciled.selectedColors;
+    this.playerNames = reconciled.playerNames;
+    this.types = reconciled.types;
+    this.profileIds = reconciled.profileIds;
+    this.seatDifficulties = reconciled.seatDifficulties;
+    this.gameMode = reconciled.gameMode;
+    this.applyDicePreset();
     this.refresh();
   }
 
@@ -684,17 +802,6 @@ export class App implements OnInit, OnDestroy {
     return this.setupColors.some((selected, index) => index !== playerIndex && selected === color);
   }
 
-  private resetDefaultColors(): void {
-    this.selectedColors =
-      this.playerCount === 2
-        ? ['red', 'yellow', 'green', 'blue']
-        : this.playerCount <= 4 ? [...this.colors] :
-          getBoardDefinition(boardTypeForPlayerCount(this.playerCount)).seats.map(seat => seat.color);
-    this.playerNames = this.selectedColors.map(
-      color => `${color.charAt(0).toUpperCase()}${color.slice(1)} Player`
-    );
-  }
-
   requestStartGame(): void {
     if (this.hasPendingCareerCompletion()) {
       this.sessionFacade.retryCareerCompletion();
@@ -761,6 +868,138 @@ export class App implements OnInit, OnDestroy {
     this.refresh();
   }
 
+  canForfeitPlayer(player: Player): boolean {
+    return (
+      this.screen === 'game' &&
+      this.engine.phase !== 'GAME_OVER' &&
+      this.engine.isPlayerActiveEligible(player)
+    );
+  }
+
+  forfeitActionLabel(player: Player): string {
+    if (player.type === 'computer') return 'Remove Computer';
+    return player.id === this.engine.currentPlayer?.id ? 'Leave Match' : 'Remove Player';
+  }
+
+  requestPlayerForfeit(playerId: number): void {
+    const player = this.engine.players.find(p => p.id === playerId);
+    if (!player || !this.canForfeitPlayer(player)) return;
+    this.showSettings = false;
+    this.showRules = false;
+    this.pendingForfeitPlayerId = playerId;
+    this.safePlaySound('ui-tap');
+    this.refresh();
+  }
+
+  cancelPlayerForfeit(): void {
+    this.pendingForfeitPlayerId = null;
+    this.refresh();
+  }
+
+  confirmPlayerForfeit(): void {
+    const playerId = this.pendingForfeitPlayerId;
+    this.pendingForfeitPlayerId = null;
+    if (playerId === null) {
+      this.refresh();
+      return;
+    }
+    this.executeOrQueuePlayerForfeit(playerId);
+  }
+
+  /**
+   * Executes an atomic mid-game forfeit immediately when idle, or queues it to the next clean
+   * transaction boundary and fast-forwards in-flight animation when called during motion/rolling.
+   */
+  executeOrQueuePlayerForfeit(playerId: number): boolean {
+    const target = this.engine.players.find(p => p.id === playerId);
+    if (!target || !this.canForfeitPlayer(target)) return false;
+
+    this.turnManager.cancelBotSchedule();
+    this.botPlayer.aiDecisionService.cancelActiveSearch('PLAYER_FORFEITED');
+
+    if (this.rolling || this.animatingMove) {
+      if (!this.pendingForfeitQueue.includes(playerId)) {
+        this.pendingForfeitQueue.push(playerId);
+      }
+      this.diceAnimation.fastForwardActiveRoll();
+      this.tokenAnimation.fastForwardActiveMotion();
+      this.announcement = `Removing ${target.name}...`;
+      this.refresh();
+      return true;
+    }
+
+    return this.applyAtomicForfeit(playerId);
+  }
+
+  private flushPendingForfeits(): boolean {
+    if (this.pendingForfeitQueue.length === 0) return false;
+    const queued = [...this.pendingForfeitQueue];
+    this.pendingForfeitQueue = [];
+    let appliedAny = false;
+    for (const id of queued) {
+      if (this.applyAtomicForfeit(id)) {
+        appliedAny = true;
+      }
+    }
+    return appliedAny;
+  }
+
+  private applyAtomicForfeit(playerId: number): boolean {
+    if (this.screen !== 'game') return false;
+    const outcome = this.engine.forfeitPlayer(playerId);
+    if (!outcome.ok || !outcome.player) return false;
+
+    this.turnManager.cancelBotSchedule();
+    this.botPlayer.aiDecisionService.cancelActiveSearch('PLAYER_FORFEITED');
+    this.sessionFacade.clearPendingRoll();
+    this.turnSequence++;
+
+    if (outcome.matchEnded) {
+      this.validTokens = [];
+      this.coordinator.cancelAll();
+      this.winnerOverlayDismissed = false;
+      this.announcedRankPlayerIds = new Set(this.engine.ranking);
+      if (outcome.completionReason === 'abandoned') {
+        this.announcement = `${outcome.player.name} left the match. Match ended by forfeit.`;
+      } else {
+        this.safePlaySound('victory');
+        this.announcement = `${outcome.player.name} left the match. ${this.playerNameFor(this.engine.ranking[0])} wins by forfeit!`;
+      }
+    } else if (outcome.wasCurrentPlayer) {
+      this.validTokens = [];
+      this.coordinator.cancelAll();
+      this.turnManager.syncActivePlayer(
+        this.engine.currentPlayer.id,
+        this.engine.currentPlayer.color
+      );
+      this.announcement = `${outcome.player.name} left the match. ${this.engine.currentPlayer.name}'s turn`;
+      if (this.engine.currentPlayer.type === 'human') {
+        this.safePlaySound('turn-notify');
+      }
+    } else if (this.engine.phase === 'SELECTING_TOKEN') {
+      this.validTokens = outcome.legalMovesAfter;
+      this.announcement = `${outcome.player.name} left the match. ${this.engine.currentPlayer.name}'s turn`;
+    } else {
+      this.validTokens = [];
+      this.coordinator.cancelAll();
+      this.turnManager.syncActivePlayer(
+        this.engine.currentPlayer.id,
+        this.engine.currentPlayer.color
+      );
+      this.announcement = `${outcome.player.name} left the match. ${this.engine.currentPlayer.name}'s turn`;
+    }
+
+    this.save();
+    if (this.platform.isAndroidNative()) {
+      void this.persistence.flushPendingWrites();
+    }
+    this.refresh();
+    if (!outcome.matchEnded) {
+      this.scheduleComputerTurn();
+    }
+    return true;
+  }
+
   discardSavedMatch(): void {
     if (this.hasPendingCareerCompletion()) {
       this.sessionFacade.retryCareerCompletion();
@@ -814,10 +1053,10 @@ export class App implements OnInit, OnDestroy {
       };
     });
 
+    const resolvedBoard = this.resolvedBoard;
     const matchConfig: MatchConfiguration = {
-      ...(this.playerCount > 4 || this.career.supported
-        ? { boardId: boardTypeForPlayerCount(this.playerCount),
-            boardVersion: getBoardDefinition(boardTypeForPlayerCount(this.playerCount)).version } : {}),
+      ...(resolvedBoard.playerCount > 4 || this.career.supported
+        ? { boardId: resolvedBoard.boardId, boardVersion: resolvedBoard.boardVersion } : {}),
       ...(this.profileIds.some(Boolean) ? { profileIds: descriptors.map((p, i) =>
         p.type === 'human' ? this.profileIds[i] ?? null : null) } : {}),
       players: descriptors,
@@ -868,9 +1107,7 @@ export class App implements OnInit, OnDestroy {
       this.rolling ||
       this.animatingMove ||
       this.engine.phase !== 'WAITING_FOR_ROLL' ||
-      !activePlayer ||
-      activePlayer.finished >= 4 ||
-      this.engine.ranking.includes(activePlayer.id) ||
+      !this.engine.isPlayerActiveEligible(activePlayer) ||
       playerId !== activePlayer.id ||
       activePlayer.type !== origin
     ) {
@@ -909,7 +1146,6 @@ export class App implements OnInit, OnDestroy {
       }
     }
 
-    this.haptics.trigger('DICE_ROLL');
     try {
       await this.diceAnimation.animateRoll(
         activePlayer.id,
@@ -917,7 +1153,6 @@ export class App implements OnInit, OnDestroy {
         this.audio,
         this.isReducedMotion()
       );
-      this.haptics.trigger('DICE_LANDING');
     } catch (error) {
       if (
         !this.coordinator.isEpochValid(epoch) ||
@@ -947,7 +1182,17 @@ export class App implements OnInit, OnDestroy {
     this.diceDisplayByPlayer.set(playerIdAtStart, result);
     this.rolling = false;
     this.diceService.releaseLock();
+
+    if (this.pendingForfeitQueue.includes(playerIdAtStart)) {
+      this.sessionFacade.clearPendingRoll();
+      this.coordinator.cancelAll();
+      this.flushPendingForfeits();
+      this.backNavigation.flushQueuedBackRequestIfIdle();
+      return;
+    }
+
     await this.resolveRoll(result, epoch);
+    this.flushPendingForfeits();
     this.backNavigation.flushQueuedBackRequestIfIdle();
     this.refresh();
   }
@@ -970,6 +1215,9 @@ export class App implements OnInit, OnDestroy {
           this.engine.currentPlayer.id,
           this.engine.currentPlayer.color
         );
+        if (this.engine.currentPlayer.type === 'human' && this.engine.currentPlayer.id !== rollingPlayer?.id) {
+          this.safePlaySound('turn-notify');
+        }
       }
       this.save();
       this.refresh();
@@ -979,25 +1227,23 @@ export class App implements OnInit, OnDestroy {
 
     if (evaluation === 'NO_LEGAL_MOVES') {
       this.validTokens = [];
+      this.turnManager.cancelBotSchedule();
+      this.botPlayer.aiDecisionService.cancelActiveSearch('NO_LEGAL_MOVES');
       this.coordinator.completeTurn(epoch);
       if ((this.engine.phase as string) === 'GAME_OVER') {
-        this.turnManager.cancelBotSchedule();
         this.winnerOverlayDismissed = false;
         this.announcement = `${this.playerNameFor(this.engine.ranking[0])} wins the match!`;
-      } else if (rollingPlayer && this.engine.currentPlayer?.id === rollingPlayer.id) {
-        this.turnManager.syncActivePlayer(
-          this.engine.currentPlayer.id,
-          this.engine.currentPlayer.color
-        );
-        this.announcement = `${rollingPlayer.name} rolled ${result} — no legal move, bonus roll`;
       } else {
         if (this.engine.currentPlayer) {
           this.turnManager.syncActivePlayer(
             this.engine.currentPlayer.id,
             this.engine.currentPlayer.color
           );
+          if (this.engine.currentPlayer.type === 'human') {
+            this.safePlaySound('turn-notify');
+          }
         }
-        this.announcement = `${rollingPlayer?.name ?? 'Player'} rolled ${result} — no legal move`;
+        this.announcement = 'No valid move. Turn passed.';
       }
       this.save();
       this.refresh();
@@ -1044,9 +1290,7 @@ export class App implements OnInit, OnDestroy {
     }
     const player = this.engine.currentPlayer;
     if (
-      !player ||
-      player.finished >= 4 ||
-      this.engine.ranking.includes(player.id) ||
+      !this.engine.isPlayerActiveEligible(player) ||
       player.type !== origin
     ) {
       return;
@@ -1149,7 +1393,6 @@ export class App implements OnInit, OnDestroy {
     this.engine.resolveTurn(dice, outcome.captures, outcome.finished);
 
     if (outcome.captures > 0 && previewedCaptures.length > 0) {
-      this.haptics.trigger('CAPTURE');
       try {
         this.save();
         await this.tokenAnimation.animateCaptures({
@@ -1206,8 +1449,12 @@ export class App implements OnInit, OnDestroy {
     if (justCompletedPlayerRank) {
       this.announcedRankPlayerIds.add(player.id);
       this.triggerPlayerRankCelebration(player, phaseAfterTurn === 'GAME_OVER');
-    } else if (outcome.finished) {
-      this.haptics.trigger('TOKEN_FINISH');
+    }
+
+    const queuedForfeitsApplied = this.flushPendingForfeits();
+    if (queuedForfeitsApplied) {
+      this.backNavigation.flushQueuedBackRequestIfIdle();
+      return;
     }
 
     if (phaseAfterTurn === 'GAME_OVER') {
@@ -1215,7 +1462,6 @@ export class App implements OnInit, OnDestroy {
       this.winnerOverlayDismissed = false;
       this.announcedRankPlayerIds = new Set(this.engine.ranking);
       this.safePlaySound('victory');
-      this.haptics.trigger('VICTORY');
       this.announcement = `${this.playerNameFor(this.engine.ranking[0])} wins the match!`;
     } else if (justCompletedPlayerRank) {
       const rankNum = this.engine.ranking.indexOf(player.id) + 1;
@@ -1223,6 +1469,9 @@ export class App implements OnInit, OnDestroy {
         rankNum === 1
           ? `${player.name} finishes 1st Place! ${this.engine.currentPlayer.name}'s turn`
           : `${player.name} finishes #${rankNum}! ${this.engine.currentPlayer.name}'s turn`;
+      if (this.engine.currentPlayer.type === 'human') {
+        this.safePlaySound('turn-notify');
+      }
     } else if (this.engine.currentPlayer.id === previousPlayerId) {
       this.safePlaySound('extra-turn');
       this.announcement = outcome.captures
@@ -1231,6 +1480,9 @@ export class App implements OnInit, OnDestroy {
           ? `Token reached home! — bonus roll for ${player.name}`
           : `Rolled a 6! Bonus roll for ${player.name}`;
     } else {
+      if (this.engine.currentPlayer.type === 'human') {
+        this.safePlaySound('turn-notify');
+      }
       this.announcement = outcome.finished
         ? `Token reached home — ${this.engine.currentPlayer.name}'s turn`
         : outcome.captures
@@ -1257,10 +1509,8 @@ export class App implements OnInit, OnDestroy {
     }
     const activePlayer = this.engine.currentPlayer;
     if (
-      !activePlayer ||
-      activePlayer.type !== 'computer' ||
-      activePlayer.finished >= 4 ||
-      this.engine.ranking.includes(activePlayer.id)
+      !this.engine.isPlayerActiveEligible(activePlayer) ||
+      activePlayer.type !== 'computer'
     ) {
       return;
     }
@@ -1347,11 +1597,9 @@ export class App implements OnInit, OnDestroy {
       revisionMatches &&
       this.coordinator.isEpochValid(ctx.sessionEpoch) &&
       this.turnSequence === ctx.turnId &&
-      !!activePlayer &&
+      this.engine.isPlayerActiveEligible(activePlayer) &&
       activePlayer.id === ctx.expectedPlayerId &&
       activePlayer.type === 'computer' &&
-      activePlayer.finished < 4 &&
-      !this.engine.ranking.includes(activePlayer.id) &&
       this.engine.phase === ctx.expectedPhase
     );
   }
@@ -1492,6 +1740,33 @@ export class App implements OnInit, OnDestroy {
     this.refresh();
   }
 
+  onGameplayGainChange(percentRaw: string): void {
+    const pct = Number(percentRaw);
+    if (!Number.isFinite(pct)) return;
+    const gain = Math.min(3, Math.max(0, pct / 100));
+    this.preferences.updateGameplayGain(gain);
+    this.audio.gameplayGain = gain;
+    this.refresh();
+  }
+
+  onMusicVolumeChange(percentRaw: string): void {
+    const pct = Number(percentRaw);
+    if (!Number.isFinite(pct)) return;
+    const vol = Math.min(1, Math.max(0, pct / 100));
+    this.preferences.updateMusicVolume(vol);
+    this.audio.musicVolume = vol;
+    this.refresh();
+  }
+
+  restoreAudioDefaults(): void {
+    const prefs = this.preferences.restoreAudioDefaults();
+    this.audio.restoreDefaults();
+    this.audio.muted = prefs.muted;
+    this.audio.warmUp();
+    this.safePlaySound('ui-tap');
+    this.refresh();
+  }
+
   resolveMultiTabSync(): void {
     this.cancelAllAnimations();
     const res = this.sessionFacade.restoreSessionFromStorage();
@@ -1594,64 +1869,78 @@ export class App implements OnInit, OnDestroy {
   }
 
   onPlayerColorChange(index: number, value: string): void {
-    this.selectedColors[index] = value as PlayerColor;
+    const nextColor = value as PlayerColor;
+    const previousColor = this.selectedColors[index];
+    this.selectedColors[index] = nextColor;
+    if (this.playerNames[index] === defaultPlayerNameForColor(previousColor)) {
+      this.playerNames[index] = defaultPlayerNameForColor(nextColor);
+    }
     this.refresh();
   }
 
   onPlayerTypeChange(index: number, value: string): void {
     this.types[index] = value as PlayerType;
-    if (this.types[index] === 'computer') this.profileIds[index] = null;
+    if (this.types[index] === 'computer') {
+      this.profileIds[index] = null;
+    } else {
+      this.seatDifficulties[index] = undefined;
+    }
     this.refresh();
   }
 
   private enterHydratedSession(snapshot: PersistedGameV2): void {
-    this.syncComponentFieldsFromConfiguration(snapshot.configuration);
-    this.winnerOverlayDismissed = false;
-    this.announcedRankPlayerIds = new Set(snapshot.engine.ranking);
-    this.validTokens =
-      snapshot.engine.phase === 'SELECTING_TOKEN' && snapshot.engine.dice !== null
-        ? this.engine.legalMoves(snapshot.engine.dice)
-        : [];
-    this.screen = 'game';
+    this.audio.withAudioSuppressed(() => {
+      this.syncComponentFieldsFromConfiguration(snapshot.configuration);
+      this.winnerOverlayDismissed = false;
+      this.announcedRankPlayerIds = new Set(snapshot.engine.ranking);
+      this.validTokens =
+        snapshot.engine.phase === 'SELECTING_TOKEN' && snapshot.engine.dice !== null
+          ? this.engine.legalMoves(snapshot.engine.dice)
+          : [];
+      this.screen = 'game';
 
-    this.diceDisplayByPlayer.clear();
-    for (const [id, value] of snapshot.presentation.diceDisplayByPlayer) {
-      this.diceDisplayByPlayer.set(id, value);
-    }
-    this.diceAnimation.setInitialFaces(snapshot.presentation.diceDisplayByPlayer);
+      this.diceDisplayByPlayer.clear();
+      for (const [id, value] of snapshot.presentation.diceDisplayByPlayer) {
+        this.diceDisplayByPlayer.set(id, value);
+      }
+      this.diceAnimation.setInitialFaces(snapshot.presentation.diceDisplayByPlayer);
 
-    const pendingRoll = snapshot.engine.pendingRoll;
-    if (pendingRoll) {
-      this.displayDice = pendingRoll.dice;
-      this.diceDisplayByPlayer.set(pendingRoll.playerId, pendingRoll.dice);
-      this.diceAnimation.settleFaceImmediately(pendingRoll.playerId, pendingRoll.dice);
-      this.resolveRoll(pendingRoll.dice);
-      return;
-    }
+      const pendingRoll = snapshot.engine.pendingRoll;
+      if (pendingRoll) {
+        this.displayDice = pendingRoll.dice;
+        this.diceDisplayByPlayer.set(pendingRoll.playerId, pendingRoll.dice);
+        this.diceAnimation.settleFaceImmediately(pendingRoll.playerId, pendingRoll.dice);
+        this.resolveRoll(pendingRoll.dice);
+        return;
+      }
 
-    if (this.engine.phase === 'SELECTING_TOKEN') {
-      this.displayDice = this.engine.dice ?? 1;
-      this.coordinator.restoreWaitingForTokenSelection();
-      this.announcement = `Rolled ${this.engine.dice}. Choose a highlighted token`;
-    } else if (this.engine.phase === 'GAME_OVER') {
-      this.coordinator.cancelAll();
-      this.announcement = `${this.playerNameFor(this.engine.ranking[0])} wins the match!`;
-    } else {
-      this.coordinator.cancelAll();
-      this.announcement = `${this.engine.currentPlayer.name}'s turn`;
-    }
+      if (this.engine.phase === 'SELECTING_TOKEN') {
+        this.displayDice = this.engine.dice ?? 1;
+        this.coordinator.restoreWaitingForTokenSelection();
+        this.announcement = `Rolled ${this.engine.dice}. Choose a highlighted token`;
+      } else if (this.engine.phase === 'GAME_OVER') {
+        this.coordinator.cancelAll();
+        const allForfeited = this.engine.players.every(p => p.status === 'forfeited');
+        this.announcement = allForfeited
+          ? 'Match ended by forfeit.'
+          : `${this.playerNameFor(this.engine.ranking[0])} wins the match!`;
+      } else {
+        this.coordinator.cancelAll();
+        this.announcement = `${this.engine.currentPlayer.name}'s turn`;
+      }
 
-    this.turnSequence++;
-    this.turnManager.syncActivePlayer(this.engine.currentPlayer.id, this.engine.currentPlayer.color);
-    if (this.moveSingleHumanToken()) return;
-    this.refresh();
-    this.scheduleComputerTurn();
+      this.turnSequence++;
+      this.turnManager.syncActivePlayer(this.engine.currentPlayer.id, this.engine.currentPlayer.color);
+      if (this.moveSingleHumanToken()) return;
+      this.refresh();
+      this.scheduleComputerTurn();
+    });
   }
 
   private syncComponentFieldsFromConfiguration(cfg: MatchConfiguration): void {
     this.playerCount = cfg.players.length;
     this.gameMode = cfg.gameMode;
-    this.profileIds = [...(cfg.profileIds ?? [null, null, null, null])];
+    this.profileIds = cfg.players.map((_, idx) => cfg.profileIds?.[idx] ?? null);
     this.advantagePreset = cfg.advantagePreset;
     this.difficulty = cfg.difficulty;
     this.seatDifficulties = cfg.players.map(player => player.difficulty);
@@ -1661,17 +1950,19 @@ export class App implements OnInit, OnDestroy {
       this.customRedSix = cfg.customProbabilities.redYellowSixPercent;
     }
 
-    const usedColors = cfg.players.map(p => p.color);
-    const remainingColors = CLOCKWISE_COLORS.filter(c => !usedColors.includes(c));
-    this.selectedColors = [...usedColors, ...remainingColors];
-    this.playerNames = this.selectedColors.map((c, idx) =>
-      idx < cfg.players.length
-        ? cfg.players[idx].name
-        : `${c.charAt(0).toUpperCase()}${c.slice(1)} Player`
-    );
-    this.types = this.selectedColors.map((_, idx) =>
-      idx < cfg.players.length ? cfg.players[idx].type : 'human'
-    );
+    this.selectedColors = cfg.players.map(p => p.color);
+    this.playerNames = cfg.players.map(p => p.name);
+    this.types = cfg.players.map(p => p.type);
+    if (cfg.players.every(p => p.type === 'human')) {
+      this.setupEntryMode = 'friends';
+    } else if (
+      cfg.players[0]?.type === 'human' &&
+      cfg.players.slice(1).every(p => p.type === 'computer')
+    ) {
+      this.setupEntryMode = 'computer';
+    } else {
+      this.setupEntryMode = 'offline';
+    }
   }
 
   private registerLifecycleListeners(): void {
@@ -1749,6 +2040,8 @@ export class App implements OnInit, OnDestroy {
 
   private cancelAllAnimations(): void {
     this.turnSequence++;
+    this.pendingForfeitQueue = [];
+    this.pendingForfeitPlayerId = null;
     this.dismissRankBanner();
     this.turnManager.cancelBotSchedule();
     this.botPlayer.aiDecisionService.cancelActiveSearch('ANIMATIONS_CANCELLED');
@@ -1768,7 +2061,6 @@ export class App implements OnInit, OnDestroy {
     );
     if (!descriptor) return;
 
-    this.haptics.trigger(descriptor.rank === 1 ? 'VICTORY' : 'TOKEN_FINISH');
     if (!isMatchGameOver) {
       this.safePlaySound(descriptor.rank === 1 ? 'victory' : 'home');
       const snap = this.animationSpeedService.captureSnapshot(this.isReducedMotion());
@@ -1826,6 +2118,9 @@ export class App implements OnInit, OnDestroy {
   }
 
   private refresh(): void {
+    if (typeof document !== 'undefined') {
+      document.documentElement.classList.toggle('dark-theme', this.darkTheme);
+    }
     void this.systemUi.syncSystemBars(this.isActiveSurfaceDark());
     this.revision.update(value => value + 1);
   }
@@ -1854,10 +2149,14 @@ export class App implements OnInit, OnDestroy {
       hasOpenInfoOrSettingsModal: () => this.showRules || this.showSettings,
       closeInfoOrSettingsModal: () => this.closeModal(),
       hasOpenConfirmationDialog: () =>
-        this.showReplaceSaveConfirm || this.pendingConfirmAction !== null,
+        this.showReplaceSaveConfirm ||
+        this.pendingConfirmAction !== null ||
+        this.pendingForfeitPlayerId !== null,
       cancelConfirmationDialog: () => {
         if (this.showReplaceSaveConfirm) {
           this.cancelReplaceSaveConfirm();
+        } else if (this.pendingForfeitPlayerId !== null) {
+          this.cancelPlayerForfeit();
         } else {
           this.cancelPendingSessionAction();
         }

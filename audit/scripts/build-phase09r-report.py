@@ -1,6 +1,8 @@
 """Summarize Phase 09-R raw evidence without granting credit to absent checks."""
 
 from collections import Counter
+from datetime import datetime, timedelta
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -67,6 +69,9 @@ def native_measurements():
             'installedSha256': data['installedSha256'], 'windows': windows,
             'diagnosticsErrors': data['browserDiagnosticsErrors'],
             'runError': data.get('error'),
+            'nativeBridge': data.get('nativeBridge'),
+            'feedbackScenariosObserved': sum(bool(item.get('feedback', {}).get('audio')) or
+                                             bool(item.get('feedback', {}).get('haptics')) for item in data['results']),
         }
     host = profiles['baseline-host-native-profile']
     default = [row for row in host['windows'] if row.get('speed', 'relaxed') == 'relaxed']
@@ -147,6 +152,12 @@ def final_soak_status(soaks):
     invocation = read(RAW / 'artifacts/commercial-final-soak-invocation.json')
     if not invocation:
         return soaks['status'], None
+    site = Path('dist/phase09r-final-web/commercial/browser')
+    manifest_file = site / 'ngsw.json'
+    assert hashlib.sha256(manifest_file.read_bytes()).hexdigest() == invocation['manifestSha256']
+    assets = read(manifest_file)['hashTable']
+    assert all(hashlib.sha1((site / name.lstrip('/')).read_bytes()).hexdigest() == digest
+               for name, digest in assets.items())
     source = Path(invocation['log'])
     retained = RAW / 'soak-tests/final-commercial-offline.ndjson'
     if source.exists():
@@ -165,11 +176,14 @@ def final_soak_status(soaks):
     if terminal.get('status') == 'FAIL':
         status = 'FAIL'
     elif terminal.get('status') == 'PASS' and terminal['elapsedMs'] >= terminal['requiredMs']:
-        status = 'PASS'
+        status = 'PASS' if terminal['totals']['completedMatches'] > 0 and terminal['totals']['savedAndResumed'] > 0 else 'FAIL'
     update = {'status': status, 'invocation': invocation, 'lastObservation': terminal,
+              'earliestCompletion': (datetime.fromisoformat(invocation['startedAt']) +
+                                     timedelta(seconds=invocation['durationSeconds'])).isoformat(),
               'heartbeatsAndTerminalRecords': len(rows), 'evidence': relative(retained) if rows else invocation['log']}
     soaks['newCommercialOffline'] = update
-    soaks['finalCandidateStatus'] = status
+    soaks.setdefault('priorCandidateStatus', soaks['status'])
+    soaks['status'] = soaks['finalCandidateStatus'] = status
     write('soak-test-results', soaks)
     registry = read(ROOT / 'soak-test-register.json')
     registry['requiredFinalCommercialOffline'] = update
@@ -177,12 +191,35 @@ def final_soak_status(soaks):
     return status, update
 
 
+def sample_soak_memory(invocation):
+    if not invocation:
+        return {}
+    source = Path('dist/phase09r-final-offline-memory-tree.ndjson')
+    destination = RAW / 'memory/final-commercial-offline-process-samples.ndjson'
+    if source.exists():
+        shutil.copyfile(source, destination)
+    if not destination.exists():
+        return {}
+    samples = [json.loads(line) for line in destination.read_text(encoding='utf-8-sig').splitlines(keepends=True)
+               if line.endswith('\n')]
+    if not samples:
+        return {}
+    assert all(row['archiveSha256'] == invocation['archiveSha256'] and
+               row['sourceCommit'] == invocation['sourceCommit'] for row in samples)
+    private_bytes = [row['privateMemoryBytes'] for row in samples]
+    return {'samples': len(samples), 'first': samples[0], 'last': samples[-1],
+            'minPrivateBytes': min(private_bytes), 'maxPrivateBytes': max(private_bytes),
+            'scope': 'Host process tree totals including the local QA Node and browser processes',
+            'evidence': relative(destination)}
+
+
 def main():
     base = read(ROOT / 'baseline-verification.json')
     artifact_source = base['artifactSource']
     verification_commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
     native = native_measurements()
-    latest_native = native['profiles'].get('final-commercial-host-native-profile', {})
+    latest_native = native['profiles'].get('final-commercial-confirmation-native-profile') or native['profiles'].get(
+        'final-commercial-host-native-profile', {})
     latest_idle = [row['stages']['window']['frame']['p95Ms'] for row in latest_native.get('windows', [])
                    if row['name'] == 'idle-board']
     ai = ai_results()
@@ -231,17 +268,24 @@ def main():
        'pwa-verification-results.json', '../phase-09/persistence-verification.json')
     memory = read(RAW / 'memory/memory-benchmark.json')
     memory_sample = read(RAW / 'memory/final-commercial-native-sample.json')
+    active_native_paths = [RAW / f'memory/final-commercial-native-{label}-sample.json' for label in ('active', 'late')]
+    active_native_samples = [read(path) for path in active_native_paths if path.exists()]
+    sustained_memory = sample_soak_memory(current_commercial)
     web_reliability = {edition: read(RAW / f'web-reliability/stability/{edition}-offline-save-resume.json')
                        for edition in EDITIONS}
     report('memory-stability-results', {
         'status': state(bool(memory), bool(memory) and not any(memory['retainedResourcesAfterCleanup'].values())),
         'animationCleanup': memory, 'scope': 'Explicit Node GC and retained animation resources',
         'emulatorNativeProcessSnapshot': memory_sample,
+        'emulatorActiveEightPlayerProcessSnapshots': active_native_samples,
+        'commercialOfflineHostProcessMemory': sustained_memory,
         'browserSaveResumeCycles': web_reliability,
         'unqualified': ['Longitudinal per-process native PSS and graphics memory on physical Android'] ,
     }, 'evidence/memory/memory-benchmark.json', 'soak-test-results.json',
        'evidence/web-reliability/stability/personal-offline-save-resume.json',
-       'evidence/web-reliability/stability/commercial-offline-save-resume.json')
+       'evidence/web-reliability/stability/commercial-offline-save-resume.json',
+       *(relative(path) for path in active_native_paths if path.exists()),
+       *((sustained_memory['evidence'],) if sustained_memory else ()))
     physical_inventory = read(RAW / 'physical-devices/inventory.json')
     physical = report('physical-device-results', {
         'status': 'BLOCKED', 'inventory': physical_inventory, 'qualifyingPhysicalDevicesTested': 0,
@@ -256,12 +300,20 @@ def main():
     }, '14_TALKBACK_MANUAL_QUALIFICATION.md', '../phase-09/accessibility-verification.json')
     isolation_proof = read(RAW / 'security/edition-isolation.json')
     compiled_policy = read(RAW / 'artifacts/final-commercial-payload.json')
+    commercial_bridge = latest_native.get('nativeBridge') or {}
+    native_isolation = (commercial_bridge.get('origin') == 'https://localhost' and
+                        commercial_bridge.get('checkpointBackend') == 'atomic-file' and
+                        commercial_bridge.get('unknownKeyRejected') is True and
+                        commercial_bridge.get('otherEditionKeyRejected') is True and
+                        commercial_bridge.get('preferencesPluginRegistered') is False)
     isolation = report('edition-isolation-results', {
-        'status': state(bool(isolation_proof) and (not current_commercial or bool(compiled_policy)),
+        'status': state(bool(isolation_proof) and (not current_commercial or (bool(compiled_policy) and bool(commercial_bridge))),
                         isolation_proof.get('status') == 'PASS' and
-                        (not current_commercial or compiled_policy.get('compiledUnequalProbabilityMarkersFound') == 0)),
+                        (not current_commercial or (compiled_policy.get('compiledUnequalProbabilityMarkersFound') == 0
+                                                    and native_isolation))),
         'details': isolation_proof, 'commercialIncompatibleSaveRejections': persistence_fixtures.get(
             'incompatibleCommercialSaveRejections'),
+        'commercialNativeBridge': commercial_bridge,
     }, 'evidence/security/edition-isolation.json', 'evidence/artifacts/final-commercial-payload.json',
        '../phase-09/edition-verification.json')
     coverage = read(RAW / 'test-runs/coverage-full-suite.json')
@@ -289,18 +341,37 @@ def main():
     exact_android['freshFinalCommercialPlayback'] = read(
         RAW / 'final-commercial-matches/android/clean-recording-playback.json')
     commercial_completed = exact_android['freshFinalCommercialMatches']
-    commercial_debug = next((row['sha256'] for row in packages if row['edition'] == 'commercial' and
-                             row['kind'] == 'debug'), None)
+    debug_digests = {row['edition']: row['sha256'] for row in packages if row['kind'] == 'debug'}
+    commercial_debug = debug_digests.get('commercial')
     if current_commercial:
+        expanded_native = exact_android['finalCommercialExpanded']
+        playback = exact_android['freshFinalCommercialPlayback'].get('recordings', [])
         native_complete = (len(commercial_completed) == 3 and bool(exact_android['freshFinalCommercialPlayback']) and
-                           all(upgrades.values()))
+                           all(upgrades.values()) and bool(expanded_native))
+        recorded_files = {(row.get('recording') or {}).get('file') for row in commercial_completed}
+        playback_matches = len(playback) == 3 and {item['file'] for item in playback} == recorded_files
+        for item in playback if playback_matches else ():
+            with Path(item['file']).open('rb') as stream:
+                playback_matches &= hashlib.file_digest(stream, 'sha256').hexdigest() == item['sha256']
+        interruption_stages = {row['stage'] for row in expanded_native.get('motionInterruptionChecks', [])
+                               if row['exactOnce']}
         native_pass = native_complete and all(
             row.get('status') == 'PASS' and row.get('installedSha256') == commercial_debug
             for row in commercial_completed) and all(
-            row.get('status') == 'PASS' and row.get('nativeForegroundCycles') == 200
-            for row in upgrades.values())
+            row.get('status') == 'PASS' and row.get('nativeForegroundCycles') == 200 and
+            row.get('toSha256') == debug_digests.get(edition) for edition, row in upgrades.items()) and (
+            expanded_native.get('status') == 'passed' and expanded_native.get('installedSha256') == commercial_debug and
+            interruption_stages == {'dice', 'forward'} and playback_matches)
+        original_personal_matches = sum(
+            row.get('edition') == 'personal' and row.get('status') == 'PASS' and
+            row.get('installedSha256') == debug_digests.get('personal')
+            for row in read(PRIOR / 'uninterrupted-match-results.json')['matches'])
+        exact_android['currentCandidateUninterruptedMatches'] = original_personal_matches + sum(
+            row.get('status') == 'PASS' and row.get('installedSha256') == commercial_debug for row in commercial_completed)
+        native_pass = native_pass and exact_android['currentCandidateUninterruptedMatches'] >= 6
     else:
         native_complete = native_pass = base['uninterruptedMatches'] == 6
+        exact_android['currentCandidateUninterruptedMatches'] = base['uninterruptedMatches']
     all_simulations = all(simulation.values())
     classic = simulation['match-simulations-70k']
     expanded_counts = [simulation[f'expanded-{count}'].get('completedMatches', 0) for count in (6, 8)]
@@ -317,7 +388,9 @@ def main():
     def gate(number, title, verdict, requirement, result, method, applicability, *proof):
         gate_rows.append({'id': f'G{number:02}', 'title': title, 'verdict': verdict,
                           'requirement': requirement, 'actual': result, 'method': method, 'evidence': list(proof),
-                          'testedCommit': artifact_source if number in (1, 12) else final_source,
+                          'testedCommit': artifact_source if number == 1 else final_source,
+                          **({'supportingSourceCommits': [artifact_source, final_source]}
+                             if number in (2, 4, 12, 13, 20) and final_source != artifact_source else {}),
                           'verificationCommit': verification_commit,
                           'applicability': applicability})
 
@@ -327,14 +400,22 @@ def main():
          f"{base['verifiedArtifactHashes']} artifact and {base['verifiedRecordingHashes']} playback hashes reconciled",
          'Independent SHA-256 and comparison with historical receipts', all_platforms, 'baseline-verification.json')
     gate(2, 'Historical regression suite', qa_status['status'], '273 tests, 27 workflows and preserved historical functionality',
-         f"{tests} tests, {browser['historicalWorkflows']} historical workflows and {base['uninterruptedMatches']} original native matches",
+         {'applicationTests': tests, 'historicalBrowserWorkflows': browser['historicalWorkflows'],
+          'currentCandidateUninterruptedMatches': exact_android['currentCandidateUninterruptedMatches'],
+          'nativeForegroundCyclesPerEdition': {edition: row.get('nativeForegroundCycles')
+                                               for edition, row in upgrades.items()}},
          'Vitest, authoritative simulations, browser and native E2E receipts', all_platforms, 'final-verification-matrix.json')
     gate(3, 'Coverage thresholds', state(bool(coverage), bool(coverage.get('passed', {}).get('release'))),
          'At least 94% statements, 90% branches, 94% functions and 95% lines', coverage.get('measured', {}),
          'V8 and original independent coverage evaluator', all_platforms, 'evidence/test-runs/coverage-full-suite.json')
-    gate(4, 'Production builds', reproduction.get('status', 'IN PROGRESS'), 'Build both production editions for Web and Android',
-         {name: row.get('web') for name, row in reproduction.get('editions', {}).items()},
-         'Node 22 production build, Gradle and payload comparison', all_platforms, 'evidence/artifacts/reproduction.json')
+    builds_complete = bool(reproduction) and (not current_commercial or bool(compiled_policy))
+    builds_pass = reproduction.get('status') == 'PASS' and (
+        not current_commercial or compiled_policy.get('status') == 'PASS')
+    gate(4, 'Production builds', state(builds_complete, builds_pass), 'Build both production editions for Web and Android',
+         {'verifiedOriginalEditionPayloads': reproduction.get('status'), 'currentInitialBundleBytes': web_sizes,
+          'fairOnlyCommercialBuild': compiled_policy.get('status')},
+         'Node 22 production build, Gradle and payload comparison', all_platforms,
+         'evidence/artifacts/reproduction.json', 'evidence/artifacts/final-commercial-payload.json')
     gate(5, 'Bundle budgets', state(len(web_sizes) == 2, all(size <= 500000 for size in web_sizes.values())),
          'Initial bytes ≤500,000 per edition', web_sizes, 'Production initial asset calculation', all_platforms, 'release-manifest.json')
     gate(6, 'Browser qualification', browser['status'], '1,100 layout checks and 27 historical workflows',
@@ -383,8 +464,9 @@ def main():
          'No operator or physical device evidence', 'Manual protocol and separate browser accessibility evidence', android,
          '14_TALKBACK_MANUAL_QUALIFICATION.md')
     gate(16, 'Hardware feedback', access['physicalAudioAndHaptics'], 'Verify audio and haptic output on hardware',
-         'Software bridge is observable. Physical output is unmeasured', 'Physical sensory verification protocol', android,
-         '12_PHYSICAL_DEVICE_QUALIFICATION_REPORT.md')
+         {'softwareFeedbackScenariosObserved': latest_native.get('feedbackScenariosObserved', 0), 'physicalOutputMeasured': False},
+         'Emulator bridge instrumentation and physical sensory verification protocol', android,
+         '12_PHYSICAL_DEVICE_QUALIFICATION_REPORT.md', 'android-performance-results.json')
     gate(17, 'Edition isolation', isolation['status'], 'Commercial fair only, isolated IDs and no experimental Expert',
          {'artifactChecks': isolation_proof.get('status'), 'commercialRejections': isolation['commercialIncompatibleSaveRejections']},
          'Compiled bytes, package identity, runtime edition and local validation', all_platforms, 'edition-isolation-results.json')
@@ -554,16 +636,21 @@ def build_markdown(base, summary, gates, qa, native, ai, pwa, security, persiste
         f"| {row['count']} | {row['speed']} | {row['stages']['dice']['frame']['p95Ms']:.1f} | "
         f"{row['stages']['forward']['frame']['p95Ms']:.1f} |"
         for row in host_default if row['stages'].get('forward', {}).get('frame', {}).get('p95Ms') is not None)
-    latest_profile = native['profiles'].get('final-commercial-host-native-profile')
+    latest_profile = native['profiles'].get('final-commercial-confirmation-native-profile') or native['profiles'].get(
+        'final-commercial-host-native-profile')
     latest_android_timing = ''
     if latest_profile:
         latest_idle = next((row['stages']['window']['frame']['p95Ms'] for row in latest_profile['windows']
                             if row['name'] == 'idle-board'), None)
+        latest_forward = next((row['stages']['forward']['frame']['p95Ms'] for row in latest_profile['windows']
+                               if row['name'] == 'six-step' and row['speed'] == 'relaxed'), None)
         if latest_idle is not None:
             latest_android_timing = (
                 f"\n\nThe rebuilt Commercial diagnostic recorded {latest_idle:.1f} ms idle p95. "
-                f"The diagnostic run status is **{latest_profile['logicalStatus']}**.")
+                f"The functional fixtures reported **{latest_profile['logicalStatus']}**. "
+                + (f"Default six-step movement p95 was {latest_forward:.1f} ms." if latest_forward is not None else ''))
     native_fresh = qa['native']['freshAllComputer']
+    current_native_matches = qa['native']['currentCandidateUninterruptedMatches']
     updated_soak = runs.get('newCommercialOffline')
     soak_update = ''
     if updated_soak:
@@ -571,6 +658,7 @@ def build_markdown(base, summary, gates, qa, native, ai, pwa, security, persiste
         soak_update = (
             f"\n\nThe rebuilt Commercial PWA triggered a replacement offline run. Latest verdict "
             f"**{updated_soak['status']}**, {elapsed:.4f} of 8 elapsed hours recorded. "
+            f"The earliest scheduled completion is {updated_soak['earliestCompletion']}. "
             "The Personal workload runs and independent original AI engine soak retain their original scope.")
     final_payload = read(RAW / 'artifacts/final-commercial-payload.json')
     final_web = 'evidence/artifacts/final-commercial-payload.json' if final_payload else 'evidence/artifacts/reproduction.json'
@@ -586,6 +674,11 @@ def build_markdown(base, summary, gates, qa, native, ai, pwa, security, persiste
     memory_scope = read(ROOT / 'memory-stability-results.json')
     web_cycles = memory_scope['browserSaveResumeCycles']
     browser_cycles = ', '.join(f"{edition} {row.get('completed', 0)}" for edition, row in web_cycles.items())
+    sustained_note = ''
+    if memory_scope['commercialOfflineHostProcessMemory']:
+        tracked = memory_scope['commercialOfflineHostProcessMemory']
+        sustained_note = (f" Host sampling recorded {tracked['samples']} measurements of the Commercial soak process "
+                          "and its Chrome children. Those measurements started after the soak was already underway.")
     decisions_table = f"""| Target | Decision | Remaining gates |
 | --- | --- | --- |
 {decisions}"""
@@ -646,7 +739,7 @@ The original offline attempt stopped at a contradictory checkpoint ranking. The 
 """),
         ('06_MEMORY_AND_RESOURCE_STABILITY_REPORT', 'Memory and resource stability report', f"""
 The explicit-GC Node workload exercised 1,000 dice, 2,000 moves, 500 captures, 500 Home celebrations, 250 restarts, 200 cancellations and 100 resizes. It reported a {memory_delta} KiB heap delta and zero retained animation resources after cleanup.
-The separate offline browser cycle receipts include sampled listener, DOM node and JS heap counts. Completed cycles are {browser_cycles}. The native profile contains one emulator memory snapshot. Longitudinal native PSS and graphics memory on physical Android remain unverified.
+The separate offline browser cycle receipts include sampled listener, DOM node and JS heap counts. Completed cycles are {browser_cycles}.{sustained_note} Native snapshots cover a lifecycle test and the active eight-player campaign. Longitudinal native PSS and graphics memory on physical Android remain unverified.
 
 {sources('memory-stability-results.json', 'evidence/memory/memory-benchmark.json', 'soak-test-results.json')}
 """),
@@ -696,10 +789,10 @@ For a device attached with explicit owner approval, invoke `node scripts/android
         ('12_PHYSICAL_DEVICE_QUALIFICATION_REPORT', 'Physical device qualification report', f"""
 **BLOCKED** across the required physical tiers. The qualification APKs are available for owner-run testing. The emulator exercised the native bridge with status `{bridge.get('status', 'see raw bridge evidence') if isinstance(bridge, dict) else 'see raw evidence'}`.
 
-1. Check APK SHA-256 before sideloading the QA build. Use both editions, each normal motion profile and an offline launch.
+1. Check APK SHA-256 before sideloading the QA build. Exercise cold launch after force-stop, warm resume and airplane-mode launch in both editions. Check normal and reduced motion.
 2. Complete 2P, 4P, 6P and 8P workflows. Observe manual choice, automatic movement, capture, bonus turn, exact Home, standings and restart.
-3. Repeat save and resume, app process death, interrupted animation, screen rotation, background/reopen and upgrade. Capture old and new checkpoint summaries and preserve recorded data.
-4. Measure frame interval percentiles, callback counts, long tasks, temperature, renderer, memory and battery during sustained active play. Verify sound and vibration by direct observation, including app mute, native feedback toggles, silent mode and accessibility preferences.
+3. Repeat save and resume, app process death, interrupted animation, screen rotation, screen lock/unlock, background/reopen and upgrade. Capture old and new checkpoint summaries and preserve recorded data.
+4. Measure frame interval percentiles, callback counts, long tasks, temperature, renderer, memory and battery during sustained active play. Observe sound and vibration for roll, move, capture and Home. Check app mute, native feedback toggles, silent mode and accessibility preferences.
 5. Compare each device result with the original criteria. Retain failures, actual package fingerprint, operator observations and recordings only with consent.
 
 {sources('11_PHYSICAL_ANDROID_DEVICE_MATRIX.md', 'release-manifest.json', 'physical-device-results.json')}
@@ -750,7 +843,7 @@ The tested local Web origin applied CSP and Trusted Types. Android packages cons
 """),
         ('19_PRIVACY_AND_LOCAL_DATA_VERIFICATION', 'Privacy and local data verification', """
 The local tested Web origins recorded zero third-party network requests. The persistence fixtures exercise malformed local data, deletion, recovery and duplicate suppression without using personal data.
-The native Android app includes committed match checkpoints and preferences in configured OS backup and device transfer. It excludes Career ledgers, temporary writes and WebView cache data. These rules apply to OS-managed storage. Ludo Arena does not transmit local game data during the tested workflows.
+The native Android app includes committed match checkpoints and preferences in configured OS backup and device transfer. It excludes Career ledgers, temporary writes and WebView cache data. The tested workflows kept local game data in app and OS-managed storage.
 Keep public privacy policy, support contact and Play declarations consistent with the final signed app and hosting configuration. Owner approval and published listings remain pending.
 
 [Runtime security evidence](security-verification.json) [Persistence evidence](persistence-integrity-results.json) [Modern Android backup rules](../../android/app/src/main/res/xml/data_extraction_rules.xml) [Legacy Android backup rules](../../android/app/src/main/res/xml/backup_rules.xml)
@@ -791,7 +884,7 @@ Initial production payloads were {sizes}. Fresh production comparison verdict **
 """),
         ('25_COMPLETE_REGRESSION_VERIFICATION', 'Complete regression verification', f"""
 Overall historical regression verdict **{qa['status']}**. Browser evidence covers {browser['layoutsPassed']} layouts and {browser['historicalWorkflows']} historical workflows. Fresh simulations completed {qa['classic'].get('totalCompletedMatches', 0):,} classic and {sum(qa['expanded']):,} expanded matches.
-The original candidate's six uninterrupted Android matches, videos and 200 lifecycle transitions per edition were independently reconciled. Current native coverage reports {len(native_fresh.get('matches', []))} all-computer matches and cycle receipts for {upgrade_rows or 'no editions yet'}.
+The original candidate's six uninterrupted Android matches and videos were independently reconciled. The current candidate has {current_native_matches} verified uninterrupted matches across the two editions. Current native coverage also reports {len(native_fresh.get('matches', []))} all-computer matches and cycle receipts for {upgrade_rows or 'no editions yet'}.
 
 {sources('final-verification-matrix.json', 'baseline-verification.json', '../phase-09/uninterrupted-match-results.json')}
 """),

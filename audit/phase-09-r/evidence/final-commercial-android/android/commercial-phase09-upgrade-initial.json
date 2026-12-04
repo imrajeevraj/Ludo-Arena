@@ -1,0 +1,12 @@
+{
+  "status": "FAIL",
+  "edition": "commercial",
+  "applicationId": "com.smvmsoftware.ludoarena.commercial",
+  "fromSha256": "1873cd7eacc69a7f31515db9fe4ea13e9beb32a6b8871c8f13745b9174537594",
+  "toSha256": "bfca1f5fa40645cd44f04f3c39ef016a72127e41e3330be530e8674ccef229aa",
+  "checkpointPreserved": true,
+  "careerPreserved": true,
+  "nativeForegroundCycles": 97,
+  "error": "Command failed: C:\\Users\\rajee\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe shell am start -W -n com.smvmsoftware.ludoarena.commercial/com.smvmsoftware.ludoarena.MainActivity",
+  "elapsedMs": 772037
+}

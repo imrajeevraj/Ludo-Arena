@@ -1,6 +1,6 @@
 {
   "baselineCommit": "57ce6f9db0a9221bc1320d4799d36853f6882f71",
-  "verificationCommit": "0369f0cb063004910e056d34aedfb0f971a29d93",
+  "verificationCommit": "f5d332f3a568d4de5b2e1772d80bc5c1f163a1a1",
   "artifactSourceCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
   "originalArtifactSourceCommit": "dd0686d920fae75064a126aecfb6975325a7c0f4",
   "runtimeSourceChanged": true,
@@ -54,20 +54,21 @@
       "mode": "offline",
       "status": "RUNNING",
       "requiredMs": 28800000,
-      "elapsedMs": 780221,
-      "timestamp": "2026-12-03T20:28:41.366Z",
+      "elapsedMs": 19828335,
+      "timestamp": "2026-12-04T01:46:09.480Z",
       "totals": {
-        "completedMatches": 0,
-        "restarts": 0,
-        "savedAndResumed": 12,
+        "completedMatches": 19,
+        "restarts": 19,
+        "savedAndResumed": 290,
         "foregrounds": 0,
-        "rolls": 0,
-        "captures": 0
+        "rolls": 26035,
+        "captures": 1107
       },
-      "currentRolls": 1035,
+      "currentRolls": 592,
       "browserVersion": "159.0.8154.6"
     },
-    "heartbeatsAndTerminalRecords": 13,
+    "earliestCompletion": "2026-12-04T09:45:39.842089+05:30",
+    "heartbeatsAndTerminalRecords": 330,
     "evidence": "evidence/soak-tests/final-commercial-offline.ndjson"
   },
   "androidFrameGate": "FAIL",
@@ -93,7 +94,6 @@
       "channel": "Internal Android testing",
       "verdict": "CONDITIONAL",
       "remainingApplicableGates": [
-        "G02",
         "G12"
       ]
     },
@@ -101,7 +101,6 @@
       "channel": "Public Web beta",
       "verdict": "NO-GO",
       "remainingApplicableGates": [
-        "G02",
         "G21"
       ]
     },
@@ -109,7 +108,6 @@
       "channel": "Public Web production",
       "verdict": "NO-GO",
       "remainingApplicableGates": [
-        "G02",
         "G13",
         "G21"
       ]
@@ -153,7 +151,6 @@
       "channel": "Combined production release",
       "verdict": "NO-GO",
       "remainingApplicableGates": [
-        "G02",
         "G12",
         "G13",
         "G14",
@@ -172,9 +169,9 @@
     "elapsedCandidateSoak": "IN PROGRESS"
   },
   "gateCounts": {
-    "PASS": 13,
-    "IN PROGRESS": 2,
+    "PASS": 14,
     "FAIL": 1,
+    "IN PROGRESS": 1,
     "BLOCKED": 5
   }
 }

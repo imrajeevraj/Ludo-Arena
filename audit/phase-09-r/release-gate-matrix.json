@@ -12,7 +12,7 @@
         "baseline-verification.json"
       ],
       "testedCommit": "dd0686d920fae75064a126aecfb6975325a7c0f4",
-      "verificationCommit": "0369f0cb063004910e056d34aedfb0f971a29d93",
+      "verificationCommit": "f5d332f3a568d4de5b2e1772d80bc5c1f163a1a1",
       "applicability": [
         "Web",
         "PWA",
@@ -22,15 +22,27 @@
     {
       "id": "G02",
       "title": "Historical regression suite",
-      "verdict": "IN PROGRESS",
+      "verdict": "PASS",
       "requirement": "273 tests, 27 workflows and preserved historical functionality",
-      "actual": "274 tests, 27 historical workflows and 6 original native matches",
+      "actual": {
+        "applicationTests": 274,
+        "historicalBrowserWorkflows": 27,
+        "currentCandidateUninterruptedMatches": 6,
+        "nativeForegroundCyclesPerEdition": {
+          "personal": 200,
+          "commercial": 200
+        }
+      },
       "method": "Vitest, authoritative simulations, browser and native E2E receipts",
       "evidence": [
         "final-verification-matrix.json"
       ],
       "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
-      "verificationCommit": "0369f0cb063004910e056d34aedfb0f971a29d93",
+      "supportingSourceCommits": [
+        "dd0686d920fae75064a126aecfb6975325a7c0f4",
+        "54e0c8317d774d6a9c164d7a39dc216540ce4cdb"
+      ],
+      "verificationCommit": "f5d332f3a568d4de5b2e1772d80bc5c1f163a1a1",
       "applicability": [
         "Web",
         "PWA",
@@ -53,7 +65,7 @@
         "evidence/test-runs/coverage-full-suite.json"
       ],
       "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
-      "verificationCommit": "0369f0cb063004910e056d34aedfb0f971a29d93",
+      "verificationCommit": "f5d332f3a568d4de5b2e1772d80bc5c1f163a1a1",
       "applicability": [
         "Web",
         "PWA",
@@ -66,27 +78,24 @@
       "verdict": "PASS",
       "requirement": "Build both production editions for Web and Android",
       "actual": {
-        "personal": {
-          "status": "PASS",
-          "initialBytes": 493230,
-          "precacheAssets": 77,
-          "archive": "dist/phase09r-web/LudoArena-1.0.0-beta.1-personal-web-pwa.zip",
-          "sha256": "9278ea9d8cc9a07bce04498fb37de147b8791c7968fc80881be7b570c3092c81"
+        "verifiedOriginalEditionPayloads": "PASS",
+        "currentInitialBundleBytes": {
+          "personal": 493230,
+          "commercial": 491500
         },
-        "commercial": {
-          "status": "PASS",
-          "initialBytes": 492800,
-          "precacheAssets": 77,
-          "archive": "dist/phase09r-web/LudoArena-1.0.0-beta.1-commercial-web-pwa.zip",
-          "sha256": "2dc9ae45efaa098d2f273178bbcc877f3eb795f2df27821b51fc74e52e11cdb5"
-        }
+        "fairOnlyCommercialBuild": "PASS"
       },
       "method": "Node 22 production build, Gradle and payload comparison",
       "evidence": [
-        "evidence/artifacts/reproduction.json"
+        "evidence/artifacts/reproduction.json",
+        "evidence/artifacts/final-commercial-payload.json"
       ],
       "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
-      "verificationCommit": "0369f0cb063004910e056d34aedfb0f971a29d93",
+      "supportingSourceCommits": [
+        "dd0686d920fae75064a126aecfb6975325a7c0f4",
+        "54e0c8317d774d6a9c164d7a39dc216540ce4cdb"
+      ],
+      "verificationCommit": "f5d332f3a568d4de5b2e1772d80bc5c1f163a1a1",
       "applicability": [
         "Web",
         "PWA",
@@ -107,7 +116,7 @@
         "release-manifest.json"
       ],
       "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
-      "verificationCommit": "0369f0cb063004910e056d34aedfb0f971a29d93",
+      "verificationCommit": "f5d332f3a568d4de5b2e1772d80bc5c1f163a1a1",
       "applicability": [
         "Web",
         "PWA",
@@ -125,7 +134,7 @@
         "browser-verification-results.json"
       ],
       "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
-      "verificationCommit": "0369f0cb063004910e056d34aedfb0f971a29d93",
+      "verificationCommit": "f5d332f3a568d4de5b2e1772d80bc5c1f163a1a1",
       "applicability": [
         "Web",
         "PWA"
@@ -151,7 +160,7 @@
         "pwa-verification-results.json"
       ],
       "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
-      "verificationCommit": "0369f0cb063004910e056d34aedfb0f971a29d93",
+      "verificationCommit": "f5d332f3a568d4de5b2e1772d80bc5c1f163a1a1",
       "applicability": [
         "PWA"
       ]
@@ -182,7 +191,7 @@
         "final-verification-matrix.json"
       ],
       "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
-      "verificationCommit": "0369f0cb063004910e056d34aedfb0f971a29d93",
+      "verificationCommit": "f5d332f3a568d4de5b2e1772d80bc5c1f163a1a1",
       "applicability": [
         "Web",
         "PWA",
@@ -203,7 +212,7 @@
         "ai-performance-results.json"
       ],
       "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
-      "verificationCommit": "0369f0cb063004910e056d34aedfb0f971a29d93",
+      "verificationCommit": "f5d332f3a568d4de5b2e1772d80bc5c1f163a1a1",
       "applicability": [
         "Web",
         "PWA",
@@ -227,7 +236,7 @@
         "persistence-integrity-results.json"
       ],
       "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
-      "verificationCommit": "0369f0cb063004910e056d34aedfb0f971a29d93",
+      "verificationCommit": "f5d332f3a568d4de5b2e1772d80bc5c1f163a1a1",
       "applicability": [
         "Web",
         "PWA",
@@ -263,7 +272,7 @@
         "persistence-integrity-results.json"
       ],
       "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
-      "verificationCommit": "0369f0cb063004910e056d34aedfb0f971a29d93",
+      "verificationCommit": "f5d332f3a568d4de5b2e1772d80bc5c1f163a1a1",
       "applicability": [
         "Web",
         "PWA",
@@ -275,13 +284,28 @@
       "title": "Android performance",
       "verdict": "FAIL",
       "requirement": "Default motion p95 interval ≤20 ms",
-      "actual": "Idle p95 66.7 ms and max motion-stage p95 533.4 ms",
+      "actual": {
+        "originalIdleP95Ms": [
+          66.70000000000073,
+          66.70000000000027,
+          66.70000000000027
+        ],
+        "originalMaximumMotionStageP95Ms": 533.4000000000005,
+        "updatedCommercialIdleP95Ms": [
+          83.39999999999964
+        ],
+        "updatedCommercialRunStatus": "PASS"
+      },
       "method": "Untraced WebView rAF, native FrameTimeline and control experiment",
       "evidence": [
         "android-performance-results.json"
       ],
-      "testedCommit": "dd0686d920fae75064a126aecfb6975325a7c0f4",
-      "verificationCommit": "0369f0cb063004910e056d34aedfb0f971a29d93",
+      "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
+      "supportingSourceCommits": [
+        "dd0686d920fae75064a126aecfb6975325a7c0f4",
+        "54e0c8317d774d6a9c164d7a39dc216540ce4cdb"
+      ],
+      "verificationCommit": "f5d332f3a568d4de5b2e1772d80bc5c1f163a1a1",
       "applicability": [
         "Android"
       ]
@@ -311,20 +335,21 @@
             "mode": "offline",
             "status": "RUNNING",
             "requiredMs": 28800000,
-            "elapsedMs": 780221,
-            "timestamp": "2026-12-03T20:28:41.366Z",
+            "elapsedMs": 19828335,
+            "timestamp": "2026-12-04T01:46:09.480Z",
             "totals": {
-              "completedMatches": 0,
-              "restarts": 0,
-              "savedAndResumed": 12,
+              "completedMatches": 19,
+              "restarts": 19,
+              "savedAndResumed": 290,
               "foregrounds": 0,
-              "rolls": 0,
-              "captures": 0
+              "rolls": 26035,
+              "captures": 1107
             },
-            "currentRolls": 1035,
+            "currentRolls": 592,
             "browserVersion": "159.0.8154.6"
           },
-          "heartbeatsAndTerminalRecords": 13,
+          "earliestCompletion": "2026-12-04T09:45:39.842089+05:30",
+          "heartbeatsAndTerminalRecords": 330,
           "evidence": "evidence/soak-tests/final-commercial-offline.ndjson"
         }
       },
@@ -334,7 +359,11 @@
         "soak-test-results.json"
       ],
       "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
-      "verificationCommit": "0369f0cb063004910e056d34aedfb0f971a29d93",
+      "supportingSourceCommits": [
+        "dd0686d920fae75064a126aecfb6975325a7c0f4",
+        "54e0c8317d774d6a9c164d7a39dc216540ce4cdb"
+      ],
+      "verificationCommit": "f5d332f3a568d4de5b2e1772d80bc5c1f163a1a1",
       "applicability": [
         "Web",
         "PWA",
@@ -352,7 +381,7 @@
         "physical-device-results.json"
       ],
       "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
-      "verificationCommit": "0369f0cb063004910e056d34aedfb0f971a29d93",
+      "verificationCommit": "f5d332f3a568d4de5b2e1772d80bc5c1f163a1a1",
       "applicability": [
         "Android"
       ]
@@ -368,7 +397,7 @@
         "14_TALKBACK_MANUAL_QUALIFICATION.md"
       ],
       "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
-      "verificationCommit": "0369f0cb063004910e056d34aedfb0f971a29d93",
+      "verificationCommit": "f5d332f3a568d4de5b2e1772d80bc5c1f163a1a1",
       "applicability": [
         "Android"
       ]
@@ -378,13 +407,17 @@
       "title": "Hardware feedback",
       "verdict": "BLOCKED",
       "requirement": "Verify audio and haptic output on hardware",
-      "actual": "Software bridge is observable. Physical output is unmeasured",
-      "method": "Physical sensory verification protocol",
+      "actual": {
+        "softwareFeedbackScenariosObserved": 10,
+        "physicalOutputMeasured": false
+      },
+      "method": "Emulator bridge instrumentation and physical sensory verification protocol",
       "evidence": [
-        "12_PHYSICAL_DEVICE_QUALIFICATION_REPORT.md"
+        "12_PHYSICAL_DEVICE_QUALIFICATION_REPORT.md",
+        "android-performance-results.json"
       ],
       "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
-      "verificationCommit": "0369f0cb063004910e056d34aedfb0f971a29d93",
+      "verificationCommit": "f5d332f3a568d4de5b2e1772d80bc5c1f163a1a1",
       "applicability": [
         "Android"
       ]
@@ -403,7 +436,7 @@
         "edition-isolation-results.json"
       ],
       "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
-      "verificationCommit": "0369f0cb063004910e056d34aedfb0f971a29d93",
+      "verificationCommit": "f5d332f3a568d4de5b2e1772d80bc5c1f163a1a1",
       "applicability": [
         "Web",
         "PWA",
@@ -428,7 +461,7 @@
         "security-verification.json"
       ],
       "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
-      "verificationCommit": "0369f0cb063004910e056d34aedfb0f971a29d93",
+      "verificationCommit": "f5d332f3a568d4de5b2e1772d80bc5c1f163a1a1",
       "applicability": [
         "Web",
         "PWA",
@@ -447,7 +480,7 @@
         "21_PRODUCTION_SIGNING_REPORT.md"
       ],
       "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
-      "verificationCommit": "0369f0cb063004910e056d34aedfb0f971a29d93",
+      "verificationCommit": "f5d332f3a568d4de5b2e1772d80bc5c1f163a1a1",
       "applicability": [
         "Android"
       ]
@@ -464,7 +497,11 @@
         "SHA256SUMS.txt"
       ],
       "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
-      "verificationCommit": "0369f0cb063004910e056d34aedfb0f971a29d93",
+      "supportingSourceCommits": [
+        "dd0686d920fae75064a126aecfb6975325a7c0f4",
+        "54e0c8317d774d6a9c164d7a39dc216540ce4cdb"
+      ],
+      "verificationCommit": "f5d332f3a568d4de5b2e1772d80bc5c1f163a1a1",
       "applicability": [
         "Web",
         "PWA",
@@ -487,7 +524,7 @@
         "evidence/artifacts/remote-api.json"
       ],
       "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
-      "verificationCommit": "0369f0cb063004910e056d34aedfb0f971a29d93",
+      "verificationCommit": "f5d332f3a568d4de5b2e1772d80bc5c1f163a1a1",
       "applicability": [
         "Web",
         "PWA",

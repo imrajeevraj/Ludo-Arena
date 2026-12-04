@@ -158,20 +158,21 @@
       "mode": "offline",
       "status": "RUNNING",
       "requiredMs": 28800000,
-      "elapsedMs": 780221,
-      "timestamp": "2026-12-03T20:28:41.366Z",
+      "elapsedMs": 19828335,
+      "timestamp": "2026-12-04T01:46:09.480Z",
       "totals": {
-        "completedMatches": 0,
-        "restarts": 0,
-        "savedAndResumed": 12,
+        "completedMatches": 19,
+        "restarts": 19,
+        "savedAndResumed": 290,
         "foregrounds": 0,
-        "rolls": 0,
-        "captures": 0
+        "rolls": 26035,
+        "captures": 1107
       },
-      "currentRolls": 1035,
+      "currentRolls": 592,
       "browserVersion": "159.0.8154.6"
     },
-    "heartbeatsAndTerminalRecords": 13,
+    "earliestCompletion": "2026-12-04T09:45:39.842089+05:30",
+    "heartbeatsAndTerminalRecords": 330,
     "evidence": "evidence/soak-tests/final-commercial-offline.ndjson"
   }
 }

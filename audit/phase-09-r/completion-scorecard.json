@@ -115,9 +115,9 @@
   "phase09rPct": 96.3,
   "phase09rDeltaPoints": 0.0,
   "qualificationEvidence": {
-    "PASS": 13,
-    "IN PROGRESS": 2,
+    "PASS": 14,
     "FAIL": 1,
+    "IN PROGRESS": 1,
     "BLOCKED": 5
   },
   "method": "Preserve the original 12 weights. Award the remaining QA and PWA fractions when the specific previously open evidence passes. No credit for blocked work."

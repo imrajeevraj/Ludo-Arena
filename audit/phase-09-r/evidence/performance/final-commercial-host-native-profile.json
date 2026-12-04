@@ -1,0 +1,338 @@
+{
+  "edition": "commercial",
+  "renderer": "GLES: Google (NVIDIA Corporation), Android Emulator OpenGL ES Translator (NVIDIA GeForce RTX 3050 6GB Laptop GPU/PCIe/SSE2), OpenGL ES 3.1 (4.5.0 NVIDIA 621.40)",
+  "installedSha256": "bfca1f5fa40645cd44f04f3c39ef016a72127e41e3330be530e8674ccef229aa",
+  "results": [
+    {
+      "count": 6,
+      "name": "idle-board",
+      "idleSchedulerCallbacks": 0,
+      "stages": {
+        "window": {
+          "durationMs": null,
+          "frame": {
+            "samples": 6,
+            "p50Ms": 200,
+            "p95Ms": 333.39999999999964,
+            "p99Ms": 333.39999999999964,
+            "maximumMs": 333.39999999999964
+          },
+          "scheduler": {
+            "samples": 0,
+            "p50Ms": null,
+            "p95Ms": null,
+            "p99Ms": null,
+            "maximumMs": null
+          },
+          "schedulerSpanMs": null,
+          "visibleBeforeSchedulerMs": null,
+          "estimatedDroppedFrameRatio": 0.925,
+          "maximumSimultaneousElements": 0
+        }
+      }
+    },
+    {
+      "count": 6,
+      "name": "six-step",
+      "speed": "fast",
+      "controlledFace": 6,
+      "displayedFace": 6,
+      "expectedFinalState": true,
+      "idleSchedulerCallbacks": 0,
+      "stages": {
+        "dice": {
+          "durationMs": 1604.8000000000466,
+          "frame": {
+            "samples": 18,
+            "p50Ms": 83.30000000000018,
+            "p95Ms": 150,
+            "p99Ms": 150,
+            "maximumMs": 150
+          },
+          "scheduler": {
+            "samples": 7,
+            "p50Ms": 0.5,
+            "p95Ms": 1.1999999999534339,
+            "p99Ms": 1.1999999999534339,
+            "maximumMs": 1.1999999999534339
+          },
+          "schedulerSpanMs": 641,
+          "visibleBeforeSchedulerMs": 943.7000000001863,
+          "estimatedDroppedFrameRatio": 0.8181818181818182,
+          "maximumSimultaneousElements": 1
+        },
+        "forward": {
+          "durationMs": 765.8999999999069,
+          "frame": {
+            "samples": 7,
+            "p50Ms": 100,
+            "p95Ms": 200.09999999999945,
+            "p99Ms": 200.09999999999945,
+            "maximumMs": 200.09999999999945
+          },
+          "scheduler": {
+            "samples": 7,
+            "p50Ms": 0.8000000000465661,
+            "p95Ms": 6.599999999860302,
+            "p99Ms": 6.599999999860302,
+            "maximumMs": 6.599999999860302
+          },
+          "schedulerSpanMs": 695,
+          "visibleBeforeSchedulerMs": 57.5,
+          "estimatedDroppedFrameRatio": 0.851063829787234,
+          "maximumSimultaneousElements": 1
+        },
+        "window": {
+          "durationMs": null,
+          "frame": {
+            "samples": 34,
+            "p50Ms": 83.30000000000018,
+            "p95Ms": 150,
+            "p99Ms": 200.09999999999945,
+            "maximumMs": 200.09999999999945
+          },
+          "scheduler": {
+            "samples": 17,
+            "p50Ms": 0.6000000000931323,
+            "p95Ms": 6.599999999860302,
+            "p99Ms": 6.599999999860302,
+            "maximumMs": 6.599999999860302
+          },
+          "schedulerSpanMs": 1826.8999999999069,
+          "visibleBeforeSchedulerMs": 1224.3000000000466,
+          "estimatedDroppedFrameRatio": 0.8247422680412371,
+          "maximumSimultaneousElements": 0
+        }
+      },
+      "browserWork": {
+        "elapsedMs": 3231.079000000136,
+        "timingMs": {
+          "LayoutDuration": 6.636,
+          "RecalcStyleDuration": 46.379000000000005,
+          "ScriptDuration": 97.932,
+          "TaskDuration": 507.9220000000001
+        },
+        "count": {
+          "LayoutCount": 12,
+          "RecalcStyleCount": 42
+        },
+        "nodes": [
+          1735,
+          1830
+        ],
+        "heapBytes": [
+          4975492,
+          5232852
+        ]
+      }
+    },
+    {
+      "count": 6,
+      "name": "six-step",
+      "speed": "normal",
+      "controlledFace": 6,
+      "displayedFace": 6,
+      "expectedFinalState": true,
+      "idleSchedulerCallbacks": 0,
+      "stages": {
+        "dice": {
+          "durationMs": 1568,
+          "frame": {
+            "samples": 20,
+            "p50Ms": 83.30000000000018,
+            "p95Ms": 100,
+            "p99Ms": 100.09999999999945,
+            "maximumMs": 100.09999999999945
+          },
+          "scheduler": {
+            "samples": 12,
+            "p50Ms": 0.4000000001396984,
+            "p95Ms": 1.2999999998137355,
+            "p99Ms": 1.2999999998137355,
+            "maximumMs": 1.2999999998137355
+          },
+          "schedulerSpanMs": 789.8000000000466,
+          "visibleBeforeSchedulerMs": 764.3999999999069,
+          "estimatedDroppedFrameRatio": 0.7872340425531915,
+          "maximumSimultaneousElements": 1
+        },
+        "forward": {
+          "durationMs": 995.5,
+          "frame": {
+            "samples": 12,
+            "p50Ms": 83.39999999999964,
+            "p95Ms": 100.09999999999945,
+            "p99Ms": 100.09999999999945,
+            "maximumMs": 100.09999999999945
+          },
+          "scheduler": {
+            "samples": 13,
+            "p50Ms": 0.9000000001396984,
+            "p95Ms": 5.7000000001862645,
+            "p99Ms": 5.7000000001862645,
+            "maximumMs": 5.7000000001862645
+          },
+          "schedulerSpanMs": 980.8999999999069,
+          "visibleBeforeSchedulerMs": 0.19999999995343387,
+          "estimatedDroppedFrameRatio": 0.8032786885245902,
+          "maximumSimultaneousElements": 1
+        },
+        "window": {
+          "durationMs": null,
+          "frame": {
+            "samples": 42,
+            "p50Ms": 83.30000000000018,
+            "p95Ms": 100,
+            "p99Ms": 100.09999999999945,
+            "maximumMs": 100.09999999999945
+          },
+          "scheduler": {
+            "samples": 26,
+            "p50Ms": 0.4000000001396984,
+            "p95Ms": 3.7999999998137355,
+            "p99Ms": 5.7000000001862645,
+            "maximumMs": 5.7000000001862645
+          },
+          "schedulerSpanMs": 1990.6999999999534,
+          "visibleBeforeSchedulerMs": 1129.3999999999069,
+          "estimatedDroppedFrameRatio": 0.7920792079207921,
+          "maximumSimultaneousElements": 0
+        }
+      },
+      "browserWork": {
+        "elapsedMs": 3319.1699999999855,
+        "timingMs": {
+          "LayoutDuration": 10.854000000000001,
+          "RecalcStyleDuration": 43.063,
+          "ScriptDuration": 176.542,
+          "TaskDuration": 610.016
+        },
+        "count": {
+          "LayoutCount": 12,
+          "RecalcStyleCount": 51
+        },
+        "nodes": [
+          1734,
+          1830
+        ],
+        "heapBytes": [
+          4520836,
+          4839052
+        ]
+      }
+    },
+    {
+      "count": 6,
+      "name": "six-step",
+      "speed": "relaxed",
+      "controlledFace": 6,
+      "displayedFace": 6,
+      "expectedFinalState": true,
+      "idleSchedulerCallbacks": 0,
+      "stages": {
+        "dice": {
+          "durationMs": 1967,
+          "frame": {
+            "samples": 27,
+            "p50Ms": 83.29999999999927,
+            "p95Ms": 100,
+            "p99Ms": 100,
+            "maximumMs": 100
+          },
+          "scheduler": {
+            "samples": 17,
+            "p50Ms": 0.2999999998137355,
+            "p95Ms": 2.4000000001396984,
+            "p99Ms": 2.4000000001396984,
+            "maximumMs": 2.4000000001396984
+          },
+          "schedulerSpanMs": 1147.1999999999534,
+          "visibleBeforeSchedulerMs": 790.9000000001397,
+          "estimatedDroppedFrameRatio": 0.775,
+          "maximumSimultaneousElements": 1
+        },
+        "forward": {
+          "durationMs": 1418.8000000000466,
+          "frame": {
+            "samples": 17,
+            "p50Ms": 83.30000000000018,
+            "p95Ms": 200,
+            "p99Ms": 200,
+            "maximumMs": 200
+          },
+          "scheduler": {
+            "samples": 17,
+            "p50Ms": 0.4000000001396984,
+            "p95Ms": 12.699999999953434,
+            "p99Ms": 12.699999999953434,
+            "maximumMs": 12.699999999953434
+          },
+          "schedulerSpanMs": 1399.1999999999534,
+          "visibleBeforeSchedulerMs": 2.1000000000931323,
+          "estimatedDroppedFrameRatio": 0.8111111111111111,
+          "maximumSimultaneousElements": 1
+        },
+        "window": {
+          "durationMs": null,
+          "frame": {
+            "samples": 50,
+            "p50Ms": 83.30000000000018,
+            "p95Ms": 100.09999999999945,
+            "p99Ms": 200,
+            "maximumMs": 200
+          },
+          "scheduler": {
+            "samples": 36,
+            "p50Ms": 0.30000000004656613,
+            "p95Ms": 6,
+            "p99Ms": 12.699999999953434,
+            "maximumMs": 12.699999999953434
+          },
+          "schedulerSpanMs": 2918.6999999999534,
+          "visibleBeforeSchedulerMs": 1028.5,
+          "estimatedDroppedFrameRatio": 0.7899159663865546,
+          "maximumSimultaneousElements": 0
+        }
+      },
+      "browserWork": {
+        "elapsedMs": 3961.2970000000587,
+        "timingMs": {
+          "LayoutDuration": 14.007,
+          "RecalcStyleDuration": 64.573,
+          "ScriptDuration": 195.944,
+          "TaskDuration": 768.145
+        },
+        "count": {
+          "LayoutCount": 18,
+          "RecalcStyleCount": 61
+        },
+        "nodes": [
+          1734,
+          1831
+        ],
+        "heapBytes": [
+          4526600,
+          4993464
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "scope": "Targeted native fixtures at real frame cadence. Controlled dice draws only in this profile.",
+  "expectedFrameRateHz": 60,
+  "observeFeedback": false,
+  "measureBrowserWork": true,
+  "focusedTrace": false,
+  "browserDiagnosticsErrors": [],
+  "unobstructedWindowChecks": 8,
+  "status": "FAIL",
+  "nativeBridge": {
+    "origin": "https://localhost",
+    "checkpointBackend": "atomic-file",
+    "unknownKeyRejected": true,
+    "otherEditionKeyRejected": true,
+    "preferencesPluginRegistered": false,
+    "metaCspPresent": true
+  },
+  "error": "Error: CDP WebSocket closed\n    at WebSocket.<anonymous> (file:///D:/Ludo/scripts/android/run-android-emulator-e2e.mjs:116:14)\n    at WebSocket.emit (node:events:519:28)\n    at WebSocket.emitClose (D:\\Ludo\\node_modules\\ws\\lib\\websocket.js:300:10)\n    at Socket.socketOnClose (D:\\Ludo\\node_modules\\ws\\lib\\websocket.js:1424:15)\n    at Socket.emit (node:events:519:28)\n    at TCP.<anonymous> (node:net:347:12)"
+}

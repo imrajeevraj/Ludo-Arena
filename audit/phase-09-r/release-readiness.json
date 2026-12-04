@@ -14,7 +14,6 @@
       "channel": "Internal Android testing",
       "verdict": "CONDITIONAL",
       "remainingApplicableGates": [
-        "G02",
         "G12"
       ]
     },
@@ -22,7 +21,6 @@
       "channel": "Public Web beta",
       "verdict": "NO-GO",
       "remainingApplicableGates": [
-        "G02",
         "G21"
       ]
     },
@@ -30,7 +28,6 @@
       "channel": "Public Web production",
       "verdict": "NO-GO",
       "remainingApplicableGates": [
-        "G02",
         "G13",
         "G21"
       ]
@@ -74,7 +71,6 @@
       "channel": "Combined production release",
       "verdict": "NO-GO",
       "remainingApplicableGates": [
-        "G02",
         "G12",
         "G13",
         "G14",
@@ -93,9 +89,9 @@
     "elapsedCandidateSoak": "IN PROGRESS"
   },
   "gateCounts": {
-    "PASS": 13,
-    "IN PROGRESS": 2,
+    "PASS": 14,
     "FAIL": 1,
+    "IN PROGRESS": 1,
     "BLOCKED": 5
   }
 }

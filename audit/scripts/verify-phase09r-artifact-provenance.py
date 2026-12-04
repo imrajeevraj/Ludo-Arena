@@ -129,6 +129,7 @@ def main():
             assert entry['sha256'] == digest(path) and entry['sizeBytes'] == path.stat().st_size
             packages.append({
                 **entry, 'path': path.as_posix(), 'platform': 'Web/PWA' if is_web else 'Android',
+                'applicationId': entry.get('applicationId'), 'artifactType': kind,
                 'versionName': original['version'], 'versionCode': None if is_web else 1,
                 'buildConfiguration': f'production,{edition}' if is_web else kind,
                 'builtAt': built_at, 'sourceCommit': original['checkoutHead'],

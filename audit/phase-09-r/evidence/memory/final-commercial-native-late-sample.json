@@ -1,0 +1,12 @@
+﻿{
+    "observedAt":  "2026-12-04T02:50:29.1923861+05:30",
+    "scope":  "Later sample of active eight-player QA match on the same emulator",
+    "installedSha256":  "bfca1f5fa40645cd44f04f3c39ef016a72127e41e3330be530e8674ccef229aa",
+    "players":  8,
+    "rolls":  846,
+    "entries":  [
+                    "Native Heap:    17628                          18588",
+                    "Graphics:        0                              0",
+                    "TOTAL PSS:   120525            TOTAL RSS:   281988       TOTAL SWAP PSS:      137"
+                ]
+}

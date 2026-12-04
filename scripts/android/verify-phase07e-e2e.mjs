@@ -129,7 +129,8 @@ export async function verifyExpandedAndroid({ adb, adbScreencap, connectWebViewC
         recording = undefined;
 
         if (process.argv.includes('--phase09r-interruptions')) {
-          samples.interruptions = [];
+          samples.interruptions = evidence.motionInterruptionChecks = [];
+          const rollUncommitted = save => save.engine.stats.totalRolls === active.engine.stats.totalRolls;
           const rolledOnce = save => save.engine.stats.totalRolls === active.engine.stats.totalRolls + 1;
           for (const scenario of [{ stage: 'dice', face: 1, position: 13 },
             { stage: 'forward', face: 6, position: 18 }]) {
@@ -137,21 +138,21 @@ export async function verifyExpandedAndroid({ adb, adbScreencap, connectWebViewC
             page = await restart({ ...travel, revision: read().revision + 1 });
             await page.waitForSelector(field);
             await watchMotion(page, scenario.face);
-            if (scenario.stage === 'forward') await page.click('.move-choice');
+            const retainedSelection = save => rollUncommitted(save) && save.engine.phase === 'SELECTING_TOKEN' &&
+              save.engine.dice === scenario.face && save.engine.players[0].tokens[0] === 12;
+            if (scenario.stage === 'forward') {
+              await waitFor(read, retainedSelection);
+              await page.click('.move-choice');
+            }
             await waitFor(() => motion(page), effects => effects[scenario.stage]?.startMs);
             const beforeStop = await waitFor(read, save => scenario.stage === 'dice'
-              ? save.engine.pendingRoll?.dice === scenario.face &&
-                save.engine.stats.totalRolls === active.engine.stats.totalRolls
-              : rolledOnce(save) && save.engine.phase === 'SELECTING_TOKEN' &&
-                save.engine.dice === scenario.face && save.engine.players[0].tokens[0] === 12);
+              ? save.engine.pendingRoll?.dice === scenario.face && rollUncommitted(save)
+              : retainedSelection(save));
             assert.equal((await motion(page))[scenario.stage].endMs, undefined);
             page = await restart();
             await page.waitForSelector(field);
             if (scenario.stage === 'forward') {
-              const pending = await waitFor(read, save => save.engine.phase === 'SELECTING_TOKEN');
-              assert.equal(pending.engine.players[0].tokens[0], 12);
-              assert.equal(pending.engine.dice, scenario.face);
-              assert.ok(rolledOnce(pending));
+              await waitFor(read, retainedSelection);
               await page.click('.move-choice');
             }
             const restored = await waitFor(read, save => save.engine.players[0].tokens[0] === scenario.position);

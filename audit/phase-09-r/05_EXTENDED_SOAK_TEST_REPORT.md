@@ -12,6 +12,6 @@ The required elapsed workloads reached their durations on the exact Phase 09 opt
 
 The original offline attempt stopped at a contradictory checkpoint ranking. The harness now waits for the durable ranking checkpoint and the full retry completed. The original failed run is retained.
 
-The rebuilt Commercial PWA triggered a replacement offline run. Latest verdict **IN PROGRESS**, 0.2167 of 8 elapsed hours recorded. The Personal workload runs and independent original AI engine soak retain their original scope.
+The rebuilt Commercial PWA triggered a replacement offline run. Latest verdict **IN PROGRESS**, 5.5079 of 8 elapsed hours recorded. The earliest scheduled completion is 2026-12-04T09:45:39.842089+05:30. The Personal workload runs and independent original AI engine soak retain their original scope.
 
 [soak-test-register](soak-test-register.json) [soak-test-results](soak-test-results.json) [candidate-offline](evidence/soak-tests/candidate-offline.ndjson)

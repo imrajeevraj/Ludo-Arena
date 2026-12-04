@@ -34,6 +34,14 @@
     "notes": []
   },
   "commercialIncompatibleSaveRejections": 1000,
+  "commercialNativeBridge": {
+    "origin": "https://localhost",
+    "checkpointBackend": "atomic-file",
+    "unknownKeyRejected": true,
+    "otherEditionKeyRejected": true,
+    "preferencesPluginRegistered": false,
+    "metaCspPresent": true
+  },
   "evidence": [
     "evidence/security/edition-isolation.json",
     "evidence/artifacts/final-commercial-payload.json",

@@ -14,4 +14,6 @@ Phase 09 reported 33.4–50.1 ms for its comparable acceptance window. The Phase
 
 The raw records retain p50, p95, p99, maximum, estimated dropped-frame ratio, scheduler durations, reverse and simultaneous captures, exact Home and ranking results. Peak default motion-stage p95 reached 533.4 ms.
 
+The rebuilt Commercial diagnostic recorded 83.4 ms idle p95. The functional fixtures reported **PASS**. Default six-step movement p95 was 100.0 ms.
+
 [android-performance-results](android-performance-results.json) [baseline-host-native-profile](evidence/performance/baseline-host-native-profile.json) [software-swiftshader-native-profile](evidence/performance/software-swiftshader-native-profile.json)

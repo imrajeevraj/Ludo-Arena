@@ -169,12 +169,18 @@ def final_soak_status(soaks):
     original_rows = retain_ndjson(Path(original['log']), original_log)
     retry = read(COMMERCIAL_RETRY / 'invocation.json')
     retry_result = read(COMMERCIAL_RETRY / 'launcher-result.json')
+    supervisor_evidence = read(RAW / 'soak-tests/commercial-offline-supervisor-interruption.json')
+    host_continuity = read(RAW / 'soak-tests/commercial-offline-retry-host-continuity.json')
+    active_guard = read(COMMERCIAL_RETRY / 'host-guard.json')
     if retry:
         assert all(retry[key] == original[key] for key in ('sourceCommit', 'archiveSha256', 'manifestSha256', 'durationSeconds'))
         write_path = RAW / 'artifacts/commercial-offline-retry-invocation.json'
         shutil.copyfile(COMMERCIAL_RETRY / 'invocation.json', write_path)
     if retry_result:
         shutil.copyfile(COMMERCIAL_RETRY / 'launcher-result.json', RAW / 'artifacts/commercial-offline-retry-result.json')
+    if retry and active_guard:
+        assert active_guard['pid'] == retry['pid'] and active_guard['archiveSha256'] == retry['archiveSha256']
+        shutil.copyfile(COMMERCIAL_RETRY / 'host-guard.json', RAW / 'artifacts/commercial-offline-retry-host-guard.json')
     invocation = retry or original
     site = Path('dist/phase09r-final-web/commercial/browser')
     manifest_file = site / 'ngsw.json'
@@ -199,16 +205,23 @@ def final_soak_status(soaks):
     elif terminal.get('status') == 'PASS' and terminal['elapsedMs'] >= terminal['requiredMs']:
         evidence_ok = (terminal['totals']['completedMatches'] > 0 and terminal['totals']['savedAndResumed'] > 0
                        and (not retry or rows[0]['elapsedMs'] < 120_000 and maximum_gap < 120_000))
-        if not retry or retry_result:
+        if retry and host_continuity:
+            assert host_continuity['pid'] == retry['pid'] and host_continuity['archiveSha256'] == retry['archiveSha256']
+            assert host_continuity['terminalRecordedAt'] == terminal['timestamp']
+            evidence_ok = evidence_ok and host_continuity['status'] == 'PASS'
+        if not retry or host_continuity:
             status = 'PASS' if evidence_ok else 'FAIL'
     update = {'status': status, 'invocation': invocation, 'lastObservation': terminal,
               'maximumHeartbeatGapMs': maximum_gap, 'launcherResult': retry_result or None,
+              'hostContinuity': host_continuity or None, 'activeGuard': active_guard or None,
               'earliestCompletion': (datetime.fromisoformat(invocation['startedAt']) +
                                      timedelta(seconds=invocation['durationSeconds'])).isoformat(),
               'heartbeatsAndTerminalRecords': len(rows), 'evidence': relative(retained) if rows else invocation['log']}
     if interruption:
         update['interruptedAttempt'] = {**interruption, 'evidence': relative(original_log)}
         update['interruptionReceipt'] = relative(interruption_path)
+    if supervisor_evidence:
+        update['supervisorInterruption'] = supervisor_evidence
     soaks['newCommercialOffline'] = update
     soaks.setdefault('priorCandidateStatus', soaks['status'])
     soaks['status'] = soaks['finalCandidateStatus'] = status
@@ -719,13 +732,24 @@ def build_markdown(base, summary, gates, qa, native, ai, pwa, security, persiste
                 f"\n\nThe first rebuilt Commercial run stopped after {last['elapsedMs'] / 3_600_000:.4f} "
                 f"elapsed hours, with {last['totals']['completedMatches']} completed matches. Its process was absent "
                 "and the log had no terminal receipt. Windows recorded a sleep and wake event shortly after the last heartbeat. "
-                "The process exit cause is unconfirmed. A one-time Windows task starts the continuous retry from zero "
-                "and requests system wakefulness only during that run.")
+                "The process exit cause is unconfirmed. A one-time Windows task started an independent retry from zero "
+                "with a temporary wake request.")
+        if updated_soak.get('supervisorInterruption'):
+            interruption_note += (
+                "\n\nThe retry's first supervisory process exited early. The same QA process continued "
+                "to emit heartbeats.")
+            if updated_soak.get('activeGuard'):
+                interruption_note += " A wake monitor reattached to the same QA process."
+        observation = updated_soak['lastObservation']
+        if observation.get('status') == 'FAIL':
+            reason = observation.get('error', '').splitlines()[0] if observation.get('error') else 'See the terminal receipt.'
+            failure_note = f" The terminal receipt records `{reason}` with {observation.get('totals', {}).get('completedMatches', 0)} completed matches."
+        else:
+            failure_note = ""
         soak_update = (
             interruption_note +
             f"\n\nThe rebuilt Commercial PWA triggered a replacement offline run. Latest verdict "
-            f"**{updated_soak['status']}**, {elapsed:.4f} of 8 elapsed hours recorded. "
-            f"The earliest scheduled completion is {updated_soak['earliestCompletion']}. "
+            f"**{updated_soak['status']}**, {elapsed:.4f} of 8 elapsed hours recorded. {failure_note} "
             "The Personal workload runs and independent original AI engine soak retain their original scope.")
     final_payload = read(RAW / 'artifacts/final-commercial-payload.json')
     final_web = 'evidence/artifacts/final-commercial-payload.json' if final_payload else 'evidence/artifacts/reproduction.json'

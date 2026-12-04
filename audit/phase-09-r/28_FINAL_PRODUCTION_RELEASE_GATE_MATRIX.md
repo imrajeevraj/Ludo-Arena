@@ -16,7 +16,7 @@ Each gate identifies its original acceptance requirement, actual observation, sc
 | G10 | Persistence integrity | PASS | [persistence-integrity-results](persistence-integrity-results.json) |
 | G11 | Career integrity | PASS | [persistence-integrity-results](persistence-integrity-results.json) |
 | G12 | Android performance | FAIL | [android-performance-results](android-performance-results.json) |
-| G13 | Extended soak testing | IN PROGRESS | [soak-test-register](soak-test-register.json) [soak-test-results](soak-test-results.json) |
+| G13 | Extended soak testing | FAIL | [soak-test-register](soak-test-register.json) [soak-test-results](soak-test-results.json) |
 | G14 | Physical-device qualification | BLOCKED | [physical-device-results](physical-device-results.json) |
 | G15 | Human TalkBack qualification | BLOCKED | [14_TALKBACK_MANUAL_QUALIFICATION](14_TALKBACK_MANUAL_QUALIFICATION.md) |
 | G16 | Hardware feedback | BLOCKED | [12_PHYSICAL_DEVICE_QUALIFICATION_REPORT](12_PHYSICAL_DEVICE_QUALIFICATION_REPORT.md) [android-performance-results](android-performance-results.json) |

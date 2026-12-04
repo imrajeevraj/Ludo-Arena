@@ -12,7 +12,7 @@
         "baseline-verification.json"
       ],
       "testedCommit": "dd0686d920fae75064a126aecfb6975325a7c0f4",
-      "verificationCommit": "f81236c7f71087a9b86410bb38f0b7f1e98e6c4a",
+      "verificationCommit": "eba8e8a940a0e266a745e4f2f02392f9c518d605",
       "applicability": [
         "Web",
         "PWA",
@@ -42,7 +42,7 @@
         "dd0686d920fae75064a126aecfb6975325a7c0f4",
         "54e0c8317d774d6a9c164d7a39dc216540ce4cdb"
       ],
-      "verificationCommit": "f81236c7f71087a9b86410bb38f0b7f1e98e6c4a",
+      "verificationCommit": "eba8e8a940a0e266a745e4f2f02392f9c518d605",
       "applicability": [
         "Web",
         "PWA",
@@ -65,7 +65,7 @@
         "evidence/test-runs/coverage-full-suite.json"
       ],
       "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
-      "verificationCommit": "f81236c7f71087a9b86410bb38f0b7f1e98e6c4a",
+      "verificationCommit": "eba8e8a940a0e266a745e4f2f02392f9c518d605",
       "applicability": [
         "Web",
         "PWA",
@@ -95,7 +95,7 @@
         "dd0686d920fae75064a126aecfb6975325a7c0f4",
         "54e0c8317d774d6a9c164d7a39dc216540ce4cdb"
       ],
-      "verificationCommit": "f81236c7f71087a9b86410bb38f0b7f1e98e6c4a",
+      "verificationCommit": "eba8e8a940a0e266a745e4f2f02392f9c518d605",
       "applicability": [
         "Web",
         "PWA",
@@ -116,7 +116,7 @@
         "release-manifest.json"
       ],
       "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
-      "verificationCommit": "f81236c7f71087a9b86410bb38f0b7f1e98e6c4a",
+      "verificationCommit": "eba8e8a940a0e266a745e4f2f02392f9c518d605",
       "applicability": [
         "Web",
         "PWA",
@@ -134,7 +134,7 @@
         "browser-verification-results.json"
       ],
       "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
-      "verificationCommit": "f81236c7f71087a9b86410bb38f0b7f1e98e6c4a",
+      "verificationCommit": "eba8e8a940a0e266a745e4f2f02392f9c518d605",
       "applicability": [
         "Web",
         "PWA"
@@ -160,7 +160,7 @@
         "pwa-verification-results.json"
       ],
       "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
-      "verificationCommit": "f81236c7f71087a9b86410bb38f0b7f1e98e6c4a",
+      "verificationCommit": "eba8e8a940a0e266a745e4f2f02392f9c518d605",
       "applicability": [
         "PWA"
       ]
@@ -191,7 +191,7 @@
         "final-verification-matrix.json"
       ],
       "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
-      "verificationCommit": "f81236c7f71087a9b86410bb38f0b7f1e98e6c4a",
+      "verificationCommit": "eba8e8a940a0e266a745e4f2f02392f9c518d605",
       "applicability": [
         "Web",
         "PWA",
@@ -212,7 +212,7 @@
         "ai-performance-results.json"
       ],
       "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
-      "verificationCommit": "f81236c7f71087a9b86410bb38f0b7f1e98e6c4a",
+      "verificationCommit": "eba8e8a940a0e266a745e4f2f02392f9c518d605",
       "applicability": [
         "Web",
         "PWA",
@@ -236,7 +236,7 @@
         "persistence-integrity-results.json"
       ],
       "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
-      "verificationCommit": "f81236c7f71087a9b86410bb38f0b7f1e98e6c4a",
+      "verificationCommit": "eba8e8a940a0e266a745e4f2f02392f9c518d605",
       "applicability": [
         "Web",
         "PWA",
@@ -272,7 +272,7 @@
         "persistence-integrity-results.json"
       ],
       "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
-      "verificationCommit": "f81236c7f71087a9b86410bb38f0b7f1e98e6c4a",
+      "verificationCommit": "eba8e8a940a0e266a745e4f2f02392f9c518d605",
       "applicability": [
         "Web",
         "PWA",
@@ -305,7 +305,7 @@
         "dd0686d920fae75064a126aecfb6975325a7c0f4",
         "54e0c8317d774d6a9c164d7a39dc216540ce4cdb"
       ],
-      "verificationCommit": "f81236c7f71087a9b86410bb38f0b7f1e98e6c4a",
+      "verificationCommit": "eba8e8a940a0e266a745e4f2f02392f9c518d605",
       "applicability": [
         "Android"
       ]
@@ -313,12 +313,12 @@
     {
       "id": "G13",
       "title": "Extended soak testing",
-      "verdict": "IN PROGRESS",
+      "verdict": "FAIL",
       "requirement": "Five elapsed 8/8/8/4/8-hour workloads on applicable candidate payloads",
       "actual": {
         "priorCompletedModes": 5,
         "updatedCommercialOffline": {
-          "status": "IN PROGRESS",
+          "status": "FAIL",
           "invocation": {
             "edition": "commercial",
             "mode": "offline",
@@ -334,27 +334,33 @@
           "lastObservation": {
             "edition": "commercial",
             "mode": "offline",
-            "status": "RUNNING",
+            "status": "FAIL",
             "requiredMs": 28800000,
-            "elapsedMs": 106526,
-            "timestamp": "2026-12-04T05:33:47.066Z",
+            "elapsedMs": 11207376,
+            "timestamp": "2026-12-04T08:38:47.924Z",
             "totals": {
-              "completedMatches": 0,
-              "restarts": 0,
-              "savedAndResumed": 1,
+              "completedMatches": 10,
+              "restarts": 10,
+              "savedAndResumed": 167,
               "foregrounds": 0,
-              "rolls": 0,
-              "moves": 0,
-              "captures": 0
+              "rolls": 12531,
+              "moves": 10356,
+              "captures": 485
             },
-            "currentRolls": 116,
-            "currentMoves": 81,
-            "browserVersion": "159.0.8154.6"
+            "error": "locator.click: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Save and exit', exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" class=\"game-icon-btn\" aria-label=\"Save and exit\" _ngcontent-ng-c3707511677=\"\">←</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n"
           },
-          "maximumHeartbeatGapMs": 60288,
+          "maximumHeartbeatGapMs": 101666,
           "launcherResult": null,
+          "hostContinuity": null,
+          "activeGuard": {
+            "observedAt": "2026-12-04T12:06:32.8713564+05:30",
+            "pid": 18600,
+            "sourceCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
+            "archiveSha256": "dcabc8d1344c57e1952eda65a080fd45a4465a44e2f62e1db5558da239b789b9",
+            "temporaryWakeRequestAcquired": true
+          },
           "earliestCompletion": "2026-12-04T19:01:46.124401+05:30",
-          "heartbeatsAndTerminalRecords": 2,
+          "heartbeatsAndTerminalRecords": 185,
           "evidence": "evidence/soak-tests/commercial-offline-retry.ndjson",
           "interruptedAttempt": {
             "observedAt": "2026-12-04T11:01:07.0467585+05:30",
@@ -407,7 +413,7 @@
         "dd0686d920fae75064a126aecfb6975325a7c0f4",
         "54e0c8317d774d6a9c164d7a39dc216540ce4cdb"
       ],
-      "verificationCommit": "f81236c7f71087a9b86410bb38f0b7f1e98e6c4a",
+      "verificationCommit": "eba8e8a940a0e266a745e4f2f02392f9c518d605",
       "applicability": [
         "Web",
         "PWA",
@@ -425,7 +431,7 @@
         "physical-device-results.json"
       ],
       "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
-      "verificationCommit": "f81236c7f71087a9b86410bb38f0b7f1e98e6c4a",
+      "verificationCommit": "eba8e8a940a0e266a745e4f2f02392f9c518d605",
       "applicability": [
         "Android"
       ]
@@ -441,7 +447,7 @@
         "14_TALKBACK_MANUAL_QUALIFICATION.md"
       ],
       "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
-      "verificationCommit": "f81236c7f71087a9b86410bb38f0b7f1e98e6c4a",
+      "verificationCommit": "eba8e8a940a0e266a745e4f2f02392f9c518d605",
       "applicability": [
         "Android"
       ]
@@ -461,7 +467,7 @@
         "android-performance-results.json"
       ],
       "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
-      "verificationCommit": "f81236c7f71087a9b86410bb38f0b7f1e98e6c4a",
+      "verificationCommit": "eba8e8a940a0e266a745e4f2f02392f9c518d605",
       "applicability": [
         "Android"
       ]
@@ -480,7 +486,7 @@
         "edition-isolation-results.json"
       ],
       "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
-      "verificationCommit": "f81236c7f71087a9b86410bb38f0b7f1e98e6c4a",
+      "verificationCommit": "eba8e8a940a0e266a745e4f2f02392f9c518d605",
       "applicability": [
         "Web",
         "PWA",
@@ -505,7 +511,7 @@
         "security-verification.json"
       ],
       "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
-      "verificationCommit": "f81236c7f71087a9b86410bb38f0b7f1e98e6c4a",
+      "verificationCommit": "eba8e8a940a0e266a745e4f2f02392f9c518d605",
       "applicability": [
         "Web",
         "PWA",
@@ -524,7 +530,7 @@
         "21_PRODUCTION_SIGNING_REPORT.md"
       ],
       "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
-      "verificationCommit": "f81236c7f71087a9b86410bb38f0b7f1e98e6c4a",
+      "verificationCommit": "eba8e8a940a0e266a745e4f2f02392f9c518d605",
       "applicability": [
         "Android"
       ]
@@ -545,7 +551,7 @@
         "dd0686d920fae75064a126aecfb6975325a7c0f4",
         "54e0c8317d774d6a9c164d7a39dc216540ce4cdb"
       ],
-      "verificationCommit": "f81236c7f71087a9b86410bb38f0b7f1e98e6c4a",
+      "verificationCommit": "eba8e8a940a0e266a745e4f2f02392f9c518d605",
       "applicability": [
         "Web",
         "PWA",
@@ -568,7 +574,7 @@
         "evidence/artifacts/remote-api.json"
       ],
       "testedCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
-      "verificationCommit": "f81236c7f71087a9b86410bb38f0b7f1e98e6c4a",
+      "verificationCommit": "eba8e8a940a0e266a745e4f2f02392f9c518d605",
       "applicability": [
         "Web",
         "PWA",

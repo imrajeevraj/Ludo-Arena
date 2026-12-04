@@ -86,12 +86,11 @@
     "webBrowser": "PASS",
     "pwaInstallAndUpdate": "PASS",
     "androidFrameTiming": "FAIL",
-    "elapsedCandidateSoak": "IN PROGRESS"
+    "elapsedCandidateSoak": "FAIL"
   },
   "gateCounts": {
     "PASS": 14,
-    "FAIL": 1,
-    "IN PROGRESS": 1,
+    "FAIL": 2,
     "BLOCKED": 5
   }
 }

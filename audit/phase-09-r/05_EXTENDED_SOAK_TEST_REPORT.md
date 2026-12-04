@@ -12,9 +12,9 @@ The required elapsed workloads reached their durations on the exact Phase 09 opt
 
 The original offline attempt stopped at a contradictory checkpoint ranking. The harness now waits for the durable ranking checkpoint and the full retry completed. The original failed run is retained.
 
-The first rebuilt Commercial run stopped after 7.3112 elapsed hours, with 26 completed matches. Its process was absent and the log had no terminal receipt. Windows recorded a sleep and wake event shortly after the last heartbeat. The process exit cause is unconfirmed. A one-time Windows task starts the continuous retry from zero and requests system wakefulness only during that run.
+The first rebuilt Commercial run stopped after 7.3112 elapsed hours, with 26 completed matches. Its process was absent and the log had no terminal receipt. Windows recorded a sleep and wake event shortly after the last heartbeat. The process exit cause is unconfirmed. A one-time Windows task started an independent retry from zero with a temporary wake request.
 
-The rebuilt Commercial PWA triggered a replacement offline run. Latest verdict **IN PROGRESS**, 0.0296 of 8 elapsed hours recorded. The earliest scheduled completion is 2026-12-04T19:01:46.124401+05:30. The Personal workload runs and independent original AI engine soak retain their original scope.
+The rebuilt Commercial PWA triggered a replacement offline run. Latest verdict **FAIL**, 3.1132 of 8 elapsed hours recorded.  The terminal receipt records `locator.click: Timeout 20000ms exceeded.` with 10 completed matches. The Personal workload runs and independent original AI engine soak retain their original scope.
 
 The original elapsed receipts retain the recorded roll, capture, replay and recovery counts. Aggregate moves and original per-process memory histories were unavailable. The independent Commercial retry records completed-match moves. The memory report keeps the host samples for the two Commercial attempts separate.
 

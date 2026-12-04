@@ -2,10 +2,10 @@
   "status": "PROVISIONAL_PUBLIC_NO_GO",
   "sourceCommit": "eba8e8a940a0e266a745e4f2f02392f9c518d605",
   "baseline": 46.8,
-  "final": 69.2,
-  "improvementPoints": 22.4,
-  "remainingRefinement": 30.8,
-  "verificationCoverage": 76.2,
+  "final": 71.6,
+  "improvementPoints": 24.8,
+  "remainingRefinement": 28.4,
+  "verificationCoverage": 78.6,
   "scores": {
     "before": {
       "Desktop Web": {
@@ -124,7 +124,7 @@
       },
       "Android Personal": {
         "points": 33,
-        "coverage": 54,
+        "coverage": 57,
         "checks": {
           "paths": null,
           "captures": true,
@@ -146,7 +146,7 @@
           "surfaces": null,
           "palettes": null,
           "focusContrast": null,
-          "haptics": null,
+          "haptics": false,
           "stack": true,
           "invalid": true,
           "layout": null,
@@ -318,8 +318,8 @@
         ]
       },
       "Android Personal": {
-        "points": 46,
-        "coverage": 62,
+        "points": 52,
+        "coverage": 68,
         "checks": {
           "paths": null,
           "captures": true,
@@ -341,25 +341,28 @@
           "surfaces": true,
           "palettes": null,
           "focusContrast": null,
-          "haptics": null,
+          "haptics": true,
           "stack": true,
           "invalid": true,
           "layout": null,
           "visible": null,
           "reverse": true,
           "homeOnce": true,
-          "medal": null
+          "medal": true
         },
         "evidence": [
           "evidence/native-final/performance/personal-native-profile.json",
           "evidence/native-ui/personal.json",
+          "evidence/native-matches/personal-2.json",
+          "evidence/native-matches/personal-5.json",
+          "evidence/native-matches/personal-7.json",
           "evidence/native-trace-personal.json",
           "evidence/native-ui/media-analysis.json"
         ]
       },
       "Android Commercial": {
-        "points": 44,
-        "coverage": 60,
+        "points": 50,
+        "coverage": 66,
         "checks": {
           "paths": null,
           "captures": true,
@@ -381,18 +384,21 @@
           "surfaces": true,
           "palettes": null,
           "focusContrast": null,
-          "haptics": null,
+          "haptics": true,
           "stack": true,
           "invalid": true,
           "layout": null,
           "visible": null,
           "reverse": true,
           "homeOnce": true,
-          "medal": null
+          "medal": true
         },
         "evidence": [
           "evidence/native-final/performance/commercial-native-profile.json",
           "evidence/native-ui/commercial.json",
+          "evidence/native-matches/commercial-2.json",
+          "evidence/native-matches/commercial-5.json",
+          "evidence/native-matches/commercial-7.json",
           "evidence/native-trace-commercial.json",
           "evidence/native-ui/media-analysis.json"
         ]
@@ -559,7 +565,56 @@
   ],
   "engineMatches": 700,
   "fullUiMatches": 7,
-  "androidFullMatches": [],
+  "androidFullMatches": [
+    [
+      "commercial",
+      2,
+      "PASS",
+      149,
+      128,
+      19306
+    ],
+    [
+      "commercial",
+      5,
+      "PASS",
+      742,
+      584,
+      85368
+    ],
+    [
+      "commercial",
+      7,
+      "PASS",
+      1430,
+      1135,
+      190734
+    ],
+    [
+      "personal",
+      2,
+      "PASS",
+      166,
+      117,
+      31119
+    ],
+    [
+      "personal",
+      5,
+      "PASS",
+      902,
+      713,
+      106081
+    ],
+    [
+      "personal",
+      7,
+      "PASS",
+      1340,
+      1112,
+      180567
+    ]
+  ],
   "media": [
     {
       "path": "evidence/desktop-before/game-mix.webm",
@@ -636,5 +691,6 @@
       "bytes": 25335859,
       "sha256": "18a3272651c9b00c47a9ec7cd23390268996fe21e6f95875db6eaec023be15eb"
     }
-  ]
+  ],
+  "androidMemorySamples": 10
 }

@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "buildTools": "36.1.0",
+  "packages": [
+    {
+      "edition": "personal",
+      "sha256": "365f24a621d38d0abb36fcd633500d63b8e933c9fc48aaf1c02c269e718075fc",
+      "zipAlignment": "PASS"
+    },
+    {
+      "edition": "commercial",
+      "sha256": "84b6befedead357e3a63870602b63327e21d5b6b28b3f08932c0745d616766f4",
+      "zipAlignment": "PASS",
+      "commercialJavaScriptFilesScanned": 46
+    }
+  ],
+  "commercialWebScriptsScanned": 44,
+  "compiledUnequalProbabilityMarkersFound": 0
+}

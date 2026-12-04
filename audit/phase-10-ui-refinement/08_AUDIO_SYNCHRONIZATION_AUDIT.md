@@ -18,6 +18,8 @@ The final desktop trace paired 50 voiced landing and impact callbacks with oscil
 
 ## Android audio tracks
 
+The baseline Android six-step trace recorded two native roll impacts and two dice landing impacts. On both final APKs each animated six-step fixture dispatched one light impact and one medium impact before the first hop. These are native bridge calls captured on the emulator.
+
 The emulator captured VP9 video and Vorbis audio for both APKs. The Personal recording contained a measurable signal and no decoded full-scale samples. Commercial software oscillator starts were observed directly in the WebView, but the captured track remained below the analysis threshold. The recordings therefore establish gameplay and a limited Personal software output sample. Physical speaker alignment and Commercial recorded loudness remain unverified.
 
 [Personal Android gameplay](evidence/native-ui/personal-gameplay.webm) · [Commercial Android gameplay](evidence/native-ui/commercial-gameplay.webm) · [Decoded streams](evidence/native-ui/media-analysis.json) · [Commercial WebView oscillator trace](evidence/native-trace-commercial.json)

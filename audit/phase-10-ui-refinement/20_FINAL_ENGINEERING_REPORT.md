@@ -2,7 +2,7 @@
 
 ## A. UI refinement status
 
-Provisional baseline **46.80%**, final **69.20%**, change **+22.40 percentage points**. Remaining refinement is **30.80%**. Verification coverage is **76.20%**, leaving **23.80%** unverified. New platform evidence contributes to the change alongside product fixes. The 98% target remains unmet.
+Provisional baseline **46.80%**, final **71.60%**, change **+24.80 percentage points**. Remaining refinement is **28.40%**. Verification coverage is **78.60%**, leaving **21.40%** unverified. New platform evidence contributes to the change alongside product fixes. The 98% target remains unmet.
 
 ## B. Platform scores
 
@@ -11,8 +11,8 @@ Provisional baseline **46.80%**, final **69.20%**, change **+22.40 percentage po
 | Desktop Web | 74 | 93 | 93 |
 | Mobile Web | 74 | 93 | 93 |
 | PWA | 53 | 70 | 73 |
-| Android Personal | 33 | 46 | 62 |
-| Android Commercial | 0 | 44 | 60 |
+| Android Personal | 33 | 52 | 68 |
+| Android Commercial | 0 | 50 | 66 |
 
 ## C. Animation quality
 
@@ -50,6 +50,8 @@ Runtime source commit `eba8e8a940a0e266a745e4f2f02392f9c518d605` includes the in
 | commercial | com.smvmsoftware.ludoarena.commercial | 4527835 | 84b6befedead357e3a63870602b63327e21d5b6b28b3f08932c0745d616766f4 |
 
 ## H. Release qualification
+
+Both final APKs completed offline Classic, Hexagonal and Octagonal matches using Reduced Motion. Both editions passed 200 confirmed foreground transitions and retained match and Career data after upgrade.
 
 **Public production NO-GO.** The artifacts support internal QA. Native frame timing, physical handheld accessibility, tactile and speaker verification, Commercial eight-hour offline qualification, production signing and repository release controls remain open.
 

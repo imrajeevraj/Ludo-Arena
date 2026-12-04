@@ -247,7 +247,7 @@
       },
       "Android Personal": {
         "points": 33,
-        "coverage": 54,
+        "coverage": 57,
         "checks": {
           "paths": null,
           "captures": true,
@@ -269,7 +269,7 @@
           "surfaces": null,
           "palettes": null,
           "focusContrast": null,
-          "haptics": null,
+          "haptics": false,
           "stack": true,
           "invalid": true,
           "layout": null,
@@ -441,8 +441,8 @@
         ]
       },
       "Android Personal": {
-        "points": 46,
-        "coverage": 62,
+        "points": 52,
+        "coverage": 68,
         "checks": {
           "paths": null,
           "captures": true,
@@ -464,25 +464,28 @@
           "surfaces": true,
           "palettes": null,
           "focusContrast": null,
-          "haptics": null,
+          "haptics": true,
           "stack": true,
           "invalid": true,
           "layout": null,
           "visible": null,
           "reverse": true,
           "homeOnce": true,
-          "medal": null
+          "medal": true
         },
         "evidence": [
           "evidence/native-final/performance/personal-native-profile.json",
           "evidence/native-ui/personal.json",
+          "evidence/native-matches/personal-2.json",
+          "evidence/native-matches/personal-5.json",
+          "evidence/native-matches/personal-7.json",
           "evidence/native-trace-personal.json",
           "evidence/native-ui/media-analysis.json"
         ]
       },
       "Android Commercial": {
-        "points": 44,
-        "coverage": 60,
+        "points": 50,
+        "coverage": 66,
         "checks": {
           "paths": null,
           "captures": true,
@@ -504,18 +507,21 @@
           "surfaces": true,
           "palettes": null,
           "focusContrast": null,
-          "haptics": null,
+          "haptics": true,
           "stack": true,
           "invalid": true,
           "layout": null,
           "visible": null,
           "reverse": true,
           "homeOnce": true,
-          "medal": null
+          "medal": true
         },
         "evidence": [
           "evidence/native-final/performance/commercial-native-profile.json",
           "evidence/native-ui/commercial.json",
+          "evidence/native-matches/commercial-2.json",
+          "evidence/native-matches/commercial-5.json",
+          "evidence/native-matches/commercial-7.json",
           "evidence/native-trace-commercial.json",
           "evidence/native-ui/media-analysis.json"
         ]

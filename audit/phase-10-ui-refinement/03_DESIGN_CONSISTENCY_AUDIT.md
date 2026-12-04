@@ -11,3 +11,7 @@ The 800-pixel tablet capture showed default names reduced to initials beside the
 | pwa-final | 105 | 0 | 0 |
 
 [Before](evidence/layout-before/five-at-800.png) · [After](evidence/layout-personal/five-at-800.png) · [Light theme settings](evidence/workflows/screenshots/settings-light-after.png)
+
+A settled repeat waited for the board itself at each viewport and recorded 106 clipped default-name instances in the baseline and zero in both final editions.
+
+[Settled baseline](evidence/settled-before/matrix.json) / [Settled Personal](evidence/settled-personal/matrix.json) / [Settled Commercial](evidence/settled-commercial/matrix.json)

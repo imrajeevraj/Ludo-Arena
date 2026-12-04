@@ -23,3 +23,16 @@ Three Perfetto recordings on the exact Commercial APK contained 27 late matching
 The latest software evidence identifies missed deadlines at both levels. It does not isolate the share attributable to WebView, native composition or the emulator host. Shader and display behavior still need a physical-device run.
 
 [Perfetto aggregation and trace digests](evidence/native-trace-retry/performance/frame-timeline-analysis.json) · [System-only profile](evidence/native-trace-retry/performance/phase10-commercial-frame-native-profile.json) · [Interrupted combined profile](evidence/native-diagnostics/performance/phase10-commercial-diagnostics-native-profile.json)
+
+## Match process memory
+
+| Application ID | PID | Samples | Minimum PSS KiB | Maximum PSS KiB | Minimum RSS KiB | Maximum RSS KiB |
+| --- | --- | --- | --- | --- | --- | --- |
+| com.smvmsoftware.ludoarena | 4524 | 2 | 126991 | 133549 | 277260 | 284496 |
+| com.smvmsoftware.ludoarena | 7796 | 3 | 130084 | 136550 | 281520 | 288708 |
+| com.smvmsoftware.ludoarena.commercial | 13279 | 2 | 108050 | 113571 | 277588 | 287596 |
+| com.smvmsoftware.ludoarena.commercial | 16007 | 3 | 111788 | 118539 | 281912 | 289888 |
+
+Samples were taken about once a minute during fresh-emulator matches. Each process is listed separately. These measurements cover the Android application process. The WebView renderer and host allocations have separate accounting, and retained-heap stability requires longer observation.
+
+[Raw Android memory samples](evidence/native-match-resources.ndjson)

@@ -1,14 +1,14 @@
 # Weighted UI scorecard
 
-Provisional baseline **46.80%**, final **69.20%**, change **+22.40 percentage points**. Remaining refinement is **30.80%**. Verification coverage is **76.20%**, leaving **23.80%** unverified. New platform evidence contributes to the change alongside product fixes. The 98% target remains unmet.
+Provisional baseline **46.80%**, final **71.60%**, change **+24.80 percentage points**. Remaining refinement is **28.40%**. Verification coverage is **78.60%**, leaving **21.40%** unverified. New platform evidence contributes to the change alongside product fixes. The 98% target remains unmet.
 
 | Platform | Baseline / 100 | Final / 100 | Final coverage % |
 | --- | --- | --- | --- |
 | Desktop Web | 74 | 93 | 93 |
 | Mobile Web | 74 | 93 | 93 |
 | PWA | 53 | 70 | 73 |
-| Android Personal | 33 | 46 | 62 |
-| Android Commercial | 0 | 44 | 60 |
+| Android Personal | 33 | 52 | 68 |
+| Android Commercial | 0 | 50 | 66 |
 
 P = pass, F = fail, U = unverified. Each cell shows baseline → final. Each passing subcriterion earns its full predefined weight. The baseline Commercial Android runtime has no directly comparable instrumented measurements. Unverified weight earns zero.
 
@@ -63,7 +63,7 @@ P = pass, F = fail, U = unverified. Each cell shows baseline → final. Each pas
 
 | Subcriterion | Weight | Desktop Web | Mobile Web | PWA | Android Personal | Android Commercial |
 | --- | --- | --- | --- | --- | --- | --- |
-| haptics | 3 | F → P | F → P | F → P | U → U | U → U |
+| haptics | 3 | F → P | F → P | F → P | F → P | U → P |
 | stack | 3 | P → P | P → P | P → P | P → P | U → P |
 | invalid | 2 | P → P | P → P | P → P | P → P | U → P |
 
@@ -80,4 +80,4 @@ P = pass, F = fail, U = unverified. Each cell shows baseline → final. Each pas
 | --- | --- | --- | --- | --- | --- | --- |
 | reverse | 2 | P → P | P → P | P → P | P → P | U → P |
 | homeOnce | 2 | P → P | P → P | P → P | P → P | U → P |
-| medal | 3 | U → P | U → P | U → P | U → U | U → U |
+| medal | 3 | U → P | U → P | U → P | U → P | U → P |

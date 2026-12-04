@@ -15,3 +15,8 @@ The seeded engine campaign completed 700 matches with 863,966 rolls, including m
 | 8 | 1800 | 1481 | [5, 3, 1, 4, 7, 8, 6, 2] |
 
 [Unit and coverage log](evidence/unit.txt) · [Engine campaign](evidence/engine-matches.json) · [UI matches](evidence/match-recheck/timeline.json) · [Release harness](evidence/release-tests.txt) · [Historical browser report](evidence/historical/tests/personal-browser.json)
+
+
+Both APKs passed 16 KiB alignment checks. The prior fair-only policy scan found zero unequal-probability implementation markers across 44 Commercial Web scripts and 46 APK scripts. Both optimized Web editions passed CSP, Trusted Types, service-worker cache, recovery and update checks. Initial bundle sizes were 499.81 kB Personal and 498.05 kB Commercial against the 500 kB budget.
+
+[Package and compiled edition checks](evidence/package-policy.json) / [Commercial runtime](evidence/runtime-commercial.json) / [Personal runtime](evidence/runtime-personal.json)

@@ -11,7 +11,7 @@ ev=root/'evidence'
 def read(p):
  return json.loads(p.read_text(encoding='utf-8-sig')) if p.is_file() else None
 def write(p,text):
- p.write_text(text,encoding='utf-8')
+ p.write_text(text.rstrip()+'\n' if p.suffix=='.md' else text,encoding='utf-8')
 def tab(columns,rows):
  return '\n'.join('| '+' | '.join(map(str,row))+' |' for row in [columns,['---']*len(columns),*rows])
 def section(text,heading,body):
@@ -74,12 +74,26 @@ for side in ('before','final'):
     cap=[r for r in rows if r['name']=='reverse'];homes=[r for r in rows if r['name']=='home']
     checks.update(captures=len(cap)>=2 and all(r['expectedFinalState'] for r in cap),reverse=all(r['stages']['reverse']['durationMs']>0 for r in cap),
      home=all(r['expectedFinalState'] for r in homes),homeOnce=all(len(r['feedback']['homeCelebrations'])==1 for r in homes))
+    rolled=[r for r in rows if r.get('name')=='six-step' and r.get('speed')!='reduced']
+    def dice_impacts(run):
+     feedback=run['feedback']
+     first_hop=feedback['stageBoundariesMs']['forward'][0]
+     return [event['options']['style'] for event in feedback['haptics']
+             if event['method']=='impact' and event['ms']<first_hop]
+    if rolled:checks['haptics']=all(dice_impacts(r)==['LIGHT','MEDIUM'] for r in rolled)
    if side=='final':
     u=load('native-ui/'+ed+'.json')
     checks['brand']=len(next(r['packagedBrandResources'] for r in art['artifacts'] if r['edition']==ed))==4
     if u and u['status']=='PASS':
      checks['pips']=len(u['counts'])==7 and all(r['cubes']==list(range(1,7)) for r in u['counts'])
      checks['surfaces']=all((ev/'native-ui'/(ed+'-'+f+'.png')).is_file() for f in ['2','settings','setup'])
+    finals=[load(f'native-matches/{ed}-{n}.json') for n in (2,5,7)]
+    if all(finals) and report and report.get('status')=='PASS':
+     rank_proof=[row for row in report['results'] if row.get('name')=='rank']
+     medal_image=ev/'native-final/screenshots'/f'{ed}-8-after-rank.png'
+     checks['medal']=(all(m['status']=='PASS' and len(m['ranking'])==m['count'] for m in finals)
+                      and len(rank_proof)==3 and all(r['expectedFinalState'] for r in rank_proof)
+                      and medal_image.is_file())
   if platform=='PWA' or platform.startswith('Android'):
    prefix='offline-trace-' if platform=='PWA' else 'native-trace-'
    label='before' if side=='before' else ed
@@ -154,9 +168,20 @@ for f in sorted((ev/'native-matches').glob('*.json')):
  full.append([r['edition'],r['count'],r['status'],r.get('stats',{}).get('totalRolls','\u2014'),r.get('stats',{}).get('totalMoves','\u2014'),r.get('durationMs','\u2014')])
 if full:
  native_matches=tab(['Edition','Seats','Verdict','Rolls','Moves','Elapsed ms'],full)
+ match_notes = (
+  'The first attempt slowed to 15 rolls in the opening two-seat game and stopped. A fresh read-only emulator boot began an independent campaign. '
+  'Every match checked the APK digest, airplane mode, empty starting track, complete rankings and stable process identity. '
+  'The automated player chose the first available move and used the normal controls with Reduced Motion enabled.')
+ match_section = match_notes+'\n\n'+native_matches+'\n\n[Match receipts](evidence/native-matches) / [Interrupted checkpoint](evidence/native-match-interrupted.json)'
  if '## Complete Android matches' in text:
-  text=section(text,'Complete Android matches',native_matches+'\n\n[Match receipts](evidence/native-matches)')
- else:text=text.rstrip()+'\n\n## Complete Android matches\n\n'+native_matches+'\n\n[Match receipts](evidence/native-matches)\n'
+  text=section(text,'Complete Android matches',match_section)
+ else:text=text.rstrip()+'\n\n## Complete Android matches\n\n'+match_section+'\n'
+ if len(full)==6 and all(row[2]=='PASS' for row in full):
+  final_text=report.read_text(encoding='utf8')
+  summary_line='Both final APKs completed offline Classic, Hexagonal and Octagonal matches using Reduced Motion. Both editions passed 200 confirmed foreground transitions and retained match and Career data after upgrade.'
+  if summary_line not in final_text:
+   final_text=final_text.replace('**Public production NO-GO.**',summary_line+'\n\n**Public production NO-GO.**')
+   write(report,final_text)
 write(lifecycle,text)
 media=[]
 for p in sorted(ev.rglob('*')):
@@ -165,6 +190,22 @@ for p in sorted(ev.rglob('*')):
  with p.open('rb') as stream:
   media.append(dict(path=p.relative_to(root).as_posix(),bytes=p.stat().st_size,
                     sha256=hashlib.file_digest(stream,'sha256').hexdigest()))
-summary.update(androidLifecycle=life,androidFullMatches=full,media=media)
+resource_path=ev/'native-match-resources.ndjson'
+resource_samples=[]
+if resource_path.is_file():
+ resource_samples=[json.loads(line.lstrip(chr(65279))) for line in resource_path.read_text(encoding='utf-8-sig').splitlines() if line.strip()]
+if resource_samples:
+ resource_rows=[]
+ for pid in dict.fromkeys(r['pid'] for r in resource_samples):
+  group=[r for r in resource_samples if r['pid']==pid]
+  resource_rows.append([group[0]['edition'],pid,len(group),min(r['pssKiB'] for r in group),
+    max(r['pssKiB'] for r in group),min(r['rssKiB'] for r in group),max(r['rssKiB'] for r in group)])
+ resource_table=tab(['Application ID','PID','Samples','Minimum PSS KiB','Maximum PSS KiB','Minimum RSS KiB','Maximum RSS KiB'],resource_rows)
+ android=root/'11_ANDROID_PERFORMANCE_REPORT.md'
+ performance=android.read_text(encoding='utf8').split('\n## Match process memory')[0].rstrip()
+ performance+='\n\n## Match process memory\n\n'+resource_table+'\n\n'
+ performance+='Samples were taken about once a minute during fresh-emulator matches. Each process is listed separately. These measurements cover the Android application process. The WebView renderer and host allocations have separate accounting, and retained-heap stability requires longer observation.\n\n[Raw Android memory samples](evidence/native-match-resources.ndjson)\n'
+ write(android,performance)
+summary.update(androidLifecycle=life,androidFullMatches=full,androidMemorySamples=len(resource_samples),media=media)
 for p in (ev/'ui-refinement-summary.json',Path('dist/audit/ui-refinement-summary.json')):write(p,json.dumps(summary,indent=2))
 print(scoreTable)

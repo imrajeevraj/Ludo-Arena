@@ -9,5 +9,5 @@ The baseline is the supplied working tree above 148d025. It already contained se
 | Desktop Web | 74 | 93 | 93 |
 | Mobile Web | 74 | 93 | 93 |
 | PWA | 53 | 70 | 73 |
-| Android Personal | 33 | 46 | 62 |
-| Android Commercial | 0 | 44 | 60 |
+| Android Personal | 33 | 52 | 68 |
+| Android Commercial | 0 | 50 | 66 |

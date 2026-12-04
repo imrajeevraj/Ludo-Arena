@@ -83,7 +83,7 @@
     }
   ],
   "commercialOfflineHostProcessMemory": {
-    "samples": 64,
+    "samples": 78,
     "first": {
       "observedAt": "2026-12-03T21:07:18.7627853+00:00",
       "sourceCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
@@ -99,21 +99,21 @@
       "privateMemoryBytes": 475217920
     },
     "last": {
-      "observedAt": "2026-12-04T02:22:48.8007398+00:00",
+      "observedAt": "2026-12-04T03:33:00.5853809+00:00",
       "sourceCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
       "archiveSha256": "dcabc8d1344c57e1952eda65a080fd45a4465a44e2f62e1db5558da239b789b9",
-      "elapsedMs": 22028959,
+      "elapsedMs": 26240743,
       "processCount": 7,
       "processNames": [
         "node",
         "conhost",
         "chrome-headless-shell"
       ],
-      "workingSetBytes": 542531584,
-      "privateMemoryBytes": 684085248
+      "workingSetBytes": 593723392,
+      "privateMemoryBytes": 715907072
     },
     "minPrivateBytes": 386969600,
-    "maxPrivateBytes": 684085248,
+    "maxPrivateBytes": 736935936,
     "hourlyPrivateBytes": [
       {
         "elapsedHour": 0,
@@ -147,8 +147,13 @@
       },
       {
         "elapsedHour": 6,
-        "samples": 2,
-        "median": 680773632.0
+        "samples": 12,
+        "median": 658499584.0
+      },
+      {
+        "elapsedHour": 7,
+        "samples": 4,
+        "median": 697389056.0
       }
     ],
     "roleSnapshots": [
@@ -203,11 +208,161 @@
             "privateMemoryBytes": 454561792
           }
         ]
+      },
+      {
+        "observedAt": "2026-12-04T03:15:31.6443695+00:00",
+        "sourceCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
+        "archiveSha256": "dcabc8d1344c57e1952eda65a080fd45a4465a44e2f62e1db5558da239b789b9",
+        "elapsedMs": 25191826,
+        "processCount": 7,
+        "processNames": [
+          "node",
+          "conhost",
+          "chrome-headless-shell"
+        ],
+        "workingSetBytes": 555577344,
+        "privateMemoryBytes": 688656384,
+        "roles": [
+          {
+            "role": "node",
+            "count": 1,
+            "workingSetBytes": 104394752,
+            "privateMemoryBytes": 149041152
+          },
+          {
+            "role": "conhost",
+            "count": 1,
+            "workingSetBytes": 1540096,
+            "privateMemoryBytes": 2129920
+          },
+          {
+            "role": "browser",
+            "count": 1,
+            "workingSetBytes": 33042432,
+            "privateMemoryBytes": 26066944
+          },
+          {
+            "role": "gpu-process",
+            "count": 1,
+            "workingSetBytes": 17494016,
+            "privateMemoryBytes": 26824704
+          },
+          {
+            "role": "utility",
+            "count": 2,
+            "workingSetBytes": 21360640,
+            "privateMemoryBytes": 28803072
+          },
+          {
+            "role": "renderer",
+            "count": 1,
+            "workingSetBytes": 377745408,
+            "privateMemoryBytes": 455790592
+          }
+        ]
       }
     ],
     "roleEvidence": "evidence/memory/final-commercial-offline-process-roles.ndjson",
     "scope": "Host process tree totals including the local QA Node and browser processes",
     "evidence": "evidence/memory/final-commercial-offline-process-samples.ndjson"
+  },
+  "commercialOfflineRetryHostProcessMemory": {
+    "samples": 1,
+    "first": {
+      "observedAt": "2026-12-04T05:31:55.0377168+00:00",
+      "sourceCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
+      "archiveSha256": "dcabc8d1344c57e1952eda65a080fd45a4465a44e2f62e1db5558da239b789b9",
+      "elapsedMs": 8931,
+      "processCount": 2,
+      "processNames": [
+        "node",
+        "conhost"
+      ],
+      "workingSetBytes": 62500864,
+      "privateMemoryBytes": 30392320,
+      "roles": [
+        {
+          "role": "node",
+          "count": 1,
+          "workingSetBytes": 50192384,
+          "privateMemoryBytes": 28184576
+        },
+        {
+          "role": "conhost",
+          "count": 1,
+          "workingSetBytes": 12308480,
+          "privateMemoryBytes": 2207744
+        }
+      ]
+    },
+    "last": {
+      "observedAt": "2026-12-04T05:31:55.0377168+00:00",
+      "sourceCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
+      "archiveSha256": "dcabc8d1344c57e1952eda65a080fd45a4465a44e2f62e1db5558da239b789b9",
+      "elapsedMs": 8931,
+      "processCount": 2,
+      "processNames": [
+        "node",
+        "conhost"
+      ],
+      "workingSetBytes": 62500864,
+      "privateMemoryBytes": 30392320,
+      "roles": [
+        {
+          "role": "node",
+          "count": 1,
+          "workingSetBytes": 50192384,
+          "privateMemoryBytes": 28184576
+        },
+        {
+          "role": "conhost",
+          "count": 1,
+          "workingSetBytes": 12308480,
+          "privateMemoryBytes": 2207744
+        }
+      ]
+    },
+    "minPrivateBytes": 30392320,
+    "maxPrivateBytes": 30392320,
+    "hourlyPrivateBytes": [
+      {
+        "elapsedHour": 0,
+        "samples": 1,
+        "median": 30392320
+      }
+    ],
+    "roleSnapshots": [
+      {
+        "observedAt": "2026-12-04T05:31:55.0377168+00:00",
+        "sourceCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
+        "archiveSha256": "dcabc8d1344c57e1952eda65a080fd45a4465a44e2f62e1db5558da239b789b9",
+        "elapsedMs": 8931,
+        "processCount": 2,
+        "processNames": [
+          "node",
+          "conhost"
+        ],
+        "workingSetBytes": 62500864,
+        "privateMemoryBytes": 30392320,
+        "roles": [
+          {
+            "role": "node",
+            "count": 1,
+            "workingSetBytes": 50192384,
+            "privateMemoryBytes": 28184576
+          },
+          {
+            "role": "conhost",
+            "count": 1,
+            "workingSetBytes": 12308480,
+            "privateMemoryBytes": 2207744
+          }
+        ]
+      }
+    ],
+    "roleEvidence": null,
+    "scope": "Host process tree totals including the local QA Node and browser processes",
+    "evidence": "evidence/memory/commercial-offline-retry-process-samples.ndjson"
   },
   "browserSaveResumeCycles": {
     "personal": {
@@ -514,6 +669,7 @@
     "evidence/memory/final-commercial-native-late-sample.json",
     "evidence/memory/final-commercial-offline-process-samples.ndjson",
     "evidence/memory/final-commercial-offline-process-roles.ndjson",
+    "evidence/memory/commercial-offline-retry-process-samples.ndjson",
     "evidence/web-retained-heap/stability/commercial-offline-save-resume.json"
   ]
 }

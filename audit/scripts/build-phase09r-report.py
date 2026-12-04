@@ -14,6 +14,7 @@ import subprocess
 ROOT = Path('audit/phase-09-r')
 PRIOR = Path('audit/phase-09')
 RAW = ROOT / 'evidence'
+COMMERCIAL_RETRY = Path('dist/phase09r-commercial-offline-retry')
 EDITIONS = ('personal', 'commercial')
 AI_LIMITS = {'easy': 2, 'medium': 10, 'hard': 50, 'expert': 250}
 
@@ -159,38 +160,61 @@ def retain_ndjson(source, destination):
 
 
 def final_soak_status(soaks):
-    invocation = read(RAW / 'artifacts/commercial-final-soak-invocation.json')
-    if not invocation:
+    original = read(RAW / 'artifacts/commercial-final-soak-invocation.json')
+    if not original:
         return soaks['status'], None
+    interruption_path = RAW / 'soak-tests/commercial-offline-interruption.json'
+    interruption = read(interruption_path)
+    original_log = RAW / 'soak-tests/final-commercial-offline.ndjson'
+    original_rows = retain_ndjson(Path(original['log']), original_log)
+    retry = read(COMMERCIAL_RETRY / 'invocation.json')
+    retry_result = read(COMMERCIAL_RETRY / 'launcher-result.json')
+    if retry:
+        assert all(retry[key] == original[key] for key in ('sourceCommit', 'archiveSha256', 'manifestSha256', 'durationSeconds'))
+        write_path = RAW / 'artifacts/commercial-offline-retry-invocation.json'
+        shutil.copyfile(COMMERCIAL_RETRY / 'invocation.json', write_path)
+    if retry_result:
+        shutil.copyfile(COMMERCIAL_RETRY / 'launcher-result.json', RAW / 'artifacts/commercial-offline-retry-result.json')
+    invocation = retry or original
     site = Path('dist/phase09r-final-web/commercial/browser')
     manifest_file = site / 'ngsw.json'
     assert hashlib.sha256(manifest_file.read_bytes()).hexdigest() == invocation['manifestSha256']
     assets = read(manifest_file)['hashTable']
     assert all(hashlib.sha1((site / name.lstrip('/')).read_bytes()).hexdigest() == digest
                for name, digest in assets.items())
-    source = Path(invocation['log'])
-    retained = RAW / 'soak-tests/final-commercial-offline.ndjson'
-    rows = retain_ndjson(source, retained)
+    retained = RAW / 'soak-tests/commercial-offline-retry.ndjson' if retry else original_log
+    rows = retain_ndjson(Path(invocation['log']), retained) if retry else original_rows
     if rows:
         assert all(row['edition'] == 'commercial' and row['mode'] == 'offline' for row in rows)
         assert all(row['requiredMs'] == invocation['durationSeconds'] * 1000 for row in rows)
         assert [row['elapsedMs'] for row in rows] == sorted(row['elapsedMs'] for row in rows)
     terminal = rows[-1] if rows else {}
     status = 'IN PROGRESS'
-    if terminal.get('status') == 'FAIL':
+    gaps = [(right['elapsedMs'] - left['elapsedMs']) for left, right in zip(rows, rows[1:])]
+    maximum_gap = max(gaps, default=0)
+    if terminal.get('status') == 'FAIL' or (retry_result and retry_result.get('exitCode') != 0):
+        status = 'FAIL'
+    elif interruption and not retry:
         status = 'FAIL'
     elif terminal.get('status') == 'PASS' and terminal['elapsedMs'] >= terminal['requiredMs']:
-        status = 'PASS' if terminal['totals']['completedMatches'] > 0 and terminal['totals']['savedAndResumed'] > 0 else 'FAIL'
+        evidence_ok = (terminal['totals']['completedMatches'] > 0 and terminal['totals']['savedAndResumed'] > 0
+                       and (not retry or rows[0]['elapsedMs'] < 120_000 and maximum_gap < 120_000))
+        if not retry or retry_result:
+            status = 'PASS' if evidence_ok else 'FAIL'
     update = {'status': status, 'invocation': invocation, 'lastObservation': terminal,
+              'maximumHeartbeatGapMs': maximum_gap, 'launcherResult': retry_result or None,
               'earliestCompletion': (datetime.fromisoformat(invocation['startedAt']) +
                                      timedelta(seconds=invocation['durationSeconds'])).isoformat(),
               'heartbeatsAndTerminalRecords': len(rows), 'evidence': relative(retained) if rows else invocation['log']}
+    if interruption:
+        update['interruptedAttempt'] = {**interruption, 'evidence': relative(original_log)}
+        update['interruptionReceipt'] = relative(interruption_path)
     soaks['newCommercialOffline'] = update
     soaks.setdefault('priorCandidateStatus', soaks['status'])
     soaks['status'] = soaks['finalCandidateStatus'] = status
     soaks['measurementLimits'] = [
         'The original elapsed records contain progress and recovery counters. They do not contain aggregate movement counters or process-memory time series.',
-        'The rebuilt Commercial heartbeat counts rolls and captures. Separate host process snapshots cover only the observed part of that run.',
+        'The first rebuilt Commercial attempt recorded rolls and captures. The retry also records aggregate completed-match moves.',
     ]
     write('soak-test-results', soaks)
     registry = read(ROOT / 'soak-test-register.json')
@@ -199,16 +223,18 @@ def final_soak_status(soaks):
     return status, update
 
 
-def sample_soak_memory(invocation):
+def sample_soak_memory(invocation, retry=False):
     if not invocation:
         return {}
-    source = Path('dist/phase09r-final-offline-memory-tree.ndjson')
-    destination = RAW / 'memory/final-commercial-offline-process-samples.ndjson'
+    source = COMMERCIAL_RETRY / 'process-memory.ndjson' if retry else Path('dist/phase09r-final-offline-memory-tree.ndjson')
+    filename = 'commercial-offline-retry-process-samples.ndjson' if retry else 'final-commercial-offline-process-samples.ndjson'
+    destination = RAW / 'memory' / filename
     samples = retain_ndjson(source, destination)
     if not samples:
         return {}
     roles_file = RAW / 'memory/final-commercial-offline-process-roles.ndjson'
-    roles = retain_ndjson(Path('dist/phase09r-final-offline-memory-roles.ndjson'), roles_file)
+    roles = [row for row in samples if row.get('roles')] if retry else retain_ndjson(
+        Path('dist/phase09r-final-offline-memory-roles.ndjson'), roles_file)
     assert all(row['archiveSha256'] == invocation['archiveSha256'] and
                row['sourceCommit'] == invocation['sourceCommit'] for row in samples + roles)
     private_bytes = [row['privateMemoryBytes'] for row in samples]
@@ -219,7 +245,7 @@ def sample_soak_memory(invocation):
             'minPrivateBytes': min(private_bytes), 'maxPrivateBytes': max(private_bytes),
             'hourlyPrivateBytes': [{'elapsedHour': hour, 'samples': len(values), 'median': median(values)}
                                    for hour, values in sorted(hourly_samples.items())],
-            'roleSnapshots': roles, 'roleEvidence': relative(roles_file) if roles else None,
+            'roleSnapshots': roles, 'roleEvidence': relative(roles_file) if roles and not retry else None,
             'scope': 'Host process tree totals including the local QA Node and browser processes',
             'evidence': relative(destination)}
 
@@ -282,6 +308,7 @@ def main():
     active_native_paths = [RAW / f'memory/final-commercial-native-{label}-sample.json' for label in ('active', 'late')]
     active_native_samples = [read(path) for path in active_native_paths if path.exists()]
     sustained_memory = sample_soak_memory(current_commercial)
+    retry_memory = sample_soak_memory(current_commercial, retry=True)
     heap_diagnostic_path = RAW / 'web-retained-heap/stability/commercial-offline-save-resume.json'
     heap_diagnostic = read(heap_diagnostic_path)
     web_reliability = {edition: read(RAW / f'web-reliability/stability/{edition}-offline-save-resume.json')
@@ -292,6 +319,7 @@ def main():
         'emulatorNativeProcessSnapshot': memory_sample,
         'emulatorActiveEightPlayerProcessSnapshots': active_native_samples,
         'commercialOfflineHostProcessMemory': sustained_memory,
+        'commercialOfflineRetryHostProcessMemory': retry_memory,
         'browserSaveResumeCycles': web_reliability,
         'commercialExtendedHeapDiagnostic': heap_diagnostic,
         'unqualified': ['Longitudinal per-process native PSS and graphics memory on physical Android'] ,
@@ -299,7 +327,7 @@ def main():
        'evidence/web-reliability/stability/personal-offline-save-resume.json',
        'evidence/web-reliability/stability/commercial-offline-save-resume.json',
        *(relative(path) for path in active_native_paths if path.exists()),
-       *(path for path in (sustained_memory.get('evidence'), sustained_memory.get('roleEvidence'),
+       *(path for path in (sustained_memory.get('evidence'), sustained_memory.get('roleEvidence'), retry_memory.get('evidence'),
                            relative(heap_diagnostic_path) if heap_diagnostic else None) if path))
     physical_inventory = read(RAW / 'physical-devices/inventory.json')
     physical = report('physical-device-results', {
@@ -683,7 +711,18 @@ def build_markdown(base, summary, gates, qa, native, ai, pwa, security, persiste
     soak_update = ''
     if updated_soak:
         elapsed = updated_soak['lastObservation'].get('elapsedMs', 0) / 3_600_000
+        interruption_note = ''
+        interrupted = updated_soak.get('interruptedAttempt')
+        if interrupted:
+            last = interrupted['lastHeartbeat']
+            interruption_note = (
+                f"\n\nThe first rebuilt Commercial run stopped after {last['elapsedMs'] / 3_600_000:.4f} "
+                f"elapsed hours, with {last['totals']['completedMatches']} completed matches. Its process was absent "
+                "and the log had no terminal receipt. Windows recorded a sleep and wake event shortly after the last heartbeat. "
+                "The process exit cause is unconfirmed. A one-time Windows task starts the continuous retry from zero "
+                "and requests system wakefulness only during that run.")
         soak_update = (
+            interruption_note +
             f"\n\nThe rebuilt Commercial PWA triggered a replacement offline run. Latest verdict "
             f"**{updated_soak['status']}**, {elapsed:.4f} of 8 elapsed hours recorded. "
             f"The earliest scheduled completion is {updated_soak['earliestCompletion']}. "
@@ -715,6 +754,12 @@ def build_markdown(base, summary, gates, qa, native, ai, pwa, security, persiste
         if tracked['roleSnapshots']:
             largest = max(tracked['roleSnapshots'][-1]['roles'], key=lambda row: row['privateMemoryBytes'])
             sustained_note += f" The largest private-memory bucket in the last role snapshot was {largest['role']} at {largest['privateMemoryBytes'] / mib:.1f} MiB."
+    retry_memory = memory_scope.get('commercialOfflineRetryHostProcessMemory')
+    if retry_memory:
+        sustained_note += (
+            f" The independent retry has {retry_memory['samples']} host process measurements. Its private memory "
+            f"ranges from {retry_memory['minPrivateBytes'] / (1024 ** 2):.1f} to "
+            f"{retry_memory['maxPrivateBytes'] / (1024 ** 2):.1f} MiB.")
     if memory_scope['commercialExtendedHeapDiagnostic'].get('samples'):
         diagnostic = memory_scope['commercialExtendedHeapDiagnostic']
         first_counter = diagnostic['samples'][0]['counters']
@@ -784,7 +829,7 @@ The required elapsed workloads reached their durations on the exact Phase 09 opt
 
 The original offline attempt stopped at a contradictory checkpoint ranking. The harness now waits for the durable ranking checkpoint and the full retry completed. The original failed run is retained.{soak_update}
 
-The elapsed receipts retain the recorded roll, capture, replay and recovery counts. Aggregate moves and original per-process memory histories were unavailable. A separate sampled memory record covers the observed part of the rebuilt Commercial run.
+The original elapsed receipts retain the recorded roll, capture, replay and recovery counts. Aggregate moves and original per-process memory histories were unavailable. The independent Commercial retry records completed-match moves. The memory report keeps the host samples for the two Commercial attempts separate.
 
 {sources('soak-test-register.json', 'soak-test-results.json', 'evidence/soak-tests/candidate-offline.ndjson')}
 """),

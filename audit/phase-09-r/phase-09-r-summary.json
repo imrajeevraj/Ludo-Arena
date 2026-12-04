@@ -1,6 +1,6 @@
 {
   "baselineCommit": "57ce6f9db0a9221bc1320d4799d36853f6882f71",
-  "verificationCommit": "beec554e5a2555d6e85b54b254dbc824c2b65b66",
+  "verificationCommit": "f81236c7f71087a9b86410bb38f0b7f1e98e6c4a",
   "artifactSourceCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
   "originalArtifactSourceCommit": "dd0686d920fae75064a126aecfb6975325a7c0f4",
   "runtimeSourceChanged": true,
@@ -39,37 +39,81 @@
   "finalCommercialOfflineSoak": {
     "status": "IN PROGRESS",
     "invocation": {
-      "ed": "commercial",
+      "edition": "commercial",
       "mode": "offline",
       "durationSeconds": 28800,
-      "startedAt": "2026-12-04T01:45:39.8420891+05:30",
-      "pid": 27456,
+      "startedAt": "2026-12-04T11:01:46.1244013+05:30",
+      "pid": 18600,
       "archiveSha256": "dcabc8d1344c57e1952eda65a080fd45a4465a44e2f62e1db5558da239b789b9",
       "manifestSha256": "3de8b8c7d0c29e4be905ea9ed00b92120fa1db51445a6beb94a8beac5c141483",
       "sourceCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
-      "log": "dist/phase09r-final-commercial-offline.ndjson"
+      "log": "dist/phase09r-commercial-offline-retry/soak.ndjson",
+      "launchMethod": "One-time Windows scheduled task with a temporary system-awake request"
     },
     "lastObservation": {
       "edition": "commercial",
       "mode": "offline",
       "status": "RUNNING",
       "requiredMs": 28800000,
-      "elapsedMs": 22111928,
-      "timestamp": "2026-12-04T02:24:13.073Z",
+      "elapsedMs": 106526,
+      "timestamp": "2026-12-04T05:33:47.066Z",
       "totals": {
-        "completedMatches": 21,
-        "restarts": 21,
-        "savedAndResumed": 326,
+        "completedMatches": 0,
+        "restarts": 0,
+        "savedAndResumed": 1,
         "foregrounds": 0,
-        "rolls": 28594,
-        "captures": 1211
+        "rolls": 0,
+        "moves": 0,
+        "captures": 0
       },
-      "currentRolls": 1017,
+      "currentRolls": 116,
+      "currentMoves": 81,
       "browserVersion": "159.0.8154.6"
     },
-    "earliestCompletion": "2026-12-04T09:45:39.842089+05:30",
-    "heartbeatsAndTerminalRecords": 368,
-    "evidence": "evidence/soak-tests/final-commercial-offline.ndjson"
+    "maximumHeartbeatGapMs": 60288,
+    "launcherResult": null,
+    "earliestCompletion": "2026-12-04T19:01:46.124401+05:30",
+    "heartbeatsAndTerminalRecords": 2,
+    "evidence": "evidence/soak-tests/commercial-offline-retry.ndjson",
+    "interruptedAttempt": {
+      "observedAt": "2026-12-04T11:01:07.0467585+05:30",
+      "status": "FAIL",
+      "classification": "Interrupted host run",
+      "processPresent": false,
+      "terminalReceiptPresent": false,
+      "lastHeartbeat": {
+        "edition": "commercial",
+        "mode": "offline",
+        "status": "RUNNING",
+        "requiredMs": 28800000,
+        "elapsedMs": 26320314,
+        "timestamp": "2026-12-04T03:34:21.460Z",
+        "totals": {
+          "completedMatches": 26,
+          "restarts": 26,
+          "savedAndResumed": 390,
+          "foregrounds": 0,
+          "rolls": 34976,
+          "captures": 1477
+        },
+        "currentRolls": 142,
+        "browserVersion": "159.0.8154.6"
+      },
+      "hostPowerEvent": {
+        "provider": "Microsoft-Windows-Power-Troubleshooter",
+        "eventId": 1,
+        "observedAt": "2026-12-04T09:05:34.2466568+05:30",
+        "times": {
+          "SleepTime": "2026-12-04T03:35:06.3319947Z",
+          "WakeTime": "2026-12-04T03:35:34.0293676Z"
+        }
+      },
+      "archiveSha256": "dcabc8d1344c57e1952eda65a080fd45a4465a44e2f62e1db5558da239b789b9",
+      "sourceCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
+      "requiredAction": "Fresh continuous run of 28800 seconds",
+      "evidence": "evidence/soak-tests/final-commercial-offline.ndjson"
+    },
+    "interruptionReceipt": "evidence/soak-tests/commercial-offline-interruption.json"
   },
   "androidFrameGate": "FAIL",
   "aiQualification": "PASS",

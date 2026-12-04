@@ -5,6 +5,7 @@ import path from 'node:path';
 import { setTimeout as pause } from 'node:timers/promises';
 import { chromium } from 'playwright-core';
 import { waitFor } from '../android/verify-phase07-career.mjs';
+import { waitForPrecache } from './wait-for-precache.mjs';
 
 const [edition, mode, durationArg, output] = process.argv.slice(2);
 assert.ok(['personal', 'commercial'].includes(edition));
@@ -25,7 +26,7 @@ const server = createServer((req, res) => {
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 mkdirSync(path.dirname(output), { recursive: true });
 const started = performance.now();
-const totals = { completedMatches: 0, restarts: 0, savedAndResumed: 0, foregrounds: 0, rolls: 0, captures: 0 };
+const totals = { completedMatches: 0, restarts: 0, savedAndResumed: 0, foregrounds: 0, rolls: 0, moves: 0, captures: 0 };
 const log = (status, extra = {}) => appendFileSync(output, JSON.stringify({
   edition, mode, status, requiredMs: 1000 * seconds, elapsedMs: Math.round(performance.now() - started),
   timestamp: new Date().toISOString(), totals, ...extra
@@ -46,6 +47,8 @@ try {
   await page.locator('.career-header button').click();
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), undefined, { timeout: 45_000 });
   if (mode === 'offline') {
+    const manifest = JSON.parse(readFileSync(path.join(root, 'ngsw.json'), 'utf8'));
+    await waitForPrecache(page, Object.keys(manifest.hashTable));
     await context.setOffline(true);
     await page.reload();
     await page.locator('.home-screen').waitFor();
@@ -79,9 +82,14 @@ try {
   let lastWrite = 0;
   let lastTurn = 0;
   let lastProgress = performance.now();
+  let lastObservedAt = Date.now();
   let lastSession;
   const lifecycle = mode === 'lifecycle' ? await context.newCDPSession(page) : null;
-  while (performance.now() - started < 1000 * seconds) {
+  while (true) {
+    const observedAt = Date.now();
+    assert.ok(observedAt - lastObservedAt < 120_000, 'Host observation paused for two minutes');
+    if (performance.now() - started >= 1000 * seconds) break;
+    lastObservedAt = observedAt;
     assert.deepEqual(errors, []);
     const current = await checkpoint();
     const turn = current?.engine.stats.totalRolls ?? 0;
@@ -100,6 +108,7 @@ try {
       assert.equal(new Set(completed.engine.ranking).size, completed.engine.players.length);
       totals.completedMatches++;
       totals.rolls += completed.engine.stats.totalRolls;
+      totals.moves += completed.engine.stats.totalMoves;
       totals.captures += completed.engine.stats.totalCaptures;
       await replay.click();
       await page.locator('.game-screen').waitFor();
@@ -125,7 +134,8 @@ try {
     } else if (await move.isVisible()) await move.click();
     else if (await roll.isVisible()) await roll.click();
     if (performance.now() - lastWrite > 60_000) {
-      log('RUNNING', { currentRolls: lastTurn, browserVersion: browser.version() });
+      log('RUNNING', { currentRolls: lastTurn, currentMoves: current?.engine.stats.totalMoves ?? 0,
+        browserVersion: browser.version() });
       lastWrite = performance.now();
     }
     await pause(140);

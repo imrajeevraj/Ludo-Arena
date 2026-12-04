@@ -60,3 +60,6 @@ android/capacitor-cordova-android-plugins/
 /audit/phase-09/evidence/**/screenshots/*.png
 /audit/phase-09-r/evidence/**/recordings/*.mp4
 /audit/phase-09-r/evidence/**/screenshots/*.png
+
+# Phase 10 gameplay videos and uncompressed software audio captures are local QA evidence.
+/audit/phase-10-ui-refinement/evidence/**/*.webm

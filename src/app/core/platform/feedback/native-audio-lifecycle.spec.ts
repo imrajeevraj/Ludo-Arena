@@ -64,6 +64,15 @@ describe('P06.8 — Native Audio Lifecycle, Independent Sound/Haptic Controls & 
       expect(audio.activeVoiceCount()).toBe(0);
       expect(ctxState).toBe('suspended');
 
+      // Finishing the visual timeline in the background must not restart sound or haptics.
+      audio.hapticsEnabled = true;
+      audio.warmUp();
+      audio.play('dice-settle');
+      audio.play('token-land');
+      expect(ctxState).toBe('suspended');
+      expect(audio.activeVoiceCount()).toBe(0);
+      expect(hapticEvents).toEqual(['CAPTURE']);
+
       // Foregrounding while muted keeps AudioContext suspended
       audio.muted = true;
       audio.resumeFromForeground();

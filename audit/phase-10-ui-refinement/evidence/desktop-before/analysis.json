@@ -1,0 +1,844 @@
+{
+  "actions": {
+    "forward-1": {
+      "cues": {
+        "dice-activate": 1,
+        "dice-tumble": 3,
+        "dice-settle": 1,
+        "token-takeoff": 1,
+        "token-land": 1,
+        "turn-notify": 1
+      },
+      "haptics": {
+        "DICE_ROLL": 2,
+        "DICE_LANDING": 2,
+        "TOKEN_LANDING": 1
+      },
+      "accepted": 1,
+      "landings": 1,
+      "hiddenVoices": 0,
+      "tokenNumber": "",
+      "stepsCorrect": true,
+      "exactFace": true,
+      "pips": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "captures": 0,
+      "home": false,
+      "changedPlayer": true,
+      "before": 3,
+      "after": 4,
+      "ranks": [],
+      "phases": [
+        "NEXT_PLAYER_READY"
+      ],
+      "choices": [],
+      "tokens": [
+        4,
+        -1,
+        -1,
+        -1
+      ],
+      "forfeited": 0
+    },
+    "forward-2": {
+      "cues": {
+        "dice-activate": 1,
+        "dice-tumble": 3,
+        "dice-settle": 1,
+        "token-takeoff": 2,
+        "token-land": 2,
+        "turn-notify": 1
+      },
+      "haptics": {
+        "DICE_ROLL": 2,
+        "DICE_LANDING": 2,
+        "TOKEN_LANDING": 2
+      },
+      "accepted": 1,
+      "landings": 2,
+      "hiddenVoices": 0,
+      "tokenNumber": "",
+      "stepsCorrect": true,
+      "exactFace": true,
+      "pips": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "captures": 0,
+      "home": false,
+      "changedPlayer": true,
+      "before": 3,
+      "after": 5,
+      "ranks": [],
+      "phases": [
+        "NEXT_PLAYER_READY"
+      ],
+      "choices": [],
+      "tokens": [
+        5,
+        -1,
+        -1,
+        -1
+      ],
+      "forfeited": 0
+    },
+    "forward-3": {
+      "cues": {
+        "dice-activate": 1,
+        "dice-tumble": 3,
+        "dice-settle": 1,
+        "token-takeoff": 3,
+        "token-land": 3,
+        "turn-notify": 1
+      },
+      "haptics": {
+        "DICE_ROLL": 2,
+        "DICE_LANDING": 2,
+        "TOKEN_LANDING": 3
+      },
+      "accepted": 1,
+      "landings": 3,
+      "hiddenVoices": 0,
+      "tokenNumber": "",
+      "stepsCorrect": true,
+      "exactFace": true,
+      "pips": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "captures": 0,
+      "home": false,
+      "changedPlayer": true,
+      "before": 3,
+      "after": 6,
+      "ranks": [],
+      "phases": [
+        "NEXT_PLAYER_READY"
+      ],
+      "choices": [],
+      "tokens": [
+        6,
+        -1,
+        -1,
+        -1
+      ],
+      "forfeited": 0
+    },
+    "forward-4": {
+      "cues": {
+        "dice-activate": 1,
+        "dice-tumble": 3,
+        "dice-settle": 1,
+        "token-takeoff": 4,
+        "token-land": 4,
+        "turn-notify": 1
+      },
+      "haptics": {
+        "DICE_ROLL": 2,
+        "DICE_LANDING": 2,
+        "TOKEN_LANDING": 4
+      },
+      "accepted": 1,
+      "landings": 4,
+      "hiddenVoices": 0,
+      "tokenNumber": "1",
+      "stepsCorrect": true,
+      "exactFace": true,
+      "pips": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "captures": 0,
+      "home": false,
+      "changedPlayer": true,
+      "before": 3,
+      "after": 7,
+      "ranks": [],
+      "phases": [
+        "NEXT_PLAYER_READY"
+      ],
+      "choices": [],
+      "tokens": [
+        7,
+        -1,
+        -1,
+        -1
+      ],
+      "forfeited": 0
+    },
+    "forward-5": {
+      "cues": {
+        "dice-activate": 1,
+        "dice-tumble": 3,
+        "dice-settle": 1,
+        "token-takeoff": 5,
+        "token-land": 4,
+        "safe-star": 1,
+        "turn-notify": 1
+      },
+      "haptics": {
+        "DICE_ROLL": 2,
+        "DICE_LANDING": 2,
+        "TOKEN_LANDING": 4
+      },
+      "accepted": 1,
+      "landings": 5,
+      "hiddenVoices": 0,
+      "tokenNumber": "1",
+      "stepsCorrect": true,
+      "exactFace": true,
+      "pips": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "captures": 0,
+      "home": false,
+      "changedPlayer": true,
+      "before": 3,
+      "after": 8,
+      "ranks": [],
+      "phases": [
+        "NEXT_PLAYER_READY"
+      ],
+      "choices": [],
+      "tokens": [
+        8,
+        -1,
+        -1,
+        -1
+      ],
+      "forfeited": 0
+    },
+    "forward-6": {
+      "cues": {
+        "dice-activate": 1,
+        "dice-tumble": 3,
+        "dice-settle": 1,
+        "token-takeoff": 6,
+        "token-land": 6,
+        "extra-turn": 1
+      },
+      "haptics": {
+        "DICE_ROLL": 2,
+        "DICE_LANDING": 2,
+        "TOKEN_LANDING": 6
+      },
+      "accepted": 1,
+      "landings": 6,
+      "hiddenVoices": 0,
+      "tokenNumber": "1",
+      "stepsCorrect": true,
+      "exactFace": true,
+      "pips": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "captures": 0,
+      "home": false,
+      "changedPlayer": false,
+      "before": 3,
+      "after": 9,
+      "ranks": [],
+      "phases": [
+        "NEXT_PLAYER_READY"
+      ],
+      "choices": [],
+      "tokens": [
+        9,
+        -1,
+        -1,
+        -1
+      ],
+      "forfeited": 0
+    },
+    "release": {
+      "cues": {
+        "dice-activate": 1,
+        "dice-tumble": 3,
+        "dice-settle": 1,
+        "token-takeoff": 1,
+        "safe-star": 1,
+        "extra-turn": 1
+      },
+      "haptics": {
+        "DICE_ROLL": 2,
+        "DICE_LANDING": 2
+      },
+      "accepted": 1,
+      "landings": 1,
+      "hiddenVoices": 0,
+      "tokenNumber": "1",
+      "stepsCorrect": true,
+      "exactFace": true,
+      "pips": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "captures": 0,
+      "home": false,
+      "changedPlayer": false,
+      "before": -1,
+      "after": 0,
+      "ranks": [],
+      "phases": [
+        "NEXT_PLAYER_READY"
+      ],
+      "choices": [],
+      "tokens": [
+        0,
+        -1,
+        -1,
+        -1
+      ],
+      "forfeited": 0
+    },
+    "single-capture": {
+      "cues": {
+        "dice-activate": 1,
+        "dice-tumble": 3,
+        "dice-settle": 1,
+        "token-takeoff": 2,
+        "token-land": 2,
+        "capture": 1,
+        "reverse-capture": 1,
+        "extra-turn": 1
+      },
+      "haptics": {
+        "DICE_ROLL": 2,
+        "DICE_LANDING": 2,
+        "TOKEN_LANDING": 2,
+        "CAPTURE": 2
+      },
+      "accepted": 1,
+      "landings": 2,
+      "hiddenVoices": 0,
+      "tokenNumber": "1",
+      "stepsCorrect": true,
+      "exactFace": true,
+      "pips": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "captures": 1,
+      "home": false,
+      "changedPlayer": false,
+      "before": 1,
+      "after": 3,
+      "ranks": [],
+      "phases": [
+        "CAPTURE_START",
+        "CAPTURE_END",
+        "NEXT_PLAYER_READY"
+      ],
+      "choices": [],
+      "tokens": [
+        3,
+        -1,
+        -1,
+        -1
+      ],
+      "forfeited": 0
+    },
+    "multiple-capture": {
+      "cues": {
+        "dice-activate": 1,
+        "dice-tumble": 3,
+        "dice-settle": 1,
+        "token-takeoff": 3,
+        "token-land": 3,
+        "capture": 1,
+        "reverse-capture": 1,
+        "extra-turn": 1
+      },
+      "haptics": {
+        "DICE_ROLL": 2,
+        "DICE_LANDING": 2,
+        "TOKEN_LANDING": 3,
+        "CAPTURE": 2
+      },
+      "accepted": 1,
+      "landings": 3,
+      "hiddenVoices": 0,
+      "tokenNumber": "1",
+      "stepsCorrect": true,
+      "exactFace": true,
+      "pips": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "captures": 2,
+      "home": false,
+      "changedPlayer": false,
+      "before": 1,
+      "after": 4,
+      "ranks": [],
+      "phases": [
+        "CAPTURE_START",
+        "CAPTURE_END",
+        "NEXT_PLAYER_READY"
+      ],
+      "choices": [],
+      "tokens": [
+        4,
+        -1,
+        -1,
+        -1
+      ],
+      "forfeited": 0
+    },
+    "home-lane": {
+      "cues": {
+        "dice-activate": 1,
+        "dice-tumble": 3,
+        "dice-settle": 1,
+        "token-takeoff": 4,
+        "token-land": 3,
+        "home-entry": 1,
+        "turn-notify": 1
+      },
+      "haptics": {
+        "DICE_ROLL": 2,
+        "DICE_LANDING": 2,
+        "TOKEN_LANDING": 3
+      },
+      "accepted": 1,
+      "landings": 4,
+      "hiddenVoices": 0,
+      "tokenNumber": "1",
+      "stepsCorrect": true,
+      "exactFace": true,
+      "pips": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "captures": 0,
+      "home": false,
+      "changedPlayer": true,
+      "before": 101,
+      "after": 105,
+      "ranks": [],
+      "phases": [
+        "NEXT_PLAYER_READY"
+      ],
+      "choices": [],
+      "tokens": [
+        105,
+        -1,
+        -1,
+        -1
+      ],
+      "forfeited": 0
+    },
+    "home": {
+      "cues": {
+        "dice-activate": 1,
+        "dice-tumble": 3,
+        "dice-settle": 1,
+        "token-takeoff": 1,
+        "home": 1,
+        "extra-turn": 1
+      },
+      "haptics": {
+        "DICE_ROLL": 2,
+        "DICE_LANDING": 2,
+        "TOKEN_FINISH": 2
+      },
+      "accepted": 1,
+      "landings": 1,
+      "hiddenVoices": 0,
+      "tokenNumber": "1",
+      "stepsCorrect": true,
+      "exactFace": true,
+      "pips": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "captures": 0,
+      "home": true,
+      "changedPlayer": false,
+      "before": 81,
+      "after": 82,
+      "ranks": [],
+      "phases": [
+        "HOME_REACHED",
+        "NEXT_PLAYER_READY"
+      ],
+      "choices": [],
+      "tokens": [
+        82,
+        -1,
+        -1,
+        -1
+      ],
+      "forfeited": 0
+    },
+    "invalid-six": {
+      "cues": {
+        "dice-activate": 1,
+        "dice-tumble": 3,
+        "dice-settle": 1,
+        "turn-notify": 1
+      },
+      "haptics": {
+        "DICE_ROLL": 2,
+        "DICE_LANDING": 2
+      },
+      "accepted": 1,
+      "landings": 0,
+      "hiddenVoices": 0,
+      "tokenNumber": null,
+      "stepsCorrect": false,
+      "exactFace": true,
+      "pips": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "captures": 0,
+      "home": false,
+      "changedPlayer": true,
+      "before": 55,
+      "after": 55,
+      "ranks": [],
+      "phases": [
+        "NEXT_PLAYER_READY"
+      ],
+      "choices": [],
+      "tokens": [
+        55,
+        56,
+        56,
+        56
+      ],
+      "forfeited": 0
+    },
+    "winner": {
+      "cues": {
+        "dice-activate": 1,
+        "dice-tumble": 3,
+        "dice-settle": 1,
+        "token-takeoff": 1,
+        "home": 1,
+        "victory": 1
+      },
+      "haptics": {
+        "DICE_ROLL": 2,
+        "DICE_LANDING": 2,
+        "TOKEN_FINISH": 1,
+        "VICTORY": 3
+      },
+      "accepted": 1,
+      "landings": 1,
+      "hiddenVoices": 0,
+      "tokenNumber": "",
+      "stepsCorrect": true,
+      "exactFace": true,
+      "pips": [],
+      "captures": 0,
+      "home": true,
+      "changedPlayer": false,
+      "before": 55,
+      "after": 56,
+      "ranks": [
+        1,
+        2
+      ],
+      "phases": [
+        "HOME_REACHED",
+        "NEXT_PLAYER_READY"
+      ],
+      "choices": [],
+      "tokens": [
+        56,
+        56,
+        56,
+        56
+      ],
+      "forfeited": 0
+    },
+    "reduced": {
+      "cues": {
+        "dice-activate": 1,
+        "token-land": 1,
+        "turn-notify": 1
+      },
+      "haptics": {
+        "DICE_ROLL": 2,
+        "DICE_LANDING": 1,
+        "TOKEN_LANDING": 1
+      },
+      "accepted": 1,
+      "landings": 0,
+      "hiddenVoices": 0,
+      "tokenNumber": null,
+      "stepsCorrect": true,
+      "exactFace": true,
+      "pips": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "captures": 0,
+      "home": false,
+      "changedPlayer": true,
+      "before": 3,
+      "after": 5,
+      "ranks": [],
+      "phases": [
+        "NEXT_PLAYER_READY"
+      ],
+      "choices": [],
+      "tokens": [
+        5,
+        -1,
+        -1,
+        -1
+      ],
+      "forfeited": 0
+    },
+    "background": {
+      "cues": {
+        "dice-activate": 1,
+        "dice-tumble": 1,
+        "dice-settle": 1,
+        "token-takeoff": 2,
+        "token-land": 2,
+        "turn-notify": 1
+      },
+      "haptics": {
+        "DICE_ROLL": 2,
+        "DICE_LANDING": 2,
+        "TOKEN_LANDING": 2
+      },
+      "accepted": 1,
+      "landings": 2,
+      "hiddenVoices": 7,
+      "tokenNumber": "",
+      "stepsCorrect": true,
+      "exactFace": true,
+      "pips": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "captures": 0,
+      "home": false,
+      "changedPlayer": true,
+      "before": 3,
+      "after": 5,
+      "ranks": [],
+      "phases": [
+        "NEXT_PLAYER_READY"
+      ],
+      "choices": [],
+      "tokens": [
+        5,
+        -1,
+        -1,
+        -1
+      ],
+      "forfeited": 0
+    },
+    "player-exit": {
+      "cues": {
+        "ui-tap": 1
+      },
+      "haptics": {},
+      "accepted": 0,
+      "landings": 0,
+      "hiddenVoices": 0,
+      "tokenNumber": null,
+      "stepsCorrect": false,
+      "exactFace": true,
+      "pips": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "captures": 0,
+      "home": false,
+      "changedPlayer": false,
+      "before": 3,
+      "after": 3,
+      "ranks": [],
+      "phases": [],
+      "choices": [],
+      "tokens": [
+        3,
+        -1,
+        -1,
+        -1
+      ],
+      "forfeited": 1
+    },
+    "stack": {
+      "cues": {
+        "dice-activate": 1,
+        "dice-tumble": 3,
+        "dice-settle": 1,
+        "token-takeoff": 3,
+        "token-land": 3,
+        "turn-notify": 1
+      },
+      "haptics": {
+        "DICE_ROLL": 2,
+        "DICE_LANDING": 2,
+        "TOKEN_LANDING": 3
+      },
+      "accepted": 1,
+      "landings": 3,
+      "hiddenVoices": 0,
+      "tokenNumber": "",
+      "stepsCorrect": true,
+      "exactFace": true,
+      "pips": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "captures": 0,
+      "home": false,
+      "changedPlayer": true,
+      "before": 3,
+      "after": 3,
+      "ranks": [],
+      "phases": [
+        "NEXT_PLAYER_READY"
+      ],
+      "choices": [
+        [
+          "Token 1 \u00c2\u00b7 Step +3",
+          false,
+          0
+        ],
+        [
+          "Token 2 \u00c2\u00b7 Step +3",
+          false,
+          0
+        ],
+        [
+          "Token 3 \u00c2\u00b7 Step +3",
+          false,
+          0
+        ],
+        [
+          "Token 4 \u00c2\u00b7 Step +3",
+          false,
+          0
+        ]
+      ],
+      "tokens": [
+        3,
+        3,
+        6,
+        3
+      ],
+      "forfeited": 0
+    }
+  },
+  "frames": {
+    "samples": 1951,
+    "p50": 16.7,
+    "p95": 16.7,
+    "p99": 16.8,
+    "over50": 0
+  },
+  "inputToObservedRollFrameMs": {
+    "samples": 14,
+    "p50": 16.4,
+    "p95": 22,
+    "p99": 22,
+    "over50": 0
+  },
+  "milestoneToOscillatorCallMs": {
+    "samples": 50,
+    "p50": 0.1,
+    "p95": 0.3,
+    "p99": 0.4,
+    "over50": 0
+  },
+  "missingMilestoneSounds": 0,
+  "duplicateMilestoneCalls": 0,
+  "decodedMix": {
+    "sampleValues": 3352320,
+    "peak": 0.6778996586799622,
+    "rms": 0.02876514876983288,
+    "fullScaleSamples": 0
+  },
+  "decodedVideo": {
+    "frames": 941,
+    "seconds": 37.6,
+    "staticFramePairs": 10,
+    "changingPairs": 930,
+    "intervalMs": {
+      "samples": 940,
+      "p50": 40.0,
+      "p95": 40.0,
+      "p99": 40.0,
+      "over50": 0
+    },
+    "audioTrack": false
+  },
+  "errors": []
+}

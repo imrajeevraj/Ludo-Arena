@@ -86,10 +86,21 @@ export async function verifyPhase09Lifecycle({ adb, connectWebViewCdp, PKG, ACTI
             adb(['shell', 'input', 'keyevent', 'KEYCODE_WAKEUP']);
             adb(['shell', 'wm', 'dismiss-keyguard']);
           }
-          adb(['shell', 'input', 'keyevent', 'KEYCODE_HOME']);
-          await waitFor(foreground, activity => !activity.includes(PKG + '/'), 15_000);
-          adb(['shell', 'am', 'start', '-n', ACTIVITY]);
-          await waitFor(foreground, activity => activity.includes(PKG + '/'), 15_000);
+          // A key event can be lost while the previous launch is still animating.
+          // Wait for ActivityManager to actually launch the home surface and then the app.
+          const observe = async (transition, command, expected) => {
+            try {
+              adb(['shell', 'am', 'start', '-W', ...command]);
+              await waitFor(foreground, expected, 30_000);
+            } catch (error) {
+              report.failedTransition = { cycle, transition, foreground: foreground() ?? null,
+                pid: adb(['shell', 'pidof', PKG], true), sessionIdPreserved: checkpoint()?.sessionId === original.sessionId };
+              throw error;
+            }
+          };
+          await observe('background', ['-a', 'android.intent.action.MAIN', '-c', 'android.intent.category.HOME'],
+            activity => !activity.includes(PKG + '/'));
+          await observe('foreground', ['-n', ACTIVITY], activity => activity.includes(PKG + '/'));
           assert.equal(checkpoint().sessionId, original.sessionId);
           report.nativeForegroundCycles++;
         }

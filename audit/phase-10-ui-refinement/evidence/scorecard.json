@@ -1,0 +1,525 @@
+{
+  "categories": {
+    "Token movement": [
+      [
+        "paths",
+        8
+      ],
+      [
+        "captures",
+        5
+      ],
+      [
+        "home",
+        4
+      ],
+      [
+        "number",
+        3
+      ]
+    ],
+    "Performance": [
+      [
+        "p50",
+        4
+      ],
+      [
+        "p95",
+        6
+      ],
+      [
+        "p99",
+        3
+      ],
+      [
+        "input",
+        3
+      ]
+    ],
+    "Dice": [
+      [
+        "faces",
+        7
+      ],
+      [
+        "pips",
+        4
+      ],
+      [
+        "double",
+        4
+      ]
+    ],
+    "Audio": [
+      [
+        "schedule",
+        5
+      ],
+      [
+        "peak",
+        2
+      ],
+      [
+        "reduced",
+        2
+      ],
+      [
+        "background",
+        2
+      ],
+      [
+        "speaker",
+        4
+      ]
+    ],
+    "Design": [
+      [
+        "brand",
+        3
+      ],
+      [
+        "surfaces",
+        3
+      ],
+      [
+        "palettes",
+        3
+      ],
+      [
+        "focusContrast",
+        3
+      ]
+    ],
+    "Interaction": [
+      [
+        "haptics",
+        3
+      ],
+      [
+        "stack",
+        3
+      ],
+      [
+        "invalid",
+        2
+      ]
+    ],
+    "Responsive layout": [
+      [
+        "layout",
+        4
+      ],
+      [
+        "visible",
+        3
+      ]
+    ],
+    "Effects": [
+      [
+        "reverse",
+        2
+      ],
+      [
+        "homeOnce",
+        2
+      ],
+      [
+        "medal",
+        3
+      ]
+    ]
+  },
+  "scores": {
+    "before": {
+      "Desktop Web": {
+        "points": 74,
+        "coverage": 84,
+        "checks": {
+          "paths": true,
+          "captures": true,
+          "home": true,
+          "number": false,
+          "p50": true,
+          "p95": true,
+          "p99": true,
+          "input": true,
+          "faces": true,
+          "pips": true,
+          "double": true,
+          "schedule": true,
+          "peak": true,
+          "reduced": false,
+          "background": false,
+          "speaker": null,
+          "brand": null,
+          "surfaces": true,
+          "palettes": null,
+          "focusContrast": null,
+          "haptics": false,
+          "stack": true,
+          "invalid": true,
+          "layout": true,
+          "visible": true,
+          "reverse": true,
+          "homeOnce": true,
+          "medal": null
+        },
+        "evidence": [
+          "evidence/desktop-before/analysis.json",
+          "evidence/settled-before/matrix.json"
+        ]
+      },
+      "Mobile Web": {
+        "points": 74,
+        "coverage": 84,
+        "checks": {
+          "paths": true,
+          "captures": true,
+          "home": true,
+          "number": false,
+          "p50": true,
+          "p95": true,
+          "p99": true,
+          "input": true,
+          "faces": true,
+          "pips": true,
+          "double": true,
+          "schedule": true,
+          "peak": true,
+          "reduced": false,
+          "background": false,
+          "speaker": null,
+          "brand": null,
+          "surfaces": true,
+          "palettes": null,
+          "focusContrast": null,
+          "haptics": false,
+          "stack": true,
+          "invalid": true,
+          "layout": true,
+          "visible": true,
+          "reverse": true,
+          "homeOnce": true,
+          "medal": null
+        },
+        "evidence": [
+          "evidence/mobile-touch-before/analysis.json",
+          "evidence/settled-before/matrix.json"
+        ]
+      },
+      "PWA": {
+        "points": 53,
+        "coverage": 64,
+        "checks": {
+          "paths": null,
+          "captures": true,
+          "home": true,
+          "number": false,
+          "p50": true,
+          "p95": true,
+          "p99": true,
+          "input": false,
+          "faces": true,
+          "pips": true,
+          "double": true,
+          "schedule": null,
+          "peak": null,
+          "reduced": false,
+          "background": null,
+          "speaker": null,
+          "brand": null,
+          "surfaces": null,
+          "palettes": null,
+          "focusContrast": null,
+          "haptics": false,
+          "stack": true,
+          "invalid": true,
+          "layout": true,
+          "visible": true,
+          "reverse": true,
+          "homeOnce": true,
+          "medal": null
+        },
+        "evidence": [
+          "evidence/pwa-settled-before/matrix.json",
+          "evidence/production-trace-before.json"
+        ]
+      },
+      "Android Personal": {
+        "points": 33,
+        "coverage": 54,
+        "checks": {
+          "paths": null,
+          "captures": true,
+          "home": true,
+          "number": false,
+          "p50": false,
+          "p95": false,
+          "p99": false,
+          "input": false,
+          "faces": true,
+          "pips": true,
+          "double": true,
+          "schedule": null,
+          "peak": null,
+          "reduced": false,
+          "background": null,
+          "speaker": null,
+          "brand": null,
+          "surfaces": null,
+          "palettes": null,
+          "focusContrast": null,
+          "haptics": null,
+          "stack": true,
+          "invalid": true,
+          "layout": null,
+          "visible": null,
+          "reverse": true,
+          "homeOnce": true,
+          "medal": null
+        },
+        "evidence": [
+          "evidence/android-before/performance/personal-native-profile.json",
+          "evidence/native-trace-before.json"
+        ]
+      },
+      "Android Commercial": {
+        "points": 0,
+        "coverage": 0,
+        "checks": {
+          "paths": null,
+          "captures": null,
+          "home": null,
+          "number": null,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "input": null,
+          "faces": null,
+          "pips": null,
+          "double": null,
+          "schedule": null,
+          "peak": null,
+          "reduced": null,
+          "background": null,
+          "speaker": null,
+          "brand": null,
+          "surfaces": null,
+          "palettes": null,
+          "focusContrast": null,
+          "haptics": null,
+          "stack": null,
+          "invalid": null,
+          "layout": null,
+          "visible": null,
+          "reverse": null,
+          "homeOnce": null,
+          "medal": null
+        },
+        "evidence": []
+      }
+    },
+    "final": {
+      "Desktop Web": {
+        "points": 93,
+        "coverage": 93,
+        "checks": {
+          "paths": true,
+          "captures": true,
+          "home": true,
+          "number": true,
+          "p50": true,
+          "p95": true,
+          "p99": true,
+          "input": true,
+          "faces": true,
+          "pips": true,
+          "double": true,
+          "schedule": true,
+          "peak": true,
+          "reduced": true,
+          "background": true,
+          "speaker": null,
+          "brand": true,
+          "surfaces": true,
+          "palettes": true,
+          "focusContrast": null,
+          "haptics": true,
+          "stack": true,
+          "invalid": true,
+          "layout": true,
+          "visible": true,
+          "reverse": true,
+          "homeOnce": true,
+          "medal": true
+        },
+        "evidence": [
+          "evidence/desktop-final/analysis.json",
+          "evidence/settled-personal/matrix.json",
+          "evidence/historical/tests/personal-browser.json",
+          "evidence/runtime-personal.json"
+        ]
+      },
+      "Mobile Web": {
+        "points": 93,
+        "coverage": 93,
+        "checks": {
+          "paths": true,
+          "captures": true,
+          "home": true,
+          "number": true,
+          "p50": true,
+          "p95": true,
+          "p99": true,
+          "input": true,
+          "faces": true,
+          "pips": true,
+          "double": true,
+          "schedule": true,
+          "peak": true,
+          "reduced": true,
+          "background": true,
+          "speaker": null,
+          "brand": true,
+          "surfaces": true,
+          "palettes": true,
+          "focusContrast": null,
+          "haptics": true,
+          "stack": true,
+          "invalid": true,
+          "layout": true,
+          "visible": true,
+          "reverse": true,
+          "homeOnce": true,
+          "medal": true
+        },
+        "evidence": [
+          "evidence/mobile-touch-final/analysis.json",
+          "evidence/settled-personal/matrix.json",
+          "evidence/historical/tests/personal-browser.json",
+          "evidence/runtime-personal.json"
+        ]
+      },
+      "PWA": {
+        "points": 70,
+        "coverage": 73,
+        "checks": {
+          "paths": null,
+          "captures": true,
+          "home": true,
+          "number": true,
+          "p50": true,
+          "p95": true,
+          "p99": true,
+          "input": false,
+          "faces": true,
+          "pips": true,
+          "double": true,
+          "schedule": null,
+          "peak": null,
+          "reduced": true,
+          "background": null,
+          "speaker": null,
+          "brand": true,
+          "surfaces": null,
+          "palettes": true,
+          "focusContrast": null,
+          "haptics": true,
+          "stack": true,
+          "invalid": true,
+          "layout": true,
+          "visible": true,
+          "reverse": true,
+          "homeOnce": true,
+          "medal": true
+        },
+        "evidence": [
+          "evidence/pwa-settled-final/matrix.json",
+          "evidence/historical/tests/personal-browser.json",
+          "evidence/runtime-personal.json",
+          "evidence/production-trace-personal.json"
+        ]
+      },
+      "Android Personal": {
+        "points": 46,
+        "coverage": 62,
+        "checks": {
+          "paths": null,
+          "captures": true,
+          "home": true,
+          "number": true,
+          "p50": false,
+          "p95": false,
+          "p99": false,
+          "input": false,
+          "faces": true,
+          "pips": true,
+          "double": true,
+          "schedule": null,
+          "peak": true,
+          "reduced": true,
+          "background": null,
+          "speaker": null,
+          "brand": true,
+          "surfaces": true,
+          "palettes": null,
+          "focusContrast": null,
+          "haptics": null,
+          "stack": true,
+          "invalid": true,
+          "layout": null,
+          "visible": null,
+          "reverse": true,
+          "homeOnce": true,
+          "medal": null
+        },
+        "evidence": [
+          "evidence/native-final/performance/personal-native-profile.json",
+          "evidence/native-ui/personal.json",
+          "evidence/native-trace-personal.json",
+          "evidence/native-ui/media-analysis.json"
+        ]
+      },
+      "Android Commercial": {
+        "points": 44,
+        "coverage": 60,
+        "checks": {
+          "paths": null,
+          "captures": true,
+          "home": true,
+          "number": true,
+          "p50": false,
+          "p95": false,
+          "p99": false,
+          "input": false,
+          "faces": true,
+          "pips": true,
+          "double": true,
+          "schedule": null,
+          "peak": null,
+          "reduced": true,
+          "background": null,
+          "speaker": null,
+          "brand": true,
+          "surfaces": true,
+          "palettes": null,
+          "focusContrast": null,
+          "haptics": null,
+          "stack": true,
+          "invalid": true,
+          "layout": null,
+          "visible": null,
+          "reverse": true,
+          "homeOnce": true,
+          "medal": null
+        },
+        "evidence": [
+          "evidence/native-final/performance/commercial-native-profile.json",
+          "evidence/native-ui/commercial.json",
+          "evidence/native-trace-commercial.json",
+          "evidence/native-ui/media-analysis.json"
+        ]
+      }
+    }
+  }
+}

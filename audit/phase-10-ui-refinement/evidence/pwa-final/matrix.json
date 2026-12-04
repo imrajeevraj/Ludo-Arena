@@ -1,0 +1,2312 @@
+[
+  {
+    "n": 2,
+    "width": 320,
+    "height": 568,
+    "offline": true,
+    "board": {
+      "x": 4,
+      "y": 60,
+      "w": 312,
+      "h": 454
+    },
+    "dice": {
+      "x": 141.40625,
+      "y": 433,
+      "w": 32,
+      "h": 32
+    },
+    "overflow": 0,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 2,
+    "width": 360,
+    "height": 640,
+    "offline": true,
+    "board": {
+      "x": 4,
+      "y": 61,
+      "w": 345,
+      "h": 524
+    },
+    "dice": {
+      "x": 137.40625,
+      "y": 492,
+      "w": 36,
+      "h": 36
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 2,
+    "width": 360,
+    "height": 800,
+    "offline": true,
+    "board": {
+      "x": 4,
+      "y": 141,
+      "w": 345,
+      "h": 524
+    },
+    "dice": {
+      "x": 137.40625,
+      "y": 572,
+      "w": 36,
+      "h": 36
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 2,
+    "width": 390,
+    "height": 844,
+    "offline": true,
+    "board": {
+      "x": 4,
+      "y": 148,
+      "w": 375,
+      "h": 554
+    },
+    "dice": {
+      "x": 137.40625,
+      "y": 609,
+      "w": 36,
+      "h": 36
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 2,
+    "width": 412,
+    "height": 915,
+    "offline": true,
+    "board": {
+      "x": 4,
+      "y": 172.5,
+      "w": 397,
+      "h": 576
+    },
+    "dice": {
+      "x": 137.40625,
+      "y": 655.5,
+      "w": 36,
+      "h": 36
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 2,
+    "width": 600,
+    "height": 960,
+    "offline": true,
+    "board": {
+      "x": 4,
+      "y": 93,
+      "w": 585,
+      "h": 782
+    },
+    "dice": {
+      "x": 187.390625,
+      "y": 771,
+      "w": 46,
+      "h": 46
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 2,
+    "width": 768,
+    "height": 1024,
+    "offline": true,
+    "board": {
+      "x": 4,
+      "y": 97,
+      "w": 753,
+      "h": 838
+    },
+    "dice": {
+      "x": 243.390625,
+      "y": 831,
+      "w": 46,
+      "h": 46
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 2,
+    "width": 1024,
+    "height": 768,
+    "offline": true,
+    "board": {
+      "x": 4,
+      "y": 90,
+      "w": 1009,
+      "h": 596
+    },
+    "dice": {
+      "x": 114.171875,
+      "y": 584,
+      "w": 46,
+      "h": 46
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 2,
+    "width": 1280,
+    "height": 720,
+    "offline": true,
+    "board": {
+      "x": 4,
+      "y": 90,
+      "w": 1265,
+      "h": 596
+    },
+    "dice": {
+      "x": 238.171875,
+      "y": 581,
+      "w": 46,
+      "h": 46
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 2,
+    "width": 1366,
+    "height": 768,
+    "offline": true,
+    "board": {
+      "x": 4,
+      "y": 54,
+      "w": 1351,
+      "h": 668
+    },
+    "dice": {
+      "x": 230.390625,
+      "y": 607,
+      "w": 56,
+      "h": 56
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 2,
+    "width": 1920,
+    "height": 1080,
+    "offline": true,
+    "board": {
+      "x": 276.5,
+      "y": 102,
+      "w": 1360,
+      "h": 884
+    },
+    "dice": {
+      "x": 396.5,
+      "y": 868.96875,
+      "w": 56,
+      "h": 56
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 2,
+    "width": 2560,
+    "height": 1440,
+    "offline": true,
+    "board": {
+      "x": 596.5,
+      "y": 282,
+      "w": 1360,
+      "h": 884
+    },
+    "dice": {
+      "x": 716.5,
+      "y": 1048.96875,
+      "w": 56,
+      "h": 56
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 2,
+    "width": 568,
+    "height": 320,
+    "offline": true,
+    "board": {
+      "x": 4,
+      "y": 282,
+      "w": 553,
+      "h": 884
+    },
+    "dice": {
+      "x": -273.5,
+      "y": 1056,
+      "w": 56,
+      "h": 56
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 2,
+    "width": 844,
+    "height": 390,
+    "offline": true,
+    "board": {
+      "x": 4,
+      "y": 36,
+      "w": 829,
+      "h": 254
+    },
+    "dice": {
+      "x": 215.5,
+      "y": 214.390625,
+      "w": 28,
+      "h": 28
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 2,
+    "width": 800,
+    "height": 800,
+    "offline": true,
+    "board": {
+      "x": 4,
+      "y": 51,
+      "w": 785,
+      "h": 706
+    },
+    "dice": {
+      "x": 325.390625,
+      "y": 653,
+      "w": 46,
+      "h": 46
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 3,
+    "width": 320,
+    "height": 568,
+    "offline": true,
+    "board": {
+      "x": 4,
+      "y": 55.125,
+      "w": 312,
+      "h": 463.75
+    },
+    "dice": {
+      "x": 141.40625,
+      "y": 437.875,
+      "w": 32,
+      "h": 32
+    },
+    "overflow": 0,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 3,
+    "width": 360,
+    "height": 640,
+    "offline": true,
+    "board": {
+      "x": 4,
+      "y": 58.125,
+      "w": 345,
+      "h": 529.75
+    },
+    "dice": {
+      "x": 137.40625,
+      "y": 494.875,
+      "w": 36,
+      "h": 36
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 3,
+    "width": 360,
+    "height": 800,
+    "offline": true,
+    "board": {
+      "x": 4,
+      "y": 138.125,
+      "w": 345,
+      "h": 529.75
+    },
+    "dice": {
+      "x": 137.40625,
+      "y": 574.875,
+      "w": 36,
+      "h": 36
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 3,
+    "width": 390,
+    "height": 844,
+    "offline": true,
+    "board": {
+      "x": 4,
+      "y": 148,
+      "w": 375,
+      "h": 554
+    },
+    "dice": {
+      "x": 137.40625,
+      "y": 609,
+      "w": 36,
+      "h": 36
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 3,
+    "width": 412,
+    "height": 915,
+    "offline": true,
+    "board": {
+      "x": 4,
+      "y": 172.5,
+      "w": 397,
+      "h": 576
+    },
+    "dice": {
+      "x": 137.40625,
+      "y": 655.5,
+      "w": 36,
+      "h": 36
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 3,
+    "width": 600,
+    "height": 960,
+    "offline": true,
+    "board": {
+      "x": 4,
+      "y": 93,
+      "w": 585,
+      "h": 782
+    },
+    "dice": {
+      "x": 187.390625,
+      "y": 771,
+      "w": 46,
+      "h": 46
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 3,
+    "width": 768,
+    "height": 1024,
+    "offline": true,
+    "board": {
+      "x": 4,
+      "y": 97,
+      "w": 753,
+      "h": 838
+    },
+    "dice": {
+      "x": 243.390625,
+      "y": 831,
+      "w": 46,
+      "h": 46
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 3,
+    "width": 1024,
+    "height": 768,
+    "offline": true,
+    "board": {
+      "x": 4,
+      "y": 90,
+      "w": 1009,
+      "h": 596
+    },
+    "dice": {
+      "x": 114.171875,
+      "y": 584,
+      "w": 46,
+      "h": 46
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 3,
+    "width": 1280,
+    "height": 720,
+    "offline": true,
+    "board": {
+      "x": 4,
+      "y": 90,
+      "w": 1265,
+      "h": 596
+    },
+    "dice": {
+      "x": 238.171875,
+      "y": 581,
+      "w": 46,
+      "h": 46
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 3,
+    "width": 1366,
+    "height": 768,
+    "offline": true,
+    "board": {
+      "x": 4,
+      "y": 54,
+      "w": 1351,
+      "h": 668
+    },
+    "dice": {
+      "x": 230.390625,
+      "y": 607,
+      "w": 56,
+      "h": 56
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 3,
+    "width": 1920,
+    "height": 1080,
+    "offline": true,
+    "board": {
+      "x": 276.5,
+      "y": 102,
+      "w": 1360,
+      "h": 884
+    },
+    "dice": {
+      "x": 396.5,
+      "y": 868.96875,
+      "w": 56,
+      "h": 56
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 3,
+    "width": 2560,
+    "height": 1440,
+    "offline": true,
+    "board": {
+      "x": 596.5,
+      "y": 282,
+      "w": 1360,
+      "h": 884
+    },
+    "dice": {
+      "x": 716.5,
+      "y": 1048.96875,
+      "w": 56,
+      "h": 56
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 3,
+    "width": 568,
+    "height": 320,
+    "offline": true,
+    "board": {
+      "x": 4,
+      "y": 282,
+      "w": 553,
+      "h": 884
+    },
+    "dice": {
+      "x": -273.5,
+      "y": 1056,
+      "w": 56,
+      "h": 56
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 3,
+    "width": 844,
+    "height": 390,
+    "offline": true,
+    "board": {
+      "x": 4,
+      "y": 36,
+      "w": 829,
+      "h": 324
+    },
+    "dice": {
+      "x": 176.5,
+      "y": 287,
+      "w": 32,
+      "h": 32
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 3,
+    "width": 800,
+    "height": 800,
+    "offline": true,
+    "board": {
+      "x": 4,
+      "y": 51,
+      "w": 785,
+      "h": 706
+    },
+    "dice": {
+      "x": 325.390625,
+      "y": 653,
+      "w": 46,
+      "h": 46
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 4,
+    "width": 320,
+    "height": 568,
+    "offline": true,
+    "board": {
+      "x": 4,
+      "y": 48,
+      "w": 312,
+      "h": 1037.1875
+    },
+    "dice": {
+      "x": 99.421875,
+      "y": 914.625,
+      "w": 56,
+      "h": 56
+    },
+    "overflow": 0,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 4,
+    "width": 360,
+    "height": 640,
+    "offline": true,
+    "board": {
+      "x": 4,
+      "y": 58.125,
+      "w": 345,
+      "h": 529.75
+    },
+    "dice": {
+      "x": 137.3125,
+      "y": 494.875,
+      "w": 36,
+      "h": 36
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 4,
+    "width": 360,
+    "height": 800,
+    "offline": true,
+    "board": {
+      "x": 4,
+      "y": 138.125,
+      "w": 345,
+      "h": 529.75
+    },
+    "dice": {
+      "x": 137.3125,
+      "y": 574.875,
+      "w": 36,
+      "h": 36
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 4,
+    "width": 390,
+    "height": 844,
+    "offline": true,
+    "board": {
+      "x": 4,
+      "y": 148,
+      "w": 375,
+      "h": 554
+    },
+    "dice": {
+      "x": 137.40625,
+      "y": 609,
+      "w": 36,
+      "h": 36
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 4,
+    "width": 412,
+    "height": 915,
+    "offline": true,
+    "board": {
+      "x": 4,
+      "y": 172.5,
+      "w": 397,
+      "h": 576
+    },
+    "dice": {
+      "x": 137.40625,
+      "y": 655.5,
+      "w": 36,
+      "h": 36
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 4,
+    "width": 600,
+    "height": 960,
+    "offline": true,
+    "board": {
+      "x": 4,
+      "y": 158.4375,
+      "w": 585,
+      "h": 604.125
+    },
+    "dice": {
+      "x": 231.90625,
+      "y": 661.75,
+      "w": 36,
+      "h": 36
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 4,
+    "width": 768,
+    "height": 1024,
+    "offline": true,
+    "board": {
+      "x": 4,
+      "y": 97,
+      "w": 753,
+      "h": 838
+    },
+    "dice": {
+      "x": 243.390625,
+      "y": 831,
+      "w": 46,
+      "h": 46
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 4,
+    "width": 1024,
+    "height": 768,
+    "offline": true,
+    "board": {
+      "x": 4,
+      "y": 90,
+      "w": 1009,
+      "h": 596
+    },
+    "dice": {
+      "x": 114.171875,
+      "y": 584,
+      "w": 46,
+      "h": 46
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 4,
+    "width": 1280,
+    "height": 720,
+    "offline": true,
+    "board": {
+      "x": 4,
+      "y": 90,
+      "w": 1265,
+      "h": 596
+    },
+    "dice": {
+      "x": 238.171875,
+      "y": 581,
+      "w": 46,
+      "h": 46
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 4,
+    "width": 1366,
+    "height": 768,
+    "offline": true,
+    "board": {
+      "x": 4,
+      "y": 54,
+      "w": 1351,
+      "h": 668
+    },
+    "dice": {
+      "x": 230.390625,
+      "y": 607,
+      "w": 56,
+      "h": 56
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 4,
+    "width": 1920,
+    "height": 1080,
+    "offline": true,
+    "board": {
+      "x": 276.5,
+      "y": 102,
+      "w": 1360,
+      "h": 884
+    },
+    "dice": {
+      "x": 396.5,
+      "y": 868.96875,
+      "w": 56,
+      "h": 56
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 4,
+    "width": 2560,
+    "height": 1440,
+    "offline": true,
+    "board": {
+      "x": 596.5,
+      "y": 282,
+      "w": 1360,
+      "h": 884
+    },
+    "dice": {
+      "x": 716.5,
+      "y": 1048.96875,
+      "w": 56,
+      "h": 56
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 4,
+    "width": 568,
+    "height": 320,
+    "offline": true,
+    "board": {
+      "x": 4,
+      "y": 36,
+      "w": 553,
+      "h": 254
+    },
+    "dice": {
+      "x": 78.5,
+      "y": 203.078125,
+      "w": 28,
+      "h": 28
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 4,
+    "width": 844,
+    "height": 390,
+    "offline": true,
+    "board": {
+      "x": 4,
+      "y": 36,
+      "w": 829,
+      "h": 254
+    },
+    "dice": {
+      "x": 215.5,
+      "y": 214.390625,
+      "w": 28,
+      "h": 28
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 4,
+    "width": 800,
+    "height": 800,
+    "offline": true,
+    "board": {
+      "x": 4,
+      "y": 32,
+      "w": 785,
+      "h": 556.75
+    },
+    "dice": {
+      "x": 357.625,
+      "y": 482.125,
+      "w": 32,
+      "h": 32
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 5,
+    "width": 320,
+    "height": 568,
+    "offline": true,
+    "board": {
+      "x": 12.3125,
+      "y": 143.125,
+      "w": 295.359375,
+      "h": 295.359375
+    },
+    "dice": {
+      "x": 137.984375,
+      "y": 268.796875,
+      "w": 44,
+      "h": 44
+    },
+    "overflow": 0,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 5,
+    "width": 360,
+    "height": 640,
+    "offline": true,
+    "board": {
+      "x": 10.09375,
+      "y": 162.03125,
+      "w": 332.796875,
+      "h": 332.796875
+    },
+    "dice": {
+      "x": 154.484375,
+      "y": 306.421875,
+      "w": 44,
+      "h": 44
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 5,
+    "width": 360,
+    "height": 800,
+    "offline": true,
+    "board": {
+      "x": 4,
+      "y": 235.9375,
+      "w": 345,
+      "h": 345
+    },
+    "dice": {
+      "x": 154.5,
+      "y": 386.4375,
+      "w": 44,
+      "h": 44
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 5,
+    "width": 390,
+    "height": 844,
+    "offline": true,
+    "board": {
+      "x": 4,
+      "y": 242.9375,
+      "w": 375,
+      "h": 375
+    },
+    "dice": {
+      "x": 169.5,
+      "y": 408.4375,
+      "w": 44,
+      "h": 44
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 5,
+    "width": 412,
+    "height": 915,
+    "offline": true,
+    "board": {
+      "x": 4,
+      "y": 231.9375,
+      "w": 397,
+      "h": 397
+    },
+    "dice": {
+      "x": 180.5,
+      "y": 408.4375,
+      "w": 44,
+      "h": 44
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 5,
+    "width": 600,
+    "height": 960,
+    "offline": true,
+    "board": {
+      "x": 46.90625,
+      "y": 243.21875,
+      "w": 499.1875,
+      "h": 499.1875
+    },
+    "dice": {
+      "x": 272.3671875,
+      "y": 468.6796875,
+      "w": 48.265625,
+      "h": 48.265625
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 5,
+    "width": 768,
+    "height": 1024,
+    "offline": true,
+    "board": {
+      "x": 140,
+      "y": 253.09375,
+      "w": 481,
+      "h": 481
+    },
+    "dice": {
+      "x": 354.046875,
+      "y": 467.140625,
+      "w": 52.90625,
+      "h": 52.90625
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 5,
+    "width": 1024,
+    "height": 768,
+    "offline": true,
+    "board": {
+      "x": 228.5,
+      "y": 213.59375,
+      "w": 560,
+      "h": 560
+    },
+    "dice": {
+      "x": 482.046875,
+      "y": 467.140625,
+      "w": 52.90625,
+      "h": 52.90625
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 5,
+    "width": 1280,
+    "height": 720,
+    "offline": true,
+    "board": {
+      "x": 356.5,
+      "y": 61.59375,
+      "w": 560,
+      "h": 560
+    },
+    "dice": {
+      "x": 605.703125,
+      "y": 310.796875,
+      "w": 61.59375,
+      "h": 61.59375
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 5,
+    "width": 1366,
+    "height": 768,
+    "offline": true,
+    "board": {
+      "x": 399.5,
+      "y": 85.59375,
+      "w": 560,
+      "h": 560
+    },
+    "dice": {
+      "x": 648.703125,
+      "y": 334.796875,
+      "w": 61.59375,
+      "h": 61.59375
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 5,
+    "width": 1920,
+    "height": 1080,
+    "offline": true,
+    "board": {
+      "x": 676.5,
+      "y": 241.59375,
+      "w": 560,
+      "h": 560
+    },
+    "dice": {
+      "x": 925.703125,
+      "y": 490.796875,
+      "w": 61.59375,
+      "h": 61.59375
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 5,
+    "width": 2560,
+    "height": 1440,
+    "offline": true,
+    "board": {
+      "x": 996.5,
+      "y": 421.59375,
+      "w": 560,
+      "h": 560
+    },
+    "dice": {
+      "x": 1245.703125,
+      "y": 670.796875,
+      "w": 61.59375,
+      "h": 61.59375
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 5,
+    "width": 568,
+    "height": 320,
+    "offline": true,
+    "board": {
+      "x": 187.6875,
+      "y": 45.796875,
+      "w": 185.59375,
+      "h": 185.59375
+    },
+    "dice": {
+      "x": 258.484375,
+      "y": 116.59375,
+      "w": 44,
+      "h": 44
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 5,
+    "width": 844,
+    "height": 390,
+    "offline": true,
+    "board": {
+      "x": 305.40625,
+      "y": 62.5,
+      "w": 226.1875,
+      "h": 226.1875
+    },
+    "dice": {
+      "x": 396.5,
+      "y": 153.59375,
+      "w": 44,
+      "h": 44
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 5,
+    "width": 800,
+    "height": 800,
+    "offline": true,
+    "board": {
+      "x": 140,
+      "y": 125.09375,
+      "w": 513,
+      "h": 513
+    },
+    "dice": {
+      "x": 368.2890625,
+      "y": 353.3828125,
+      "w": 56.421875,
+      "h": 56.421875
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 6,
+    "width": 320,
+    "height": 568,
+    "offline": true,
+    "board": {
+      "x": 12.3125,
+      "y": 228.96875,
+      "w": 295.359375,
+      "h": 295.359375
+    },
+    "dice": {
+      "x": 129.1875,
+      "y": 345.84375,
+      "w": 61.59375,
+      "h": 61.59375
+    },
+    "overflow": 0,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 6,
+    "width": 360,
+    "height": 640,
+    "offline": true,
+    "board": {
+      "x": 10.09375,
+      "y": 162.03125,
+      "w": 332.796875,
+      "h": 332.796875
+    },
+    "dice": {
+      "x": 154.484375,
+      "y": 306.421875,
+      "w": 44,
+      "h": 44
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 6,
+    "width": 360,
+    "height": 800,
+    "offline": true,
+    "board": {
+      "x": 4,
+      "y": 235.9375,
+      "w": 345,
+      "h": 345
+    },
+    "dice": {
+      "x": 154.5,
+      "y": 386.4375,
+      "w": 44,
+      "h": 44
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 6,
+    "width": 390,
+    "height": 844,
+    "offline": true,
+    "board": {
+      "x": 4,
+      "y": 220.9375,
+      "w": 375,
+      "h": 375
+    },
+    "dice": {
+      "x": 169.5,
+      "y": 386.4375,
+      "w": 44,
+      "h": 44
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 6,
+    "width": 412,
+    "height": 915,
+    "offline": true,
+    "board": {
+      "x": 4,
+      "y": 267.4375,
+      "w": 397,
+      "h": 397
+    },
+    "dice": {
+      "x": 180.5,
+      "y": 443.9375,
+      "w": 44,
+      "h": 44
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 6,
+    "width": 600,
+    "height": 960,
+    "offline": true,
+    "board": {
+      "x": 46.90625,
+      "y": 243.21875,
+      "w": 499.1875,
+      "h": 499.1875
+    },
+    "dice": {
+      "x": 270.3359375,
+      "y": 466.6484375,
+      "w": 52.328125,
+      "h": 52.328125
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 6,
+    "width": 768,
+    "height": 1024,
+    "offline": true,
+    "board": {
+      "x": 140,
+      "y": 253.09375,
+      "w": 481,
+      "h": 481
+    },
+    "dice": {
+      "x": 353.609375,
+      "y": 466.703125,
+      "w": 53.78125,
+      "h": 53.78125
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 6,
+    "width": 1024,
+    "height": 768,
+    "offline": true,
+    "board": {
+      "x": 228.5,
+      "y": 213.59375,
+      "w": 560,
+      "h": 560
+    },
+    "dice": {
+      "x": 482.046875,
+      "y": 467.140625,
+      "w": 52.90625,
+      "h": 52.90625
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 6,
+    "width": 1280,
+    "height": 720,
+    "offline": true,
+    "board": {
+      "x": 356.5,
+      "y": 61.59375,
+      "w": 560,
+      "h": 560
+    },
+    "dice": {
+      "x": 605.703125,
+      "y": 310.796875,
+      "w": 61.59375,
+      "h": 61.59375
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 6,
+    "width": 1366,
+    "height": 768,
+    "offline": true,
+    "board": {
+      "x": 399.5,
+      "y": 85.59375,
+      "w": 560,
+      "h": 560
+    },
+    "dice": {
+      "x": 648.703125,
+      "y": 334.796875,
+      "w": 61.59375,
+      "h": 61.59375
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 6,
+    "width": 1920,
+    "height": 1080,
+    "offline": true,
+    "board": {
+      "x": 676.5,
+      "y": 241.59375,
+      "w": 560,
+      "h": 560
+    },
+    "dice": {
+      "x": 925.703125,
+      "y": 490.796875,
+      "w": 61.59375,
+      "h": 61.59375
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 6,
+    "width": 2560,
+    "height": 1440,
+    "offline": true,
+    "board": {
+      "x": 996.5,
+      "y": 421.59375,
+      "w": 560,
+      "h": 560
+    },
+    "dice": {
+      "x": 1245.703125,
+      "y": 670.796875,
+      "w": 61.59375,
+      "h": 61.59375
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 6,
+    "width": 568,
+    "height": 320,
+    "offline": true,
+    "board": {
+      "x": 187.703125,
+      "y": 605.203125,
+      "w": 185.59375,
+      "h": 185.59375
+    },
+    "dice": {
+      "x": 249.703125,
+      "y": 667.203125,
+      "w": 61.59375,
+      "h": 61.59375
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 6,
+    "width": 844,
+    "height": 390,
+    "offline": true,
+    "board": {
+      "x": 305.40625,
+      "y": 62.5,
+      "w": 226.1875,
+      "h": 226.1875
+    },
+    "dice": {
+      "x": 396.5,
+      "y": 153.59375,
+      "w": 44,
+      "h": 44
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 6,
+    "width": 800,
+    "height": 800,
+    "offline": true,
+    "board": {
+      "x": 140,
+      "y": 32,
+      "w": 513,
+      "h": 513
+    },
+    "dice": {
+      "x": 374.5,
+      "y": 266.5,
+      "w": 44,
+      "h": 44
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 7,
+    "width": 320,
+    "height": 568,
+    "offline": true,
+    "board": {
+      "x": 12.3125,
+      "y": 143.125,
+      "w": 295.359375,
+      "h": 295.359375
+    },
+    "dice": {
+      "x": 137.984375,
+      "y": 268.796875,
+      "w": 44,
+      "h": 44
+    },
+    "overflow": 0,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 7,
+    "width": 360,
+    "height": 640,
+    "offline": true,
+    "board": {
+      "x": 10.09375,
+      "y": 162.03125,
+      "w": 332.796875,
+      "h": 332.796875
+    },
+    "dice": {
+      "x": 154.484375,
+      "y": 306.421875,
+      "w": 44,
+      "h": 44
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 7,
+    "width": 360,
+    "height": 800,
+    "offline": true,
+    "board": {
+      "x": 4,
+      "y": 235.9375,
+      "w": 345,
+      "h": 345
+    },
+    "dice": {
+      "x": 154.5,
+      "y": 386.4375,
+      "w": 44,
+      "h": 44
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 7,
+    "width": 390,
+    "height": 844,
+    "offline": true,
+    "board": {
+      "x": 4,
+      "y": 242.9375,
+      "w": 375,
+      "h": 375
+    },
+    "dice": {
+      "x": 169.5,
+      "y": 408.4375,
+      "w": 44,
+      "h": 44
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 7,
+    "width": 412,
+    "height": 915,
+    "offline": true,
+    "board": {
+      "x": 4,
+      "y": 231.9375,
+      "w": 397,
+      "h": 397
+    },
+    "dice": {
+      "x": 180.5,
+      "y": 408.4375,
+      "w": 44,
+      "h": 44
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 7,
+    "width": 600,
+    "height": 960,
+    "offline": true,
+    "board": {
+      "x": 58.59375,
+      "y": 229.65625,
+      "w": 475.796875,
+      "h": 475.796875
+    },
+    "dice": {
+      "x": 274.484375,
+      "y": 445.546875,
+      "w": 44,
+      "h": 44
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 7,
+    "width": 768,
+    "height": 1024,
+    "offline": true,
+    "board": {
+      "x": 140,
+      "y": 253.09375,
+      "w": 481,
+      "h": 481
+    },
+    "dice": {
+      "x": 353.609375,
+      "y": 466.703125,
+      "w": 53.78125,
+      "h": 53.78125
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 7,
+    "width": 1024,
+    "height": 768,
+    "offline": true,
+    "board": {
+      "x": 228.5,
+      "y": 85.59375,
+      "w": 560,
+      "h": 560
+    },
+    "dice": {
+      "x": 477.703125,
+      "y": 334.796875,
+      "w": 61.59375,
+      "h": 61.59375
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 7,
+    "width": 1280,
+    "height": 720,
+    "offline": true,
+    "board": {
+      "x": 356.5,
+      "y": 61.59375,
+      "w": 560,
+      "h": 560
+    },
+    "dice": {
+      "x": 605.703125,
+      "y": 310.796875,
+      "w": 61.59375,
+      "h": 61.59375
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 7,
+    "width": 1366,
+    "height": 768,
+    "offline": true,
+    "board": {
+      "x": 399.5,
+      "y": 85.59375,
+      "w": 560,
+      "h": 560
+    },
+    "dice": {
+      "x": 648.703125,
+      "y": 334.796875,
+      "w": 61.59375,
+      "h": 61.59375
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 7,
+    "width": 1920,
+    "height": 1080,
+    "offline": true,
+    "board": {
+      "x": 676.5,
+      "y": 241.59375,
+      "w": 560,
+      "h": 560
+    },
+    "dice": {
+      "x": 925.703125,
+      "y": 490.796875,
+      "w": 61.59375,
+      "h": 61.59375
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 7,
+    "width": 2560,
+    "height": 1440,
+    "offline": true,
+    "board": {
+      "x": 996.5,
+      "y": 421.59375,
+      "w": 560,
+      "h": 560
+    },
+    "dice": {
+      "x": 1245.703125,
+      "y": 670.796875,
+      "w": 61.59375,
+      "h": 61.59375
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 7,
+    "width": 568,
+    "height": 320,
+    "offline": true,
+    "board": {
+      "x": 187.703125,
+      "y": 605.203125,
+      "w": 185.59375,
+      "h": 185.59375
+    },
+    "dice": {
+      "x": 249.703125,
+      "y": 667.203125,
+      "w": 61.59375,
+      "h": 61.59375
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 7,
+    "width": 844,
+    "height": 390,
+    "offline": true,
+    "board": {
+      "x": 305.40625,
+      "y": 62.5,
+      "w": 226.1875,
+      "h": 226.1875
+    },
+    "dice": {
+      "x": 396.5,
+      "y": 153.59375,
+      "w": 44,
+      "h": 44
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 7,
+    "width": 800,
+    "height": 800,
+    "offline": true,
+    "board": {
+      "x": 140,
+      "y": 32,
+      "w": 513,
+      "h": 513
+    },
+    "dice": {
+      "x": 374.5,
+      "y": 266.5,
+      "w": 44,
+      "h": 44
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 8,
+    "width": 320,
+    "height": 568,
+    "offline": true,
+    "board": {
+      "x": 12.3125,
+      "y": 143.125,
+      "w": 295.359375,
+      "h": 295.359375
+    },
+    "dice": {
+      "x": 137.984375,
+      "y": 268.796875,
+      "w": 44,
+      "h": 44
+    },
+    "overflow": 0,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 8,
+    "width": 360,
+    "height": 640,
+    "offline": true,
+    "board": {
+      "x": 10.09375,
+      "y": 162.03125,
+      "w": 332.796875,
+      "h": 332.796875
+    },
+    "dice": {
+      "x": 154.484375,
+      "y": 306.421875,
+      "w": 44,
+      "h": 44
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 8,
+    "width": 360,
+    "height": 800,
+    "offline": true,
+    "board": {
+      "x": 4,
+      "y": 235.9375,
+      "w": 345,
+      "h": 345
+    },
+    "dice": {
+      "x": 154.5,
+      "y": 386.4375,
+      "w": 44,
+      "h": 44
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 8,
+    "width": 390,
+    "height": 844,
+    "offline": true,
+    "board": {
+      "x": 4,
+      "y": 242.9375,
+      "w": 375,
+      "h": 375
+    },
+    "dice": {
+      "x": 169.5,
+      "y": 408.4375,
+      "w": 44,
+      "h": 44
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 8,
+    "width": 412,
+    "height": 915,
+    "offline": true,
+    "board": {
+      "x": 4,
+      "y": 231.9375,
+      "w": 397,
+      "h": 397
+    },
+    "dice": {
+      "x": 180.5,
+      "y": 408.4375,
+      "w": 44,
+      "h": 44
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 8,
+    "width": 600,
+    "height": 960,
+    "offline": true,
+    "board": {
+      "x": 46.90625,
+      "y": 243.21875,
+      "w": 499.1875,
+      "h": 499.1875
+    },
+    "dice": {
+      "x": 272.3671875,
+      "y": 468.6796875,
+      "w": 48.265625,
+      "h": 48.265625
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 8,
+    "width": 768,
+    "height": 1024,
+    "offline": true,
+    "board": {
+      "x": 140,
+      "y": 253.09375,
+      "w": 481,
+      "h": 481
+    },
+    "dice": {
+      "x": 353.609375,
+      "y": 466.703125,
+      "w": 53.78125,
+      "h": 53.78125
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 8,
+    "width": 1024,
+    "height": 768,
+    "offline": true,
+    "board": {
+      "x": 228.5,
+      "y": 85.59375,
+      "w": 560,
+      "h": 560
+    },
+    "dice": {
+      "x": 477.703125,
+      "y": 334.796875,
+      "w": 61.59375,
+      "h": 61.59375
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 8,
+    "width": 1280,
+    "height": 720,
+    "offline": true,
+    "board": {
+      "x": 356.5,
+      "y": 61.59375,
+      "w": 560,
+      "h": 560
+    },
+    "dice": {
+      "x": 605.703125,
+      "y": 310.796875,
+      "w": 61.59375,
+      "h": 61.59375
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 8,
+    "width": 1366,
+    "height": 768,
+    "offline": true,
+    "board": {
+      "x": 399.5,
+      "y": 85.59375,
+      "w": 560,
+      "h": 560
+    },
+    "dice": {
+      "x": 648.703125,
+      "y": 334.796875,
+      "w": 61.59375,
+      "h": 61.59375
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 8,
+    "width": 1920,
+    "height": 1080,
+    "offline": true,
+    "board": {
+      "x": 676.5,
+      "y": 241.59375,
+      "w": 560,
+      "h": 560
+    },
+    "dice": {
+      "x": 925.703125,
+      "y": 490.796875,
+      "w": 61.59375,
+      "h": 61.59375
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 8,
+    "width": 2560,
+    "height": 1440,
+    "offline": true,
+    "board": {
+      "x": 996.5,
+      "y": 421.59375,
+      "w": 560,
+      "h": 560
+    },
+    "dice": {
+      "x": 1245.703125,
+      "y": 670.796875,
+      "w": 61.59375,
+      "h": 61.59375
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 8,
+    "width": 568,
+    "height": 320,
+    "offline": true,
+    "board": {
+      "x": 187.6875,
+      "y": 45.796875,
+      "w": 185.59375,
+      "h": 185.59375
+    },
+    "dice": {
+      "x": 258.484375,
+      "y": 116.59375,
+      "w": 44,
+      "h": 44
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 8,
+    "width": 844,
+    "height": 390,
+    "offline": true,
+    "board": {
+      "x": 305.40625,
+      "y": 62.5,
+      "w": 226.1875,
+      "h": 226.1875
+    },
+    "dice": {
+      "x": 396.5,
+      "y": 153.59375,
+      "w": 44,
+      "h": 44
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  },
+  {
+    "n": 8,
+    "width": 800,
+    "height": 800,
+    "offline": true,
+    "board": {
+      "x": 140,
+      "y": 32,
+      "w": 513,
+      "h": 513
+    },
+    "dice": {
+      "x": 374.5,
+      "y": 266.5,
+      "w": 44,
+      "h": 44
+    },
+    "overflow": -7,
+    "clippedDefaultNames": 0,
+    "cubeNodes": 21,
+    "errors": 0
+  }
+]

@@ -76,8 +76,11 @@ try {
     await context.setOffline(true);
     await page.reload();
     await page.locator('.home-screen').waitFor();
-    const designName = { 2: 'Head-to-Head', 3: 'Triple Challenge', 4: 'Classic Arena', 6: 'Hexagonal Arena', 8: 'Grand Arena' }[count];
-    await page.getByRole('button', { name: 'Configure ' + designName, exact: true }).click();
+    const arenaName = { 2: 'Head-to-Head', 3: 'Triple Challenge', 4: 'Classic Arena', 6: 'Hexagonal Arena', 8: 'Grand Arena' }[count];
+    const legacy = page.getByRole('button', { name: 'Configure ' + arenaName, exact: true });
+    if (await legacy.isVisible()) await legacy.click();
+    else await page.locator('.home-actions > button:first-child').click();
+    await page.locator('select[name="playerCount"]').selectOption(String(count));
     assert.equal(await page.locator('select[name="playerCount"]').inputValue(), String(count));
     if (count > 4) {
       await page.locator('#player-type-1').selectOption('computer');

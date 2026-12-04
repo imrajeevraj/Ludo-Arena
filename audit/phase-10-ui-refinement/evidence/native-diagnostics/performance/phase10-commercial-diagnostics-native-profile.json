@@ -1,0 +1,45 @@
+{
+  "edition": "commercial",
+  "renderer": "GLES: Google (NVIDIA Corporation), Android Emulator OpenGL ES Translator (NVIDIA GeForce RTX 3050 6GB Laptop GPU/PCIe/SSE2), OpenGL ES 3.1 (4.5.0 NVIDIA 621.40)",
+  "installedSha256": "84b6befedead357e3a63870602b63327e21d5b6b28b3f08932c0745d616766f4",
+  "results": [
+    {
+      "count": 6,
+      "name": "idle-board",
+      "idleSchedulerCallbacks": 0,
+      "stages": {
+        "window": {
+          "durationMs": null,
+          "frame": {
+            "samples": 0,
+            "p50Ms": null,
+            "p95Ms": null,
+            "p99Ms": null,
+            "maximumMs": null
+          },
+          "scheduler": {
+            "samples": 0,
+            "p50Ms": null,
+            "p95Ms": null,
+            "p99Ms": null,
+            "maximumMs": null
+          },
+          "schedulerSpanMs": null,
+          "visibleBeforeSchedulerMs": null,
+          "estimatedDroppedFrameRatio": null,
+          "maximumSimultaneousElements": 0
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "scope": "Targeted native fixtures at real frame cadence. Controlled dice draws only in this profile.",
+  "expectedFrameRateHz": 60,
+  "observeFeedback": true,
+  "measureBrowserWork": true,
+  "focusedTrace": true,
+  "browserDiagnosticsErrors": [],
+  "unobstructedWindowChecks": 1,
+  "status": "FAIL",
+  "error": "Error: CDP WebSocket closed\n    at WebSocket.<anonymous> (file:///D:/Ludo/scripts/android/run-android-emulator-e2e.mjs:116:14)\n    at WebSocket.emit (node:events:524:28)\n    at WebSocket.emitClose (D:\\Ludo\\node_modules\\ws\\lib\\websocket.js:300:10)\n    at Receiver.receiverOnFinish (D:\\Ludo\\node_modules\\ws\\lib\\websocket.js:1271:20)\n    at Receiver.emit (node:events:524:28)\n    at finish (node:internal/streams/writable:955:10)\n    at node:internal/streams/writable:936:13\n    at process.processTicksAndRejections (node:internal/process/task_queues:82:21)"
+}

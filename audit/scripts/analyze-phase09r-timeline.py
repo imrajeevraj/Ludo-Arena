@@ -43,7 +43,8 @@ def summarize(file):
 
 directory = Path(sys.argv[1])
 output = Path(sys.argv[2])
-results = [summarize(file) for file in sorted(directory.glob('host-perfetto-*.perfetto-trace'))]
+pattern = sys.argv[3] if len(sys.argv) > 3 else 'host-perfetto-*.perfetto-trace'
+results = [summarize(file) for file in sorted(directory.glob(pattern))]
 if not results:
     raise SystemExit('No host Perfetto traces were found')
 output.write_text(json.dumps({

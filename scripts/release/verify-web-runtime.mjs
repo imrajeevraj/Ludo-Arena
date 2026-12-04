@@ -114,7 +114,10 @@ try {
     navigator.serviceWorker.addEventListener('message', receive);
     navigator.serviceWorker.controller.postMessage({ action: 'CHECK_FOR_UPDATES', nonce });
   }));
-  await page.getByRole('button', { name: 'Configure Head-to-Head' }).click();
+  const legacy = page.getByRole('button', { name: 'Configure Head-to-Head' });
+  if (await legacy.isVisible()) await legacy.click();
+  else await page.locator('.home-actions > button:first-child').click();
+  await page.locator('select[name="playerCount"]').selectOption('2');
   await page.locator('.start-game-btn').click();
   await page.locator('.game-screen').waitFor();
   const checkpoint = () => page.evaluate(() => JSON.parse(localStorage.getItem('ludo-arena-save')));

@@ -66,8 +66,15 @@ try {
       entry.onerror = () => { db.close(); reject(entry.error); };
     };
   }), edition);
-  async function startBoard(board) {
-    await page.getByRole('button', { name: 'Configure ' + board }).click();
+  async function startBoard(playerCount) {
+    const arenaName = {2: 'Head-to-Head', 3: 'Triple Challenge', 4: 'Classic Arena', 6: 'Hexagonal Arena', 8: 'Grand Arena'}[playerCount];
+    const legacy = page.getByRole('button', {name: 'Configure ' + arenaName, exact: true});
+    if (arenaName && await legacy.isVisible()) {
+      await legacy.click();
+    } else {
+      await page.locator('.home-actions > button:first-child').click();
+    }
+    await page.locator('select[name="playerCount"]').selectOption(String(playerCount));
     const profile = await waitFor(
       () => page.locator('#player-profile-0 option').nth(1).getAttribute('value'), Boolean);
     await page.locator('#player-profile-0').selectOption(profile);
@@ -77,7 +84,10 @@ try {
     await page.locator('.start-game-btn').click();
     await page.locator('.game-screen').waitFor();
   }
-  await startBoard(edition === 'personal' ? 'Grand Arena' : 'Hexagonal Arena');
+  const countArg = process.argv.find(value => value.startsWith('--players='));
+  const count = countArg ? Number(countArg.slice(10)) : edition === 'personal' ? 8 : 6;
+  assert.ok(Number.isInteger(count) && count >= 2 && count <= 8);
+  await startBoard(count);
   let lastSave = 0;
   let lastWrite = 0;
   let lastTurn = 0;

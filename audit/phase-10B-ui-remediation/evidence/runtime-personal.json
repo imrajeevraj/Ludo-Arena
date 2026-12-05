@@ -1,0 +1,15 @@
+{
+  "edition": "personal",
+  "status": "FAIL",
+  "releaseVersion": "1.0.0-beta.1",
+  "checks": {
+    "enforcedCspAndTrustedTypesHeader": true,
+    "manifestIconsAndPrecacheHashes": true,
+    "offlineColdPageAndCheckpoint": true
+  },
+  "externalRequests": [],
+  "exceptions": [],
+  "browserVersion": "159.0.8154.6",
+  "workerBeforeOffline": "NGSW Debug Info:\n\nDriver version: 21.2.26\nDriver state: NORMAL ((nominal))\nLatest manifest hash: ffb7488aa09352b86f1a062602892d525352060c\nLast update check: 986u\n\n=== Version ffb7488aa09352b86f1a062602892d525352060c ===\n\nClients: 2bd47d91-4388-4cc0-9dd7-313de8be1260\n\n=== Idle Task Queue ===\nLast update tick: 83u\nLast update run: never\nTask queue:\n * init post-load (cleanup)\n * check-updates-on-navigation\n\nDebug log:\n\n\n",
+  "error": "The expression evaluated to a falsy value:\n\n  assert.ok(interruptedAssetRequests > 0)\n"
+}

@@ -1,0 +1,12 @@
+{
+  "status": "FAIL",
+  "edition": "personal",
+  "applicationId": "com.smvmsoftware.ludoarena",
+  "fromSha256": "0777d54bcac5abc9aa710e28bdab112683f8d0e9c460011610ac25c2a224bd5a",
+  "toSha256": "365f24a621d38d0abb36fcd633500d63b8e933c9fc48aaf1c02c269e718075fc",
+  "checkpointPreserved": true,
+  "careerPreserved": true,
+  "nativeForegroundCycles": 183,
+  "error": "Expected persisted state did not arrive",
+  "elapsedMs": 121760
+}

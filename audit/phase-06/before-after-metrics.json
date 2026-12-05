@@ -1,0 +1,29 @@
+{
+  "baseline": {
+    "sourceCommit": "48efc356c1dd2c325230bca47c23c28b415217d1",
+    "completion": 91.95,
+    "critical": 0,
+    "active": 3,
+    "suites": 54,
+    "tests": 186,
+    "initialBundleKB": 439.26
+  },
+  "after": {
+    "sourceCommit": "18c140d649f033509e0304f4501bffda191526e8",
+    "completion": 95.2,
+    "critical": 0,
+    "active": 4,
+    "suites": 67,
+    "tests": 205,
+    "coveragePct": {
+      "statements": 94.86,
+      "branches": 90.42,
+      "functions": 94.79,
+      "lines": 95.97
+    },
+    "initialBundleKB": 473.35,
+    "transferKB": 118.21,
+    "emulatedWorkflows": 30,
+    "physicalDevices": 0
+  }
+}

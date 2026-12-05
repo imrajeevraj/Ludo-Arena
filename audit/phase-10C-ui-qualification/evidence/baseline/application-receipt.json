@@ -1,0 +1,15 @@
+{
+  "sourceCommit": "b15c7b547a49d8c9b6870643f38b1343ab53aa97",
+  "status": "FAIL",
+  "total": 307,
+  "passed": 306,
+  "failed": 1,
+  "skipped": 0,
+  "durationMs": 130625,
+  "environment": {
+    "os": "Windows-10-10.0.26300-SP0",
+    "node": "v20.20.0"
+  },
+  "failureLogs": [],
+  "rawReport": "application-vitest.json"
+}

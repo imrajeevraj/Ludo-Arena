@@ -42,3 +42,30 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Android / Capacitor local build outputs & signing secrets (never commit secrets!)
+*.jks
+*.keystore
+keystore.properties
+signing.properties
+local.properties
+android/local.properties
+android/.gradle/
+android/build/
+android/app/build/
+android/app/release/
+android/capacitor-cordova-android-plugins/
+/release-artifacts/
+/audit/phase-09/evidence/recordings/*.mp4
+/audit/phase-09/evidence/**/screenshots/*.png
+/audit/phase-09-r/evidence/**/recordings/*.mp4
+/audit/phase-09-r/evidence/**/screenshots/*.png
+
+# Phase 10 gameplay videos and uncompressed software audio captures are local QA evidence.
+/audit/phase-10-ui-refinement/evidence/**/*.webm
+
+# Long Phase 10B gameplay captures stay with the local verification workspace.
+/audit/phase-10B-ui-remediation/evidence/*-trace/page*.webm
+
+# Local-only Android WebView verification script.
+/scripts/release/verify-android-webview-features.mjs

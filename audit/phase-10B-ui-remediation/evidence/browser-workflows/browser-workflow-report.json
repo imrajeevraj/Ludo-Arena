@@ -1,0 +1,511 @@
+{
+  "verifiedAt": "2026-12-05T02:27:37.445Z",
+  "browserVersion": "158.0.8127.89",
+  "audioMeasurement": {
+    "oldBaselineDice": {
+      "peak": 0.0782,
+      "peakDbfs": -22.14,
+      "rms": 0.005,
+      "clippedSamples": 0
+    },
+    "newDefaultDice": {
+      "peak": 0.2875,
+      "peakDbfs": -10.83,
+      "rms": 0.0183,
+      "clippedSamples": 0
+    },
+    "newDefaultDiceSettle": {
+      "peak": 0.2954,
+      "peakDbfs": -10.59,
+      "rms": 0.0209,
+      "clippedSamples": 0
+    },
+    "newDefaultTokenMove": {
+      "peak": 0.2453,
+      "peakDbfs": -12.21,
+      "rms": 0.0168,
+      "clippedSamples": 0
+    },
+    "newDefaultCapture": {
+      "peak": 0.3322,
+      "peakDbfs": -9.57,
+      "rms": 0.0413,
+      "clippedSamples": 0
+    },
+    "newDefaultReverseCapture": {
+      "peak": 0.2437,
+      "peakDbfs": -12.26,
+      "rms": 0.0282,
+      "clippedSamples": 0
+    },
+    "newDefaultHome": {
+      "peak": 0.4159,
+      "peakDbfs": -7.62,
+      "rms": 0.054,
+      "clippedSamples": 0
+    },
+    "newDefaultTurnNotify": {
+      "peak": 0.1809,
+      "peakDbfs": -14.85,
+      "rms": 0.017,
+      "clippedSamples": 0
+    },
+    "newDefaultUiTap": {
+      "peak": 0.1669,
+      "peakDbfs": -15.55,
+      "rms": 0.0088,
+      "clippedSamples": 0
+    },
+    "effectivePeakGainMultiplier": 3.68,
+    "effectiveRmsGainMultiplier": 3.66,
+    "maxGainStackedBurst": {
+      "peak": 0.858,
+      "peakDbfs": -1.33,
+      "rms": 0.1008,
+      "clippedSamples": 0
+    }
+  },
+  "editions": {
+    "personal": {
+      "status": "PASS",
+      "homeModeButtons": [
+        "Play Offline",
+        "Play with Friends",
+        "Play vs Computer"
+      ],
+      "configurationsTested": [
+        {
+          "mode": "offline",
+          "playerCount": 2,
+          "boardId": "classic-square",
+          "inactiveSeats": 2,
+          "renderedSelector": "app-ludo-board",
+          "status": "PASS"
+        },
+        {
+          "mode": "offline",
+          "playerCount": 3,
+          "boardId": "classic-square",
+          "inactiveSeats": 1,
+          "renderedSelector": "app-ludo-board",
+          "status": "PASS"
+        },
+        {
+          "mode": "offline",
+          "playerCount": 4,
+          "boardId": "classic-square",
+          "inactiveSeats": 0,
+          "renderedSelector": "app-ludo-board",
+          "status": "PASS"
+        },
+        {
+          "mode": "offline",
+          "playerCount": 5,
+          "boardId": "hexagonal-arena",
+          "inactiveSeats": 1,
+          "renderedSelector": "app-radial-board",
+          "status": "PASS"
+        },
+        {
+          "mode": "offline",
+          "playerCount": 6,
+          "boardId": "hexagonal-arena",
+          "inactiveSeats": 0,
+          "renderedSelector": "app-radial-board",
+          "status": "PASS"
+        },
+        {
+          "mode": "offline",
+          "playerCount": 7,
+          "boardId": "octagonal-arena",
+          "inactiveSeats": 1,
+          "renderedSelector": "app-radial-board",
+          "status": "PASS"
+        },
+        {
+          "mode": "offline",
+          "playerCount": 8,
+          "boardId": "octagonal-arena",
+          "inactiveSeats": 0,
+          "renderedSelector": "app-radial-board",
+          "status": "PASS"
+        },
+        {
+          "mode": "friends",
+          "playerCount": 2,
+          "boardId": "classic-square",
+          "inactiveSeats": 2,
+          "renderedSelector": "app-ludo-board",
+          "status": "PASS"
+        },
+        {
+          "mode": "friends",
+          "playerCount": 3,
+          "boardId": "classic-square",
+          "inactiveSeats": 1,
+          "renderedSelector": "app-ludo-board",
+          "status": "PASS"
+        },
+        {
+          "mode": "friends",
+          "playerCount": 4,
+          "boardId": "classic-square",
+          "inactiveSeats": 0,
+          "renderedSelector": "app-ludo-board",
+          "status": "PASS"
+        },
+        {
+          "mode": "friends",
+          "playerCount": 5,
+          "boardId": "hexagonal-arena",
+          "inactiveSeats": 1,
+          "renderedSelector": "app-radial-board",
+          "status": "PASS"
+        },
+        {
+          "mode": "friends",
+          "playerCount": 6,
+          "boardId": "hexagonal-arena",
+          "inactiveSeats": 0,
+          "renderedSelector": "app-radial-board",
+          "status": "PASS"
+        },
+        {
+          "mode": "friends",
+          "playerCount": 7,
+          "boardId": "octagonal-arena",
+          "inactiveSeats": 1,
+          "renderedSelector": "app-radial-board",
+          "status": "PASS"
+        },
+        {
+          "mode": "friends",
+          "playerCount": 8,
+          "boardId": "octagonal-arena",
+          "inactiveSeats": 0,
+          "renderedSelector": "app-radial-board",
+          "status": "PASS"
+        },
+        {
+          "mode": "computer",
+          "playerCount": 2,
+          "boardId": "classic-square",
+          "inactiveSeats": 2,
+          "renderedSelector": "app-ludo-board",
+          "status": "PASS"
+        },
+        {
+          "mode": "computer",
+          "playerCount": 3,
+          "boardId": "classic-square",
+          "inactiveSeats": 1,
+          "renderedSelector": "app-ludo-board",
+          "status": "PASS"
+        },
+        {
+          "mode": "computer",
+          "playerCount": 4,
+          "boardId": "classic-square",
+          "inactiveSeats": 0,
+          "renderedSelector": "app-ludo-board",
+          "status": "PASS"
+        },
+        {
+          "mode": "computer",
+          "playerCount": 5,
+          "boardId": "hexagonal-arena",
+          "inactiveSeats": 1,
+          "renderedSelector": "app-radial-board",
+          "status": "PASS"
+        },
+        {
+          "mode": "computer",
+          "playerCount": 6,
+          "boardId": "hexagonal-arena",
+          "inactiveSeats": 0,
+          "renderedSelector": "app-radial-board",
+          "status": "PASS"
+        },
+        {
+          "mode": "computer",
+          "playerCount": 7,
+          "boardId": "octagonal-arena",
+          "inactiveSeats": 1,
+          "renderedSelector": "app-radial-board",
+          "status": "PASS"
+        },
+        {
+          "mode": "computer",
+          "playerCount": 8,
+          "boardId": "octagonal-arena",
+          "inactiveSeats": 0,
+          "renderedSelector": "app-radial-board",
+          "status": "PASS"
+        }
+      ],
+      "oscillationPassed": true,
+      "audioSettingsPersistencePassed": true,
+      "forfeitWorkflowPassed": true,
+      "refreshRecoveryPassed": true,
+      "advantageIsolationPassed": true,
+      "responsiveChecks": [
+        {
+          "viewport": "desktop-1366x768",
+          "status": "PASS"
+        },
+        {
+          "viewport": "laptop-1280x800",
+          "status": "PASS"
+        },
+        {
+          "viewport": "tablet-768x1024",
+          "status": "PASS"
+        },
+        {
+          "viewport": "mobile-portrait-390x844",
+          "status": "PASS"
+        },
+        {
+          "viewport": "mobile-compact-320x568",
+          "status": "PASS"
+        },
+        {
+          "viewport": "mobile-landscape-844x390",
+          "status": "PASS"
+        },
+        {
+          "viewport": "mobile-landscape-568x320",
+          "status": "PASS"
+        }
+      ],
+      "keyboardAccessibilityPassed": true,
+      "pageErrors": []
+    },
+    "commercial": {
+      "status": "PASS",
+      "homeModeButtons": [
+        "Play Offline",
+        "Play with Friends",
+        "Play vs Computer"
+      ],
+      "configurationsTested": [
+        {
+          "mode": "offline",
+          "playerCount": 2,
+          "boardId": "classic-square",
+          "inactiveSeats": 2,
+          "renderedSelector": "app-ludo-board",
+          "status": "PASS"
+        },
+        {
+          "mode": "offline",
+          "playerCount": 3,
+          "boardId": "classic-square",
+          "inactiveSeats": 1,
+          "renderedSelector": "app-ludo-board",
+          "status": "PASS"
+        },
+        {
+          "mode": "offline",
+          "playerCount": 4,
+          "boardId": "classic-square",
+          "inactiveSeats": 0,
+          "renderedSelector": "app-ludo-board",
+          "status": "PASS"
+        },
+        {
+          "mode": "offline",
+          "playerCount": 5,
+          "boardId": "hexagonal-arena",
+          "inactiveSeats": 1,
+          "renderedSelector": "app-radial-board",
+          "status": "PASS"
+        },
+        {
+          "mode": "offline",
+          "playerCount": 6,
+          "boardId": "hexagonal-arena",
+          "inactiveSeats": 0,
+          "renderedSelector": "app-radial-board",
+          "status": "PASS"
+        },
+        {
+          "mode": "offline",
+          "playerCount": 7,
+          "boardId": "octagonal-arena",
+          "inactiveSeats": 1,
+          "renderedSelector": "app-radial-board",
+          "status": "PASS"
+        },
+        {
+          "mode": "offline",
+          "playerCount": 8,
+          "boardId": "octagonal-arena",
+          "inactiveSeats": 0,
+          "renderedSelector": "app-radial-board",
+          "status": "PASS"
+        },
+        {
+          "mode": "friends",
+          "playerCount": 2,
+          "boardId": "classic-square",
+          "inactiveSeats": 2,
+          "renderedSelector": "app-ludo-board",
+          "status": "PASS"
+        },
+        {
+          "mode": "friends",
+          "playerCount": 3,
+          "boardId": "classic-square",
+          "inactiveSeats": 1,
+          "renderedSelector": "app-ludo-board",
+          "status": "PASS"
+        },
+        {
+          "mode": "friends",
+          "playerCount": 4,
+          "boardId": "classic-square",
+          "inactiveSeats": 0,
+          "renderedSelector": "app-ludo-board",
+          "status": "PASS"
+        },
+        {
+          "mode": "friends",
+          "playerCount": 5,
+          "boardId": "hexagonal-arena",
+          "inactiveSeats": 1,
+          "renderedSelector": "app-radial-board",
+          "status": "PASS"
+        },
+        {
+          "mode": "friends",
+          "playerCount": 6,
+          "boardId": "hexagonal-arena",
+          "inactiveSeats": 0,
+          "renderedSelector": "app-radial-board",
+          "status": "PASS"
+        },
+        {
+          "mode": "friends",
+          "playerCount": 7,
+          "boardId": "octagonal-arena",
+          "inactiveSeats": 1,
+          "renderedSelector": "app-radial-board",
+          "status": "PASS"
+        },
+        {
+          "mode": "friends",
+          "playerCount": 8,
+          "boardId": "octagonal-arena",
+          "inactiveSeats": 0,
+          "renderedSelector": "app-radial-board",
+          "status": "PASS"
+        },
+        {
+          "mode": "computer",
+          "playerCount": 2,
+          "boardId": "classic-square",
+          "inactiveSeats": 2,
+          "renderedSelector": "app-ludo-board",
+          "status": "PASS"
+        },
+        {
+          "mode": "computer",
+          "playerCount": 3,
+          "boardId": "classic-square",
+          "inactiveSeats": 1,
+          "renderedSelector": "app-ludo-board",
+          "status": "PASS"
+        },
+        {
+          "mode": "computer",
+          "playerCount": 4,
+          "boardId": "classic-square",
+          "inactiveSeats": 0,
+          "renderedSelector": "app-ludo-board",
+          "status": "PASS"
+        },
+        {
+          "mode": "computer",
+          "playerCount": 5,
+          "boardId": "hexagonal-arena",
+          "inactiveSeats": 1,
+          "renderedSelector": "app-radial-board",
+          "status": "PASS"
+        },
+        {
+          "mode": "computer",
+          "playerCount": 6,
+          "boardId": "hexagonal-arena",
+          "inactiveSeats": 0,
+          "renderedSelector": "app-radial-board",
+          "status": "PASS"
+        },
+        {
+          "mode": "computer",
+          "playerCount": 7,
+          "boardId": "octagonal-arena",
+          "inactiveSeats": 1,
+          "renderedSelector": "app-radial-board",
+          "status": "PASS"
+        },
+        {
+          "mode": "computer",
+          "playerCount": 8,
+          "boardId": "octagonal-arena",
+          "inactiveSeats": 0,
+          "renderedSelector": "app-radial-board",
+          "status": "PASS"
+        }
+      ],
+      "oscillationPassed": true,
+      "audioSettingsPersistencePassed": true,
+      "forfeitWorkflowPassed": true,
+      "refreshRecoveryPassed": true,
+      "advantageIsolationPassed": true,
+      "responsiveChecks": [
+        {
+          "viewport": "desktop-1366x768",
+          "status": "PASS"
+        },
+        {
+          "viewport": "laptop-1280x800",
+          "status": "PASS"
+        },
+        {
+          "viewport": "tablet-768x1024",
+          "status": "PASS"
+        },
+        {
+          "viewport": "mobile-portrait-390x844",
+          "status": "PASS"
+        },
+        {
+          "viewport": "mobile-compact-320x568",
+          "status": "PASS"
+        },
+        {
+          "viewport": "mobile-landscape-844x390",
+          "status": "PASS"
+        },
+        {
+          "viewport": "mobile-landscape-568x320",
+          "status": "PASS"
+        }
+      ],
+      "keyboardAccessibilityPassed": true,
+      "pageErrors": []
+    }
+  },
+  "screenshots": [
+    "D:\\Ludo\\audit\\phase-10B-ui-remediation\\evidence\\browser-workflows\\screenshots\\board-5p-desktop.png",
+    "D:\\Ludo\\audit\\phase-10B-ui-remediation\\evidence\\browser-workflows\\screenshots\\board-7p-desktop.png",
+    "D:\\Ludo\\audit\\phase-10B-ui-remediation\\evidence\\browser-workflows\\screenshots\\settings-light-after.png",
+    "D:\\Ludo\\audit\\phase-10B-ui-remediation\\evidence\\browser-workflows\\screenshots\\settings-dark-after.png",
+    "D:\\Ludo\\audit\\phase-10B-ui-remediation\\evidence\\browser-workflows\\screenshots\\settings-dark-scrolled-after.png",
+    "D:\\Ludo\\audit\\phase-10B-ui-remediation\\evidence\\browser-workflows\\screenshots\\forfeit-confirm-dialog.png",
+    "D:\\Ludo\\audit\\phase-10B-ui-remediation\\evidence\\browser-workflows\\screenshots\\forfeit-victory-standings.png",
+    "D:\\Ludo\\audit\\phase-10B-ui-remediation\\evidence\\browser-workflows\\screenshots\\board-7p-mobile-390x844.png"
+  ],
+  "status": "PASS"
+}

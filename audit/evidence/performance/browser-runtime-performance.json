@@ -1,0 +1,33 @@
+{
+  "browserVersion": "158.0.8127.37",
+  "initialPerf": {
+    "domInteractiveMs": 17.8,
+    "domContentLoadedMs": 57.3,
+    "loadEventEndMs": 58.2,
+    "paints": {},
+    "lcpMs": null,
+    "cls": 0,
+    "longTasks": [],
+    "memoryBefore": {
+      "usedJSHeapSize": 3590152,
+      "totalJSHeapSize": 5638112
+    }
+  },
+  "diceRollFrameStats": {
+    "sampledFrames": 49,
+    "avgFrameDeltaMs": 23.47,
+    "estimatedFps": 42.6,
+    "p95FrameDeltaMs": 16.7,
+    "maxFrameDeltaMs": 350
+  },
+  "finalPerf": {
+    "clsAfterInteractions": 0,
+    "longTasksCount": 1,
+    "memoryAfter": {
+      "usedJSHeapSize": 23581445,
+      "totalJSHeapSize": 33150521
+    }
+  },
+  "consoleMessages": [],
+  "pageErrors": []
+}

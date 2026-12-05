@@ -1,0 +1,96 @@
+{
+  "totalAttemptedMatches": 70000,
+  "totalCompletedMatches": 70000,
+  "totalStalledMatches": 0,
+  "totalIllegalMoves": 0,
+  "totalPhantomTurns": 0,
+  "totalFalseSafeSquareChoices": 0,
+  "totalInvariantViolations": 0,
+  "maxTurnHistoryObserved": 250,
+  "shards": [
+    {
+      "id": "cfg-1-2p-classic",
+      "seed": 1001,
+      "attempted": 10000,
+      "completed": 10000,
+      "stalled": 0,
+      "invalidMoves": 0,
+      "phantomTurns": 0,
+      "falseSafeSquareChoices": 0,
+      "invariantViolations": 0,
+      "maxTurnHistory": 244
+    },
+    {
+      "id": "cfg-2-3p-classic",
+      "seed": 1002,
+      "attempted": 10000,
+      "completed": 10000,
+      "stalled": 0,
+      "invalidMoves": 0,
+      "phantomTurns": 0,
+      "falseSafeSquareChoices": 0,
+      "invariantViolations": 0,
+      "maxTurnHistory": 250
+    },
+    {
+      "id": "cfg-3-4p-classic",
+      "seed": 1003,
+      "attempted": 10000,
+      "completed": 10000,
+      "stalled": 0,
+      "invalidMoves": 0,
+      "phantomTurns": 0,
+      "falseSafeSquareChoices": 0,
+      "invariantViolations": 0,
+      "maxTurnHistory": 250
+    },
+    {
+      "id": "cfg-4-4p-mild",
+      "seed": 1004,
+      "attempted": 10000,
+      "completed": 10000,
+      "stalled": 0,
+      "invalidMoves": 0,
+      "phantomTurns": 0,
+      "falseSafeSquareChoices": 0,
+      "invariantViolations": 0,
+      "maxTurnHistory": 250
+    },
+    {
+      "id": "cfg-5-4p-strong",
+      "seed": 1005,
+      "attempted": 10000,
+      "completed": 10000,
+      "stalled": 0,
+      "invalidMoves": 0,
+      "phantomTurns": 0,
+      "falseSafeSquareChoices": 0,
+      "invariantViolations": 0,
+      "maxTurnHistory": 250
+    },
+    {
+      "id": "cfg-6-4p-custom",
+      "seed": 1006,
+      "attempted": 10000,
+      "completed": 10000,
+      "stalled": 0,
+      "invalidMoves": 0,
+      "phantomTurns": 0,
+      "falseSafeSquareChoices": 0,
+      "invariantViolations": 0,
+      "maxTurnHistory": 250
+    },
+    {
+      "id": "cfg-7-2p-hard-mirror",
+      "seed": 1007,
+      "attempted": 10000,
+      "completed": 10000,
+      "stalled": 0,
+      "invalidMoves": 0,
+      "phantomTurns": 0,
+      "falseSafeSquareChoices": 0,
+      "invariantViolations": 0,
+      "maxTurnHistory": 250
+    }
+  ]
+}

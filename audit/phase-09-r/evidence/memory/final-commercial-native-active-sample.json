@@ -1,0 +1,12 @@
+﻿{
+    "observedAt":  "2026-12-04T02:42:46.6522600+05:30",
+    "scope":  "Active real-dice match on the dedicated emulator",
+    "installedSha256":  "bfca1f5fa40645cd44f04f3c39ef016a72127e41e3330be530e8674ccef229aa",
+    "players":  8,
+    "rolls":  305,
+    "entries":  [
+                    "Native Heap:    17444                          18408",
+                    "Graphics:        0                              0",
+                    "TOTAL PSS:   116644            TOTAL RSS:   276852       TOTAL SWAP PSS:      239"
+                ]
+}

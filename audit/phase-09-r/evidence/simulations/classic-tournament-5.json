@@ -1,0 +1,165 @@
+{
+  "schemaVersion": "1.0.0",
+  "methodology": {
+    "prng": "Mulberry32 (separate stream for dice vs bot tie-breaking)",
+    "tuningSeedsUsedDuringCalibration": [
+      2001,
+      2002,
+      2003,
+      2004
+    ],
+    "heldOutEvaluationSeeds": [
+      3001,
+      3002,
+      3003,
+      3004,
+      3005,
+      3006,
+      3007
+    ],
+    "seatAndColorRotation": "Full balanced cyclic rotation across all seats and color pairs",
+    "confidenceIntervalMethod": "95% Wilson score interval + one-sided z-test"
+  },
+  "totalTournamentMatchesAttempted": 10000,
+  "totalTournamentMatchesCompleted": 10000,
+  "totalStalledMatches": 0,
+  "totalInvalidMoves": 0,
+  "competitions": [
+    {
+      "id": "4p_classic_mixed_all_tiers",
+      "title": "Mixed 4-Player Classic Tournament (New Easy vs New Medium vs New Hard vs New Expert)",
+      "heldOutSeed": 3006,
+      "playerCount": 4,
+      "mode": "classic",
+      "matchesAttempted": 10000,
+      "matchesCompleted": 10000,
+      "stalledMatches": 0,
+      "terminationRatePct": 100,
+      "invalidMoveCount": 0,
+      "averageTurnsPerMatch": 495,
+      "averageCapturesPerMatch": 21.87,
+      "focalCompetitor": "new_expert",
+      "focalWinRatePct": 36.07,
+      "focalWinRate95CI": {
+        "lowerPct": 35.13,
+        "upperPct": 37.02
+      },
+      "baselineCompetitor": "new_easy",
+      "baselineWinRatePct": 1.92,
+      "targetWinRatePct": null,
+      "meetsStrengthTarget": true,
+      "hypothesisTestVsNull": {
+        "zScore": 25.5651,
+        "pValueOneSided": 2.0724e-144
+      },
+      "competitors": {
+        "new_easy": {
+          "appearances": 10000,
+          "wins": 192,
+          "winRatePct": 1.92,
+          "winRate95ConfidenceIntervalPct": {
+            "lowerPct": 1.67,
+            "upperPct": 2.21
+          },
+          "rankDistribution": [
+            192,
+            613,
+            1700,
+            7495
+          ],
+          "averageFinishingPosition": 3.65,
+          "averageCapturesPerAppearance": 2.28,
+          "averageTokensFinished": 2.09,
+          "averageTokensLostToCapture": 8.63,
+          "averageSafeSquareVisits": 24.29,
+          "averageUsefulReleases": 12.15,
+          "averageAvoidableExposureMoves": 14.28,
+          "tacticalDecisionAccuracyPct": 41.91,
+          "multiMoveDecisionsEvaluated": 691520,
+          "searchBudgetFallbackRatePct": 0,
+          "averageDecisionLatencyMs": 0.0061
+        },
+        "new_medium": {
+          "appearances": 10000,
+          "wins": 2345,
+          "winRatePct": 23.45,
+          "winRate95ConfidenceIntervalPct": {
+            "lowerPct": 22.63,
+            "upperPct": 24.29
+          },
+          "rankDistribution": [
+            2345,
+            3130,
+            3403,
+            1122
+          ],
+          "averageFinishingPosition": 2.33,
+          "averageCapturesPerAppearance": 5.84,
+          "averageTokensFinished": 3.83,
+          "averageTokensLostToCapture": 4.64,
+          "averageSafeSquareVisits": 22.54,
+          "averageUsefulReleases": 8.61,
+          "averageAvoidableExposureMoves": 11.09,
+          "tacticalDecisionAccuracyPct": 97.33,
+          "multiMoveDecisionsEvaluated": 618095,
+          "searchBudgetFallbackRatePct": 0,
+          "averageDecisionLatencyMs": 0.0235
+        },
+        "new_hard": {
+          "appearances": 10000,
+          "wins": 3856,
+          "winRatePct": 38.56,
+          "winRate95ConfidenceIntervalPct": {
+            "lowerPct": 37.61,
+            "upperPct": 39.52
+          },
+          "rankDistribution": [
+            3856,
+            3203,
+            2345,
+            596
+          ],
+          "averageFinishingPosition": 1.968,
+          "averageCapturesPerAppearance": 6.88,
+          "averageTokensFinished": 3.92,
+          "averageTokensLostToCapture": 4.2,
+          "averageSafeSquareVisits": 22.46,
+          "averageUsefulReleases": 8.19,
+          "averageAvoidableExposureMoves": 13.59,
+          "tacticalDecisionAccuracyPct": 96.98,
+          "multiMoveDecisionsEvaluated": 701200,
+          "searchBudgetFallbackRatePct": 0,
+          "averageDecisionLatencyMs": 0.0371
+        },
+        "new_expert": {
+          "appearances": 10000,
+          "wins": 3607,
+          "winRatePct": 36.07,
+          "winRate95ConfidenceIntervalPct": {
+            "lowerPct": 35.13,
+            "upperPct": 37.02
+          },
+          "rankDistribution": [
+            3607,
+            3054,
+            2552,
+            787
+          ],
+          "averageFinishingPosition": 2.052,
+          "averageCapturesPerAppearance": 6.86,
+          "averageTokensFinished": 3.88,
+          "averageTokensLostToCapture": 4.4,
+          "averageSafeSquareVisits": 23.07,
+          "averageUsefulReleases": 8.38,
+          "averageAvoidableExposureMoves": 13.99,
+          "tacticalDecisionAccuracyPct": 96.86,
+          "multiMoveDecisionsEvaluated": 712990,
+          "searchBudgetFallbackRatePct": 0,
+          "averageDecisionLatencyMs": 0.119
+        }
+      },
+      "executionDurationMs": 160163.9
+    }
+  ],
+  "totalExecutionDurationMs": 160164.2
+}

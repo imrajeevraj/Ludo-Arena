@@ -1,0 +1,383 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "Ludo Arena",
+  "organization": "SMVM Software",
+  "phase": "Phase 01 — Core Engine Hardening",
+  "implementationBranch": "feature/phase-01-core-engine-hardening",
+  "baselineCommit": "efbc038009f891fa463a60f184ae7afaa676abb5",
+  "phase00Commit": "751e544f8a956725fbd13f0e3c9bb43747dc39b2",
+  "generatedAt": "2026-11-26T08:06:00+05:30",
+  "summary": {
+    "totalRegisterEntries": 32,
+    "activeDefectsBefore": 31,
+    "activeDefectsAfter": 16,
+    "criticalBefore": 4,
+    "criticalAfter": 0,
+    "byPhase01Status": {
+      "RESOLVED": 15,
+      "DEFERRED": 16,
+      "DESIGN_DECISION_REQUIRED": 1,
+      "PARTIALLY_RESOLVED": 0,
+      "UNRESOLVED": 0,
+      "BLOCKED": 0
+    }
+  },
+  "remediations": [
+    {
+      "defectId": "REC-001",
+      "originalSeverity": "High",
+      "workPackage": "P01.3",
+      "originalReproductionEvidence": "audit/evidence/tests/baseline-b-tests.txt (REC-001a, REC-001b FAILED)",
+      "rootCause": "App.selectToken lacked an ActionOrigin check and LudoBoardComponent left board cells and yard buttons enabled during computer turns.",
+      "implementationApproach": "Introduced ActionOrigin ('human' | 'computer') enforced bi-directionally in App.rollDice and App.selectToken, and restricted LudoBoardComponent.selectableTokens and isCurrentToken to human turns in SELECTING_TOKEN.",
+      "filesModified": [
+        "src/app/core/models/game.models.ts",
+        "src/app/app.ts",
+        "src/app/features/game/ludo-board.component.ts",
+        "src/tests/regression/bot-authorization/bot-authorization.regression.spec.ts"
+      ],
+      "regressionTests": [
+        "src/tests/regression/bot-authorization/bot-authorization.regression.spec.ts (REC-001a, REC-001b, P01.3)"
+      ],
+      "beforeResult": "FAIL",
+      "afterResult": "PASS",
+      "simulationEvidence": "audit/phase-01/evidence/simulations/match-simulations-70k.json (0 illegal bot/human moves)",
+      "verificationStatus": "RESOLVED",
+      "remainingRisks": "Local UI/controller integrity only (offline single-device architecture)."
+    },
+    {
+      "defectId": "REC-002",
+      "originalSeverity": "Critical",
+      "workPackage": "P01.1",
+      "originalReproductionEvidence": "audit/evidence/tests/baseline-b-tests.txt (REC-002a, REC-002b FAILED)",
+      "rootCause": "GameEngine lacked integer 1..6 dice validation and allowed move() with dice !== engine.dice, mutating tokens before coordinate checks.",
+      "implementationApproach": "Implemented centralized isValidDiceValue, isValidTokenIndex, and isValidTokenPosition across all engine entry points and enforced atomic precondition checks including dice === this.dice before any mutation in move().",
+      "filesModified": [
+        "src/app/core/models/game.models.ts",
+        "src/app/core/engine/game-engine.ts",
+        "src/app/core/engine/game-engine.spec.ts",
+        "src/tests/regression/dice-validation/dice-validation.regression.spec.ts",
+        "src/tests/regression/player-ranking/player-ranking.regression.spec.ts"
+      ],
+      "regressionTests": [
+        "src/tests/regression/dice-validation/dice-validation.regression.spec.ts (REC-002a, REC-002b, P01.1)",
+        "src/tests/regression/player-ranking/player-ranking.regression.spec.ts (P01.1 snapshot immutability)"
+      ],
+      "beforeResult": "FAIL",
+      "afterResult": "PASS",
+      "simulationEvidence": "audit/phase-01/evidence/simulations/match-simulations-70k.json (invalidAcceptedDice: 0)",
+      "verificationStatus": "RESOLVED",
+      "remainingRisks": "None."
+    },
+    {
+      "defectId": "REC-003",
+      "originalSeverity": "Critical",
+      "workPackage": "P01.4",
+      "originalReproductionEvidence": "audit/evidence/tests/baseline-b-tests.txt (REC-003a, REC-003b FAILED)",
+      "rootCause": "rollDice catch left engine.phase stuck in ROLLING, and selectToken awaited animateTokenHops/animateCaptures without try/catch recovery.",
+      "implementationApproach": "Settled visual die face with the single authoritative roll on animateRoll error without re-rolling, wrapped animateTokenHops/animateCaptures in try/catch with deterministic single-commit completion, and isolated audio/effects exceptions.",
+      "filesModified": [
+        "src/app/app.ts",
+        "src/app/core/services/dice-animation.service.ts",
+        "src/app/core/services/token-animation.service.ts",
+        "src/tests/regression/animation-recovery/animation-recovery.regression.spec.ts"
+      ],
+      "regressionTests": [
+        "src/tests/regression/animation-recovery/animation-recovery.regression.spec.ts (REC-003a, REC-003b, P01.4 fault-injection suite)"
+      ],
+      "beforeResult": "FAIL",
+      "afterResult": "PASS",
+      "simulationEvidence": "Not applicable (async visual/audio fault injection verified in Vitest)",
+      "verificationStatus": "RESOLVED",
+      "remainingRisks": "Foreground setTimeout frame pacing (REC-020) remains assigned to Phase 04."
+    },
+    {
+      "defectId": "REC-005",
+      "originalSeverity": "Critical",
+      "workPackage": "P01.2",
+      "originalReproductionEvidence": "audit/evidence/simulations/match-simulations-70k.json (10,761 phantom turns) & REC-005a/b FAILED",
+      "rootCause": "GameEngine.resolveTurn evaluated bonus turns before checking player completion (finished === 4) or match completion.",
+      "implementationApproach": "Reordered resolveTurn precedence to reconcile finished counts and rankings first, check isMatchComplete() and finished-player isolation before bonus-turn evaluation, and transition immediately to GAME_OVER.",
+      "filesModified": [
+        "src/app/core/engine/game-engine.ts",
+        "src/app/app.ts",
+        "src/tests/regression/player-ranking/player-ranking.regression.spec.ts"
+      ],
+      "regressionTests": [
+        "src/tests/regression/player-ranking/player-ranking.regression.spec.ts (REC-005a, REC-005b, P01.1/P01.2 3P)"
+      ],
+      "beforeResult": "FAIL (10,761 phantom turns)",
+      "afterResult": "PASS (0 phantom turns)",
+      "simulationEvidence": "audit/phase-01/evidence/simulations/match-simulations-70k.json (totalPhantomTurns: 0 across 70,000 matches)",
+      "verificationStatus": "RESOLVED",
+      "remainingRisks": "None."
+    },
+    {
+      "defectId": "REC-006",
+      "originalSeverity": "High",
+      "workPackage": "P01.5",
+      "originalReproductionEvidence": "audit/evidence/tests/baseline-b-tests.txt (REC-006 FAILED)",
+      "rootCause": "App.applyDicePreset silently returned on out-of-range values, crashed on NaN, and computed UI disclosure separately from diceService.config.",
+      "implementationApproach": "Validated finite custom percentages, clamped out-of-range finite values to [1, 99] with visible status notice, blocked Start Game on non-finite/invalid state via canStartGame(), deep-cloned presets, and bound UI disclosure directly to diceService.config.",
+      "filesModified": [
+        "src/app/core/services/dice.service.ts",
+        "src/app/app.ts",
+        "src/app/app.html",
+        "src/tests/regression/dice-validation/dice-validation.regression.spec.ts"
+      ],
+      "regressionTests": [
+        "src/tests/regression/dice-validation/dice-validation.regression.spec.ts (REC-006, P01.5)"
+      ],
+      "beforeResult": "FAIL",
+      "afterResult": "PASS",
+      "simulationEvidence": "audit/phase-01/evidence/simulations/dice-probability-1.8M.json (custom_40_05 PASS)",
+      "verificationStatus": "RESOLVED",
+      "remainingRisks": "None."
+    },
+    {
+      "defectId": "REC-007",
+      "originalSeverity": "Critical",
+      "workPackage": "P01.1 & P01.6",
+      "originalReproductionEvidence": "audit/evidence/tests/baseline-b-tests.txt (REC-007a, REC-007b, REC-007c FAILED)",
+      "rootCause": "Unbounded while loop in nextTurn() plus missing cross-field invariants in saved-game validation.",
+      "implementationApproach": "Bounded nextTurn() to <= players.length iterations and implemented staged side-effect-free validatePersistedGame() checking finished===tokens@57, unique rankings, GAME_OVER/active consistency, and SELECTING_TOKEN legalMoves >= 1 before atomic hydration.",
+      "filesModified": [
+        "src/app/core/engine/game-engine.ts",
+        "src/app/core/engine/game-save-validator.ts",
+        "src/app/core/engine/game-save-validator.spec.ts",
+        "src/app/app.ts"
+      ],
+      "regressionTests": [
+        "src/tests/regression/persistence/persistence-integrity.regression.spec.ts (REC-007a, REC-007b, REC-007c)",
+        "src/app/core/engine/game-save-validator.spec.ts"
+      ],
+      "beforeResult": "FAIL",
+      "afterResult": "PASS",
+      "simulationEvidence": "audit/phase-01/evidence/simulations/match-simulations-70k.json (totalInvariantViolations: 0)",
+      "verificationStatus": "RESOLVED",
+      "remainingRisks": "Corrupt snapshots are discarded safely; v1->v2 schema migration belongs to Phase 02."
+    },
+    {
+      "defectId": "REC-008",
+      "originalSeverity": "Medium",
+      "workPackage": "P01.3",
+      "originalReproductionEvidence": "audit/evidence/simulations/match-simulations-70k.json (5,154 false safe-square AI choices) & REC-008 FAILED",
+      "rootCause": "BotPlayerService manually checked opponent coordinates without excluding SAFE_SQUARES.",
+      "implementationApproach": "Delegated capture evaluation in BotPlayerService.chooseMove to engine.previewCaptures(tokenIndex, dice, engine.currentPlayer).",
+      "filesModified": [
+        "src/app/core/services/bot-player.service.ts",
+        "src/tests/regression/bot-authorization/bot-authorization.regression.spec.ts"
+      ],
+      "regressionTests": [
+        "src/tests/regression/bot-authorization/bot-authorization.regression.spec.ts (REC-008)"
+      ],
+      "beforeResult": "FAIL (5,154 false safe-square choices)",
+      "afterResult": "PASS (0 false safe-square choices)",
+      "simulationEvidence": "audit/phase-01/evidence/simulations/match-simulations-70k.json (totalFalseSafeSquareAiChoices: 0)",
+      "verificationStatus": "RESOLVED",
+      "remainingRisks": "Broader tactical AI threat/evasion heuristics remain assigned to Phase 03."
+    },
+    {
+      "defectId": "REC-011",
+      "originalSeverity": "High",
+      "workPackage": "P01.4",
+      "originalReproductionEvidence": "audit/evidence/tests/baseline-b-tests.txt (REC-011 FAILED)",
+      "rootCause": "Missing epoch check after await animateCaptures() allowed cancelled sessions to resolve turns and resurrect deleted LocalStorage saves.",
+      "implementationApproach": "Added side-effect-free coordinator.isEpochValid(epoch) + turnSequence + screen validation after every async boundary including animateCaptures(), plus instance sessionInitiated guard in ngOnInit.",
+      "filesModified": [
+        "src/app/core/services/animation-coordinator.service.ts",
+        "src/app/app.ts",
+        "src/tests/regression/animation-recovery/animation-recovery.regression.spec.ts"
+      ],
+      "regressionTests": [
+        "src/tests/regression/animation-recovery/animation-recovery.regression.spec.ts (REC-011, P01.4)"
+      ],
+      "beforeResult": "FAIL",
+      "afterResult": "PASS",
+      "simulationEvidence": "Verified via deterministic async cancellation fault injection",
+      "verificationStatus": "RESOLVED",
+      "remainingRisks": "None."
+    },
+    {
+      "defectId": "REC-012",
+      "originalSeverity": "Low",
+      "workPackage": "P01.5",
+      "originalReproductionEvidence": "audit/evidence/probability/dice-probability-1.6M.json & REC-012 FAILED",
+      "rootCause": "DiceProbabilityService.roll applied strategicBonus/smartBoost even when config.advantage === false.",
+      "implementationApproach": "Isolated !config.advantage || config.name === 'fair' in roll() to use exact 1/6 weights and ignore strategicBonus, smartBoost, and color advantage unconditionally.",
+      "filesModified": [
+        "src/app/core/services/dice.service.ts",
+        "src/tests/regression/dice-validation/dice-validation.regression.spec.ts"
+      ],
+      "regressionTests": [
+        "src/tests/regression/dice-validation/dice-validation.regression.spec.ts (REC-012, P01.5)"
+      ],
+      "beforeResult": "FAIL",
+      "afterResult": "PASS",
+      "simulationEvidence": "audit/phase-01/evidence/simulations/dice-probability-1.8M.json (advantageFalseWithNonZeroSmartBoost0_12 ~0.165 across all 4 colors)",
+      "verificationStatus": "RESOLVED",
+      "remainingRisks": "None."
+    },
+    {
+      "defectId": "REC-013",
+      "originalSeverity": "Low",
+      "workPackage": "P01.5",
+      "originalReproductionEvidence": "audit/07_DICE_PROBABILITY_AUDIT.md (mild 0.08 & strong 0.12 dormant smartBoost)",
+      "rootCause": "Built-in mild and strong presets configured non-zero smartBoost values that were unused and undisclosed.",
+      "implementationApproach": "Set smartBoost: 0 across all built-in presets (fair, mild, strong) and default custom configurations so static disclosed weights are 100% authoritative.",
+      "filesModified": [
+        "src/app/core/services/dice.service.ts",
+        "src/tests/regression/dice-validation/dice-validation.regression.spec.ts"
+      ],
+      "regressionTests": [
+        "src/tests/regression/dice-validation/dice-validation.regression.spec.ts (REC-013, P01.5)"
+      ],
+      "beforeResult": "CONFIRMED",
+      "afterResult": "PASS",
+      "simulationEvidence": "audit/phase-01/evidence/simulations/dice-probability-1.8M.json",
+      "verificationStatus": "RESOLVED",
+      "remainingRisks": "None."
+    },
+    {
+      "defectId": "REC-015",
+      "originalSeverity": "Medium",
+      "workPackage": "P01.2",
+      "originalReproductionEvidence": "audit/evidence/tests/baseline-b-tests.txt (REC-015 FAILED)",
+      "rootCause": "How to Play omitted three-sixes forfeiture, and rule logic/announcements diverged between App and GameEngine.",
+      "implementationApproach": "Unified roll evaluation in GameEngine.evaluateRoll(), added consecutive-sixes rule bullet to How to Play in app.html, disabled Settings button mid-animation, and aligned bonus-roll announcements.",
+      "filesModified": [
+        "src/app/core/engine/game-engine.ts",
+        "src/app/app.ts",
+        "src/app/app.html"
+      ],
+      "regressionTests": [
+        "src/tests/regression/turn-management/turn-management.regression.spec.ts (REC-015)"
+      ],
+      "beforeResult": "FAIL",
+      "afterResult": "PASS",
+      "simulationEvidence": "audit/phase-01/evidence/simulations/match-simulations-70k.json",
+      "verificationStatus": "RESOLVED",
+      "remainingRisks": "None."
+    },
+    {
+      "defectId": "REC-016",
+      "originalSeverity": "Medium",
+      "workPackage": "P01.6",
+      "originalReproductionEvidence": "audit/evidence/tests/baseline-b-tests.txt (REC-016 FAILED)",
+      "rootCause": "Relational comparison (> 0 && < 100) coerced booleans and strings in saved customBlueSix/customRedSix.",
+      "implementationApproach": "Enforced isValidCustomSixPercent (typeof === 'number' && Number.isFinite && 1..99) in validatePersistedGame().",
+      "filesModified": [
+        "src/app/core/engine/game-save-validator.ts",
+        "src/app/core/services/dice.service.ts",
+        "src/app/app.ts"
+      ],
+      "regressionTests": [
+        "src/tests/regression/persistence/persistence-integrity.regression.spec.ts (REC-016)"
+      ],
+      "beforeResult": "FAIL",
+      "afterResult": "PASS",
+      "simulationEvidence": "Not applicable (schema type validation)",
+      "verificationStatus": "RESOLVED",
+      "remainingRisks": "None."
+    },
+    {
+      "defectId": "REC-022",
+      "originalSeverity": "Medium",
+      "workPackage": "P01.3",
+      "originalReproductionEvidence": "audit/08_COMPUTER_AI_AUDIT.md",
+      "rootCause": "TurnManagerService.scheduleBotAction lacked sessionEpoch, turnId, playerId, and phase validation.",
+      "implementationApproach": "Added monotonic scheduleToken and BotScheduleContext validation to TurnManagerService.scheduleBotAction and App.scheduleComputerTurn.",
+      "filesModified": [
+        "src/app/core/services/turn-manager.service.ts",
+        "src/app/app.ts",
+        "src/tests/regression/bot-authorization/bot-authorization.regression.spec.ts"
+      ],
+      "regressionTests": [
+        "src/tests/regression/bot-authorization/bot-authorization.regression.spec.ts (P01.3 / REC-022)"
+      ],
+      "beforeResult": "PARTIALLY_CONFIRMED",
+      "afterResult": "PASS",
+      "simulationEvidence": "Verified via timer race regression spec",
+      "verificationStatus": "RESOLVED",
+      "remainingRisks": "None."
+    },
+    {
+      "defectId": "REC-023",
+      "originalSeverity": "Medium",
+      "workPackage": "P01.1",
+      "originalReproductionEvidence": "audit/evidence/tests/baseline-b-tests.txt (REC-023 FAILED)",
+      "rootCause": "GameEngine.start accepted <2 or >4 players, duplicate IDs/colors, and unvalidated names.",
+      "implementationApproach": "Enforced atomic validation in GameEngine.start() (2..4 players, unique positive integer IDs, unique valid colors, valid types, 1..40 trimmed names) and sanitized UI names in App.startGame().",
+      "filesModified": [
+        "src/app/core/engine/game-engine.ts",
+        "src/app/app.ts",
+        "src/tests/regression/player-ranking/player-ranking.regression.spec.ts"
+      ],
+      "regressionTests": [
+        "src/tests/regression/player-ranking/player-ranking.regression.spec.ts (REC-023, P01.1)"
+      ],
+      "beforeResult": "FAIL",
+      "afterResult": "PASS",
+      "simulationEvidence": "audit/phase-01/evidence/simulations/match-simulations-70k.json",
+      "verificationStatus": "RESOLVED",
+      "remainingRisks": "None."
+    },
+    {
+      "defectId": "REC-024",
+      "originalSeverity": "Medium",
+      "workPackage": "P01.2 & P01.6",
+      "originalReproductionEvidence": "audit/evidence/tests/baseline-b-tests.txt (REC-024a, REC-024b FAILED)",
+      "rootCause": "Strict === check bypassed three-sixes limit after mid-turn toggle, and <= 6 check rejected valid no-limit streaks on restore.",
+      "implementationApproach": "Changed wouldExceedConsecutiveSixes/resolveTurn to >= comparisons and permitted 0..1000 integer consecutiveSixes in validatePersistedGame().",
+      "filesModified": [
+        "src/app/core/engine/game-engine.ts",
+        "src/app/core/engine/game-save-validator.ts",
+        "src/app/app.ts",
+        "src/app/app.html"
+      ],
+      "regressionTests": [
+        "src/tests/regression/turn-management/turn-management.regression.spec.ts (REC-024a, REC-024b, P01.2)"
+      ],
+      "beforeResult": "FAIL",
+      "afterResult": "PASS",
+      "simulationEvidence": "Verified via streak unit & restoration specs",
+      "verificationStatus": "RESOLVED",
+      "remainingRisks": "None."
+    },
+    {
+      "defectId": "REC-030",
+      "originalSeverity": "Low",
+      "workPackage": "P01.1",
+      "originalReproductionEvidence": "audit/evidence/tests/board-geometry-verification.json",
+      "rootCause": "COMMON_PATH traverses 52 outer cells (0..51) before turning into home lane at 52 while visual arrow sits at pos 50.",
+      "implementationApproach": "Retained 57-position scale per Phase 00 Handoff §1.1 to preserve all 29 original passing tests and v1 save compatibility; visual entry-arrow alignment tracked for Phase 05.",
+      "filesModified": [],
+      "regressionTests": [
+        "src/app/core/engine/game-engine.spec.ts"
+      ],
+      "beforeResult": "DESIGN_DECISION_REQUIRED",
+      "afterResult": "DESIGN_DECISION_REQUIRED (57-step scale preserved)",
+      "simulationEvidence": "audit/phase-01/evidence/simulations/board-geometry-verification.json",
+      "verificationStatus": "DESIGN_DECISION_REQUIRED",
+      "remainingRisks": "Minor visual entry-arrow 1-cell offset until Phase 05 UI polish."
+    }
+  ],
+  "deferredDefects": [
+    { "defectId": "REC-004", "severity": "High", "assignedPhase": "Phase 02", "status": "DEFERRED" },
+    { "defectId": "REC-009", "severity": "High", "assignedPhase": "Phase 02", "status": "DEFERRED" },
+    { "defectId": "REC-010", "severity": "Medium", "assignedPhase": "Phase 02", "status": "DEFERRED" },
+    { "defectId": "REC-014", "severity": "High", "assignedPhase": "Phase 02", "status": "DEFERRED" },
+    { "defectId": "REC-017", "severity": "Low", "assignedPhase": "Phase 05", "status": "DEFERRED" },
+    { "defectId": "REC-018", "severity": "High", "assignedPhase": "Phase 02", "status": "DEFERRED" },
+    { "defectId": "REC-019", "severity": "Medium", "assignedPhase": "Phase 05", "status": "DEFERRED" },
+    { "defectId": "REC-020", "severity": "Medium", "assignedPhase": "Phase 04", "status": "DEFERRED" },
+    { "defectId": "REC-021", "severity": "High", "assignedPhase": "Phase 05", "status": "DEFERRED" },
+    { "defectId": "REC-025", "severity": "Medium", "assignedPhase": "Phase 05", "status": "DEFERRED" },
+    { "defectId": "REC-026", "severity": "Medium", "assignedPhase": "Phase 04", "status": "DEFERRED" },
+    { "defectId": "REC-027", "severity": "Medium", "assignedPhase": "Phase 05", "status": "DEFERRED" },
+    { "defectId": "REC-028", "severity": "Medium", "assignedPhase": "Phase 08", "status": "DEFERRED" },
+    { "defectId": "REC-029", "severity": "Low", "assignedPhase": "Phase 05", "status": "DEFERRED" },
+    { "defectId": "REC-031", "severity": "Medium", "assignedPhase": "Phase 09", "status": "DEFERRED" },
+    { "defectId": "REC-032", "severity": "High", "assignedPhase": "Phase 06", "status": "DEFERRED" }
+  ]
+}

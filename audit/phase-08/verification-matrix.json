@@ -1,0 +1,69 @@
+{
+  "source": "e2425d6780145880c70ebb5a2ff6d1b2b18e5353",
+  "gates": [
+    {
+      "name": "Production Web CSP and Trusted Types",
+      "status": "PASS"
+    },
+    {
+      "name": "Known npm advisories",
+      "status": "PASS"
+    },
+    {
+      "name": "Development-only CSP",
+      "status": "PASS"
+    },
+    {
+      "name": "Android Maven advisories",
+      "status": "PASS"
+    },
+    {
+      "name": "Native workflows and durable portability",
+      "status": "PASS"
+    },
+    {
+      "name": "Both Web/PWA editions and five tables",
+      "status": "PASS"
+    },
+    {
+      "name": "Game, AI and historical regression",
+      "status": "PASS"
+    },
+    {
+      "name": "Proposed overall coverage targets",
+      "status": "FAIL"
+    },
+    {
+      "name": "Data integrity and edition safeguards",
+      "status": "PASS"
+    },
+    {
+      "name": "Long-running elapsed soak",
+      "status": "PARTIAL"
+    },
+    {
+      "name": "Android performance",
+      "status": "FAIL"
+    },
+    {
+      "name": "Fresh Android artifacts",
+      "status": "PASS"
+    },
+    {
+      "name": "Physical Android",
+      "status": "BLOCKED"
+    },
+    {
+      "name": "Human TalkBack",
+      "status": "BLOCKED"
+    },
+    {
+      "name": "Hardware audio and haptics",
+      "status": "BLOCKED"
+    },
+    {
+      "name": "Public signing and remote release governance",
+      "status": "BLOCKED"
+    }
+  ]
+}

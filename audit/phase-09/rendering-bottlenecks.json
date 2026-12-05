@@ -1,0 +1,169 @@
+{
+  "status": "NOT VERIFIED",
+  "investigations": [
+    {
+      "finding": "Feedback play sampled under first dice roll",
+      "runs": [
+        {
+          "evidence": "evidence/performance/phase09-baseline-trace-cpu-1.json",
+          "feedbackPlaySamples": 33,
+          "totalCpuSamples": 1260
+        },
+        {
+          "evidence": "evidence/performance/phase09-baseline-trace-cpu-2.json",
+          "feedbackPlaySamples": 39,
+          "totalCpuSamples": 1198
+        },
+        {
+          "evidence": "evidence/performance/phase09-baseline-trace-cpu-3.json",
+          "feedbackPlaySamples": 34,
+          "totalCpuSamples": 1255
+        }
+      ],
+      "validation": "Three six-step same-APK CPU profiles with audio and haptic observation.",
+      "interpretation": "Samples attribute a JavaScript entry stack. They also include sampling overhead and process descheduling.",
+      "correctiveAction": "Preserve feedback and relaxed cadence pending attributable measurements."
+    },
+    {
+      "finding": "Stage gaps exceed the measured scheduler self work",
+      "evidence": "frame-timing-results.json",
+      "validation": "Compare all-stage RAF and scheduler samples independently.",
+      "correctiveAction": "Obtain compositor, raster, style, layer and WebView graphics frame metrics on representative hardware."
+    },
+    {
+      "finding": "Optimized shadows and static radial rendering reduced observed frame intervals",
+      "validation": "Relaxed six-step fixtures on both APKs with host GPU and the same CDP counters.",
+      "baselineBrowserWork": {
+        "4": {
+          "elapsedMs": 3313.868999997794,
+          "timingMs": {
+            "LayoutDuration": 15.657999999999998,
+            "RecalcStyleDuration": 78.817,
+            "ScriptDuration": 314.319,
+            "TaskDuration": 983.0400000000001
+          },
+          "count": {
+            "LayoutCount": 39,
+            "RecalcStyleCount": 89
+          },
+          "nodes": [
+            2666,
+            2767
+          ],
+          "heapBytes": [
+            4850068,
+            5814548
+          ]
+        },
+        "6": {
+          "elapsedMs": 3152.2120000008726,
+          "timingMs": {
+            "LayoutDuration": 21.128999999999998,
+            "RecalcStyleDuration": 54.873000000000005,
+            "ScriptDuration": 201.38400000000001,
+            "TaskDuration": 818.4370000000001
+          },
+          "count": {
+            "LayoutCount": 40,
+            "RecalcStyleCount": 84
+          },
+          "nodes": [
+            1675,
+            1775
+          ],
+          "heapBytes": [
+            4563000,
+            6182952
+          ]
+        },
+        "8": {
+          "elapsedMs": 3217.978000000585,
+          "timingMs": {
+            "LayoutDuration": 31.236,
+            "RecalcStyleDuration": 49.546,
+            "ScriptDuration": 260.013,
+            "TaskDuration": 859.622
+          },
+          "count": {
+            "LayoutCount": 36,
+            "RecalcStyleCount": 79
+          },
+          "nodes": [
+            2065,
+            1848
+          ],
+          "heapBytes": [
+            4065452,
+            4742344
+          ]
+        }
+      },
+      "candidateBrowserWork": {
+        "4": {
+          "elapsedMs": 3156.4539999999397,
+          "timingMs": {
+            "LayoutDuration": 14.511,
+            "RecalcStyleDuration": 90.68,
+            "ScriptDuration": 233.093,
+            "TaskDuration": 964.931
+          },
+          "count": {
+            "LayoutCount": 27,
+            "RecalcStyleCount": 155
+          },
+          "nodes": [
+            2728,
+            2830
+          ],
+          "heapBytes": [
+            4821728,
+            6244544
+          ]
+        },
+        "6": {
+          "elapsedMs": 3696.867000000111,
+          "timingMs": {
+            "LayoutDuration": 13.674999999999999,
+            "RecalcStyleDuration": 99.476,
+            "ScriptDuration": 198.241,
+            "TaskDuration": 892.555
+          },
+          "count": {
+            "LayoutCount": 27,
+            "RecalcStyleCount": 175
+          },
+          "nodes": [
+            1734,
+            1834
+          ],
+          "heapBytes": [
+            4466804,
+            5519516
+          ]
+        },
+        "8": {
+          "elapsedMs": 3429.487999999992,
+          "timingMs": {
+            "LayoutDuration": 14.618,
+            "RecalcStyleDuration": 72.807,
+            "ScriptDuration": 165.239,
+            "TaskDuration": 769.6370000000001
+          },
+          "count": {
+            "LayoutCount": 25,
+            "RecalcStyleCount": 119
+          },
+          "nodes": [
+            2122,
+            2222
+          ],
+          "heapBytes": [
+            4755156,
+            4709460
+          ]
+        }
+      },
+      "correctiveAction": "Keep the rendering changes and collect device traces for the remaining timing gap."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 44" fill="none">
+  <defs>
+    <linearGradient id="wmGold" x1="0" y1="4" x2="260" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="55%" stop-color="#F3C56C"/>
+      <stop offset="100%" stop-color="#D39632"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="4" width="36" height="36" rx="10" fill="#0C1528" stroke="url(#wmGold)" stroke-width="2.2"/>
+  <circle cx="13.5" cy="15.5" r="4.8" fill="#38AE76"/>
+  <circle cx="26.5" cy="15.5" r="4.8" fill="#E2B949"/>
+  <circle cx="13.5" cy="28.5" r="4.8" fill="#E15555"/>
+  <circle cx="26.5" cy="28.5" r="4.8" fill="#408BE5"/>
+  <polygon points="20,16.5 21.6,20.2 25.5,20.6 22.5,23.2 23.4,27 20,25 16.6,27 17.5,23.2 14.5,20.6 18.4,20.2" fill="#F3C56C"/>
+  <text x="48" y="29" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="900" letter-spacing="-0.5" fill="#EDF2FA">LUDO</text>
+  <text x="115" y="29" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="900" letter-spacing="0.8" fill="url(#wmGold)">ARENA</text>
+</svg>

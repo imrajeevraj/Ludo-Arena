@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "Ludo Arena",
+  "organization": "SMVM Software",
+  "phase": "Phase 04 — Advanced Animation Engine",
+  "branch": "feature/phase-04-advanced-animation-engine",
+  "baselineCommit": "babd132a63beee698b4ec6a76d8de7e1194aec48",
+  "masterDefectRegisterSummary": {
+    "totalEntries": 32,
+    "criticalBefore": 0,
+    "criticalAfter": 0,
+    "activeDefectsBefore": 11,
+    "activeDefectsAfter": 9,
+    "resolvedInPhase04": 2,
+    "resolvedCumulative": 22,
+    "designDecisionRequired": 1,
+    "newRegressionsIntroduced": 0
+  },
+  "remediatedDefects": [
+    {
+      "id": "REC-020",
+      "severity": "Medium",
+      "status": "RESOLVED",
+      "workPackages": ["P04.1", "P04.2", "P04.3", "P04.4", "P04.5", "P04.8", "P04.9"],
+      "beforeMeasurement": "6 visual setTimeout frame loops + 1 leaked finish-pop setTimeout; 7,000+ ms background-tab 6-step stall",
+      "afterMeasurement": "0 visual setTimeout loops, 0 leaked timers, 95ms Chrome background recovery, 0 retained handles after 3,800+ stress cycles",
+      "filesModified": [
+        "src/app/core/animation/animation-clock.ts",
+        "src/app/core/animation/animation-scheduler.ts",
+        "src/app/core/animation/easing.ts",
+        "src/app/core/animation/animation-quality.service.ts",
+        "src/app/core/services/dice-animation.service.ts",
+        "src/app/core/services/token-animation.service.ts",
+        "src/app/core/services/visual-effects.service.ts",
+        "src/app/core/services/game-audio.service.ts",
+        "src/app/core/services/animation-coordinator.service.ts",
+        "src/app/app.ts"
+      ],
+      "evidence": [
+        "src/app/core/animation/animation-clock.spec.ts",
+        "src/app/core/animation/animation-scheduler.spec.ts",
+        "src/app/core/animation/dice-orientation.spec.ts",
+        "src/app/core/services/token-path-animation.spec.ts",
+        "src/tests/regression/animation-recovery/rec020-background-lifecycle.regression.spec.ts",
+        "audit/phase-04/browser-verification.json",
+        "audit/phase-04/memory-benchmark.json"
+      ]
+    },
+    {
+      "id": "REC-026",
+      "severity": "Medium",
+      "status": "RESOLVED",
+      "workPackages": ["P04.6", "P04.7", "P04.12"],
+      "beforeMeasurement": "~7,344 coordinate evaluations per animation frame in LudoBoardComponent; 25.1ms CDP LayoutDuration; layout left/top overlay animation",
+      "afterMeasurement": "0 LudoBoardComponent cellRenderMap recomputations per hop frame (-100%); 14.9ms CDP LayoutDuration (-40.6%); pure GPU translate3d overlays; 476.07 kB initial bundle (-20.07 kB)",
+      "filesModified": [
+        "src/app/core/engine/board-geometry.ts",
+        "src/app/features/game/active-motion-overlay.component.ts",
+        "src/app/features/game/ludo-board.component.ts",
+        "src/app/features/game/capture-effects.component.ts",
+        "src/app/features/game/movement-effects.component.ts",
+        "src/app/features/game/token.component.ts",
+        "src/app/features/game/dice-3d.component.ts",
+        "src/app/features/game/player-panel.component.ts",
+        "src/app/app.ts",
+        "src/app/app.html"
+      ],
+      "evidence": [
+        "src/app/core/engine/board-geometry.spec.ts",
+        "src/tests/regression/animation-recovery/rec026-board-optimization.regression.spec.ts",
+        "audit/phase-04/path-verification.json",
+        "audit/phase-04/frame-timing-results.json",
+        "audit/phase-04/bundle-comparison.json"
+      ]
+    }
+  ],
+  "remainingDeferredDefects": [
+    { "id": "REC-021", "severity": "High", "assignedPhase": "Phase 05" },
+    { "id": "REC-019", "severity": "Medium", "assignedPhase": "Phase 05" },
+    { "id": "REC-025", "severity": "Medium", "assignedPhase": "Phase 05" },
+    { "id": "REC-027", "severity": "Medium", "assignedPhase": "Phase 05" },
+    { "id": "REC-017", "severity": "Low", "assignedPhase": "Phase 05" },
+    { "id": "REC-029", "severity": "Low", "assignedPhase": "Phase 05" },
+    { "id": "REC-032", "severity": "High", "assignedPhase": "Phase 06" },
+    { "id": "REC-028", "severity": "Medium", "assignedPhase": "Phase 08" },
+    { "id": "REC-031", "severity": "Medium", "assignedPhase": "Phase 09" }
+  ]
+}

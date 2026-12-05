@@ -1,0 +1,94 @@
+﻿src\app\core\ai\engine\ai-decision-engine.ts:239: return typeof performance !== 'undefined' && typeof performance.now === 'function'
+src\app\core\ai\engine\ai-decision-engine.ts:240: ? performance.now()
+src\app\core\ai\engine\ai-decision-engine.ts:241: : Date.now();
+src\app\core\ai\services\ai-decision.service.ts:349: const timer = setTimeout(() => {
+src\app\core\ai\simulation\expectimax-engine.ts:96: performance.now() - startTimeMs >= budget.maxTimeMs
+src\app\core\ai\simulation\monte-carlo-engine.ts:67: performance.now() - params.startTimeMs >= params.budget.maxTimeMs
+src\app\core\ai\strategies\easy.strategy.ts:16: computationTimeMs: Math.max(0, performance.now() - startTimeMs),
+src\app\core\ai\strategies\easy.strategy.ts:28: computationTimeMs: Math.max(0, performance.now() - startTimeMs),
+src\app\core\ai\strategies\easy.strategy.ts:45: computationTimeMs: Math.max(0, performance.now() - startTimeMs),
+src\app\core\ai\strategies\expert.strategy.ts:28: computationTimeMs: Math.max(0, performance.now() - startTimeMs),
+src\app\core\ai\strategies\expert.strategy.ts:57: computationTimeMs: Math.max(0, performance.now() - startTimeMs),
+src\app\core\ai\strategies\expert.strategy.ts:93: performance.now() - startTimeMs >= context.searchBudget.maxTimeMs
+src\app\core\ai\strategies\expert.strategy.ts:171: computationTimeMs: Math.max(0, performance.now() - startTimeMs),
+src\app\core\ai\strategies\hard.strategy.ts:27: computationTimeMs: Math.max(0, performance.now() - startTimeMs),
+src\app\core\ai\strategies\hard.strategy.ts:56: computationTimeMs: Math.max(0, performance.now() - startTimeMs),
+src\app\core\ai\strategies\hard.strategy.ts:93: performance.now() - startTimeMs >= context.searchBudget.maxTimeMs
+src\app\core\ai\strategies\hard.strategy.ts:144: computationTimeMs: Math.max(0, performance.now() - startTimeMs),
+src\app\core\ai\strategies\medium.strategy.ts:21: computationTimeMs: Math.max(0, performance.now() - startTimeMs),
+src\app\core\ai\strategies\medium.strategy.ts:55: computationTimeMs: Math.max(0, performance.now() - startTimeMs),
+src\app\core\engine\game-engine.ts:330: this.historyBuffer.push({ playerId: player.id, dice, captures, timestamp: Date.now() });
+src\app\core\persistence\resilient-storage.adapter.ts:152: const now = Date.now();
+src\app\core\persistence\resilient-storage.adapter.ts:254: lastSuccessfulWriteAt: Date.now()
+src\app\core\services\dice-animation.service.ts:58: private activeTimer: ReturnType<typeof setTimeout> | null = null;
+src\app\core\services\dice-animation.service.ts:301: this.activeTimer = setTimeout(stepFrame, frameIntervalMs);
+src\app\core\services\dice-animation.service.ts:338: return typeof performance !== 'undefined' ? performance.now() : Date.now();
+src\app\core\services\token-animation.service.ts:87: private activeTimer: ReturnType<typeof setTimeout> | null = null;
+src\app\core\services\token-animation.service.ts:378: this.activeTimer = setTimeout(tick, frameInterval);
+src\app\core\services\token-animation.service.ts:419: this.activeTimer = setTimeout(tick, frameInterval);
+src\app\core\services\token-animation.service.ts:554: this.activeTimer = setTimeout(step, frameInterval);
+src\app\core\services\token-animation.service.ts:616: this.activeTimer = setTimeout(step, frameInterval);
+src\app\core\services\token-animation.service.ts:634: setTimeout(() => {
+src\app\core\services\token-animation.service.ts:644: return typeof performance !== 'undefined' ? performance.now() : Date.now();
+src\app\core\services\turn-manager.service.ts:28: private pendingBotTimer: ReturnType<typeof setTimeout> | null = null;
+src\app\core\services\turn-manager.service.ts:49: this.pendingBotTimer = setTimeout(() => {
+src\app\core\services\visual-effects.service.ts:18: private readonly timers = new Set<ReturnType<typeof setTimeout>>();
+src\app\core\services\visual-effects.service.ts:26: const entry: TrailEffect = { id, row, col, color, createdAt: Date.now() };
+src\app\core\services\visual-effects.service.ts:75: const timer = setTimeout(() => {
+src\app\core\state\game-session.facade.ts:33: const ts = Date.now().toString(36);
+src\app\core\state\game-session.facade.ts:136: const now = Date.now();
+src\app\core\state\game-session.facade.ts:333: const now = Math.max(this.store.createdAt(), Date.now());
+src\app\core\state\game-session.facade.ts:386: detectedAt: Date.now(),
+src\app\core\state\game-session.facade.ts:451: timestamp: Date.now()
+src\app\core\state\game-session.facade.ts:487: updatedAt: Date.now(),
+src\app\core\state\game-session.facade.ts:517: detectedAt: Date.now(),
+src\app\core\state\game-session.facade.ts:544: detectedAt: Date.now(),
+src\app\core\state\game-session.facade.ts:558: detectedAt: Date.now(),
+src\app\core\state\game-session.store.ts:202: timestamp: Date.now()
+src\app\features\game\board-cell.component.ts:1: import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
+src\app\features\game\board-cell.component.ts:6: changeDetection: ChangeDetectionStrategy.OnPush,
+src\app\features\game\capture-effects.component.ts:1: import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+src\app\features\game\capture-effects.component.ts:8: changeDetection: ChangeDetectionStrategy.OnPush,
+src\app\features\game\capture-effects.component.ts:82: @keyframes burst-pop {
+src\app\features\game\dice-3d.component.ts:1: import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+src\app\features\game\dice-3d.component.ts:24: changeDetection: ChangeDetectionStrategy.OnPush,
+src\app\features\game\ludo-board.component.ts:3: ChangeDetectionStrategy,
+src\app\features\game\ludo-board.component.ts:58: changeDetection: ChangeDetectionStrategy.OnPush,
+src\app\features\game\ludo-board.component.ts:263: private resizeObserver: ResizeObserver | null = null;
+src\app\features\game\ludo-board.component.ts:323: if (typeof ResizeObserver !== 'undefined' && this.boardElementRef?.nativeElement) {
+src\app\features\game\ludo-board.component.ts:324: this.resizeObserver = new ResizeObserver(entries => {
+src\app\features\game\ludo-board.component.ts:332: this.resizeObserver.observe(this.boardElementRef.nativeElement);
+src\app\features\game\ludo-board.component.ts:337: this.resizeObserver?.disconnect();
+src\app\features\game\ludo-board.component.ts:338: this.resizeObserver = null;
+src\app\features\game\ludo-board.component.ts:344: const rect = el.getBoundingClientRect();
+src\app\features\game\movement-effects.component.ts:1: import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+src\app\features\game\movement-effects.component.ts:10: changeDetection: ChangeDetectionStrategy.OnPush,
+src\app\features\game\movement-effects.component.ts:122: @keyframes trail-fade {
+src\app\features\game\movement-effects.component.ts:127: @keyframes pulse-expand {
+src\app\features\game\movement-effects.component.ts:132: @keyframes sparkle-spin {
+src\app\features\game\player-panel.component.css:96: transition: box-shadow 0.2s ease, filter 0.2s ease;
+src\app\features\game\player-panel.component.css:139: @keyframes dice-box-glow {
+src\app\features\game\player-panel.component.css:152: @keyframes arrow-nudge-left {
+src\app\features\game\player-panel.component.css:157: @keyframes arrow-nudge-right {
+src\app\features\game\player-panel.component.ts:1: import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
+src\app\features\game\player-panel.component.ts:11: changeDetection: ChangeDetectionStrategy.OnPush,
+src\app\features\game\token-highlight.component.ts:1: import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+src\app\features\game\token-highlight.component.ts:6: changeDetection: ChangeDetectionStrategy.OnPush,
+src\app\features\game\token-highlight.component.ts:53: @keyframes halo-pulse {
+src\app\features\game\token.component.ts:1: import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+src\app\features\game\token.component.ts:16: changeDetection: ChangeDetectionStrategy.OnPush,
+src\app\features\game\token.component.ts:181: @keyframes selectable-pulse {
+src\app\features\game\turn-indicator.component.ts:1: import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+src\app\features\game\turn-indicator.component.ts:6: changeDetection: ChangeDetectionStrategy.OnPush,
+src\app\features\game\turn-indicator.component.ts:61: @keyframes arrow-nudge-left {
+src\app\features\game\turn-indicator.component.ts:65: @keyframes arrow-nudge-right {
+src\app\features\game\winner-celebration.component.ts:1: import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
+src\app\features\game\winner-celebration.component.ts:6: changeDetection: ChangeDetectionStrategy.OnPush,
+src\app\features\game\winner-celebration.component.ts:141: @keyframes card-enter {
+src\app\features\game\winner-celebration.component.ts:145: @keyframes trophy-float {
+src\app\app.css:2: .app-shell{--surface:#fff;--surface-soft:#f5f7fb;--ink:#172033;--muted:#64748b;--line:#dce4ef;min-height:100vh;background:radial-gradient(ellipse at 50% 20%,#fff 0%,#edf3fc 72%,#e6eef9 100%);color:var(--ink);transition:background .2s,color .2s}
+src\app\app.css:20: .primary-button,.secondary-button{position:relative;width:100%;min-height:54px;padding:10px 18px;border:0;border-radius:16px;font-weight:850;font-size:16px;cursor:pointer;transition:transform .15s,box-shadow .15s}
+src\app\app.css:65: .game-icon-btn{width:34px;height:34px;display:grid;place-items:center;border:2px solid #f1df49;border-radius:50%;background:linear-gradient(180deg,#1f66bc,#0c3c7a);color:#fde047;font-size:15px;font-weight:900;box-shadow:0 2px 6px rgba(0,0,0,0.45);cursor:pointer;transition:transform .12s,filter .12s}
+src\app\app.css:89: @keyframes trophy-pop{from{transform:scale(.3) rotate(-20deg);opacity:0}to{transform:scale(1);opacity:1}}
+src\app\app.ts:2: ChangeDetectionStrategy,
+src\app\app.ts:48: changeDetection: ChangeDetectionStrategy.OnPush,

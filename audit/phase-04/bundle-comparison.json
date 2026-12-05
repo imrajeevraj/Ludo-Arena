@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "Ludo Arena",
+  "phase": "Phase 04 — Advanced Animation Engine",
+  "budgetLimitRawKB": 500.0,
+  "stretchTargetRawKB": 480.0,
+  "budgetModified": false,
+  "beforePhase03": {
+    "initialTotalRawKB": 496.14,
+    "initialTotalTransferKB": 123.77,
+    "initialJsRawKB": 474.46,
+    "initialCssRawKB": 21.68,
+    "lazyChunksCount": 4,
+    "lazyTotalRawKB": 13.88,
+    "totalPayloadRawKB": 510.02,
+    "warnings": 0,
+    "errors": 0,
+    "headroomUnder500KB": 3.86
+  },
+  "afterPhase04": {
+    "initialTotalRawKB": 476.07,
+    "initialTotalTransferKB": 119.79,
+    "initialJsRawKB": 454.39,
+    "initialCssRawKB": 21.68,
+    "lazyChunksCount": 4,
+    "lazyTotalRawKB": 13.88,
+    "totalPayloadRawKB": 489.95,
+    "warnings": 0,
+    "errors": 0,
+    "headroomUnder500KB": 23.93,
+    "meetsMandatory500KB": true,
+    "meetsStretch480KB": true
+  },
+  "deltas": {
+    "initialRawKB": -20.07,
+    "initialTransferKB": -3.98,
+    "totalPayloadRawKB": -20.07,
+    "primaryOptimization": "Removed eager @angular/forms (FormsModule) dependency via native Angular value/change/input bindings (~35 kB saved) and deduplicated board-geometry, palette, and dice-rotation constants."
+  }
+}

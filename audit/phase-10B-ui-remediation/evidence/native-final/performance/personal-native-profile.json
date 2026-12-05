@@ -1,0 +1,1275 @@
+{
+  "edition": "personal",
+  "renderer": "GLES: Google (NVIDIA Corporation), Android Emulator OpenGL ES Translator (NVIDIA GeForce RTX 3050 6GB Laptop GPU/PCIe/SSE2), OpenGL ES 3.1 (4.5.0 NVIDIA 621.40)",
+  "installedSha256": "0e3ffc285e7515ab48f0ba01541b2770fe8a94f3869be2091cf9a27a645806d2",
+  "results": [
+    {
+      "count": 6,
+      "name": "idle-board",
+      "idleSchedulerCallbacks": 0,
+      "stages": {
+        "window": {
+          "durationMs": null,
+          "frame": {
+            "samples": 44,
+            "p50Ms": 16.700000000000273,
+            "p95Ms": 50,
+            "p99Ms": 50,
+            "maximumMs": 50
+          },
+          "scheduler": {
+            "samples": 0,
+            "p50Ms": null,
+            "p95Ms": null,
+            "p99Ms": null,
+            "maximumMs": null
+          },
+          "schedulerSpanMs": null,
+          "visibleBeforeSchedulerMs": null,
+          "estimatedDroppedFrameRatio": 0.34328358208955223,
+          "maximumSimultaneousElements": 0
+        }
+      }
+    },
+    {
+      "count": 6,
+      "name": "six-step",
+      "speed": "relaxed",
+      "controlledFace": 6,
+      "displayedFace": 6,
+      "expectedFinalState": true,
+      "idleSchedulerCallbacks": 0,
+      "stages": {
+        "dice": {
+          "durationMs": 1352.2999999999302,
+          "frame": {
+            "samples": 55,
+            "p50Ms": 16.700000000000273,
+            "p95Ms": 50,
+            "p99Ms": 50.09999999999991,
+            "maximumMs": 50.09999999999991
+          },
+          "scheduler": {
+            "samples": 49,
+            "p50Ms": 0.09999999997671694,
+            "p95Ms": 0.5,
+            "p99Ms": 1,
+            "maximumMs": 1
+          },
+          "schedulerSpanMs": 1131.3999999999069,
+          "visibleBeforeSchedulerMs": 215,
+          "estimatedDroppedFrameRatio": 0.32098765432098764,
+          "maximumSimultaneousElements": 1
+        },
+        "forward": {
+          "durationMs": 1413.6999999999534,
+          "frame": {
+            "samples": 59,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 50,
+            "p99Ms": 66.69999999999982,
+            "maximumMs": 66.69999999999982
+          },
+          "scheduler": {
+            "samples": 59,
+            "p50Ms": 0.09999999997671694,
+            "p95Ms": 2.5,
+            "p99Ms": 4.100000000093132,
+            "maximumMs": 4.100000000093132
+          },
+          "schedulerSpanMs": 1403.8000000000466,
+          "visibleBeforeSchedulerMs": 0.39999999990686774,
+          "estimatedDroppedFrameRatio": 0.33707865168539325,
+          "maximumSimultaneousElements": 1
+        },
+        "window": {
+          "durationMs": null,
+          "frame": {
+            "samples": 126,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 50,
+            "p99Ms": 50.09999999999991,
+            "maximumMs": 66.69999999999982
+          },
+          "scheduler": {
+            "samples": 114,
+            "p50Ms": 0.09999999997671694,
+            "p95Ms": 0.8000000000465661,
+            "p99Ms": 3.900000000023283,
+            "maximumMs": 4.100000000093132
+          },
+          "schedulerSpanMs": 2815.5999999999767,
+          "visibleBeforeSchedulerMs": 259.70000000006985,
+          "estimatedDroppedFrameRatio": 0.31891891891891894,
+          "maximumSimultaneousElements": 0
+        }
+      },
+      "feedback": {
+        "audio": [
+          {
+            "ms": 2261.4000000000233,
+            "when": 0.6346666666666667,
+            "contextTime": 0.6346666666666667,
+            "frequency": 440,
+            "wave": "triangle"
+          },
+          {
+            "ms": 2563.9000000000233,
+            "when": 0.9973333333333333,
+            "contextTime": 0.9973333333333333,
+            "frequency": 440,
+            "wave": "triangle"
+          },
+          {
+            "ms": 3220.5999999999767,
+            "when": 1.6346666666666667,
+            "contextTime": 1.6346666666666667,
+            "frequency": 440,
+            "wave": "triangle"
+          },
+          {
+            "ms": 3594.9000000000233,
+            "when": 1.9973333333333334,
+            "contextTime": 1.9973333333333334,
+            "frequency": 440,
+            "wave": "sine"
+          },
+          {
+            "ms": 3802.4000000000233,
+            "when": 2.1786666666666665,
+            "contextTime": 2.1786666666666665,
+            "frequency": 440,
+            "wave": "sine"
+          },
+          {
+            "ms": 3802.5999999999767,
+            "when": 2.1786666666666665,
+            "contextTime": 2.1786666666666665,
+            "frequency": 440,
+            "wave": "sine"
+          },
+          {
+            "ms": 4017.0999999999767,
+            "when": 2.4506666666666668,
+            "contextTime": 2.4506666666666668,
+            "frequency": 440,
+            "wave": "sine"
+          },
+          {
+            "ms": 4017.20000000007,
+            "when": 2.4506666666666668,
+            "contextTime": 2.4506666666666668,
+            "frequency": 440,
+            "wave": "sine"
+          },
+          {
+            "ms": 4228.70000000007,
+            "when": 2.632,
+            "contextTime": 2.632,
+            "frequency": 440,
+            "wave": "sine"
+          },
+          {
+            "ms": 4229,
+            "when": 2.632,
+            "contextTime": 2.632,
+            "frequency": 440,
+            "wave": "sine"
+          },
+          {
+            "ms": 4412.599999999977,
+            "when": 2.8133333333333335,
+            "contextTime": 2.8133333333333335,
+            "frequency": 440,
+            "wave": "sine"
+          },
+          {
+            "ms": 4412.70000000007,
+            "when": 2.8133333333333335,
+            "contextTime": 2.8133333333333335,
+            "frequency": 440,
+            "wave": "sine"
+          },
+          {
+            "ms": 4625.900000000023,
+            "when": 2.997333333333333,
+            "contextTime": 2.997333333333333,
+            "frequency": 440,
+            "wave": "sine"
+          },
+          {
+            "ms": 4626,
+            "when": 2.997333333333333,
+            "contextTime": 2.997333333333333,
+            "frequency": 440,
+            "wave": "sine"
+          },
+          {
+            "ms": 4823.300000000047,
+            "when": 3.2693333333333334,
+            "contextTime": 3.2693333333333334,
+            "frequency": 440,
+            "wave": "sine"
+          },
+          {
+            "ms": 4954.5,
+            "when": 3.36,
+            "contextTime": 3.36,
+            "frequency": 440,
+            "wave": "triangle"
+          },
+          {
+            "ms": 4954.5,
+            "when": 3.44,
+            "contextTime": 3.36,
+            "frequency": 440,
+            "wave": "triangle"
+          }
+        ],
+        "haptics": [
+          {
+            "ms": 2271.70000000007,
+            "method": "impact",
+            "options": {
+              "style": "LIGHT"
+            }
+          },
+          {
+            "ms": 3222.3000000000466,
+            "method": "impact",
+            "options": {
+              "style": "MEDIUM"
+            }
+          },
+          {
+            "ms": 3809.3000000000466,
+            "method": "impact",
+            "options": {
+              "style": "LIGHT"
+            }
+          },
+          {
+            "ms": 4020.5,
+            "method": "impact",
+            "options": {
+              "style": "LIGHT"
+            }
+          },
+          {
+            "ms": 4232.800000000047,
+            "method": "impact",
+            "options": {
+              "style": "LIGHT"
+            }
+          },
+          {
+            "ms": 4428.900000000023,
+            "method": "impact",
+            "options": {
+              "style": "LIGHT"
+            }
+          },
+          {
+            "ms": 4633.400000000023,
+            "method": "impact",
+            "options": {
+              "style": "LIGHT"
+            }
+          },
+          {
+            "ms": 4825.300000000047,
+            "method": "impact",
+            "options": {
+              "style": "LIGHT"
+            }
+          }
+        ],
+        "homeCelebrations": [],
+        "stageBoundariesMs": {
+          "dice": [
+            2052.20000000007,
+            3404.5
+          ],
+          "forward": [
+            3549.70000000007,
+            4963.400000000023
+          ],
+          "window": [
+            2007.5,
+            null
+          ]
+        }
+      }
+    },
+    {
+      "count": 6,
+      "name": "reverse",
+      "speed": "relaxed",
+      "controlledFace": 1,
+      "displayedFace": 1,
+      "expectedFinalState": true,
+      "idleSchedulerCallbacks": 0,
+      "stages": {
+        "dice": {
+          "durationMs": 1423.6000000000931,
+          "frame": {
+            "samples": 61,
+            "p50Ms": 16.700000000000273,
+            "p95Ms": 33.40000000000009,
+            "p99Ms": 33.5,
+            "maximumMs": 33.5
+          },
+          "scheduler": {
+            "samples": 50,
+            "p50Ms": 0.09999999997671694,
+            "p95Ms": 1.099999999976717,
+            "p99Ms": 1.599999999976717,
+            "maximumMs": 1.599999999976717
+          },
+          "schedulerSpanMs": 1142.0999999999767,
+          "visibleBeforeSchedulerMs": 259.60000000009313,
+          "estimatedDroppedFrameRatio": 0.2823529411764706,
+          "maximumSimultaneousElements": 1
+        },
+        "forward": {
+          "durationMs": 370.89999999990687,
+          "frame": {
+            "samples": 12,
+            "p50Ms": 33.30000000000018,
+            "p95Ms": 66.69999999999982,
+            "p99Ms": 66.69999999999982,
+            "maximumMs": 66.69999999999982
+          },
+          "scheduler": {
+            "samples": 12,
+            "p50Ms": 0.2000000000698492,
+            "p95Ms": 3.1000000000931323,
+            "p99Ms": 3.1000000000931323,
+            "maximumMs": 3.1000000000931323
+          },
+          "schedulerSpanMs": 345.20000000006985,
+          "visibleBeforeSchedulerMs": 17.29999999993015,
+          "estimatedDroppedFrameRatio": 0.52,
+          "maximumSimultaneousElements": 1
+        },
+        "reverse": {
+          "durationMs": 2507.0999999999767,
+          "frame": {
+            "samples": 108,
+            "p50Ms": 16.700000000000728,
+            "p95Ms": 33.400000000000546,
+            "p99Ms": 33.400000000000546,
+            "maximumMs": 50
+          },
+          "scheduler": {
+            "samples": 108,
+            "p50Ms": 0.09999999997671694,
+            "p95Ms": 0.30000000004656613,
+            "p99Ms": 1.900000000023283,
+            "maximumMs": 1.900000000023283
+          },
+          "schedulerSpanMs": 2501.8000000000466,
+          "visibleBeforeSchedulerMs": 0.19999999995343387,
+          "estimatedDroppedFrameRatio": 0.28,
+          "maximumSimultaneousElements": 1
+        },
+        "window": {
+          "durationMs": null,
+          "frame": {
+            "samples": 186,
+            "p50Ms": 16.700000000000728,
+            "p95Ms": 33.400000000000546,
+            "p99Ms": 50,
+            "maximumMs": 66.69999999999982
+          },
+          "scheduler": {
+            "samples": 171,
+            "p50Ms": 0.09999999997671694,
+            "p95Ms": 1.099999999976717,
+            "p99Ms": 3,
+            "maximumMs": 3.1000000000931323
+          },
+          "schedulerSpanMs": 4068.6999999999534,
+          "visibleBeforeSchedulerMs": 308.60000000009313,
+          "estimatedDroppedFrameRatio": 0.30337078651685395,
+          "maximumSimultaneousElements": 0
+        }
+      },
+      "feedback": {
+        "audio": [
+          {
+            "ms": 2191.5,
+            "when": 0.7253333333333334,
+            "contextTime": 0.7253333333333334,
+            "frequency": 440,
+            "wave": "triangle"
+          },
+          {
+            "ms": 2491.3000000000466,
+            "when": 0.9973333333333333,
+            "contextTime": 0.9973333333333333,
+            "frequency": 440,
+            "wave": "triangle"
+          },
+          {
+            "ms": 3173.4000000000233,
+            "when": 1.7253333333333334,
+            "contextTime": 1.7253333333333334,
+            "frequency": 440,
+            "wave": "triangle"
+          },
+          {
+            "ms": 3410.0999999999767,
+            "when": 1.9973333333333334,
+            "contextTime": 1.9973333333333334,
+            "frequency": 440,
+            "wave": "sine"
+          },
+          {
+            "ms": 3604.8000000000466,
+            "when": 2.1786666666666665,
+            "contextTime": 2.1786666666666665,
+            "frequency": 440,
+            "wave": "sine"
+          },
+          {
+            "ms": 3757.5,
+            "when": 2.2693333333333334,
+            "contextTime": 2.2693333333333334,
+            "frequency": 440,
+            "wave": "sawtooth"
+          },
+          {
+            "ms": 3758.9000000000233,
+            "when": 2.3093333333333335,
+            "contextTime": 2.2693333333333334,
+            "frequency": 440,
+            "wave": "triangle"
+          },
+          {
+            "ms": 3920.1999999999534,
+            "when": 2.4506666666666668,
+            "contextTime": 2.4506666666666668,
+            "frequency": 440,
+            "wave": "triangle"
+          },
+          {
+            "ms": 6262.800000000047,
+            "when": 4.8133333333333335,
+            "contextTime": 4.8133333333333335,
+            "frequency": 440,
+            "wave": "triangle"
+          },
+          {
+            "ms": 6262.900000000023,
+            "when": 4.8933333333333335,
+            "contextTime": 4.8133333333333335,
+            "frequency": 440,
+            "wave": "triangle"
+          }
+        ],
+        "haptics": [
+          {
+            "ms": 2199.6999999999534,
+            "method": "impact",
+            "options": {
+              "style": "LIGHT"
+            }
+          },
+          {
+            "ms": 3176.4000000000233,
+            "method": "impact",
+            "options": {
+              "style": "MEDIUM"
+            }
+          },
+          {
+            "ms": 3610.9000000000233,
+            "method": "impact",
+            "options": {
+              "style": "LIGHT"
+            }
+          },
+          {
+            "ms": 3763.1999999999534,
+            "method": "impact",
+            "options": {
+              "style": "HEAVY"
+            }
+          }
+        ],
+        "homeCelebrations": [],
+        "stageBoundariesMs": {
+          "dice": [
+            1934.1999999999534,
+            3357.8000000000466
+          ],
+          "forward": [
+            3357.8000000000466,
+            3728.6999999999534
+          ],
+          "reverse": [
+            3760.5,
+            6267.599999999977
+          ],
+          "window": [
+            1885.1999999999534,
+            null
+          ]
+        }
+      }
+    },
+    {
+      "count": 6,
+      "name": "reverse",
+      "speed": "relaxed",
+      "controlledFace": 1,
+      "displayedFace": 1,
+      "expectedFinalState": true,
+      "idleSchedulerCallbacks": 0,
+      "stages": {
+        "dice": {
+          "durationMs": 1302.5,
+          "frame": {
+            "samples": 47,
+            "p50Ms": 33.20000000000027,
+            "p95Ms": 50,
+            "p99Ms": 50,
+            "maximumMs": 50
+          },
+          "scheduler": {
+            "samples": 41,
+            "p50Ms": 0.10000000009313226,
+            "p95Ms": 1.3000000000465661,
+            "p99Ms": 5.099999999976717,
+            "maximumMs": 5.099999999976717
+          },
+          "schedulerSpanMs": 1112.1999999999534,
+          "visibleBeforeSchedulerMs": 172.30000000004657,
+          "estimatedDroppedFrameRatio": 0.3974358974358974,
+          "maximumSimultaneousElements": 1
+        },
+        "forward": {
+          "durationMs": 375.30000000004657,
+          "frame": {
+            "samples": 14,
+            "p50Ms": 16.800000000000182,
+            "p95Ms": 50,
+            "p99Ms": 50,
+            "maximumMs": 50
+          },
+          "scheduler": {
+            "samples": 14,
+            "p50Ms": 0.09999999997671694,
+            "p95Ms": 1.3999999999068677,
+            "p99Ms": 1.3999999999068677,
+            "maximumMs": 1.3999999999068677
+          },
+          "schedulerSpanMs": 356.80000000004657,
+          "visibleBeforeSchedulerMs": 9.300000000046566,
+          "estimatedDroppedFrameRatio": 0.391304347826087,
+          "maximumSimultaneousElements": 1
+        },
+        "reverse": {
+          "durationMs": 2492.6999999999534,
+          "frame": {
+            "samples": 108,
+            "p50Ms": 16.700000000000273,
+            "p95Ms": 33.40000000000009,
+            "p99Ms": 33.400000000000546,
+            "maximumMs": 33.400000000000546
+          },
+          "scheduler": {
+            "samples": 108,
+            "p50Ms": 0.09999999997671694,
+            "p95Ms": 0.30000000004656613,
+            "p99Ms": 1.5,
+            "maximumMs": 1.5
+          },
+          "schedulerSpanMs": 2473.4000000000233,
+          "visibleBeforeSchedulerMs": 13.899999999906868,
+          "estimatedDroppedFrameRatio": 0.2751677852348993,
+          "maximumSimultaneousElements": 1
+        },
+        "simultaneousReverse": {
+          "durationMs": 2492.6999999999534,
+          "frame": {
+            "samples": 108,
+            "p50Ms": 16.700000000000273,
+            "p95Ms": 33.40000000000009,
+            "p99Ms": 33.400000000000546,
+            "maximumMs": 33.400000000000546
+          },
+          "scheduler": {
+            "samples": 108,
+            "p50Ms": 0.09999999997671694,
+            "p95Ms": 0.30000000004656613,
+            "p99Ms": 1.5,
+            "maximumMs": 1.5
+          },
+          "schedulerSpanMs": 2473.4000000000233,
+          "visibleBeforeSchedulerMs": 13.899999999906868,
+          "estimatedDroppedFrameRatio": 0.2751677852348993,
+          "maximumSimultaneousElements": 2
+        },
+        "window": {
+          "durationMs": null,
+          "frame": {
+            "samples": 173,
+            "p50Ms": 16.700000000000728,
+            "p95Ms": 33.400000000000546,
+            "p99Ms": 50,
+            "maximumMs": 50
+          },
+          "scheduler": {
+            "samples": 166,
+            "p50Ms": 0.09999999997671694,
+            "p95Ms": 1,
+            "p99Ms": 2.6000000000931323,
+            "maximumMs": 5.099999999976717
+          },
+          "schedulerSpanMs": 4063.0999999999767,
+          "visibleBeforeSchedulerMs": 204.59999999997672,
+          "estimatedDroppedFrameRatio": 0.32421875,
+          "maximumSimultaneousElements": 0
+        }
+      },
+      "feedback": {
+        "audio": [
+          {
+            "ms": 1955.6999999999534,
+            "when": 1.088,
+            "contextTime": 1.088,
+            "frequency": 440,
+            "wave": "triangle"
+          },
+          {
+            "ms": 2236.9000000000233,
+            "when": 1.36,
+            "contextTime": 1.36,
+            "frequency": 440,
+            "wave": "triangle"
+          },
+          {
+            "ms": 2910.9000000000233,
+            "when": 2.088,
+            "contextTime": 2.088,
+            "frequency": 440,
+            "wave": "triangle"
+          },
+          {
+            "ms": 3164.8000000000466,
+            "when": 2.2693333333333334,
+            "contextTime": 2.2693333333333334,
+            "frequency": 440,
+            "wave": "sine"
+          },
+          {
+            "ms": 3342.5999999999767,
+            "when": 2.4506666666666668,
+            "contextTime": 2.4506666666666668,
+            "frequency": 440,
+            "wave": "sine"
+          },
+          {
+            "ms": 3531.5,
+            "when": 2.632,
+            "contextTime": 2.632,
+            "frequency": 440,
+            "wave": "sawtooth"
+          },
+          {
+            "ms": 3531.5999999999767,
+            "when": 2.672,
+            "contextTime": 2.632,
+            "frequency": 440,
+            "wave": "triangle"
+          },
+          {
+            "ms": 3703.1999999999534,
+            "when": 2.8133333333333335,
+            "contextTime": 2.8133333333333335,
+            "frequency": 440,
+            "wave": "triangle"
+          },
+          {
+            "ms": 6020.599999999977,
+            "when": 5.176,
+            "contextTime": 5.176,
+            "frequency": 440,
+            "wave": "triangle"
+          },
+          {
+            "ms": 6020.599999999977,
+            "when": 5.256,
+            "contextTime": 5.176,
+            "frequency": 440,
+            "wave": "triangle"
+          }
+        ],
+        "haptics": [
+          {
+            "ms": 1966.8000000000466,
+            "method": "impact",
+            "options": {
+              "style": "LIGHT"
+            }
+          },
+          {
+            "ms": 2912.0999999999767,
+            "method": "impact",
+            "options": {
+              "style": "MEDIUM"
+            }
+          },
+          {
+            "ms": 3345.3000000000466,
+            "method": "impact",
+            "options": {
+              "style": "LIGHT"
+            }
+          },
+          {
+            "ms": 3533,
+            "method": "impact",
+            "options": {
+              "style": "HEAVY"
+            }
+          }
+        ],
+        "homeCelebrations": [],
+        "stageBoundariesMs": {
+          "dice": [
+            1784.6999999999534,
+            3087.1999999999534
+          ],
+          "forward": [
+            3087.1999999999534,
+            3462.5
+          ],
+          "reverse": [
+            3532.8000000000466,
+            6025.5
+          ],
+          "simultaneousReverse": [
+            3532.8000000000466,
+            6025.5
+          ],
+          "window": [
+            1752.4000000000233,
+            null
+          ]
+        }
+      }
+    },
+    {
+      "count": 6,
+      "name": "home",
+      "speed": "relaxed",
+      "controlledFace": 1,
+      "displayedFace": 1,
+      "expectedFinalState": true,
+      "idleSchedulerCallbacks": 0,
+      "stages": {
+        "dice": {
+          "durationMs": 1431.4000000000233,
+          "frame": {
+            "samples": 63,
+            "p50Ms": 16.700000000000273,
+            "p95Ms": 33.40000000000009,
+            "p99Ms": 49.90000000000009,
+            "maximumMs": 49.90000000000009
+          },
+          "scheduler": {
+            "samples": 51,
+            "p50Ms": 0.09999999997671694,
+            "p95Ms": 1.3999999999068677,
+            "p99Ms": 1.599999999976717,
+            "maximumMs": 1.599999999976717
+          },
+          "schedulerSpanMs": 1128.4000000000233,
+          "visibleBeforeSchedulerMs": 289.5999999999767,
+          "estimatedDroppedFrameRatio": 0.26744186046511625,
+          "maximumSimultaneousElements": 1
+        },
+        "forward": {
+          "durationMs": 418.79999999993015,
+          "frame": {
+            "samples": 15,
+            "p50Ms": 33.29999999999973,
+            "p95Ms": 66.70000000000027,
+            "p99Ms": 66.70000000000027,
+            "maximumMs": 66.70000000000027
+          },
+          "scheduler": {
+            "samples": 15,
+            "p50Ms": 0.09999999997671694,
+            "p95Ms": 2.5,
+            "p99Ms": 2.5,
+            "maximumMs": 2.5
+          },
+          "schedulerSpanMs": 398.79999999993015,
+          "visibleBeforeSchedulerMs": 11.599999999976717,
+          "estimatedDroppedFrameRatio": 0.4230769230769231,
+          "maximumSimultaneousElements": 1
+        },
+        "home": {
+          "durationMs": 783.2000000000698,
+          "frame": {
+            "samples": 30,
+            "p50Ms": 16.700000000000273,
+            "p95Ms": 33.40000000000009,
+            "p99Ms": 66.70000000000027,
+            "maximumMs": 66.70000000000027
+          },
+          "scheduler": {
+            "samples": 30,
+            "p50Ms": 0,
+            "p95Ms": 0.40000000002328306,
+            "p99Ms": 1.099999999976717,
+            "maximumMs": 1.099999999976717
+          },
+          "schedulerSpanMs": 761.8000000000466,
+          "visibleBeforeSchedulerMs": 19.800000000046566,
+          "estimatedDroppedFrameRatio": 0.3617021276595745,
+          "maximumSimultaneousElements": 1
+        },
+        "window": {
+          "durationMs": null,
+          "frame": {
+            "samples": 109,
+            "p50Ms": 16.700000000000273,
+            "p95Ms": 33.40000000000009,
+            "p99Ms": 49.90000000000009,
+            "maximumMs": 66.70000000000027
+          },
+          "scheduler": {
+            "samples": 92,
+            "p50Ms": 0.09999999997671694,
+            "p95Ms": 1.400000000023283,
+            "p99Ms": 2.5,
+            "maximumMs": 2.5
+          },
+          "schedulerSpanMs": 2207.3000000000466,
+          "visibleBeforeSchedulerMs": 325.19999999995343,
+          "estimatedDroppedFrameRatio": 0.310126582278481,
+          "maximumSimultaneousElements": 0
+        }
+      },
+      "feedback": {
+        "audio": [
+          {
+            "ms": 2195.9000000000233,
+            "when": 0.816,
+            "contextTime": 0.816,
+            "frequency": 440,
+            "wave": "triangle"
+          },
+          {
+            "ms": 2473.100000000093,
+            "when": 1.088,
+            "contextTime": 1.088,
+            "frequency": 440,
+            "wave": "triangle"
+          },
+          {
+            "ms": 3147.4000000000233,
+            "when": 1.7253333333333334,
+            "contextTime": 1.7253333333333334,
+            "frequency": 440,
+            "wave": "triangle"
+          },
+          {
+            "ms": 3416.9000000000233,
+            "when": 1.9973333333333334,
+            "contextTime": 1.9973333333333334,
+            "frequency": 440,
+            "wave": "sine"
+          },
+          {
+            "ms": 3621.20000000007,
+            "when": 2.1786666666666665,
+            "contextTime": 2.1786666666666665,
+            "frequency": 440,
+            "wave": "triangle"
+          },
+          {
+            "ms": 3621.20000000007,
+            "when": 2.2586666666666666,
+            "contextTime": 2.1786666666666665,
+            "frequency": 440,
+            "wave": "triangle"
+          },
+          {
+            "ms": 3621.3000000000466,
+            "when": 2.3386666666666667,
+            "contextTime": 2.1786666666666665,
+            "frequency": 440,
+            "wave": "triangle"
+          },
+          {
+            "ms": 3753.600000000093,
+            "when": 2.36,
+            "contextTime": 2.36,
+            "frequency": 440,
+            "wave": "triangle"
+          },
+          {
+            "ms": 3753.600000000093,
+            "when": 2.44,
+            "contextTime": 2.36,
+            "frequency": 440,
+            "wave": "triangle"
+          }
+        ],
+        "haptics": [
+          {
+            "ms": 2208.3000000000466,
+            "method": "impact",
+            "options": {
+              "style": "LIGHT"
+            }
+          },
+          {
+            "ms": 3149.100000000093,
+            "method": "impact",
+            "options": {
+              "style": "MEDIUM"
+            }
+          },
+          {
+            "ms": 3626.4000000000233,
+            "method": "notification",
+            "options": {
+              "type": "SUCCESS"
+            }
+          }
+        ],
+        "homeCelebrations": [
+          {
+            "ms": 3626,
+            "sparkles": 3,
+            "ring": true
+          }
+        ],
+        "stageBoundariesMs": {
+          "dice": [
+            1910.7000000000698,
+            3342.100000000093
+          ],
+          "forward": [
+            3342.100000000093,
+            3760.9000000000233
+          ],
+          "home": [
+            3626,
+            4409.20000000007
+          ],
+          "window": [
+            1875.1000000000931,
+            null
+          ]
+        }
+      }
+    },
+    {
+      "count": 6,
+      "name": "rank",
+      "speed": "relaxed",
+      "controlledFace": 1,
+      "displayedFace": 1,
+      "expectedFinalState": true,
+      "idleSchedulerCallbacks": 0,
+      "stages": {
+        "dice": {
+          "durationMs": 1446.5,
+          "frame": {
+            "samples": 61,
+            "p50Ms": 16.700000000000273,
+            "p95Ms": 33.40000000000009,
+            "p99Ms": 50.09999999999991,
+            "maximumMs": 50.09999999999991
+          },
+          "scheduler": {
+            "samples": 49,
+            "p50Ms": 0.09999999997671694,
+            "p95Ms": 0.6999999999534339,
+            "p99Ms": 2.400000000023283,
+            "maximumMs": 2.400000000023283
+          },
+          "schedulerSpanMs": 1129.8000000000466,
+          "visibleBeforeSchedulerMs": 305.0999999999767,
+          "estimatedDroppedFrameRatio": 0.2988505747126437,
+          "maximumSimultaneousElements": 1
+        },
+        "forward": {
+          "durationMs": 423,
+          "frame": {
+            "samples": 14,
+            "p50Ms": 33.30000000000018,
+            "p95Ms": 50,
+            "p99Ms": 50,
+            "maximumMs": 50
+          },
+          "scheduler": {
+            "samples": 14,
+            "p50Ms": 0.09999999997671694,
+            "p95Ms": 2,
+            "p99Ms": 2,
+            "maximumMs": 2
+          },
+          "schedulerSpanMs": 396.0999999999767,
+          "visibleBeforeSchedulerMs": 11.800000000046566,
+          "estimatedDroppedFrameRatio": 0.44,
+          "maximumSimultaneousElements": 1
+        },
+        "home": {
+          "durationMs": 774.6999999999534,
+          "frame": {
+            "samples": 24,
+            "p50Ms": 33.29999999999973,
+            "p95Ms": 50.09999999999991,
+            "p99Ms": 100.09999999999991,
+            "maximumMs": 100.09999999999991
+          },
+          "scheduler": {
+            "samples": 24,
+            "p50Ms": 0.09999999997671694,
+            "p95Ms": 0.19999999995343387,
+            "p99Ms": 0.2000000000698492,
+            "maximumMs": 0.2000000000698492
+          },
+          "schedulerSpanMs": 755.2000000000698,
+          "visibleBeforeSchedulerMs": 18.599999999976717,
+          "estimatedDroppedFrameRatio": 0.48936170212765956,
+          "maximumSimultaneousElements": 1
+        },
+        "rank": {
+          "durationMs": 1729.7999999999302,
+          "frame": {
+            "samples": 66,
+            "p50Ms": 16.799999999999272,
+            "p95Ms": 49.90000000000009,
+            "p99Ms": 100.09999999999991,
+            "maximumMs": 100.09999999999991
+          },
+          "scheduler": {
+            "samples": 66,
+            "p50Ms": 0,
+            "p95Ms": 0.19999999995343387,
+            "p99Ms": 0.7000000000698492,
+            "maximumMs": 0.7000000000698492
+          },
+          "schedulerSpanMs": 1723.5,
+          "visibleBeforeSchedulerMs": 3.799999999930151,
+          "estimatedDroppedFrameRatio": 0.37735849056603776,
+          "maximumSimultaneousElements": 1
+        },
+        "window": {
+          "durationMs": null,
+          "frame": {
+            "samples": 142,
+            "p50Ms": 16.799999999999727,
+            "p95Ms": 33.400000000000546,
+            "p99Ms": 50.09999999999991,
+            "maximumMs": 100.09999999999991
+          },
+          "scheduler": {
+            "samples": 129,
+            "p50Ms": 0.09999999997671694,
+            "p95Ms": 0.6999999999534339,
+            "p99Ms": 2,
+            "maximumMs": 2.400000000023283
+          },
+          "schedulerSpanMs": 3303,
+          "visibleBeforeSchedulerMs": 336.89999999990687,
+          "estimatedDroppedFrameRatio": 0.3515981735159817,
+          "maximumSimultaneousElements": 0
+        }
+      },
+      "feedback": {
+        "audio": [
+          {
+            "ms": 2072.4000000000233,
+            "when": 0.816,
+            "contextTime": 0.816,
+            "frequency": 440,
+            "wave": "triangle"
+          },
+          {
+            "ms": 2348.8000000000466,
+            "when": 1.088,
+            "contextTime": 1.088,
+            "frequency": 440,
+            "wave": "triangle"
+          },
+          {
+            "ms": 3043.8000000000466,
+            "when": 1.816,
+            "contextTime": 1.816,
+            "frequency": 440,
+            "wave": "triangle"
+          },
+          {
+            "ms": 3291.70000000007,
+            "when": 2.088,
+            "contextTime": 2.088,
+            "frequency": 440,
+            "wave": "sine"
+          },
+          {
+            "ms": 3485.8000000000466,
+            "when": 2.2693333333333334,
+            "contextTime": 2.2693333333333334,
+            "frequency": 440,
+            "wave": "triangle"
+          },
+          {
+            "ms": 3485.8000000000466,
+            "when": 2.3493333333333335,
+            "contextTime": 2.2693333333333334,
+            "frequency": 440,
+            "wave": "triangle"
+          },
+          {
+            "ms": 3485.8000000000466,
+            "when": 2.4293333333333336,
+            "contextTime": 2.2693333333333334,
+            "frequency": 440,
+            "wave": "triangle"
+          },
+          {
+            "ms": 3629.5,
+            "when": 2.36,
+            "contextTime": 2.36,
+            "frequency": 440,
+            "wave": "triangle"
+          },
+          {
+            "ms": 3629.600000000093,
+            "when": 2.4699999999999998,
+            "contextTime": 2.36,
+            "frequency": 440,
+            "wave": "triangle"
+          },
+          {
+            "ms": 3629.70000000007,
+            "when": 2.58,
+            "contextTime": 2.36,
+            "frequency": 440,
+            "wave": "triangle"
+          },
+          {
+            "ms": 3629.70000000007,
+            "when": 2.6999999999999997,
+            "contextTime": 2.36,
+            "frequency": 440,
+            "wave": "triangle"
+          },
+          {
+            "ms": 3630.9000000000233,
+            "when": 2.36,
+            "contextTime": 2.36,
+            "frequency": 440,
+            "wave": "sine"
+          }
+        ],
+        "haptics": [
+          {
+            "ms": 2089.600000000093,
+            "method": "impact",
+            "options": {
+              "style": "LIGHT"
+            }
+          },
+          {
+            "ms": 3048.8000000000466,
+            "method": "impact",
+            "options": {
+              "style": "MEDIUM"
+            }
+          },
+          {
+            "ms": 3490.3000000000466,
+            "method": "notification",
+            "options": {
+              "type": "SUCCESS"
+            }
+          },
+          {
+            "ms": 3640.70000000007,
+            "method": "notification",
+            "options": {
+              "type": "SUCCESS"
+            }
+          }
+        ],
+        "homeCelebrations": [
+          {
+            "ms": 3489.8000000000466,
+            "sparkles": 3,
+            "ring": true
+          }
+        ],
+        "stageBoundariesMs": {
+          "dice": [
+            1770.9000000000233,
+            3217.4000000000233
+          ],
+          "forward": [
+            3217.4000000000233,
+            3640.4000000000233
+          ],
+          "home": [
+            3489.8000000000466,
+            4264.5
+          ],
+          "rank": [
+            3651.70000000007,
+            5381.5
+          ],
+          "window": [
+            1739.1000000000931,
+            null
+          ]
+        }
+      }
+    },
+    {
+      "name": "career",
+      "navigationMsIncludingCdp": 107,
+      "stages": {
+        "window": {
+          "durationMs": null,
+          "frame": {
+            "samples": 56,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 16.800000000000182,
+            "p99Ms": 83.30000000000018,
+            "maximumMs": 83.30000000000018
+          },
+          "scheduler": {
+            "samples": 0,
+            "p50Ms": null,
+            "p95Ms": null,
+            "p99Ms": null,
+            "maximumMs": null
+          },
+          "schedulerSpanMs": null,
+          "visibleBeforeSchedulerMs": null,
+          "estimatedDroppedFrameRatio": 0.08196721311475409,
+          "maximumSimultaneousElements": 0
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "scope": "Targeted native fixtures at real frame cadence. Controlled dice draws only in this profile.",
+  "expectedFrameRateHz": 60,
+  "observeFeedback": true,
+  "measureBrowserWork": false,
+  "focusedTrace": false,
+  "browserDiagnosticsErrors": [],
+  "unobstructedWindowChecks": 0,
+  "status": "PASS"
+}

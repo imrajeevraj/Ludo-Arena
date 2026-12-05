@@ -1,0 +1,1226 @@
+[
+  {
+    "cohort": "baseline",
+    "platform": "Android Commercial",
+    "edition": "commercial",
+    "proof": "evidence/baseline/android-commercial.json",
+    "status": "PASS",
+    "complete": false,
+    "windowChecks": [],
+    "samples": 100,
+    "expected": 100,
+    "artifactVerified": true,
+    "input": {
+      "p50": 41.8,
+      "p90": 97.7,
+      "p95": 130.4,
+      "p99": 203.0,
+      "max": 266.2
+    },
+    "eventToFeedback": {
+      "p50": 340.6,
+      "p90": 591.8,
+      "p95": 621.1,
+      "p99": 856.7,
+      "max": 975.7
+    },
+    "spin": {
+      "p50": 339.9,
+      "p90": 690.7,
+      "p95": 927.4,
+      "p99": 1448.2,
+      "max": 1509.9
+    },
+    "eventToSpin": {
+      "p50": 632.0,
+      "p90": 1136.9,
+      "p95": 1328.1,
+      "p99": 1801.2,
+      "max": 1918.0
+    },
+    "frame": {
+      "p50": 33.3,
+      "p90": 83.3,
+      "p95": 100.1,
+      "p99": 233.4,
+      "max": 850
+    },
+    "checkpoint": {
+      "p50": 174.2,
+      "p90": 430.4,
+      "p95": 567.1,
+      "p99": 725.2,
+      "max": 779.4
+    },
+    "spinBeforeCheckpoint": 0
+  },
+  {
+    "cohort": "baseline",
+    "platform": "Android Personal",
+    "edition": "personal",
+    "proof": "evidence/baseline/android-personal.json",
+    "status": "PASS",
+    "complete": false,
+    "windowChecks": [],
+    "samples": 100,
+    "expected": 100,
+    "artifactVerified": true,
+    "input": {
+      "p50": 87.3,
+      "p90": 362.1,
+      "p95": 478.3,
+      "p99": 865.5,
+      "max": 1103.2
+    },
+    "eventToFeedback": {
+      "p50": 627.5,
+      "p90": 1927.2,
+      "p95": 2719.3,
+      "p99": 3445.1,
+      "max": 4587.0
+    },
+    "spin": {
+      "p50": 727.1,
+      "p90": 2014.6,
+      "p95": 2392.1,
+      "p99": 3006.4,
+      "max": 3308.3
+    },
+    "eventToSpin": {
+      "p50": 1243.2,
+      "p90": 3805.2,
+      "p95": 4613.2,
+      "p99": 5348.2,
+      "max": 6281.8
+    },
+    "frame": {
+      "p50": 100.1,
+      "p90": 316.6,
+      "p95": 450,
+      "p99": 733.3,
+      "max": 1849.9
+    },
+    "checkpoint": {
+      "p50": 397.2,
+      "p90": 1079.8,
+      "p95": 1340.9,
+      "p99": 1483.0,
+      "max": 1505.0
+    },
+    "spinBeforeCheckpoint": 0
+  },
+  {
+    "cohort": "baseline",
+    "platform": "Desktop Web",
+    "edition": "commercial",
+    "proof": "evidence/baseline/desktop-commercial.json",
+    "status": "PASS",
+    "complete": true,
+    "windowChecks": [],
+    "samples": 100,
+    "expected": 100,
+    "artifactVerified": true,
+    "input": {
+      "p50": 10.3,
+      "p90": 12.5,
+      "p95": 13.6,
+      "p99": 18.0,
+      "max": 66.9
+    },
+    "eventToFeedback": {
+      "p50": 11.2,
+      "p90": 13.9,
+      "p95": 15.0,
+      "p99": 19.5,
+      "max": 67.9
+    },
+    "spin": {
+      "p50": 25.4,
+      "p90": 27.2,
+      "p95": 31.2,
+      "p99": 36.1,
+      "max": 66.9
+    },
+    "eventToSpin": {
+      "p50": 26.4,
+      "p90": 28.2,
+      "p95": 32.5,
+      "p99": 37.1,
+      "max": 67.9
+    },
+    "frame": {
+      "p50": 7.6,
+      "p90": 8.1,
+      "p95": 8.2,
+      "p99": 8.6,
+      "max": 29.8
+    },
+    "checkpoint": {},
+    "spinBeforeCheckpoint": 0
+  },
+  {
+    "cohort": "baseline",
+    "platform": "Desktop Web",
+    "edition": "personal",
+    "proof": "evidence/baseline/desktop-personal.json",
+    "status": "PASS",
+    "complete": true,
+    "windowChecks": [],
+    "samples": 100,
+    "expected": 100,
+    "artifactVerified": true,
+    "input": {
+      "p50": 10.0,
+      "p90": 11.9,
+      "p95": 12.5,
+      "p99": 21.7,
+      "max": 29.6
+    },
+    "eventToFeedback": {
+      "p50": 11.0,
+      "p90": 12.5,
+      "p95": 13.7,
+      "p99": 22.8,
+      "max": 30.8
+    },
+    "spin": {
+      "p50": 25.4,
+      "p90": 27.2,
+      "p95": 27.6,
+      "p99": 34.2,
+      "max": 52.1
+    },
+    "eventToSpin": {
+      "p50": 26.5,
+      "p90": 28.0,
+      "p95": 28.8,
+      "p99": 35.5,
+      "max": 53.3
+    },
+    "frame": {
+      "p50": 7.6,
+      "p90": 8.1,
+      "p95": 8.2,
+      "p99": 8.6,
+      "max": 24.5
+    },
+    "checkpoint": {},
+    "spinBeforeCheckpoint": 0
+  },
+  {
+    "cohort": "baseline",
+    "platform": "Mobile Web",
+    "edition": "commercial",
+    "proof": "evidence/baseline/mobile-commercial.json",
+    "status": "PASS",
+    "complete": true,
+    "windowChecks": [],
+    "samples": 100,
+    "expected": 100,
+    "artifactVerified": true,
+    "input": {
+      "p50": 12.1,
+      "p90": 13.0,
+      "p95": 13.3,
+      "p99": 13.7,
+      "max": 14.0
+    },
+    "eventToFeedback": {
+      "p50": 18.9,
+      "p90": 20.6,
+      "p95": 21.2,
+      "p99": 23.8,
+      "max": 24.2
+    },
+    "spin": {
+      "p50": 26.5,
+      "p90": 27.5,
+      "p95": 27.9,
+      "p99": 28.6,
+      "max": 37.9
+    },
+    "eventToSpin": {
+      "p50": 33.2,
+      "p90": 35.1,
+      "p95": 35.5,
+      "p99": 38.4,
+      "max": 49.8
+    },
+    "frame": {
+      "p50": 7.6,
+      "p90": 8.1,
+      "p95": 8.2,
+      "p99": 8.6,
+      "max": 23.6
+    },
+    "checkpoint": {},
+    "spinBeforeCheckpoint": 0
+  },
+  {
+    "cohort": "baseline",
+    "platform": "Mobile Web",
+    "edition": "personal",
+    "proof": "evidence/baseline/mobile-personal.json",
+    "status": "PASS",
+    "complete": true,
+    "windowChecks": [],
+    "samples": 100,
+    "expected": 100,
+    "artifactVerified": true,
+    "input": {
+      "p50": 12.2,
+      "p90": 12.9,
+      "p95": 13,
+      "p99": 13.7,
+      "max": 19.5
+    },
+    "eventToFeedback": {
+      "p50": 19.1,
+      "p90": 20.0,
+      "p95": 20.2,
+      "p99": 20.8,
+      "max": 27.5
+    },
+    "spin": {
+      "p50": 26.6,
+      "p90": 27.8,
+      "p95": 28.1,
+      "p99": 28.6,
+      "max": 28.7
+    },
+    "eventToSpin": {
+      "p50": 33.4,
+      "p90": 34.9,
+      "p95": 35.2,
+      "p99": 35.5,
+      "max": 35.7
+    },
+    "frame": {
+      "p50": 7.6,
+      "p90": 8.1,
+      "p95": 8.2,
+      "p99": 8.6,
+      "max": 23.5
+    },
+    "checkpoint": {},
+    "spinBeforeCheckpoint": 0
+  },
+  {
+    "cohort": "baseline",
+    "platform": "PWA",
+    "edition": "commercial",
+    "proof": "evidence/baseline/pwa-commercial.json",
+    "status": "PASS",
+    "complete": true,
+    "windowChecks": [],
+    "samples": 100,
+    "expected": 100,
+    "artifactVerified": true,
+    "input": {
+      "p50": 11.4,
+      "p90": 13.1,
+      "p95": 13.6,
+      "p99": 13.8,
+      "max": 13.9
+    },
+    "eventToFeedback": {
+      "p50": 18.3,
+      "p90": 20.3,
+      "p95": 20.8,
+      "p99": 21.6,
+      "max": 26.7
+    },
+    "spin": {
+      "p50": 24.4,
+      "p90": 27.4,
+      "p95": 28.0,
+      "p99": 28.6,
+      "max": 28.7
+    },
+    "eventToSpin": {
+      "p50": 30.8,
+      "p90": 34.7,
+      "p95": 35.3,
+      "p99": 35.8,
+      "max": 44.3
+    },
+    "frame": {
+      "p50": 7,
+      "p90": 8,
+      "p95": 8.1,
+      "p99": 8.5,
+      "max": 958.6
+    },
+    "checkpoint": {},
+    "spinBeforeCheckpoint": 0
+  },
+  {
+    "cohort": "baseline",
+    "platform": "PWA",
+    "edition": "personal",
+    "proof": "evidence/baseline/pwa-personal.json",
+    "status": "PASS",
+    "complete": true,
+    "windowChecks": [],
+    "samples": 100,
+    "expected": 100,
+    "artifactVerified": true,
+    "input": {
+      "p50": 10.8,
+      "p90": 12.1,
+      "p95": 13.6,
+      "p99": 16.2,
+      "max": 17.6
+    },
+    "eventToFeedback": {
+      "p50": 18.4,
+      "p90": 24.2,
+      "p95": 26.1,
+      "p99": 28.4,
+      "max": 29.4
+    },
+    "spin": {
+      "p50": 24.6,
+      "p90": 35.3,
+      "p95": 36.3,
+      "p99": 39.8,
+      "max": 41.4
+    },
+    "eventToSpin": {
+      "p50": 32.2,
+      "p90": 47.8,
+      "p95": 48.4,
+      "p99": 50.4,
+      "max": 53.6
+    },
+    "frame": {
+      "p50": 6.9,
+      "p90": 7.1,
+      "p95": 7.2,
+      "p99": 13.9,
+      "max": 41.8
+    },
+    "checkpoint": {},
+    "spinBeforeCheckpoint": 0
+  },
+  {
+    "cohort": "baseline (window qualification)",
+    "platform": "Android Commercial",
+    "edition": "commercial",
+    "proof": "evidence/window-verified/baseline/android-commercial.json",
+    "status": "PASS",
+    "complete": true,
+    "windowChecks": [
+      {
+        "samples": 0,
+        "clear": true
+      },
+      {
+        "samples": 10,
+        "clear": true
+      },
+      {
+        "samples": 20,
+        "clear": true
+      },
+      {
+        "samples": 30,
+        "clear": true
+      },
+      {
+        "samples": 40,
+        "clear": true
+      },
+      {
+        "samples": 50,
+        "clear": true
+      },
+      {
+        "samples": 60,
+        "clear": true
+      },
+      {
+        "samples": 70,
+        "clear": true
+      },
+      {
+        "samples": 80,
+        "clear": true
+      },
+      {
+        "samples": 90,
+        "clear": true
+      },
+      {
+        "samples": 100,
+        "clear": true
+      },
+      {
+        "samples": 100,
+        "clear": true
+      }
+    ],
+    "samples": 100,
+    "expected": 100,
+    "artifactVerified": true,
+    "input": {
+      "p50": 44.2,
+      "p90": 106.7,
+      "p95": 117.4,
+      "p99": 155.0,
+      "max": 190.5
+    },
+    "eventToFeedback": {
+      "p50": 339.3,
+      "p90": 472.1,
+      "p95": 564.8,
+      "p99": 729.5,
+      "max": 809.3
+    },
+    "spin": {
+      "p50": 371.0,
+      "p90": 597.9,
+      "p95": 665.1,
+      "p99": 834.5,
+      "max": 865.3
+    },
+    "eventToSpin": {
+      "p50": 680.0,
+      "p90": 1022.2,
+      "p95": 1067.5,
+      "p99": 1194.9,
+      "max": 1219.8
+    },
+    "frame": {
+      "p50": 50,
+      "p90": 100,
+      "p95": 133.27,
+      "p99": 216.6,
+      "max": 316.7
+    },
+    "checkpoint": {
+      "p50": 205.5,
+      "p90": 297.0,
+      "p95": 384.7,
+      "p99": 482.6,
+      "max": 637.7
+    },
+    "spinBeforeCheckpoint": 0
+  },
+  {
+    "cohort": "baseline (window qualification)",
+    "platform": "Android Personal",
+    "edition": "personal",
+    "proof": "evidence/window-verified/baseline/android-personal.json",
+    "status": "PASS",
+    "complete": true,
+    "windowChecks": [
+      {
+        "samples": 0,
+        "clear": true
+      },
+      {
+        "samples": 10,
+        "clear": true
+      },
+      {
+        "samples": 20,
+        "clear": true
+      },
+      {
+        "samples": 30,
+        "clear": true
+      },
+      {
+        "samples": 40,
+        "clear": true
+      },
+      {
+        "samples": 50,
+        "clear": true
+      },
+      {
+        "samples": 60,
+        "clear": true
+      },
+      {
+        "samples": 70,
+        "clear": true
+      },
+      {
+        "samples": 80,
+        "clear": true
+      },
+      {
+        "samples": 90,
+        "clear": true
+      },
+      {
+        "samples": 100,
+        "clear": true
+      },
+      {
+        "samples": 100,
+        "clear": true
+      }
+    ],
+    "samples": 100,
+    "expected": 100,
+    "artifactVerified": true,
+    "input": {
+      "p50": 47.1,
+      "p90": 108.8,
+      "p95": 151.1,
+      "p99": 251.0,
+      "max": 367.0
+    },
+    "eventToFeedback": {
+      "p50": 359.2,
+      "p90": 632.8,
+      "p95": 767.0,
+      "p99": 925.3,
+      "max": 981.5
+    },
+    "spin": {
+      "p50": 345.1,
+      "p90": 645.9,
+      "p95": 772.5,
+      "p99": 1178.6,
+      "max": 1665.7
+    },
+    "eventToSpin": {
+      "p50": 664.0,
+      "p90": 1110.4,
+      "p95": 1139.5,
+      "p99": 2054.4,
+      "max": 2193.7
+    },
+    "frame": {
+      "p50": 50,
+      "p90": 100,
+      "p95": 133.3,
+      "p99": 250.1,
+      "max": 800
+    },
+    "checkpoint": {
+      "p50": 193.5,
+      "p90": 416.5,
+      "p95": 464.5,
+      "p99": 674.1,
+      "max": 1481.5
+    },
+    "spinBeforeCheckpoint": 0
+  },
+  {
+    "cohort": "candidate",
+    "platform": "Android Commercial",
+    "edition": "commercial",
+    "proof": "evidence/candidate/android-commercial.json",
+    "status": "PASS",
+    "complete": false,
+    "windowChecks": [],
+    "samples": 100,
+    "expected": 100,
+    "artifactVerified": true,
+    "input": {
+      "p50": 17.8,
+      "p90": 25.9,
+      "p95": 28.2,
+      "p99": 47.3,
+      "max": 47.8
+    },
+    "eventToFeedback": {
+      "p50": 96.5,
+      "p90": 135.6,
+      "p95": 138.8,
+      "p99": 142.9,
+      "max": 146.5
+    },
+    "spin": {
+      "p50": 17.8,
+      "p90": 25.9,
+      "p95": 28.2,
+      "p99": 47.3,
+      "max": 47.8
+    },
+    "eventToSpin": {
+      "p50": 96.5,
+      "p90": 135.6,
+      "p95": 138.8,
+      "p99": 142.9,
+      "max": 146.5
+    },
+    "frame": {
+      "p50": 16.7,
+      "p90": 33.4,
+      "p95": 33.4,
+      "p99": 50,
+      "max": 116.7
+    },
+    "checkpoint": {
+      "p50": 73.7,
+      "p90": 99.0,
+      "p95": 108.6,
+      "p99": 138.6,
+      "max": 156.8
+    },
+    "spinBeforeCheckpoint": 100
+  },
+  {
+    "cohort": "candidate",
+    "platform": "Android Personal",
+    "edition": "personal",
+    "proof": "evidence/candidate/android-personal.json",
+    "status": "PASS",
+    "complete": false,
+    "windowChecks": [],
+    "samples": 100,
+    "expected": 100,
+    "artifactVerified": true,
+    "input": {
+      "p50": 17.6,
+      "p90": 28.3,
+      "p95": 35.4,
+      "p99": 41.0,
+      "max": 99.9
+    },
+    "eventToFeedback": {
+      "p50": 98.8,
+      "p90": 141.8,
+      "p95": 147.2,
+      "p99": 232.6,
+      "max": 272.9
+    },
+    "spin": {
+      "p50": 17.6,
+      "p90": 28.3,
+      "p95": 35.4,
+      "p99": 41.0,
+      "max": 99.9
+    },
+    "eventToSpin": {
+      "p50": 98.8,
+      "p90": 141.8,
+      "p95": 147.2,
+      "p99": 232.6,
+      "max": 272.9
+    },
+    "frame": {
+      "p50": 16.7,
+      "p90": 33.4,
+      "p95": 33.4,
+      "p99": 50.1,
+      "max": 116.6
+    },
+    "checkpoint": {
+      "p50": 73.8,
+      "p90": 103.0,
+      "p95": 113.1,
+      "p99": 147.8,
+      "max": 188.7
+    },
+    "spinBeforeCheckpoint": 100
+  },
+  {
+    "cohort": "candidate",
+    "platform": "Desktop Web",
+    "edition": "commercial",
+    "proof": "evidence/candidate/desktop-commercial.json",
+    "status": "PASS",
+    "complete": true,
+    "windowChecks": [],
+    "samples": 100,
+    "expected": 100,
+    "artifactVerified": true,
+    "input": {
+      "p50": 12.1,
+      "p90": 28.5,
+      "p95": 35.9,
+      "p99": 51.4,
+      "max": 64.2
+    },
+    "eventToFeedback": {
+      "p50": 14.9,
+      "p90": 30.8,
+      "p95": 38.2,
+      "p99": 55.3,
+      "max": 65.8
+    },
+    "spin": {
+      "p50": 12.1,
+      "p90": 28.5,
+      "p95": 35.9,
+      "p99": 51.4,
+      "max": 64.2
+    },
+    "eventToSpin": {
+      "p50": 14.9,
+      "p90": 30.8,
+      "p95": 38.2,
+      "p99": 55.3,
+      "max": 65.8
+    },
+    "frame": {
+      "p50": 7,
+      "p90": 13.9,
+      "p95": 14,
+      "p99": 20.8,
+      "max": 90.2
+    },
+    "checkpoint": {},
+    "spinBeforeCheckpoint": 0
+  },
+  {
+    "cohort": "candidate",
+    "platform": "Desktop Web",
+    "edition": "personal",
+    "proof": "evidence/candidate/desktop-personal.json",
+    "status": "PASS",
+    "complete": true,
+    "windowChecks": [],
+    "samples": 100,
+    "expected": 100,
+    "artifactVerified": true,
+    "input": {
+      "p50": 10.7,
+      "p90": 21.8,
+      "p95": 27.1,
+      "p99": 38.2,
+      "max": 86.9
+    },
+    "eventToFeedback": {
+      "p50": 12.8,
+      "p90": 25.9,
+      "p95": 30.2,
+      "p99": 43.3,
+      "max": 87.8
+    },
+    "spin": {
+      "p50": 10.7,
+      "p90": 21.8,
+      "p95": 27.1,
+      "p99": 38.2,
+      "max": 86.9
+    },
+    "eventToSpin": {
+      "p50": 12.8,
+      "p90": 25.9,
+      "p95": 30.2,
+      "p99": 43.3,
+      "max": 87.8
+    },
+    "frame": {
+      "p50": 7,
+      "p90": 8,
+      "p95": 13.9,
+      "p99": 14.1,
+      "max": 313.9
+    },
+    "checkpoint": {},
+    "spinBeforeCheckpoint": 0
+  },
+  {
+    "cohort": "candidate",
+    "platform": "Mobile Web",
+    "edition": "commercial",
+    "proof": "evidence/candidate/mobile-commercial.json",
+    "status": "PASS",
+    "complete": true,
+    "windowChecks": [],
+    "samples": 100,
+    "expected": 100,
+    "artifactVerified": true,
+    "input": {
+      "p50": 11.0,
+      "p90": 14.9,
+      "p95": 16.4,
+      "p99": 17.5,
+      "max": 34.2
+    },
+    "eventToFeedback": {
+      "p50": 20.2,
+      "p90": 23.9,
+      "p95": 26.2,
+      "p99": 30.9,
+      "max": 65.1
+    },
+    "spin": {
+      "p50": 11.0,
+      "p90": 14.9,
+      "p95": 16.4,
+      "p99": 17.5,
+      "max": 34.2
+    },
+    "eventToSpin": {
+      "p50": 20.2,
+      "p90": 23.9,
+      "p95": 26.2,
+      "p99": 30.9,
+      "max": 65.1
+    },
+    "frame": {
+      "p50": 7,
+      "p90": 13.6,
+      "p95": 13.9,
+      "p99": 14.1,
+      "max": 90.2
+    },
+    "checkpoint": {},
+    "spinBeforeCheckpoint": 0
+  },
+  {
+    "cohort": "candidate",
+    "platform": "Mobile Web",
+    "edition": "personal",
+    "proof": "evidence/candidate/mobile-personal.json",
+    "status": "PASS",
+    "complete": true,
+    "windowChecks": [],
+    "samples": 100,
+    "expected": 100,
+    "artifactVerified": true,
+    "input": {
+      "p50": 11.2,
+      "p90": 13.0,
+      "p95": 14.9,
+      "p99": 21.0,
+      "max": 26.7
+    },
+    "eventToFeedback": {
+      "p50": 20.0,
+      "p90": 24.4,
+      "p95": 29.4,
+      "p99": 32.0,
+      "max": 72.8
+    },
+    "spin": {
+      "p50": 11.2,
+      "p90": 13.0,
+      "p95": 14.9,
+      "p99": 21.0,
+      "max": 26.7
+    },
+    "eventToSpin": {
+      "p50": 20.0,
+      "p90": 24.4,
+      "p95": 29.4,
+      "p99": 32.0,
+      "max": 72.8
+    },
+    "frame": {
+      "p50": 7,
+      "p90": 13.6,
+      "p95": 13.9,
+      "p99": 14.1,
+      "max": 75.9
+    },
+    "checkpoint": {},
+    "spinBeforeCheckpoint": 0
+  },
+  {
+    "cohort": "candidate",
+    "platform": "PWA",
+    "edition": "commercial",
+    "proof": "evidence/candidate/pwa-commercial.json",
+    "status": "PASS",
+    "complete": true,
+    "windowChecks": [],
+    "samples": 100,
+    "expected": 100,
+    "artifactVerified": true,
+    "input": {
+      "p50": 13.6,
+      "p90": 14.5,
+      "p95": 14.7,
+      "p99": 15.4,
+      "max": 39.1
+    },
+    "eventToFeedback": {
+      "p50": 19.9,
+      "p90": 20.9,
+      "p95": 21.1,
+      "p99": 22.5,
+      "max": 42.8
+    },
+    "spin": {
+      "p50": 13.6,
+      "p90": 14.5,
+      "p95": 14.7,
+      "p99": 15.4,
+      "max": 39.1
+    },
+    "eventToSpin": {
+      "p50": 19.9,
+      "p90": 20.9,
+      "p95": 21.1,
+      "p99": 22.5,
+      "max": 42.8
+    },
+    "frame": {
+      "p50": 7.6,
+      "p90": 8.1,
+      "p95": 8.2,
+      "p99": 8.6,
+      "max": 46.4
+    },
+    "checkpoint": {},
+    "spinBeforeCheckpoint": 0
+  },
+  {
+    "cohort": "candidate",
+    "platform": "PWA",
+    "edition": "personal",
+    "proof": "evidence/candidate/pwa-personal.json",
+    "status": "PASS",
+    "complete": true,
+    "windowChecks": [],
+    "samples": 100,
+    "expected": 100,
+    "artifactVerified": true,
+    "input": {
+      "p50": 13.5,
+      "p90": 14.4,
+      "p95": 14.6,
+      "p99": 15.2,
+      "max": 36.5
+    },
+    "eventToFeedback": {
+      "p50": 19.7,
+      "p90": 20.8,
+      "p95": 20.9,
+      "p99": 21.6,
+      "max": 39.8
+    },
+    "spin": {
+      "p50": 13.5,
+      "p90": 14.4,
+      "p95": 14.6,
+      "p99": 15.2,
+      "max": 36.5
+    },
+    "eventToSpin": {
+      "p50": 19.7,
+      "p90": 20.8,
+      "p95": 20.9,
+      "p99": 21.6,
+      "max": 39.8
+    },
+    "frame": {
+      "p50": 7.6,
+      "p90": 8.1,
+      "p95": 8.2,
+      "p99": 8.6,
+      "max": 47.6
+    },
+    "checkpoint": {},
+    "spinBeforeCheckpoint": 0
+  },
+  {
+    "cohort": "candidate (window qualification)",
+    "platform": "Android Commercial",
+    "edition": "commercial",
+    "proof": "evidence/window-verified/candidate/android-commercial.json",
+    "status": "PASS",
+    "complete": true,
+    "windowChecks": [
+      {
+        "samples": 0,
+        "clear": true
+      },
+      {
+        "samples": 10,
+        "clear": true
+      },
+      {
+        "samples": 20,
+        "clear": true
+      },
+      {
+        "samples": 30,
+        "clear": true
+      },
+      {
+        "samples": 40,
+        "clear": true
+      },
+      {
+        "samples": 50,
+        "clear": true
+      },
+      {
+        "samples": 60,
+        "clear": true
+      },
+      {
+        "samples": 70,
+        "clear": true
+      },
+      {
+        "samples": 80,
+        "clear": true
+      },
+      {
+        "samples": 90,
+        "clear": true
+      },
+      {
+        "samples": 100,
+        "clear": true
+      },
+      {
+        "samples": 100,
+        "clear": true
+      }
+    ],
+    "samples": 100,
+    "expected": 100,
+    "artifactVerified": true,
+    "input": {
+      "p50": 84.4,
+      "p90": 147.1,
+      "p95": 188.8,
+      "p99": 211.5,
+      "max": 213.1
+    },
+    "eventToFeedback": {
+      "p50": 486.3,
+      "p90": 577.8,
+      "p95": 706.1,
+      "p99": 794.8,
+      "max": 817.3
+    },
+    "spin": {
+      "p50": 84.4,
+      "p90": 147.1,
+      "p95": 188.8,
+      "p99": 211.5,
+      "max": 213.1
+    },
+    "eventToSpin": {
+      "p50": 486.3,
+      "p90": 577.8,
+      "p95": 706.1,
+      "p99": 794.8,
+      "max": 817.3
+    },
+    "frame": {
+      "p50": 83.3,
+      "p90": 133.3,
+      "p95": 150,
+      "p99": 183.4,
+      "max": 466.7
+    },
+    "checkpoint": {
+      "p50": 301.9,
+      "p90": 386.8,
+      "p95": 404.3,
+      "p99": 476.8,
+      "max": 710.6
+    },
+    "spinBeforeCheckpoint": 100
+  },
+  {
+    "cohort": "candidate (window qualification)",
+    "platform": "Android Personal",
+    "edition": "personal",
+    "proof": "evidence/window-verified/candidate/android-personal.json",
+    "status": "PASS",
+    "complete": true,
+    "windowChecks": [
+      {
+        "samples": 0,
+        "clear": true
+      },
+      {
+        "samples": 10,
+        "clear": true
+      },
+      {
+        "samples": 20,
+        "clear": true
+      },
+      {
+        "samples": 30,
+        "clear": true
+      },
+      {
+        "samples": 40,
+        "clear": true
+      },
+      {
+        "samples": 50,
+        "clear": true
+      },
+      {
+        "samples": 60,
+        "clear": true
+      },
+      {
+        "samples": 70,
+        "clear": true
+      },
+      {
+        "samples": 80,
+        "clear": true
+      },
+      {
+        "samples": 90,
+        "clear": true
+      },
+      {
+        "samples": 100,
+        "clear": true
+      },
+      {
+        "samples": 100,
+        "clear": true
+      }
+    ],
+    "samples": 100,
+    "expected": 100,
+    "artifactVerified": true,
+    "input": {
+      "p50": 51.1,
+      "p90": 104.6,
+      "p95": 124.5,
+      "p99": 206.3,
+      "max": 228.5
+    },
+    "eventToFeedback": {
+      "p50": 344.7,
+      "p90": 518.3,
+      "p95": 670.2,
+      "p99": 724.0,
+      "max": 790.6
+    },
+    "spin": {
+      "p50": 51.1,
+      "p90": 104.6,
+      "p95": 124.5,
+      "p99": 206.3,
+      "max": 228.5
+    },
+    "eventToSpin": {
+      "p50": 344.7,
+      "p90": 518.3,
+      "p95": 670.2,
+      "p99": 724.0,
+      "max": 790.6
+    },
+    "frame": {
+      "p50": 50.1,
+      "p90": 100,
+      "p95": 116.7,
+      "p99": 183.2,
+      "max": 350
+    },
+    "checkpoint": {
+      "p50": 188.8,
+      "p90": 275.2,
+      "p95": 359.0,
+      "p99": 451.6,
+      "max": 472.8
+    },
+    "spinBeforeCheckpoint": 100
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "Ludo Arena",
+  "phase": "Phase 06 \u2014 Native Android Application",
+  "documentationConsultedAt": "2026-11-29",
+  "officialReferences": [
+    {
+      "source": "Capacitor Documentation (v7 & v8)",
+      "url": "https://capacitorjs.com/docs/android",
+      "keyFinding": "@capacitor/cli@8.6.3 requires Node >= 22.0.0; @capacitor/*@7.6.11 supports Node >= 20.0.0 + JDK 21 + Android API 36."
+    },
+    {
+      "source": "Google Play Target API Level Policy",
+      "url": "https://developer.android.com/google/play/requirements/target-sdk",
+      "keyFinding": "New apps and updates must target Android 16 (API level 36) or higher effective August 31, 2026."
+    },
+    {
+      "source": "Android 16 KB Memory Page Sizes",
+      "url": "https://developer.android.com/guide/practices/page-sizes",
+      "keyFinding": "Apps targeting API 35+ containing native NDK (.so) libraries must align ELF PT_LOAD segments and uncompressed ZIP offsets to 16 KB; pure Java/Kotlin + WebView apps without .so files are inherently 16 KB compatible."
+    },
+    {
+      "source": "Android Gradle Plugin 8.12 release notes",
+      "url": "https://developer.android.com/build/releases/agp-8-12-0-release-notes",
+      "keyFinding": "Supports compile SDK 36 and requires Gradle 8.13."
+    }
+  ],
+  "compatibilityMatrix": {
+    "angularVersion": "21.2.26",
+    "typescriptVersion": "5.9.3",
+    "nodeVersion": "20.20.0",
+    "npmVersion": "11.12.1",
+    "capacitorCoreVersion": "7.6.11",
+    "capacitorCliVersion": "7.6.11",
+    "capacitorAndroidVersion": "7.6.11",
+    "officialPlugins": {
+      "@capacitor/app": "7.1.2",
+      "@capacitor/preferences": "7.0.4",
+      "@capacitor/haptics": "7.0.5",
+      "@capacitor/status-bar": "7.0.6",
+      "@capacitor/splash-screen": "7.0.5"
+    },
+    "customNativePlugin": "DurableCheckpoint uses app-private atomic files and can read legacy SharedPreferences",
+    "jdkVersion": "21.0.10 LTS",
+    "gradleVersion": "8.13",
+    "androidGradlePluginVersion": "8.12.1",
+    "minSdkVersion": 26,
+    "compileSdkVersion": 36,
+    "targetSdkVersion": 36,
+    "supportedWebViewBaseline": "Chrome 134 tested on Android 16. The lowest supported WebView version remains unqualified."
+  }
+}

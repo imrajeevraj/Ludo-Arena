@@ -1,0 +1,201 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "Ludo Arena",
+  "organization": "SMVM Software",
+  "phase": "Phase 02 — Enterprise-Grade Game State Management, Fault-Tolerant Persistence, Session Lifecycle & Schema Migration",
+  "baselineCommit": "234a8603af047280b7a0026e0499a3d4293b01e0",
+  "phase00Commit": "751e544f8a956725fbd13f0e3c9bb43747dc39b2",
+  "originalMainCommit": "efbc038009f891fa463a60f184ae7afaa676abb5",
+  "implementationBranch": "feature/phase-02-game-state-persistence",
+  "summary": {
+    "totalRegisterEntries": 32,
+    "activeDefectsBeforePhase02": 16,
+    "activeDefectsAfterPhase02": 11,
+    "phase02TargetedDefects": 5,
+    "phase02ResolvedDefects": 5,
+    "criticalDefectsRemaining": 0,
+    "highDefectsBeforePhase02": 6,
+    "highDefectsAfterPhase02": 2,
+    "mediumDefectsBeforePhase02": 8,
+    "mediumDefectsAfterPhase02": 7,
+    "lowDefectsBeforePhase02": 2,
+    "lowDefectsAfterPhase02": 2,
+    "designDecisions": 1
+  },
+  "phase02Remediations": [
+    {
+      "id": "REC-004",
+      "title": "Missing Continue Game flow on Home screen",
+      "originalSeverity": "High",
+      "workPackage": "P02.3",
+      "originalRootCause": "Restore logic existed exclusively inside App.ngOnInit() with no resumeSavedMatch() method or Home screen Continue Game CTA.",
+      "previousReproductionEvidence": "audit/phase-02/evidence/before/test-baseline.txt (REC-004 FAIL); audit/evidence/screenshots/17-home-after-save-exit-1366x768.png",
+      "implementationChanges": "Implemented hasResumableMatch(), resumableSummary(), resumeSavedMatch()/continueGame(), Home .resume-card displaying player count, mode label, and active player turn, non-destructive Setup entry, and Replace Saved Match confirmation dialog.",
+      "modifiedFiles": [
+        "src/app/core/models/session.models.ts",
+        "src/app/core/services/game-persistence.service.ts",
+        "src/app/core/state/game-session.store.ts",
+        "src/app/core/state/game-session.facade.ts",
+        "src/app/app.ts",
+        "src/app/app.html",
+        "src/app/app.css"
+      ],
+      "regressionTests": [
+        "src/tests/regression/persistence/persistence-integrity.regression.spec.ts (REC-004)",
+        "src/tests/regression/persistence/session-lifecycle.regression.spec.ts",
+        "src/tests/regression/persistence/checkpoint-recovery.regression.spec.ts"
+      ],
+      "beforeResult": "FAIL",
+      "afterResult": "PASS",
+      "runtimeVerification": "audit/phase-02/evidence/tests/browser-e2e-verification.json (workflow1_saveExitAndContinue, workflow3_storageDisabledMemoryFallback, workflow4_legacyV1MigrationAndReload)",
+      "simulationEvidence": "audit/phase-02/evidence/simulations/persistence-roundtrip-10k-matches.json",
+      "remainingLimitations": "None.",
+      "status": "RESOLVED"
+    },
+    {
+      "id": "REC-009",
+      "title": "Replay loses restored match configuration",
+      "originalSeverity": "High",
+      "workPackage": "P02.4 & P02.5",
+      "originalRootCause": "ngOnInit restored engine.players without persisting or syncing a MatchConfiguration model, and replayMatch() called startGame() using default 4-player human setup fields.",
+      "previousReproductionEvidence": "audit/phase-02/evidence/before/test-baseline.txt (REC-009 FAIL: expected 2 players, got 4)",
+      "implementationChanges": "Introduced deeply frozen MatchConfiguration with PlayerDescriptor[] in GameSessionStore and GameSessionFacade.replaySession(), preserving player count, IDs, names, colors, types, difficulty, gameMode, advantagePreset, customProbabilities, and maxConsecutiveSixes across reloads and global preference changes while assigning a new sessionId.",
+      "modifiedFiles": [
+        "src/app/core/models/session.models.ts",
+        "src/app/core/state/game-session.store.ts",
+        "src/app/core/state/game-session.facade.ts",
+        "src/app/app.ts"
+      ],
+      "regressionTests": [
+        "src/tests/regression/persistence/persistence-integrity.regression.spec.ts (REC-009)",
+        "src/tests/regression/persistence/session-lifecycle.regression.spec.ts",
+        "src/app/core/state/game-session.store.spec.ts"
+      ],
+      "beforeResult": "FAIL",
+      "afterResult": "PASS",
+      "runtimeVerification": "audit/phase-02/evidence/tests/browser-e2e-verification.json (workflow2_customReplayAfterReload)",
+      "simulationEvidence": "audit/phase-02/persistence-benchmark.json (100 newGameReplayResetCycles)",
+      "remainingLimitations": "None.",
+      "status": "RESOLVED"
+    },
+    {
+      "id": "REC-010",
+      "title": "Unbounded history storage in memory and LocalStorage",
+      "originalSeverity": "Medium",
+      "workPackage": "P02.6",
+      "originalRootCause": "DiceProbabilityService.history was never reset on startGame()/replayMatch(), and GameEngine.history grew without bound in memory and serialized saves.",
+      "previousReproductionEvidence": "audit/phase-02/evidence/before/test-baseline.txt (REC-010 FAIL: expected 0, got 2); audit/10_PERSISTENCE_AND_STATE_INTEGRITY.md (1.54 MiB at 25k turns)",
+      "implementationChanges": "Implemented O(1) BoundedRingBuffer<T>(250) for MAX_DICE_HISTORY=250 and MAX_TURN_HISTORY=250, wired resetHistory() on new match, replay, and discard, and added independent saturating AggregateMatchStats.",
+      "modifiedFiles": [
+        "src/app/core/engine/ring-buffer.ts",
+        "src/app/core/engine/game-engine.ts",
+        "src/app/core/services/dice.service.ts",
+        "src/app/core/state/game-session.facade.ts"
+      ],
+      "regressionTests": [
+        "src/tests/regression/persistence/persistence-integrity.regression.spec.ts (REC-010)",
+        "src/app/core/persistence/storage-adapter.spec.ts",
+        "src/app/core/state/game-session.facade.spec.ts"
+      ],
+      "beforeResult": "FAIL",
+      "afterResult": "PASS",
+      "runtimeVerification": "audit/phase-02/persistence-benchmark.json (snapshotSizeGrowth plateaus at 250 entries through 10,000 turns)",
+      "simulationEvidence": "audit/phase-02/evidence/simulations/dice-probability-1.8M.json (maxDiceHistoryLengthObserved=250); audit/phase-02/evidence/simulations/match-simulations-70k.json (maxTurnHistoryObserved=250)",
+      "remainingLimitations": "Lifetime cross-match player career statistics remain assigned to Phase 07.",
+      "status": "RESOLVED"
+    },
+    {
+      "id": "REC-014",
+      "title": "Home-screen settings and Setup Back button overwrite or corrupt saved match",
+      "originalSeverity": "High",
+      "workPackage": "P02.2",
+      "originalRootCause": "Settings modal bindings and Setup backHome() unconditionally called save(), writing uninitialized players:[] snapshots into ludo-arena-save.",
+      "previousReproductionEvidence": "audit/phase-02/evidence/before/test-baseline.txt (REC-014 FAIL)",
+      "implementationChanges": "Separated UserPreferences into PreferencesService (ludo-arena-prefs v1) with idempotent legacy migration from ludo-arena-theme/ludo-arena-muted, updated Settings modal handlers to only touch active match config when screen==='game', made Setup backHome() non-destructive, and enforced the 6-condition Valid Session Write Guard in GameSessionFacade.saveCheckpoint().",
+      "modifiedFiles": [
+        "src/app/core/models/preferences.models.ts",
+        "src/app/core/services/preferences.service.ts",
+        "src/app/core/state/game-session.facade.ts",
+        "src/app/app.ts",
+        "src/app/app.html"
+      ],
+      "regressionTests": [
+        "src/tests/regression/persistence/persistence-integrity.regression.spec.ts (REC-014)",
+        "src/app/core/services/preferences.service.spec.ts",
+        "src/app/core/state/game-session.facade.spec.ts"
+      ],
+      "beforeResult": "FAIL",
+      "afterResult": "PASS",
+      "runtimeVerification": "audit/phase-02/evidence/tests/browser-e2e-verification.json",
+      "simulationEvidence": "Not applicable (deterministic state isolation).",
+      "remainingLimitations": "None.",
+      "status": "RESOLVED"
+    },
+    {
+      "id": "REC-018",
+      "title": "Unhandled storage SecurityError crashes initialization",
+      "originalSeverity": "High",
+      "workPackage": "P02.1",
+      "originalRootCause": "Direct unguarded localStorage calls in App.ngOnInit, toggleTheme, toggleSound, and GamePersistenceService threw uncaught SecurityError / QuotaExceededError.",
+      "previousReproductionEvidence": "audit/phase-02/evidence/before/test-baseline.txt (REC-018 FAIL: DOMException SecurityError thrown)",
+      "implementationChanges": "Introduced StorageAdapter, BrowserStorageAdapter (protecting localStorage getter + getItem/setItem/removeItem), MemoryStorageAdapter, and ResilientStorageAdapter with reactive StorageHealth signal, deletion tombstones, memoryAuthoritative masking, revision-aware recovery reconciliation, and non-blocking .storage-warning-banner.",
+      "modifiedFiles": [
+        "src/app/core/models/storage.models.ts",
+        "src/app/core/persistence/storage-adapter.ts",
+        "src/app/core/persistence/browser-storage.adapter.ts",
+        "src/app/core/persistence/memory-storage.adapter.ts",
+        "src/app/core/persistence/resilient-storage.adapter.ts",
+        "src/app/core/services/game-persistence.service.ts",
+        "src/app/core/services/preferences.service.ts",
+        "src/app/app.ts",
+        "src/app/app.html",
+        "src/app/app.css"
+      ],
+      "regressionTests": [
+        "src/tests/regression/persistence/persistence-integrity.regression.spec.ts (REC-018)",
+        "src/app/core/persistence/storage-adapter.spec.ts",
+        "src/app/core/persistence/resilient-storage.adapter.spec.ts",
+        "src/tests/regression/persistence/session-lifecycle.regression.spec.ts"
+      ],
+      "beforeResult": "FAIL",
+      "afterResult": "PASS",
+      "runtimeVerification": "audit/phase-02/evidence/tests/browser-e2e-verification.json (workflow3_storageDisabledMemoryFallback)",
+      "simulationEvidence": "audit/phase-02/evidence/storage/storage-fault-and-race-stress.json (200 fault/recovery cycles, 0 resurrected saves)",
+      "remainingLimitations": "Memory-only fallback retains state for the lifetime of the open browser tab session only, as disclosed in the UI warning banner.",
+      "status": "RESOLVED"
+    }
+  ],
+  "additionalArchitecturalDeliverables": [
+    {
+      "workPackage": "P02.7",
+      "title": "PersistedGameV2 Schema & Deterministic V1->V2 Migration Engine",
+      "files": [
+        "src/app/core/models/persistence.models.ts",
+        "src/app/core/persistence/game-save-validator.ts",
+        "src/app/core/persistence/game-save-migrator.ts",
+        "src/app/core/services/game-persistence.service.ts"
+      ],
+      "verification": [
+        "src/app/core/persistence/game-save-v2-validator.spec.ts",
+        "src/app/core/persistence/game-save-migrator.spec.ts",
+        "audit/phase-02/migration-verification.json"
+      ],
+      "status": "COMPLETED"
+    },
+    {
+      "workPackage": "P02.8",
+      "title": "Authoritative PendingRoll Checkpoint & Multi-Tab Optimistic Concurrency Control",
+      "files": [
+        "src/app/core/state/game-session.facade.ts",
+        "src/app/core/services/game-persistence.service.ts",
+        "src/app/app.ts"
+      ],
+      "verification": [
+        "src/tests/regression/persistence/checkpoint-recovery.regression.spec.ts",
+        "src/tests/regression/persistence/multi-tab-persistence.regression.spec.ts",
+        "audit/phase-02/persistence-benchmark.json"
+      ],
+      "status": "COMPLETED"
+    }
+  ]
+}

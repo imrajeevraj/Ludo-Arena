@@ -1,0 +1,146 @@
+<div class="arena">
+  <div class="radial-field" role="group" [attr.aria-label]="title() + ' board'">
+    @let geometry = board();
+    @let selectableMap = selectableCells();
+    @let inactiveSeats = inactiveSeatColors();
+    <svg class="surface" viewBox="0 0 1000 1000" aria-hidden="true">
+      @if (renderedArtwork(); as art) {
+        <polygon class="arena-outline" [attr.points]="art.outlinePoints" />
+        @for (seat of art.seats; track seat.id) {
+          @let isInactive = inactiveSeats.has(seat.color);
+          <g [class.seat-inactive]="isInactive" [attr.data-seat-inactive]="isInactive ? 'true' : null">
+            <polygon class="yard-outer" [attr.points]="seat.yardPoints" [attr.fill]="seat.fill" />
+            <polygon class="yard-inset" [attr.points]="seat.insetPoints" />
+            @for (slot of seat.yardSlots; track $index) {
+              <circle class="yard-slot" [attr.cx]="slot.x" [attr.cy]="slot.y" [attr.r]="art.slotRadius" />
+            }
+            <g [attr.transform]="seat.badgeTransform">
+              <rect class="yard-badge" [attr.x]="seat.badgeX" [attr.y]="seat.badgeY"
+                [attr.width]="seat.badgeWidth" [attr.height]="seat.badgeHeight" rx=".13" [attr.fill]="seat.fill" />
+              <text class="yard-label" dominant-baseline="central" text-anchor="middle"
+                [attr.transform]="seat.labelTransform">
+                {{ seat.label }}
+              </text>
+            </g>
+            <polygon class="home-section" [attr.points]="seat.homePoints" [attr.fill]="seat.fill" />
+            <circle class="finish-spot" [attr.data-finish-id]="seat.finishId"
+              [attr.cx]="seat.finishX" [attr.cy]="seat.finishY" [attr.r]="art.finishRadius" />
+            @for (cell of seat.homeLane; track cell.id) {
+              <rect class="arena-cell home-lane-cell" x="-.5" y="-.5" width="1" height="1"
+                [attr.transform]="cell.transform" [attr.data-cell-id]="cell.id"
+                [class.selectable-cell]="selectableMap.get(cell.id) != null" (click)="selectCell(cell.id)"
+                [attr.fill]="seat.fill" />
+            }
+          </g>
+        }
+        <polygon class="dice-hub" [attr.points]="art.hubPoints" />
+        @for (mark of marks(); track mark.cell.id) {
+          @let cell = mark.cell;
+          @let color = mark.seat.artwork?.color;
+          <g [attr.transform]="mark.transform">
+            <rect class="arena-cell shared-cell" x="-.5" y="-.5" width="1" height="1"
+              [attr.data-cell-id]="cell.id" [class.protected]="cell.safe"
+              [class.selectable-cell]="selectableMap.get(cell.id) != null" (click)="selectCell(cell.id)"
+              [attr.fill]="cell.startForColor ? color : null" />
+            @if (cell.isStar) {
+              <path class="arena-star" [class.start-star]="cell.startForColor"
+                d="M0,-.32 .085,-.117 .304,-.099 .138,.045 .188,.259 0,.145 -.188,.259 -.138,.045 -.304,-.099 -.085,-.117 Z" />
+            }
+            @if (cell.homeEntryForColor) {
+              <path class="entry-arrow" [attr.data-entry-for]="cell.homeEntryForColor"
+                [attr.stroke]="color" d="M0,-.3 V.29 M-.19,.1 L0,.29 L.19,.1" />
+            }
+          </g>
+        }
+      } @else {
+      <circle cx="500" cy="500" r="466" class="outer-ring" />
+      <circle cx="500" cy="500" r="420" class="inner-ring" />
+      <circle cx="500" cy="500" [attr.r]="geometry.hubRadius" class="hub" />
+      <polyline [attr.points]="outline()" class="track" />
+      @for (seat of geometry.seats; track seat.id) {
+        <line class="lane" [attr.stroke]="colorHex[seat.color]"
+          [attr.x1]="geometry.sharedTrack[seat.homeEntryTrackIndex].point.x"
+          [attr.y1]="geometry.sharedTrack[seat.homeEntryTrackIndex].point.y"
+          [attr.x2]="seat.finishCell.point.x" [attr.y2]="seat.finishCell.point.y" />
+        <circle class="yard" [attr.cx]="seat.yardCenter.x" [attr.cy]="seat.yardCenter.y"
+          [attr.r]="seat.yardRadius" [attr.stroke]="colorHex[seat.color]" />
+        @for (cell of seat.homeLane; track cell.id) {
+          <circle [attr.cx]="cell.point.x" [attr.cy]="cell.point.y" [attr.r]="geometry.cellPitch * .35"
+            [attr.fill]="colorHex[seat.color]" class="home-cell" />
+        }
+        <circle [attr.cx]="seat.finishCell.point.x" [attr.cy]="seat.finishCell.point.y" [attr.r]="geometry.cellPitch * .5"
+          [attr.fill]="colorHex[seat.color]" class="home-cell" />
+        <text class="seat-symbol" [attr.x]="seat.yardCenter.x" [attr.y]="seat.yardCenter.y + 8">{{ symbol(seat.color) }}</text>
+      }
+      @for (cell of geometry.sharedTrack; track cell.id) {
+        <circle [attr.cx]="cell.point.x" [attr.cy]="cell.point.y" [attr.r]="geometry.cellPitch * .39"
+          [attr.fill]="cell.startForColor ? colorHex[cell.startForColor] : null"
+          class="shared-cell" [class.protected]="cell.safe" [class.entry]="cell.homeEntryForColor" />
+        @if (cell.isStar) {
+          <text class="star" [attr.x]="cell.point.x" [attr.y]="cell.point.y + 6">✦</text>
+        }
+        @if (cell.homeEntryForColor; as color) {
+          <text class="star" [attr.x]="cell.point.x" [attr.y]="cell.point.y + 6">{{ symbol(color) }}</text>
+        }
+      }
+      <text class="hub-mark" x="500" y="512">✦</text>
+      }
+    </svg>
+    @for (token of tokens(); track token.key) {
+      @let selectable = token.player.id === current().player.id && choices().includes(token.number - 1);
+      <button class="radial-token" type="button" tabindex="-1" [disabled]="!selectable"
+        [attr.aria-hidden]="selectable ? null : 'true'" [attr.aria-label]="'Move ' + token.player.color + ' token ' + token.number"
+        [style.left.%]="token.point.x / 10" [style.top.%]="token.point.y / 10"
+        [style.--pitch]="geometry.cellPitch / 10 + '%'" (click)="tokenSelect.emit(token.number - 1)">
+        <app-token [color]="token.player.color" [tokenNumber]="token.number"
+          [stackIndex]="token.stackIndex" [stackCount]="token.stackCount" [inYard]="token.inYard"
+          [state]="token.finished ? 'FINISHED' : selectable ? 'SELECTABLE' : 'IDLE'" />
+      </button>
+    }
+    @for (entry of seats(); track entry.player.id) {
+      @if (entry.rank; as rank) {
+        <div class="yard-rank-emblem" [style.left.%]="entry.seat.yardCenter.x / 10" [style.top.%]="entry.seat.yardCenter.y / 10"
+          [attr.aria-label]="rank.ariaDescription" role="img">
+          <img [src]="rank.iconSrc" alt="" />
+          <b>#{{ rank.rank }}</b>
+          <span>{{ rank.yardLabel }}</span>
+        </div>
+      }
+    }
+    <app-active-motion-overlay bottomLeftColor="red" [tokenScale]="geometry.cellPitch * .015" />
+    @let active = current();
+    <app-radial-central-dice
+      [playerId]="active.player.id"
+      [playerName]="active.player.name"
+      [canRoll]="active.canRoll"
+      [rolling]="rolling()"
+      [restingValue]="diceResults()[active.player.id] ?? 1"
+      (rollRequest)="rollRequest.emit($event)" />
+  </div>
+  @for (side of sides(); track $index; let index = $index) {
+    <section class="roster" [class.left]="index === 0" [class.expanded]="expanded()"
+      [class.has-active]="side.some(activeEntry)" [attr.aria-label]="index === 0 ? 'Left seats' : 'Right seats'">
+      @for (entry of side; track entry.player.id) {
+        @let player = entry.player;
+        <app-player-panel [player]="player" [compact]="true" [centralDice]="true" [class.active]="engine().currentPlayer.id === player.id"
+          [finishedCount]="player.finished" [capturedCount]="player.captured" [rankDescriptor]="entry.rank"
+          [active]="engine().currentPlayer.id === player.id" [canRoll]="canRoll(player)"
+          [diceValue]="diceResults()[player.id] ?? 1" [rolling]="rolling() && engine().currentPlayer.id === player.id"
+          [difficulty]="entry.difficulty ?? difficulty()" [enginePhase]="engine().phase" [animatingMove]="animatingMove()"
+          (roll)="rollRequest.emit($event)" />
+      }
+    </section>
+  }
+  <div class="radial-actions">
+    @if (choices().length) {
+      <div class="choices" role="group" aria-label="Choose a legal token">
+        @for (choice of choices(); track choice) {
+          <button type="button" class="move-choice" (click)="tokenSelect.emit(choice)">Token {{ choice + 1 }}</button>
+        }
+      </div>
+    }
+    <button type="button" class="roster-toggle" [attr.aria-expanded]="expanded()" (click)="expanded.set(!expanded())">
+      {{ expanded() ? 'Hide roster' : 'Show roster' }}
+    </button>
+  </div>
+</div>

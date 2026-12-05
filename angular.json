@@ -35,7 +35,7 @@
                 {
                   "type": "initial",
                   "maximumWarning": "500kB",
-                  "maximumError": "1MB"
+                  "maximumError": "500kB"
                 },
                 {
                   "type": "anyComponentStyle",
@@ -43,8 +43,35 @@
                   "maximumError": "12kB"
                 }
               ],
+              "fileReplacements": [
+                { "replace": "src/app/experimental-ai.ts", "with": "src/app/experimental-ai.production.ts" },
+                { "replace": "src/app/features/game/classic-board-renderer.ts", "with": "src/app/features/game/classic-board-renderer.production.ts" }
+              ],
+              "index": {
+                "input": "src/index.prod.html",
+                "output": "index.html"
+              },
+              "optimization": {
+                "scripts": true,
+                "styles": {
+                  "minify": true,
+                  "inlineCritical": false
+                },
+                "fonts": true
+              },
               "outputHashing": "all",
               "serviceWorker": "ngsw-config.json"
+            },
+            "personal": {},
+            "commercial": {
+              "fileReplacements": [
+                { "replace": "src/app/experimental-ai.ts", "with": "src/app/experimental-ai.production.ts" },
+                { "replace": "src/app/features/game/classic-board-renderer.ts", "with": "src/app/features/game/classic-board-renderer.production.ts" },
+                { "replace": "src/app/edition.ts", "with": "src/app/edition.commercial.ts" },
+                { "replace": "src/app/core/services/dice.service.ts", "with": "src/app/core/services/dice.service.commercial.ts" },
+                { "replace": "src/app/core/ai/engine/probability-analyzer.ts", "with": "src/app/core/ai/engine/probability-analyzer.commercial.ts" }
+              ],
+              "serviceWorker": "ngsw-config.commercial.json"
             },
             "development": {
               "optimization": false,
@@ -67,7 +94,11 @@
           "defaultConfiguration": "development"
         },
         "test": {
-          "builder": "@angular/build:unit-test"
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "runnerConfig": true,
+            "coverageReporters": ["html", "text", "json-summary"]
+          }
         }
       }
     }

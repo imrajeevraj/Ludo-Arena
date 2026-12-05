@@ -1,0 +1,369 @@
+{
+  "edition": "commercial",
+  "counts": [],
+  "errors": [],
+  "status": "INCOMPLETE",
+  "installedSha256": "92e82e0c12f2c9523d9664c92f1b3c4aac9ec586e6e68c9c9caed657b2d23da0",
+  "viewports": [
+    {
+      "n": 2,
+      "requested": [
+        320,
+        568
+      ],
+      "width": 320,
+      "height": 568,
+      "density": 1,
+      "overflow": false,
+      "boardInside": true,
+      "dieInside": true,
+      "dieReceivesTouches": true,
+      "pass": true
+    },
+    {
+      "n": 2,
+      "requested": [
+        360,
+        640
+      ],
+      "width": 360,
+      "height": 640,
+      "density": 1,
+      "overflow": false,
+      "boardInside": true,
+      "dieInside": true,
+      "dieReceivesTouches": true,
+      "pass": true
+    },
+    {
+      "n": 2,
+      "requested": [
+        360,
+        800
+      ],
+      "width": 360,
+      "height": 800,
+      "density": 1,
+      "overflow": false,
+      "boardInside": true,
+      "dieInside": true,
+      "dieReceivesTouches": true,
+      "pass": true
+    },
+    {
+      "n": 2,
+      "requested": [
+        390,
+        844
+      ],
+      "width": 390,
+      "height": 844,
+      "density": 1,
+      "overflow": false,
+      "boardInside": true,
+      "dieInside": true,
+      "dieReceivesTouches": true,
+      "pass": true
+    },
+    {
+      "n": 2,
+      "requested": [
+        412,
+        915
+      ],
+      "width": 412,
+      "height": 915,
+      "density": 1,
+      "overflow": false,
+      "boardInside": true,
+      "dieInside": true,
+      "dieReceivesTouches": true,
+      "pass": true
+    },
+    {
+      "n": 2,
+      "requested": [
+        600,
+        960
+      ],
+      "width": 600,
+      "height": 960,
+      "density": 1,
+      "overflow": false,
+      "boardInside": true,
+      "dieInside": true,
+      "dieReceivesTouches": true,
+      "pass": true
+    },
+    {
+      "n": 2,
+      "requested": [
+        768,
+        1024
+      ],
+      "width": 768,
+      "height": 1024,
+      "density": 1,
+      "overflow": false,
+      "boardInside": true,
+      "dieInside": true,
+      "dieReceivesTouches": true,
+      "pass": true
+    },
+    {
+      "n": 2,
+      "requested": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "height": 768,
+      "density": 1,
+      "overflow": false,
+      "boardInside": true,
+      "dieInside": true,
+      "dieReceivesTouches": true,
+      "pass": true
+    },
+    {
+      "n": 2,
+      "requested": [
+        1280,
+        720
+      ],
+      "width": 1280,
+      "height": 720,
+      "density": 1,
+      "overflow": false,
+      "boardInside": true,
+      "dieInside": true,
+      "dieReceivesTouches": true,
+      "pass": true
+    },
+    {
+      "n": 2,
+      "requested": [
+        568,
+        320
+      ],
+      "width": 568,
+      "height": 320,
+      "density": 1,
+      "overflow": false,
+      "boardInside": true,
+      "dieInside": true,
+      "dieReceivesTouches": true,
+      "pass": true
+    },
+    {
+      "n": 2,
+      "requested": [
+        844,
+        390
+      ],
+      "width": 844,
+      "height": 390,
+      "density": 1,
+      "overflow": false,
+      "boardInside": true,
+      "dieInside": true,
+      "dieReceivesTouches": true,
+      "pass": true
+    },
+    {
+      "n": 3,
+      "requested": [
+        320,
+        568
+      ],
+      "width": 320,
+      "height": 568,
+      "density": 1,
+      "overflow": false,
+      "boardInside": true,
+      "dieInside": true,
+      "dieReceivesTouches": true,
+      "pass": true
+    },
+    {
+      "n": 3,
+      "requested": [
+        360,
+        800
+      ],
+      "width": 360,
+      "height": 800,
+      "density": 1,
+      "overflow": false,
+      "boardInside": true,
+      "dieInside": true,
+      "dieReceivesTouches": true,
+      "pass": true
+    },
+    {
+      "n": 3,
+      "requested": [
+        412,
+        915
+      ],
+      "width": 412,
+      "height": 915,
+      "density": 1,
+      "overflow": false,
+      "boardInside": true,
+      "dieInside": true,
+      "dieReceivesTouches": true,
+      "pass": true
+    },
+    {
+      "n": 3,
+      "requested": [
+        1024,
+        768
+      ],
+      "width": 1024,
+      "height": 768,
+      "density": 1,
+      "overflow": false,
+      "boardInside": true,
+      "dieInside": true,
+      "dieReceivesTouches": true,
+      "pass": true
+    },
+    {
+      "n": 3,
+      "requested": [
+        1280,
+        720
+      ],
+      "width": 1280,
+      "height": 720,
+      "density": 1,
+      "overflow": false,
+      "boardInside": true,
+      "dieInside": true,
+      "dieReceivesTouches": true,
+      "pass": true
+    },
+    {
+      "n": 4,
+      "requested": [
+        320,
+        568
+      ],
+      "width": 320,
+      "height": 568,
+      "density": 1,
+      "overflow": false,
+      "boardInside": true,
+      "dieInside": true,
+      "dieReceivesTouches": true,
+      "pass": true
+    },
+    {
+      "n": 5,
+      "requested": [
+        320,
+        568
+      ],
+      "width": 320,
+      "height": 568,
+      "density": 1,
+      "overflow": false,
+      "boardInside": true,
+      "dieInside": true,
+      "dieReceivesTouches": true,
+      "pass": true
+    },
+    {
+      "n": 6,
+      "requested": [
+        320,
+        568
+      ],
+      "width": 320,
+      "height": 568,
+      "density": 1,
+      "overflow": false,
+      "boardInside": true,
+      "dieInside": true,
+      "dieReceivesTouches": true,
+      "pass": true
+    },
+    {
+      "n": 7,
+      "requested": [
+        320,
+        568
+      ],
+      "width": 320,
+      "height": 568,
+      "density": 1,
+      "overflow": false,
+      "boardInside": true,
+      "dieInside": true,
+      "dieReceivesTouches": true,
+      "pass": true
+    },
+    {
+      "n": 8,
+      "requested": [
+        320,
+        568
+      ],
+      "width": 320,
+      "height": 568,
+      "density": 1,
+      "overflow": false,
+      "boardInside": true,
+      "dieInside": true,
+      "dieReceivesTouches": true,
+      "pass": true
+    },
+    {
+      "n": 3,
+      "requested": [
+        360,
+        640
+      ],
+      "width": 360,
+      "height": 640,
+      "density": 1,
+      "overflow": false,
+      "boardInside": true,
+      "dieInside": true,
+      "dieReceivesTouches": true,
+      "pass": true
+    },
+    {
+      "n": 4,
+      "requested": [
+        360,
+        640
+      ],
+      "width": 360,
+      "height": 640,
+      "density": 1,
+      "overflow": false,
+      "boardInside": true,
+      "dieInside": true,
+      "dieReceivesTouches": true,
+      "pass": true
+    },
+    {
+      "n": 5,
+      "requested": [
+        360,
+        640
+      ],
+      "width": 360,
+      "height": 640,
+      "density": 1,
+      "overflow": false,
+      "boardInside": true,
+      "dieInside": true,
+      "dieReceivesTouches": true,
+      "pass": true
+    }
+  ]
+}

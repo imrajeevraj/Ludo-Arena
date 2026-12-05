@@ -1,0 +1,64 @@
+{
+  "browserVersion": "158.0.8127.37",
+  "testedOrigin": "http://127.0.0.1:4312",
+  "pageErrorsCount": 0,
+  "pageErrors": [],
+  "workflow1_saveExitAndContinue": {
+    "passed": true,
+    "homeSummaryText": "▶ Continue Game  4 Players · Classic Mode · Current turn: Red Player",
+    "resumeLatencySamples": 25,
+    "resumeP50Ms": 14.8,
+    "resumeP95Ms": 23.3,
+    "resumeMaxMs": 26.5,
+    "targetResumeP95Ms": 200,
+    "meetsResumeTarget": true,
+    "repeatedBrowserReloadsTested": 20,
+    "repeatedBrowserReloadsSucceeded": 20
+  },
+  "workflow2_customReplayAfterReload": {
+    "passed": true,
+    "replayedConfiguration": {
+      "players": [
+        {
+          "id": 1,
+          "name": "You",
+          "color": "yellow",
+          "type": "human"
+        },
+        {
+          "id": 2,
+          "name": "Bot",
+          "color": "red",
+          "type": "computer"
+        }
+      ],
+      "gameMode": "advantage",
+      "advantagePreset": "custom",
+      "difficulty": "medium",
+      "maxConsecutiveSixes": 3,
+      "extraTurnOnCapture": true,
+      "customProbabilities": {
+        "blueGreenSixPercent": 46,
+        "redYellowSixPercent": 12
+      }
+    }
+  },
+  "workflow3_storageDisabledMemoryFallback": {
+    "passed": true,
+    "warningText": "⚠ Device storage is unavailable. You can continue playing, but your game may be lost when you close this app.",
+    "memResumeText": "▶ Continue Game  4 Players · Classic Mode · Current turn: Red Player(Session memory only)"
+  },
+  "workflow4_legacyV1MigrationAndReload": {
+    "passed": true,
+    "migratedSessionId": "v1-2b2b518ef3fe1e20",
+    "migratedVersion": 2
+  },
+  "screenshotsCaptured": [
+    "01-home-continue-game-card.png",
+    "02-setup-replace-save-confirm-modal.png",
+    "03-completed-custom-match-celebration.png",
+    "04-memory-only-storage-warning-gameplay.png",
+    "05-memory-only-home-continue.png",
+    "06-legacy-v1-migrated-restored-selecting-token.png"
+  ]
+}

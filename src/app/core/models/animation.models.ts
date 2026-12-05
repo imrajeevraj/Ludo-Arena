@@ -1,5 +1,14 @@
 import { PlayerColor } from './game.models';
 
+export const PIP_PATTERNS: Readonly<Record<number, readonly number[]>> = {
+  1: [5],
+  2: [1, 9],
+  3: [1, 5, 9],
+  4: [1, 3, 7, 9],
+  5: [1, 3, 5, 7, 9],
+  6: [1, 3, 4, 6, 7, 9]
+};
+
 export type AnimationLifecyclePhase =
   | 'IDLE'
   | 'ROLL_REQUESTED'
@@ -66,6 +75,7 @@ export interface CellCenter {
 }
 
 export type TokenHopPhase =
+  | 'ANTICIPATING'
   | 'TAKEOFF'
   | 'MIDAIR'
   | 'LANDING'
@@ -137,4 +147,15 @@ export interface UnderGlowEffect {
   col: number;
   color: PlayerColor;
   intensity: number;
+}
+
+export interface HomeCompletionEffect {
+  id: number;
+  row: number;
+  col: number;
+  color: PlayerColor;
+  playerId: number;
+  tokenIndex: number;
+  finishedCount: number;
+  durationMs: number;
 }

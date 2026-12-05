@@ -1,0 +1,3 @@
+47d4bea70b1bb12e11833f00d1a2e2f9461d3e596106edb3ec104ed04b3d5a99  LudoArena-1.0.0-beta.1-debug.apk
+1a9bd0e234ba504c46985bc158eac097de69da7d8379b683db5eb583adb93e80  LudoArena-1.0.0-beta.1-release-unsigned.apk
+5c00938791a8d17acb007a7d882ac0cb1a6d29a4741047b94955f532dc5b0614  LudoArena-1.0.0-beta.1-release.aab

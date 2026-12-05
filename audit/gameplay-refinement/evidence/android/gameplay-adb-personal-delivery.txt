@@ -1,0 +1,12 @@
+python : Traceback (most recent call last):
+At line:11 char:1
++ python dist/gameplay-adb-fallback.py personal *> dist/gameplay-adb-pe ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+  File "D:\Ludo\dist\gameplay-adb-fallback.py", line 95, in <module>
+    tap_for(['capture 2 opponent','capture 2'], 45)
+  File "D:\Ludo\dist\gameplay-adb-fallback.py", line 29, in tap_for
+    raise RuntimeError('Missing controls '+str(labels))
+RuntimeError: Missing controls ['capture 2 opponent', 'capture 2']

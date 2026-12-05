@@ -1,0 +1,27 @@
+{
+  "permissions": [
+    "android.permission.VIBRATE",
+    "com.smvmsoftware.ludoarena.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+  ],
+  "components": [
+    {
+      "type": "activity",
+      "name": "com.smvmsoftware.ludoarena.MainActivity",
+      "exported": "true"
+    },
+    {
+      "type": "provider",
+      "name": "androidx.startup.InitializationProvider",
+      "exported": "false"
+    },
+    {
+      "type": "receiver",
+      "name": "androidx.profileinstaller.ProfileInstallReceiver",
+      "exported": "true"
+    }
+  ],
+  "allowBackup": "true",
+  "networkPolicy": "Cleartext disabled. No INTERNET permission in release APK.",
+  "backup": "Cloud backup and device transfer allow only the checkpoint directory and CapacitorStorage preferences.",
+  "evidence": "evidence/android-build/MergedReleaseAndroidManifest.xml"
+}

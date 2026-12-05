@@ -1,0 +1,1343 @@
+{
+  "sourceCommit": "8dfe70307d2ca5a34fa8658caf26c950535a73e9",
+  "status": "PUBLIC_NO_GO",
+  "score": 77.6,
+  "baseline": 77.6,
+  "coverage": 84,
+  "failed": 6.4,
+  "unverified": 16,
+  "target": 98,
+  "gapToTarget": 20.4,
+  "equipmentCeiling": 96,
+  "platforms": [
+    [
+      "Desktop Web",
+      93,
+      93,
+      0,
+      93,
+      0,
+      7
+    ],
+    [
+      "Mobile Web",
+      93,
+      93,
+      0,
+      93,
+      0,
+      7
+    ],
+    [
+      "PWA",
+      83,
+      86,
+      3,
+      86,
+      0,
+      14
+    ],
+    [
+      "Android Personal",
+      62,
+      59,
+      -3,
+      75,
+      16,
+      25
+    ],
+    [
+      "Android Commercial",
+      57,
+      57,
+      0,
+      73,
+      16,
+      27
+    ]
+  ],
+  "transitions": {
+    "P -> P": 76.99999999999997,
+    "U -> U": 16.0,
+    "F -> P": 0.6,
+    "Failed criterion requalified": 0.6,
+    "F -> F": 5.8,
+    "P -> F": 0.6,
+    "Historical pass not reproduced": 0.6
+  },
+  "ledger": [
+    {
+      "platform": "Desktop Web",
+      "criterion": "paths",
+      "weight": 8,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Desktop Web",
+      "criterion": "captures",
+      "weight": 5,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Desktop Web",
+      "criterion": "home",
+      "weight": 4,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Desktop Web",
+      "criterion": "number",
+      "weight": 3,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Desktop Web",
+      "criterion": "p50",
+      "weight": 4,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Desktop Web",
+      "criterion": "p95",
+      "weight": 6,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Desktop Web",
+      "criterion": "p99",
+      "weight": 3,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Desktop Web",
+      "criterion": "input",
+      "weight": 3,
+      "baseline": "P",
+      "result": "P",
+      "evidence": [
+        "evidence/candidate/desktop-commercial.json",
+        "evidence/candidate/desktop-personal.json"
+      ],
+      "category": "Current trusted inputs"
+    },
+    {
+      "platform": "Desktop Web",
+      "criterion": "faces",
+      "weight": 7,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Desktop Web",
+      "criterion": "pips",
+      "weight": 4,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Desktop Web",
+      "criterion": "double",
+      "weight": 4,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Desktop Web",
+      "criterion": "schedule",
+      "weight": 5,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Desktop Web",
+      "criterion": "peak",
+      "weight": 2,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Desktop Web",
+      "criterion": "reduced",
+      "weight": 2,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Desktop Web",
+      "criterion": "background",
+      "weight": 2,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Desktop Web",
+      "criterion": "speaker",
+      "weight": 4,
+      "baseline": "U",
+      "result": "U",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Desktop Web",
+      "criterion": "brand",
+      "weight": 3,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Desktop Web",
+      "criterion": "surfaces",
+      "weight": 3,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Desktop Web",
+      "criterion": "palettes",
+      "weight": 3,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Desktop Web",
+      "criterion": "focusContrast",
+      "weight": 3,
+      "baseline": "U",
+      "result": "U",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Desktop Web",
+      "criterion": "haptics",
+      "weight": 3,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Desktop Web",
+      "criterion": "stack",
+      "weight": 3,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Desktop Web",
+      "criterion": "invalid",
+      "weight": 2,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Desktop Web",
+      "criterion": "layout",
+      "weight": 4,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Desktop Web",
+      "criterion": "visible",
+      "weight": 3,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Desktop Web",
+      "criterion": "reverse",
+      "weight": 2,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Desktop Web",
+      "criterion": "homeOnce",
+      "weight": 2,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Desktop Web",
+      "criterion": "medal",
+      "weight": 3,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Mobile Web",
+      "criterion": "paths",
+      "weight": 8,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Mobile Web",
+      "criterion": "captures",
+      "weight": 5,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Mobile Web",
+      "criterion": "home",
+      "weight": 4,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Mobile Web",
+      "criterion": "number",
+      "weight": 3,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Mobile Web",
+      "criterion": "p50",
+      "weight": 4,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Mobile Web",
+      "criterion": "p95",
+      "weight": 6,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Mobile Web",
+      "criterion": "p99",
+      "weight": 3,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Mobile Web",
+      "criterion": "input",
+      "weight": 3,
+      "baseline": "P",
+      "result": "P",
+      "evidence": [
+        "evidence/candidate/mobile-commercial.json",
+        "evidence/candidate/mobile-personal.json"
+      ],
+      "category": "Current trusted inputs"
+    },
+    {
+      "platform": "Mobile Web",
+      "criterion": "faces",
+      "weight": 7,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Mobile Web",
+      "criterion": "pips",
+      "weight": 4,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Mobile Web",
+      "criterion": "double",
+      "weight": 4,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Mobile Web",
+      "criterion": "schedule",
+      "weight": 5,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Mobile Web",
+      "criterion": "peak",
+      "weight": 2,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Mobile Web",
+      "criterion": "reduced",
+      "weight": 2,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Mobile Web",
+      "criterion": "background",
+      "weight": 2,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Mobile Web",
+      "criterion": "speaker",
+      "weight": 4,
+      "baseline": "U",
+      "result": "U",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Mobile Web",
+      "criterion": "brand",
+      "weight": 3,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Mobile Web",
+      "criterion": "surfaces",
+      "weight": 3,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Mobile Web",
+      "criterion": "palettes",
+      "weight": 3,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Mobile Web",
+      "criterion": "focusContrast",
+      "weight": 3,
+      "baseline": "U",
+      "result": "U",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Mobile Web",
+      "criterion": "haptics",
+      "weight": 3,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Mobile Web",
+      "criterion": "stack",
+      "weight": 3,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Mobile Web",
+      "criterion": "invalid",
+      "weight": 2,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Mobile Web",
+      "criterion": "layout",
+      "weight": 4,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Mobile Web",
+      "criterion": "visible",
+      "weight": 3,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Mobile Web",
+      "criterion": "reverse",
+      "weight": 2,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Mobile Web",
+      "criterion": "homeOnce",
+      "weight": 2,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Mobile Web",
+      "criterion": "medal",
+      "weight": 3,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "PWA",
+      "criterion": "paths",
+      "weight": 8,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "PWA",
+      "criterion": "captures",
+      "weight": 5,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "PWA",
+      "criterion": "home",
+      "weight": 4,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "PWA",
+      "criterion": "number",
+      "weight": 3,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "PWA",
+      "criterion": "p50",
+      "weight": 4,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "PWA",
+      "criterion": "p95",
+      "weight": 6,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "PWA",
+      "criterion": "p99",
+      "weight": 3,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "PWA",
+      "criterion": "input",
+      "weight": 3,
+      "baseline": "F",
+      "result": "P",
+      "evidence": [
+        "evidence/candidate/pwa-commercial.json",
+        "evidence/candidate/pwa-personal.json"
+      ],
+      "category": "Failed criterion requalified"
+    },
+    {
+      "platform": "PWA",
+      "criterion": "faces",
+      "weight": 7,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "PWA",
+      "criterion": "pips",
+      "weight": 4,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "PWA",
+      "criterion": "double",
+      "weight": 4,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "PWA",
+      "criterion": "schedule",
+      "weight": 5,
+      "baseline": "U",
+      "result": "U",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "PWA",
+      "criterion": "peak",
+      "weight": 2,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "PWA",
+      "criterion": "reduced",
+      "weight": 2,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "PWA",
+      "criterion": "background",
+      "weight": 2,
+      "baseline": "U",
+      "result": "U",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "PWA",
+      "criterion": "speaker",
+      "weight": 4,
+      "baseline": "U",
+      "result": "U",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "PWA",
+      "criterion": "brand",
+      "weight": 3,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "PWA",
+      "criterion": "surfaces",
+      "weight": 3,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "PWA",
+      "criterion": "palettes",
+      "weight": 3,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "PWA",
+      "criterion": "focusContrast",
+      "weight": 3,
+      "baseline": "U",
+      "result": "U",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "PWA",
+      "criterion": "haptics",
+      "weight": 3,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "PWA",
+      "criterion": "stack",
+      "weight": 3,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "PWA",
+      "criterion": "invalid",
+      "weight": 2,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "PWA",
+      "criterion": "layout",
+      "weight": 4,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "PWA",
+      "criterion": "visible",
+      "weight": 3,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "PWA",
+      "criterion": "reverse",
+      "weight": 2,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "PWA",
+      "criterion": "homeOnce",
+      "weight": 2,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "PWA",
+      "criterion": "medal",
+      "weight": 3,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Android Personal",
+      "criterion": "paths",
+      "weight": 8,
+      "baseline": "U",
+      "result": "U",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Android Personal",
+      "criterion": "captures",
+      "weight": 5,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Android Personal",
+      "criterion": "home",
+      "weight": 4,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Android Personal",
+      "criterion": "number",
+      "weight": 3,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Android Personal",
+      "criterion": "p50",
+      "weight": 4,
+      "baseline": "F",
+      "result": "F",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Android Personal",
+      "criterion": "p95",
+      "weight": 6,
+      "baseline": "F",
+      "result": "F",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Android Personal",
+      "criterion": "p99",
+      "weight": 3,
+      "baseline": "F",
+      "result": "F",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Android Personal",
+      "criterion": "input",
+      "weight": 3,
+      "baseline": "P",
+      "result": "F",
+      "evidence": [
+        "evidence/window-verified/candidate/android-personal.json"
+      ],
+      "category": "Historical pass not reproduced"
+    },
+    {
+      "platform": "Android Personal",
+      "criterion": "faces",
+      "weight": 7,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Android Personal",
+      "criterion": "pips",
+      "weight": 4,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Android Personal",
+      "criterion": "double",
+      "weight": 4,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Android Personal",
+      "criterion": "schedule",
+      "weight": 5,
+      "baseline": "U",
+      "result": "U",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Android Personal",
+      "criterion": "peak",
+      "weight": 2,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Android Personal",
+      "criterion": "reduced",
+      "weight": 2,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Android Personal",
+      "criterion": "background",
+      "weight": 2,
+      "baseline": "U",
+      "result": "U",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Android Personal",
+      "criterion": "speaker",
+      "weight": 4,
+      "baseline": "U",
+      "result": "U",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Android Personal",
+      "criterion": "brand",
+      "weight": 3,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Android Personal",
+      "criterion": "surfaces",
+      "weight": 3,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Android Personal",
+      "criterion": "palettes",
+      "weight": 3,
+      "baseline": "U",
+      "result": "U",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Android Personal",
+      "criterion": "focusContrast",
+      "weight": 3,
+      "baseline": "U",
+      "result": "U",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Android Personal",
+      "criterion": "haptics",
+      "weight": 3,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Android Personal",
+      "criterion": "stack",
+      "weight": 3,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Android Personal",
+      "criterion": "invalid",
+      "weight": 2,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Android Personal",
+      "criterion": "layout",
+      "weight": 4,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Android Personal",
+      "criterion": "visible",
+      "weight": 3,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Android Personal",
+      "criterion": "reverse",
+      "weight": 2,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Android Personal",
+      "criterion": "homeOnce",
+      "weight": 2,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Android Personal",
+      "criterion": "medal",
+      "weight": 3,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Android Commercial",
+      "criterion": "paths",
+      "weight": 8,
+      "baseline": "U",
+      "result": "U",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Android Commercial",
+      "criterion": "captures",
+      "weight": 5,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Android Commercial",
+      "criterion": "home",
+      "weight": 4,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Android Commercial",
+      "criterion": "number",
+      "weight": 3,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Android Commercial",
+      "criterion": "p50",
+      "weight": 4,
+      "baseline": "F",
+      "result": "F",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Android Commercial",
+      "criterion": "p95",
+      "weight": 6,
+      "baseline": "F",
+      "result": "F",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Android Commercial",
+      "criterion": "p99",
+      "weight": 3,
+      "baseline": "F",
+      "result": "F",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Android Commercial",
+      "criterion": "input",
+      "weight": 3,
+      "baseline": "F",
+      "result": "F",
+      "evidence": [
+        "evidence/window-verified/candidate/android-commercial.json"
+      ],
+      "category": "Current trusted inputs"
+    },
+    {
+      "platform": "Android Commercial",
+      "criterion": "faces",
+      "weight": 7,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Android Commercial",
+      "criterion": "pips",
+      "weight": 4,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Android Commercial",
+      "criterion": "double",
+      "weight": 4,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Android Commercial",
+      "criterion": "schedule",
+      "weight": 5,
+      "baseline": "U",
+      "result": "U",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Android Commercial",
+      "criterion": "peak",
+      "weight": 2,
+      "baseline": "U",
+      "result": "U",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Android Commercial",
+      "criterion": "reduced",
+      "weight": 2,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Android Commercial",
+      "criterion": "background",
+      "weight": 2,
+      "baseline": "U",
+      "result": "U",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Android Commercial",
+      "criterion": "speaker",
+      "weight": 4,
+      "baseline": "U",
+      "result": "U",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Android Commercial",
+      "criterion": "brand",
+      "weight": 3,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Android Commercial",
+      "criterion": "surfaces",
+      "weight": 3,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Android Commercial",
+      "criterion": "palettes",
+      "weight": 3,
+      "baseline": "U",
+      "result": "U",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Android Commercial",
+      "criterion": "focusContrast",
+      "weight": 3,
+      "baseline": "U",
+      "result": "U",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Android Commercial",
+      "criterion": "haptics",
+      "weight": 3,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Android Commercial",
+      "criterion": "stack",
+      "weight": 3,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Android Commercial",
+      "criterion": "invalid",
+      "weight": 2,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Android Commercial",
+      "criterion": "layout",
+      "weight": 4,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Android Commercial",
+      "criterion": "visible",
+      "weight": 3,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Android Commercial",
+      "criterion": "reverse",
+      "weight": 2,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Android Commercial",
+      "criterion": "homeOnce",
+      "weight": 2,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    },
+    {
+      "platform": "Android Commercial",
+      "criterion": "medal",
+      "weight": 3,
+      "baseline": "P",
+      "result": "P",
+      "evidence": null,
+      "category": "Retained Phase 10B evidence"
+    }
+  ]
+}

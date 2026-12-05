@@ -1,0 +1,27 @@
+{
+  "edition": "personal",
+  "count": 8,
+  "installedSha256": "0e3ffc285e7515ab48f0ba01541b2770fe8a94f3869be2091cf9a27a645806d2",
+  "visualQuality": "REDUCED_MOTION",
+  "offline": true,
+  "status": "PASS",
+  "pageErrors": [],
+  "board": "octagonal-arena",
+  "stats": {
+    "totalRolls": 2129,
+    "totalMoves": 1722,
+    "totalCaptures": 43,
+    "totalSixes": 346
+  },
+  "ranking": [
+    1,
+    6,
+    4,
+    3,
+    8,
+    7,
+    2,
+    5
+  ],
+  "durationMs": 924212
+}

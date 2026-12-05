@@ -1,0 +1,32 @@
+{
+  "legacyRoute": "legacy-v1",
+  "currentRoute": "traditional-v2",
+  "replayRuleset": "traditional-v2",
+  "routeDistanceAggregatedOnlyWithinRuleset": true,
+  "categoryKeys": [
+    "route",
+    "probability mode",
+    "opponents"
+  ],
+  "personalModes": [
+    "classic",
+    "mild",
+    "strong",
+    "custom"
+  ],
+  "commercialModes": [
+    "classic"
+  ],
+  "unknownDetailedCountersOnPreviousActiveSave": true,
+  "previouslyCompletedLegacySaveBackfill": false,
+  "migration": {
+    "from": 1,
+    "to": 2,
+    "requiresCompleteHistoricalReceiptSource": true
+  },
+  "tests": "evidence/tests/automated-tests.txt",
+  "emulatorRuns": {
+    "personal": "evidence/android/personal-complete.json",
+    "commercial": "evidence/android/commercial-complete.json"
+  }
+}

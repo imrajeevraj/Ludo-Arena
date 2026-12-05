@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.smvmsoftware.ludoarena.DurableCheckpointStoreTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-11-29T10:39:25.800Z" hostname="RAJEEV-MSI" time="0.024">
+  <properties/>
+  <testcase name="rejectsBlankKey" classname="com.smvmsoftware.ludoarena.DurableCheckpointStoreTest" time="0.008"/>
+  <testcase name="writeReadOverwriteAndRemoveRoundTrip" classname="com.smvmsoftware.ludoarena.DurableCheckpointStoreTest" time="0.011"/>
+  <testcase name="orphanedTempFileNeverCorruptsCommittedJsonSnapshot" classname="com.smvmsoftware.ludoarena.DurableCheckpointStoreTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

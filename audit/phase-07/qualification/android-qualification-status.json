@@ -1,0 +1,266 @@
+{
+  "implementation": "155d99bad031920f9a00ec8d81b5aff6f60e0fd6",
+  "android": {
+    "personal": {
+      "complete": {
+        "edition": "personal",
+        "careerAndScopedGameplayPassedInOneInvocation": true,
+        "applicationId": "com.smvmsoftware.ludoarena",
+        "nativeEditionStorageVerified": true,
+        "scope": "Career, profiled terminal gameplay, isolation and in-place upgrade",
+        "debugSha256": "0d3ede15608b936978edc5a934087ff066b0b2e644393ab044ca994b0d902382"
+      },
+      "career": {
+        "edition": "personal",
+        "applicationId": "com.smvmsoftware.ludoarena",
+        "installedSha256": "0d3ede15608b936978edc5a934087ff066b0b2e644393ab044ca994b0d902382",
+        "airplaneMode": true,
+        "checkpointBeforeLedger": true,
+        "restartAfterBlockedLedgerWrite": true,
+        "restartAfterLedgerCommit": true,
+        "automaticMoves": 1,
+        "rolls": 1,
+        "xp": 70,
+        "duplicateRecords": 0,
+        "duplicateRewards": 0,
+        "replayCreatedNewSession": true,
+        "traditionalReplay": true,
+        "profileHistoryUi": true,
+        "careerRotation": true,
+        "achievementAfterRelaunch": true,
+        "confirmedProgressionReset": true,
+        "confirmedProfileDeletion": true,
+        "activeSaveSurvived": true
+      },
+      "upgrade": {
+        "edition": "personal",
+        "fromSha256": "457afee234e04b5c0eb59758324fbe56ea23285eab8024e7ef97357c913fc905",
+        "toSha256": "0d3ede15608b936978edc5a934087ff066b0b2e644393ab044ca994b0d902382",
+        "samePackageReplacement": true,
+        "profilesPreserved": true,
+        "statisticsPreserved": true,
+        "xp": 70,
+        "achievements": [
+          "first-match",
+          "first-victory",
+          "safe-victory"
+        ],
+        "duplicates": 0,
+        "airplaneMode": true
+      },
+      "priorPhase07ScopedEvidence": {
+        "edition": "personal",
+        "applicationId": "com.smvmsoftware.ludoarena",
+        "installedSha256": "457afee234e04b5c0eb59758324fbe56ea23285eab8024e7ef97357c913fc905",
+        "airplaneMode": true,
+        "checkpointBeforeLedger": true,
+        "restartAfterBlockedLedgerWrite": true,
+        "restartAfterLedgerCommit": true,
+        "automaticMoves": 1,
+        "rolls": 1,
+        "xp": 70,
+        "duplicateRecords": 0,
+        "duplicateRewards": 0,
+        "replayCreatedNewSession": true,
+        "traditionalReplay": true,
+        "profileHistoryUi": true
+      }
+    },
+    "commercial": {
+      "complete": {
+        "edition": "commercial",
+        "careerAndScopedGameplayPassedInOneInvocation": true,
+        "applicationId": "com.smvmsoftware.ludoarena.commercial",
+        "nativeEditionStorageVerified": true,
+        "scope": "Career, profiled terminal gameplay, isolation and in-place upgrade",
+        "debugSha256": "58d3458efc0731b0c323db3e9ce5b1b8b818bce9671ccb54203cd63e25e1bc6c"
+      },
+      "career": {
+        "edition": "commercial",
+        "applicationId": "com.smvmsoftware.ludoarena.commercial",
+        "installedSha256": "58d3458efc0731b0c323db3e9ce5b1b8b818bce9671ccb54203cd63e25e1bc6c",
+        "airplaneMode": true,
+        "checkpointBeforeLedger": true,
+        "restartAfterBlockedLedgerWrite": true,
+        "restartAfterLedgerCommit": true,
+        "automaticMoves": 1,
+        "rolls": 1,
+        "xp": 70,
+        "duplicateRecords": 0,
+        "duplicateRewards": 0,
+        "replayCreatedNewSession": true,
+        "traditionalReplay": true,
+        "profileHistoryUi": true,
+        "careerRotation": true,
+        "achievementAfterRelaunch": true,
+        "confirmedProgressionReset": true,
+        "confirmedProfileDeletion": true,
+        "activeSaveSurvived": true
+      },
+      "upgrade": {
+        "edition": "commercial",
+        "fromSha256": "995959a3ba13de8c6faa2f5d68ef570637fe1b815f038499c57e2615ecc7e5eb",
+        "toSha256": "58d3458efc0731b0c323db3e9ce5b1b8b818bce9671ccb54203cd63e25e1bc6c",
+        "samePackageReplacement": true,
+        "profilesPreserved": true,
+        "statisticsPreserved": true,
+        "xp": 70,
+        "achievements": [
+          "first-match",
+          "first-victory",
+          "safe-victory"
+        ],
+        "duplicates": 0,
+        "airplaneMode": true
+      },
+      "priorPhase07ScopedEvidence": {
+        "edition": "commercial",
+        "applicationId": "com.smvmsoftware.ludoarena.commercial",
+        "installedSha256": "995959a3ba13de8c6faa2f5d68ef570637fe1b815f038499c57e2615ecc7e5eb",
+        "airplaneMode": true,
+        "checkpointBeforeLedger": true,
+        "restartAfterBlockedLedgerWrite": true,
+        "restartAfterLedgerCommit": true,
+        "automaticMoves": 1,
+        "rolls": 1,
+        "xp": 70,
+        "duplicateRecords": 0,
+        "duplicateRewards": 0,
+        "replayCreatedNewSession": true,
+        "traditionalReplay": true,
+        "profileHistoryUi": true
+      }
+    }
+  },
+  "artifacts": [
+    {
+      "edition": "personal",
+      "path": "dist/phase07r-android-qualified-artifacts/personal/LudoArena-1.0.0-beta.1-debug.apk",
+      "applicationId": "com.smvmsoftware.ludoarena",
+      "versionName": "1.0.0-beta.1",
+      "versionCode": 1,
+      "appMinSdk": 26,
+      "appTargetSdk": 36,
+      "sha256": "0d3ede15608b936978edc5a934087ff066b0b2e644393ab044ca994b0d902382",
+      "bytes": 4332953,
+      "signing": "DEBUG_SIGNED",
+      "bundledJsCssFilesMatched": 31
+    },
+    {
+      "edition": "personal",
+      "path": "dist/phase07r-android-qualified-artifacts/personal/LudoArena-1.0.0-beta.1-release-unsigned.apk",
+      "applicationId": "com.smvmsoftware.ludoarena",
+      "versionName": "1.0.0-beta.1",
+      "versionCode": 1,
+      "appMinSdk": 26,
+      "appTargetSdk": 36,
+      "sha256": "4df93dd05e58d2b11241ee38777191dc6526490d2242a5abb22cac1d2b178cf3",
+      "bytes": 3377287,
+      "signing": "UNSIGNED",
+      "bundledJsCssFilesMatched": 31
+    },
+    {
+      "edition": "personal",
+      "path": "dist/phase07r-android-qualified-artifacts/personal/LudoArena-1.0.0-beta.1-release.aab",
+      "applicationId": "com.smvmsoftware.ludoarena",
+      "versionName": "1.0.0-beta.1",
+      "versionCode": 1,
+      "appMinSdk": 26,
+      "appTargetSdk": 36,
+      "sha256": "75a7f9b05c8d47fbe6e3432856c15c15bb07b573b606458f2d1eed8247a1e056",
+      "bytes": 3249600,
+      "signing": "UNSIGNED",
+      "bundledJsCssFilesMatched": 31
+    },
+    {
+      "edition": "commercial",
+      "path": "dist/phase07r-android-qualified-artifacts/commercial/LudoArena-1.0.0-beta.1-debug.apk",
+      "applicationId": "com.smvmsoftware.ludoarena.commercial",
+      "versionName": "1.0.0-beta.1",
+      "versionCode": 1,
+      "appMinSdk": 26,
+      "appTargetSdk": 36,
+      "sha256": "58d3458efc0731b0c323db3e9ce5b1b8b818bce9671ccb54203cd63e25e1bc6c",
+      "bytes": 4332841,
+      "signing": "DEBUG_SIGNED",
+      "bundledJsCssFilesMatched": 31
+    },
+    {
+      "edition": "commercial",
+      "path": "dist/phase07r-android-qualified-artifacts/commercial/LudoArena-1.0.0-beta.1-release-unsigned.apk",
+      "applicationId": "com.smvmsoftware.ludoarena.commercial",
+      "versionName": "1.0.0-beta.1",
+      "versionCode": 1,
+      "appMinSdk": 26,
+      "appTargetSdk": 36,
+      "sha256": "707ccdc7a15d2dd24c088b3f92857012c2c30ac70dbfa5a521cfd00c879e56a5",
+      "bytes": 3377203,
+      "signing": "UNSIGNED",
+      "bundledJsCssFilesMatched": 31
+    },
+    {
+      "edition": "commercial",
+      "path": "dist/phase07r-android-qualified-artifacts/commercial/LudoArena-1.0.0-beta.1-release.aab",
+      "applicationId": "com.smvmsoftware.ludoarena.commercial",
+      "versionName": "1.0.0-beta.1",
+      "versionCode": 1,
+      "appMinSdk": 26,
+      "appTargetSdk": 36,
+      "sha256": "dc18a9f6da55bd6ab62e46ea998e1e423bb708892ec6d96db34d53f77e89b917",
+      "bytes": 3249518,
+      "signing": "UNSIGNED",
+      "bundledJsCssFilesMatched": 31
+    }
+  ],
+  "inherited": {
+    "REC-032": {
+      "originalSeverity": "High",
+      "originalRootCause": "Android host, native bridges and packaging absent",
+      "status": "PARTIALLY_RESOLVED",
+      "evidence": [
+        "apk-aab-artifact-manifest.json",
+        "android-e2e-results.json",
+        "native-storage-verification.json"
+      ],
+      "open": [
+        "Physical handset and assistive-technology qualification",
+        "Lifecycle and performance across target OS versions and hardware"
+      ],
+      "masterFinding": {
+        "status": "CONFIRMED",
+        "severity": "High",
+        "title": "Zero native Android / Capacitor scaffolding and mobile OS lifecycle bridges"
+      }
+    },
+    "REC-028": {
+      "status": "DEFERRED_PHASE_08",
+      "masterFinding": {
+        "status": "CONFIRMED",
+        "severity": "Medium",
+        "title": "Production index.html inline onload attribute breaks strict CSP and 16 moderate CLI dev advisories"
+      }
+    },
+    "REC-031": {
+      "status": "DEFERRED_PHASE_09",
+      "masterFinding": {
+        "status": "CONFIRMED",
+        "severity": "Medium",
+        "title": "Missing CI/CD pipeline, release governance files, and PowerShell-compatible test script at baseline"
+      }
+    },
+    "P06-PERF-01": {
+      "status": "OPEN",
+      "severity": "Performance qualification",
+      "observedP95Ms": 83.3,
+      "targetP95Ms": 20,
+      "scope": "Software-rendered API 36.1 emulator",
+      "masterFinding": {
+        "introducedIn": "Phase 06 reconciliation"
+      }
+    }
+  },
+  "handset": "BLOCKED",
+  "talkBack": "BLOCKED",
+  "productionSigning": "BLOCKED",
+  "distribution": "NO-GO"
+}

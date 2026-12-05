@@ -1,0 +1,85 @@
+{
+  "phase": "CONDITIONAL",
+  "branch": "feature/phase-08-production-security-qa",
+  "source": "e2425d6780145880c70ebb5a2ff6d1b2b18e5353",
+  "developmentSource": "1c218a6b08d69369d99be5593efa2a2dfdc70ccc",
+  "baseline": "48deeac9bd199c54074f0e5acbb7ff7311c12a07",
+  "baselineEvidence": "36601e9049a6adc9897c0e64aa91a53341518da9",
+  "evidenceCommit": null,
+  "completion": 95.55,
+  "release": {
+    "internalWeb": "GO",
+    "internalAndroid": "CONDITIONAL",
+    "publicWebBeta": "CONDITIONAL",
+    "productionWeb": "NO-GO",
+    "publicAndroid": "NO-GO",
+    "googlePlay": "NO-GO",
+    "phase09": "CONDITIONAL"
+  },
+  "gates": [
+    {
+      "name": "Production Web CSP and Trusted Types",
+      "status": "PASS"
+    },
+    {
+      "name": "Known npm advisories",
+      "status": "PASS"
+    },
+    {
+      "name": "Development-only CSP",
+      "status": "PASS"
+    },
+    {
+      "name": "Android Maven advisories",
+      "status": "PASS"
+    },
+    {
+      "name": "Native workflows and durable portability",
+      "status": "PASS"
+    },
+    {
+      "name": "Both Web/PWA editions and five tables",
+      "status": "PASS"
+    },
+    {
+      "name": "Game, AI and historical regression",
+      "status": "PASS"
+    },
+    {
+      "name": "Proposed overall coverage targets",
+      "status": "FAIL"
+    },
+    {
+      "name": "Data integrity and edition safeguards",
+      "status": "PASS"
+    },
+    {
+      "name": "Long-running elapsed soak",
+      "status": "PARTIAL"
+    },
+    {
+      "name": "Android performance",
+      "status": "FAIL"
+    },
+    {
+      "name": "Fresh Android artifacts",
+      "status": "PASS"
+    },
+    {
+      "name": "Physical Android",
+      "status": "BLOCKED"
+    },
+    {
+      "name": "Human TalkBack",
+      "status": "BLOCKED"
+    },
+    {
+      "name": "Hardware audio and haptics",
+      "status": "BLOCKED"
+    },
+    {
+      "name": "Public signing and remote release governance",
+      "status": "BLOCKED"
+    }
+  ]
+}

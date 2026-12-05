@@ -1,0 +1,171 @@
+{
+  "status": "PASS",
+  "development": {
+    "status": "PASS",
+    "origin": "http://127.0.0.1:9841",
+    "policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' ws: wss:; worker-src 'self' blob:; manifest-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'",
+    "violations": [],
+    "serviceWorkerControlled": false,
+    "errors": []
+  },
+  "results": [
+    {
+      "edition": "personal",
+      "verifiedAt": "2026-12-03T00:55:30.665Z",
+      "indexHtmlChecks": {
+        "hasMetaCsp": true,
+        "hasInlineStyleElement": false,
+        "hasInlineEventHandlers": false,
+        "hasInlineScript": false
+      },
+      "serviceWorkerChecks": {
+        "registered": true,
+        "active": true,
+        "scope": "http://127.0.0.1:51093/",
+        "ngswAppData": {
+          "edition": "personal",
+          "version": "1.0.0-beta.1"
+        },
+        "editionMatchesAppData": true,
+        "offlineCareerLoaded": true
+      },
+      "httpSecurityHeaders": {
+        "cache-control": "no-cache",
+        "connection": "keep-alive",
+        "content-security-policy": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'unsafe-inline'; style-src-attr 'none'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types angular angular#bundler ludo-arena#sw",
+        "content-type": "text/html; charset=utf-8",
+        "cross-origin-opener-policy": "same-origin",
+        "cross-origin-resource-policy": "same-origin",
+        "date": "Thu, 03 Dec 2026 00:55:14 GMT",
+        "keep-alive": "timeout=5",
+        "permissions-policy": "accelerometer=(), autoplay=(), bluetooth=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), usb=()",
+        "referrer-policy": "no-referrer",
+        "transfer-encoding": "chunked",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "reportOnlyViolationsCount": 0,
+      "reportOnlyViolations": [],
+      "legitimateCspViolationsCount": 0,
+      "legitimateCspViolations": [],
+      "xssExecutedValue": null,
+      "careerProfileEscapedSafely": true,
+      "modesVerified": {
+        "2P": {
+          "boardRendered": true
+        },
+        "3P": {
+          "boardRendered": true
+        },
+        "4P": {
+          "boardRendered": true
+        },
+        "6P": {
+          "boardRendered": true
+        },
+        "8P": {
+          "boardRendered": true
+        }
+      },
+      "winnerPodiumAndReplayVerified": true,
+      "attackProbes": {
+        "evalBlocked": true,
+        "newFunctionBlocked": true,
+        "innerHtmlTrustedTypesBlocked": true,
+        "unauthorizedPolicyBlocked": true,
+        "rogueServiceWorkerBlocked": true,
+        "inlineStyleAttrBlocked": true,
+        "externalConnectBlocked": true
+      },
+      "allAttackProbesBlocked": true,
+      "networkTelemetryVerification": {
+        "totalRequestsObserved": 156,
+        "externalOriginRequestsCount": 0,
+        "externalOriginRequests": []
+      },
+      "consoleErrorsCount": 0,
+      "consoleErrors": [],
+      "pageErrorsCount": 0,
+      "pageErrors": []
+    },
+    {
+      "edition": "commercial",
+      "verifiedAt": "2026-12-03T00:56:37.258Z",
+      "indexHtmlChecks": {
+        "hasMetaCsp": true,
+        "hasInlineStyleElement": false,
+        "hasInlineEventHandlers": false,
+        "hasInlineScript": false
+      },
+      "serviceWorkerChecks": {
+        "registered": true,
+        "active": true,
+        "scope": "http://127.0.0.1:17482/",
+        "ngswAppData": {
+          "edition": "commercial",
+          "version": "1.0.0-beta.1"
+        },
+        "editionMatchesAppData": true,
+        "offlineCareerLoaded": true
+      },
+      "httpSecurityHeaders": {
+        "cache-control": "no-cache",
+        "connection": "keep-alive",
+        "content-security-policy": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'unsafe-inline'; style-src-attr 'none'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types angular angular#bundler ludo-arena#sw",
+        "content-type": "text/html; charset=utf-8",
+        "cross-origin-opener-policy": "same-origin",
+        "cross-origin-resource-policy": "same-origin",
+        "date": "Thu, 03 Dec 2026 00:56:02 GMT",
+        "keep-alive": "timeout=5",
+        "permissions-policy": "accelerometer=(), autoplay=(), bluetooth=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), usb=()",
+        "referrer-policy": "no-referrer",
+        "transfer-encoding": "chunked",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "reportOnlyViolationsCount": 0,
+      "reportOnlyViolations": [],
+      "legitimateCspViolationsCount": 0,
+      "legitimateCspViolations": [],
+      "xssExecutedValue": null,
+      "careerProfileEscapedSafely": true,
+      "modesVerified": {
+        "2P": {
+          "boardRendered": true
+        },
+        "3P": {
+          "boardRendered": true
+        },
+        "4P": {
+          "boardRendered": true
+        },
+        "6P": {
+          "boardRendered": true
+        },
+        "8P": {
+          "boardRendered": true
+        }
+      },
+      "winnerPodiumAndReplayVerified": true,
+      "attackProbes": {
+        "evalBlocked": true,
+        "newFunctionBlocked": true,
+        "innerHtmlTrustedTypesBlocked": true,
+        "unauthorizedPolicyBlocked": true,
+        "rogueServiceWorkerBlocked": true,
+        "inlineStyleAttrBlocked": true,
+        "externalConnectBlocked": true
+      },
+      "allAttackProbesBlocked": true,
+      "networkTelemetryVerification": {
+        "totalRequestsObserved": 155,
+        "externalOriginRequestsCount": 0,
+        "externalOriginRequests": []
+      },
+      "consoleErrorsCount": 0,
+      "consoleErrors": [],
+      "pageErrorsCount": 0,
+      "pageErrors": []
+    }
+  ]
+}

@@ -52,6 +52,7 @@ describe('GameEngine', () => {
     engine.currentPlayer.tokens[0] = 0;
     engine.players[1].tokens[0] = 40;
     engine.phase = 'SELECTING_TOKEN';
+    engine.dice = 1;
     expect(engine.move(0, 1)).toEqual({ captures:1, finished:false });
     expect(engine.players[1].tokens[0]).toBe(-1);
     expect(engine.currentPlayer.captured).toBe(1);
@@ -63,6 +64,7 @@ describe('GameEngine', () => {
     engine.currentPlayer.tokens[0] = 7;
     engine.players[1].tokens[0] = 47;
     engine.phase = 'SELECTING_TOKEN';
+    engine.dice = 1;
     expect(engine.move(0, 1)).toEqual({ captures:0, finished:false });
     expect(engine.players[1].tokens[0]).toBe(47);
   });
@@ -90,6 +92,7 @@ describe('GameEngine', () => {
     engine.currentPlayer.tokens = [57,57,57,56];
     engine.currentPlayer.finished = 3;
     engine.phase = 'SELECTING_TOKEN';
+    engine.dice = 1;
     expect(engine.move(3, 1)).toEqual({ captures:0, finished:true });
     engine.resolveTurn(1, 0, true);
     expect(engine.ranking).toEqual([1]);

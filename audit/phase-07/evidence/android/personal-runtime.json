@@ -1,0 +1,102 @@
+{
+  "platform": "Android emulator (airplane mode)",
+  "edition": "personal",
+  "build": {
+    "applicationId": "com.smvmsoftware.ludoarena",
+    "debugSha256": "457afee234e04b5c0eb59758324fbe56ea23285eab8024e7ef97357c913fc905",
+    "androidVersion": "16",
+    "webview": "Chrome/134.0.6998.135"
+  },
+  "scenarios": {
+    "initialMatch": true,
+    "manualSix": true,
+    "automaticHomeEntry": {
+      "totalRolls": 1,
+      "totalMoves": 1,
+      "totalCaptures": 0,
+      "totalSixes": 0
+    },
+    "portraitAndLandscape": true,
+    "homeBonus": {
+      "totalRolls": 1,
+      "totalMoves": 1,
+      "totalCaptures": 0,
+      "totalSixes": 0
+    },
+    "reverseCaptureAndRecovery": {
+      "totalRolls": 1,
+      "totalMoves": 1,
+      "totalCaptures": 2,
+      "totalSixes": 0
+    },
+    "reverseCaptureAccounting": [
+      {
+        "rolls": 0,
+        "sixes": 0,
+        "automatic": 0,
+        "manual": 1,
+        "computer": 0,
+        "releases": 0,
+        "distance": 5,
+        "captureMoves": 1,
+        "captures": 2,
+        "captured": 0,
+        "finishes": 0,
+        "captureBonuses": 1,
+        "homeBonuses": 0,
+        "sixBonuses": 0
+      },
+      {
+        "rolls": 0,
+        "sixes": 0,
+        "automatic": 0,
+        "manual": 0,
+        "computer": 0,
+        "releases": 0,
+        "distance": 0,
+        "captureMoves": 0,
+        "captures": 0,
+        "captured": 2,
+        "finishes": 0,
+        "captureBonuses": 0,
+        "homeBonuses": 0,
+        "sixBonuses": 0
+      },
+      {
+        "rolls": 0,
+        "sixes": 0,
+        "automatic": 0,
+        "manual": 0,
+        "computer": 0,
+        "releases": 0,
+        "distance": 0,
+        "captureMoves": 0,
+        "captures": 0,
+        "captured": 0,
+        "finishes": 0,
+        "captureBonuses": 0,
+        "homeBonuses": 0,
+        "sixBonuses": 0
+      },
+      {
+        "rolls": 0,
+        "sixes": 0,
+        "automatic": 0,
+        "manual": 0,
+        "computer": 0,
+        "releases": 0,
+        "distance": 0,
+        "captureMoves": 0,
+        "captures": 0,
+        "captured": 0,
+        "finishes": 0,
+        "captureBonuses": 0,
+        "homeBonuses": 0,
+        "sixBonuses": 0
+      }
+    ],
+    "legacyRouteRetained": true,
+    "advantagePreserved": true
+  },
+  "complete": true
+}

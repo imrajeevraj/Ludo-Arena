@@ -1,0 +1,17 @@
+﻿node : file:///D:/Ludo/scripts/android/run-android-emulator-e2e.mjs:152
+At line:2 char:1913
++ ... | Out-Null; node scripts/android/run-android-emulator-e2e.mjs --phase ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (file:///D:/Ludo...tor-e2e.mjs:152:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    throw new Error(`Timeout waiting for selector: ${selector}`);
+          ^
+
+Error: Timeout waiting for selector: .home-screen
+    at Object.waitForSelector (file:///D:/Ludo/scripts/android/run-android-emulator-e2e.mjs:152:11)
+    at async createProfileMatch (file:///D:/Ludo/scripts/android/verify-phase07-career.mjs:6:3)
+    at async verifyPhase09Lifecycle (file:///D:/Ludo/scripts/android/verify-phase09-lifecycle.mjs:58:21)
+    at async file:///D:/Ludo/scripts/android/run-android-emulator-e2e.mjs:321:3
+
+Node.js v20.20.0

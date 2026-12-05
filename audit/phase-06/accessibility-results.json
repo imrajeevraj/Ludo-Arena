@@ -1,0 +1,21 @@
+{
+  "emulatorTalkBackBound": true,
+  "treeNodes": 26,
+  "keyboardFocus": [
+    "Turn sound off"
+  ],
+  "fontScale130": 0,
+  "browserModalChecks": {
+    "initialFocusInsideModal": true,
+    "focusTrappedAfterTabs": true,
+    "rulesModalClosesOnEscape": true,
+    "focusRestoredToTrigger": true,
+    "winnerFitsLandscape": true
+  },
+  "unverified": [
+    "Audible announcements and ordering through an entire match",
+    "Switch Access",
+    "Physical touch comfort",
+    "Gesture navigation and high contrast on a physical handset"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "Ludo Arena",
+  "phase": "Phase 06 \u2014 Native Android Application",
+  "backend": "App-private fsynced temporary file plus atomic rename. Existing SharedPreferences values are read as legacy fallback.",
+  "logicalDomainsPreserved": [
+    "ludo-arena-prefs",
+    "ludo-arena-save"
+  ],
+  "startupBarrier": "provideAppInitializer -> PlatformBootstrapService.initializeApplication() -> NativeStorageAdapter.initialize()",
+  "verifications": {
+    "crudReadWriteRemove": "PASS",
+    "revisionOrderingSerializedFifo": "PASS",
+    "staleOutOfOrderWritesRejected": "PASS (0 stale writes accepted)",
+    "queuedVsConfirmedDurableDistinguished": "PASS",
+    "asyncWriteFailureDegradesToMemoryOnly": "PASS",
+    "deletionTombstonePreventsSaveResurrection": "PASS",
+    "pendingRollCheckpointFlushedBeforeDiceAnimation": "PASS",
+    "orphanedTempFileNeverCorruptsCommittedJson": "PASS (DurableCheckpointStoreTest.java)"
+  },
+  "testSuites": [
+    "src/app/core/platform/storage/native-storage-adapter.spec.ts",
+    "src/app/core/platform/storage/native-storage-ordering.spec.ts",
+    "src/app/core/platform/storage/native-checkpoint-durability.spec.ts",
+    "android/app/src/test/java/com/smvmsoftware/ludoarena/DurableCheckpointStoreTest.java"
+  ],
+  "limitations": [
+    "If native storage fails, fallback data is session-local. Relaunch hydrates the last stored checkpoint.",
+    "Device tests cover process termination. Hardware power-loss durability remains unqualified."
+  ],
+  "processInterruptionTrials": [
+    {
+      "observed": "observed",
+      "intact": true,
+      "bytes": 524288,
+      "previous": false
+    },
+    {
+      "observed": "observed",
+      "intact": true,
+      "bytes": 524288,
+      "previous": false
+    },
+    {
+      "observed": "observed",
+      "intact": true,
+      "bytes": 524288,
+      "previous": false
+    }
+  ]
+}

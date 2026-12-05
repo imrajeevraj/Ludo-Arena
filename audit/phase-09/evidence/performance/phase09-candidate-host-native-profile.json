@@ -1,0 +1,2405 @@
+{
+  "edition": "commercial",
+  "renderer": "GLES: Google (NVIDIA Corporation), Android Emulator OpenGL ES Translator (NVIDIA GeForce RTX 3050 6GB Laptop GPU/PCIe/SSE2), OpenGL ES 3.1 (4.5.0 NVIDIA 621.40)",
+  "installedSha256": "dd5133b5f7e7c963f9b5fe12aa86571270be63b95bda1424a770a34994c9cd4b",
+  "results": [
+    {
+      "count": 4,
+      "name": "idle-board",
+      "idleSchedulerCallbacks": 0,
+      "stages": {
+        "window": {
+          "durationMs": null,
+          "frame": {
+            "samples": 61,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 33.30000000000018,
+            "p99Ms": 66.70000000000027,
+            "maximumMs": 66.70000000000027
+          },
+          "scheduler": {
+            "samples": 0,
+            "p50Ms": null,
+            "p95Ms": null,
+            "p99Ms": null,
+            "maximumMs": null
+          },
+          "schedulerSpanMs": null,
+          "visibleBeforeSchedulerMs": null,
+          "estimatedDroppedFrameRatio": 0.11594202898550725,
+          "maximumSimultaneousElements": 0
+        }
+      }
+    },
+    {
+      "count": 4,
+      "name": "six-step",
+      "speed": "relaxed",
+      "controlledFace": 6,
+      "displayedFace": 6,
+      "expectedFinalState": true,
+      "idleSchedulerCallbacks": 0,
+      "stages": {
+        "dice": {
+          "durationMs": 1369.1000000000931,
+          "frame": {
+            "samples": 72,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 33.40000000000009,
+            "p99Ms": 49.99999999999977,
+            "maximumMs": 49.99999999999977
+          },
+          "scheduler": {
+            "samples": 61,
+            "p50Ms": 0.19999999995343387,
+            "p95Ms": 1.6000000000931323,
+            "p99Ms": 4.099999999860302,
+            "maximumMs": 4.099999999860302
+          },
+          "schedulerSpanMs": 1118.9000000001397,
+          "visibleBeforeSchedulerMs": 236.5,
+          "estimatedDroppedFrameRatio": 0.12195121951219512,
+          "maximumSimultaneousElements": 1
+        },
+        "forward": {
+          "durationMs": 1402.6000000000931,
+          "frame": {
+            "samples": 65,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 33.40000000000009,
+            "p99Ms": 149.9000000000001,
+            "maximumMs": 149.9000000000001
+          },
+          "scheduler": {
+            "samples": 65,
+            "p50Ms": 0.19999999995343387,
+            "p95Ms": 1.2000000001862645,
+            "p99Ms": 5.600000000093132,
+            "maximumMs": 5.600000000093132
+          },
+          "schedulerSpanMs": 1263.6999999999534,
+          "visibleBeforeSchedulerMs": 130.80000000004657,
+          "estimatedDroppedFrameRatio": 0.23529411764705882,
+          "maximumSimultaneousElements": 1
+        },
+        "window": {
+          "durationMs": null,
+          "frame": {
+            "samples": 156,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 33.40000000000009,
+            "p99Ms": 50,
+            "maximumMs": 149.9000000000001
+          },
+          "scheduler": {
+            "samples": 132,
+            "p50Ms": 0.19999999995343387,
+            "p95Ms": 1.3000000000465661,
+            "p99Ms": 4.099999999860302,
+            "maximumMs": 5.600000000093132
+          },
+          "schedulerSpanMs": 2759,
+          "visibleBeforeSchedulerMs": 309.79999999981374,
+          "estimatedDroppedFrameRatio": 0.17894736842105263,
+          "maximumSimultaneousElements": 0
+        }
+      },
+      "browserWork": {
+        "elapsedMs": 3156.4539999999397,
+        "timingMs": {
+          "LayoutDuration": 14.511,
+          "RecalcStyleDuration": 90.68,
+          "ScriptDuration": 233.093,
+          "TaskDuration": 964.931
+        },
+        "count": {
+          "LayoutCount": 27,
+          "RecalcStyleCount": 155
+        },
+        "nodes": [
+          2728,
+          2830
+        ],
+        "heapBytes": [
+          4821728,
+          6244544
+        ]
+      }
+    },
+    {
+      "count": 4,
+      "name": "reverse",
+      "speed": "relaxed",
+      "controlledFace": 5,
+      "displayedFace": 5,
+      "expectedFinalState": true,
+      "idleSchedulerCallbacks": 0,
+      "stages": {
+        "dice": {
+          "durationMs": 1262.6999999999534,
+          "frame": {
+            "samples": 41,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 33.30000000000018,
+            "p99Ms": 499.9000000000001,
+            "maximumMs": 499.9000000000001
+          },
+          "scheduler": {
+            "samples": 37,
+            "p50Ms": 0.19999999995343387,
+            "p95Ms": 4,
+            "p99Ms": 9.099999999860302,
+            "maximumMs": 9.099999999860302
+          },
+          "schedulerSpanMs": 1126.5999999998603,
+          "visibleBeforeSchedulerMs": 103.10000000009313,
+          "estimatedDroppedFrameRatio": 0.4533333333333333,
+          "maximumSimultaneousElements": 1
+        },
+        "forward": {
+          "durationMs": 1656.2000000001863,
+          "frame": {
+            "samples": 56,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 50,
+            "p99Ms": 533.3000000000002,
+            "maximumMs": 533.3000000000002
+          },
+          "scheduler": {
+            "samples": 56,
+            "p50Ms": 0.19999999995343387,
+            "p95Ms": 3.199999999953434,
+            "p99Ms": 4.100000000093132,
+            "maximumMs": 4.100000000093132
+          },
+          "schedulerSpanMs": 1643.8000000000466,
+          "visibleBeforeSchedulerMs": 1.3000000000465661,
+          "estimatedDroppedFrameRatio": 0.44554455445544555,
+          "maximumSimultaneousElements": 1
+        },
+        "reverse": {
+          "durationMs": 543.5,
+          "frame": {
+            "samples": 29,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 33.30000000000018,
+            "p99Ms": 33.399999999999636,
+            "maximumMs": 33.399999999999636
+          },
+          "scheduler": {
+            "samples": 30,
+            "p50Ms": 0.19999999995343387,
+            "p95Ms": 0.8999999999068677,
+            "p99Ms": 1.0999999998603016,
+            "maximumMs": 1.0999999998603016
+          },
+          "schedulerSpanMs": 536.1999999999534,
+          "visibleBeforeSchedulerMs": 0,
+          "estimatedDroppedFrameRatio": 0.12121212121212122,
+          "maximumSimultaneousElements": 1
+        },
+        "window": {
+          "durationMs": null,
+          "frame": {
+            "samples": 138,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 33.399999999999636,
+            "p99Ms": 499.9000000000001,
+            "maximumMs": 533.3000000000002
+          },
+          "scheduler": {
+            "samples": 123,
+            "p50Ms": 0.19999999995343387,
+            "p95Ms": 2.199999999953434,
+            "p99Ms": 4.100000000093132,
+            "maximumMs": 9.099999999860302
+          },
+          "schedulerSpanMs": 3420.1999999999534,
+          "visibleBeforeSchedulerMs": 224.80000000004657,
+          "estimatedDroppedFrameRatio": 0.38392857142857145,
+          "maximumSimultaneousElements": 0
+        }
+      },
+      "browserWork": {
+        "elapsedMs": 3717.333999999937,
+        "timingMs": {
+          "LayoutDuration": 10.53,
+          "RecalcStyleDuration": 89.34,
+          "ScriptDuration": 232.60399999999998,
+          "TaskDuration": 924.227
+        },
+        "count": {
+          "LayoutCount": 24,
+          "RecalcStyleCount": 138
+        },
+        "nodes": [
+          2728,
+          2834
+        ],
+        "heapBytes": [
+          4887628,
+          6119504
+        ]
+      }
+    },
+    {
+      "count": 4,
+      "name": "reverse",
+      "speed": "relaxed",
+      "controlledFace": 5,
+      "displayedFace": 5,
+      "expectedFinalState": true,
+      "idleSchedulerCallbacks": 0,
+      "stages": {
+        "dice": {
+          "durationMs": 1281,
+          "frame": {
+            "samples": 72,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 33.30000000000018,
+            "p99Ms": 33.40000000000009,
+            "maximumMs": 33.40000000000009
+          },
+          "scheduler": {
+            "samples": 67,
+            "p50Ms": 0.19999999995343387,
+            "p95Ms": 1.5999999998603016,
+            "p99Ms": 3,
+            "maximumMs": 3
+          },
+          "schedulerSpanMs": 1135.1000000000931,
+          "visibleBeforeSchedulerMs": 136,
+          "estimatedDroppedFrameRatio": 0.05263157894736842,
+          "maximumSimultaneousElements": 1
+        },
+        "forward": {
+          "durationMs": 1203,
+          "frame": {
+            "samples": 66,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 33.30000000000018,
+            "p99Ms": 50,
+            "maximumMs": 50
+          },
+          "scheduler": {
+            "samples": 66,
+            "p50Ms": 0.19999999995343387,
+            "p95Ms": 1.4000000001396984,
+            "p99Ms": 2.800000000046566,
+            "maximumMs": 2.800000000046566
+          },
+          "schedulerSpanMs": 1180.9000000001397,
+          "visibleBeforeSchedulerMs": 13.5,
+          "estimatedDroppedFrameRatio": 0.08333333333333333,
+          "maximumSimultaneousElements": 1
+        },
+        "reverse": {
+          "durationMs": 2184,
+          "frame": {
+            "samples": 129,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 16.799999999999272,
+            "p99Ms": 33.30000000000018,
+            "maximumMs": 33.399999999999636
+          },
+          "scheduler": {
+            "samples": 129,
+            "p50Ms": 0.10000000009313226,
+            "p95Ms": 0.6999999999534339,
+            "p99Ms": 1.1000000000931323,
+            "maximumMs": 2.300000000046566
+          },
+          "schedulerSpanMs": 2154,
+          "visibleBeforeSchedulerMs": 20.399999999906868,
+          "estimatedDroppedFrameRatio": 0.022727272727272728,
+          "maximumSimultaneousElements": 1
+        },
+        "simultaneousReverse": {
+          "durationMs": 2184,
+          "frame": {
+            "samples": 129,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 16.799999999999272,
+            "p99Ms": 33.30000000000018,
+            "maximumMs": 33.399999999999636
+          },
+          "scheduler": {
+            "samples": 129,
+            "p50Ms": 0.10000000009313226,
+            "p95Ms": 0.6999999999534339,
+            "p99Ms": 1.1000000000931323,
+            "maximumMs": 2.300000000046566
+          },
+          "schedulerSpanMs": 2154,
+          "visibleBeforeSchedulerMs": 20.399999999906868,
+          "estimatedDroppedFrameRatio": 0.022727272727272728,
+          "maximumSimultaneousElements": 2
+        },
+        "window": {
+          "durationMs": null,
+          "frame": {
+            "samples": 274,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 33.19999999999982,
+            "p99Ms": 33.40000000000009,
+            "maximumMs": 50
+          },
+          "scheduler": {
+            "samples": 265,
+            "p50Ms": 0.19999999995343387,
+            "p95Ms": 0.8999999999068677,
+            "p99Ms": 2.800000000046566,
+            "maximumMs": 3
+          },
+          "schedulerSpanMs": 4598.199999999953,
+          "visibleBeforeSchedulerMs": 243.0999999998603,
+          "estimatedDroppedFrameRatio": 0.05190311418685121,
+          "maximumSimultaneousElements": 0
+        }
+      },
+      "browserWork": {
+        "elapsedMs": 4808.773999999858,
+        "timingMs": {
+          "LayoutDuration": 15.713000000000001,
+          "RecalcStyleDuration": 180.302,
+          "ScriptDuration": 294.387,
+          "TaskDuration": 1462.9430000000002
+        },
+        "count": {
+          "LayoutCount": 26,
+          "RecalcStyleCount": 273
+        },
+        "nodes": [
+          2728,
+          2867
+        ],
+        "heapBytes": [
+          4883580,
+          7282552
+        ]
+      }
+    },
+    {
+      "count": 4,
+      "name": "home",
+      "speed": "relaxed",
+      "controlledFace": 1,
+      "displayedFace": 1,
+      "expectedFinalState": true,
+      "idleSchedulerCallbacks": 0,
+      "stages": {
+        "dice": {
+          "durationMs": 1280.2999999998137,
+          "frame": {
+            "samples": 67,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 33.30000000000018,
+            "p99Ms": 33.5,
+            "maximumMs": 33.5
+          },
+          "scheduler": {
+            "samples": 62,
+            "p50Ms": 0.20000000018626451,
+            "p95Ms": 1.4000000001396984,
+            "p99Ms": 2.2000000001862645,
+            "maximumMs": 2.2000000001862645
+          },
+          "schedulerSpanMs": 1129.2999999998137,
+          "visibleBeforeSchedulerMs": 128.5,
+          "estimatedDroppedFrameRatio": 0.0945945945945946,
+          "maximumSimultaneousElements": 1
+        },
+        "forward": {
+          "durationMs": 388.60000000009313,
+          "frame": {
+            "samples": 14,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 66.79999999999927,
+            "p99Ms": 66.79999999999927,
+            "maximumMs": 66.79999999999927
+          },
+          "scheduler": {
+            "samples": 14,
+            "p50Ms": 0.20000000018626451,
+            "p95Ms": 2.2999999998137355,
+            "p99Ms": 2.2999999998137355,
+            "maximumMs": 2.2999999998137355
+          },
+          "schedulerSpanMs": 372.4000000001397,
+          "visibleBeforeSchedulerMs": 2.5,
+          "estimatedDroppedFrameRatio": 0.44,
+          "maximumSimultaneousElements": 1
+        },
+        "home": {
+          "durationMs": 762.5999999998603,
+          "frame": {
+            "samples": 35,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 50,
+            "p99Ms": 66.79999999999927,
+            "maximumMs": 66.79999999999927
+          },
+          "scheduler": {
+            "samples": 35,
+            "p50Ms": 0.10000000009313226,
+            "p95Ms": 0.6999999999534339,
+            "p99Ms": 4.599999999860302,
+            "maximumMs": 4.599999999860302
+          },
+          "schedulerSpanMs": 746.3999999999069,
+          "visibleBeforeSchedulerMs": 12.5,
+          "estimatedDroppedFrameRatio": 0.2391304347826087,
+          "maximumSimultaneousElements": 1
+        },
+        "window": {
+          "durationMs": null,
+          "frame": {
+            "samples": 120,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 33.399999999999636,
+            "p99Ms": 50,
+            "maximumMs": 66.79999999999927
+          },
+          "scheduler": {
+            "samples": 107,
+            "p50Ms": 0.19999999995343387,
+            "p95Ms": 1.7999999998137355,
+            "p99Ms": 2.2999999998137355,
+            "maximumMs": 4.599999999860302
+          },
+          "schedulerSpanMs": 2146.399999999907,
+          "visibleBeforeSchedulerMs": 220.5,
+          "estimatedDroppedFrameRatio": 0.1780821917808219,
+          "maximumSimultaneousElements": 0
+        }
+      },
+      "browserWork": {
+        "elapsedMs": 2399.5700000000397,
+        "timingMs": {
+          "LayoutDuration": 8.368,
+          "RecalcStyleDuration": 79.386,
+          "ScriptDuration": 158.279,
+          "TaskDuration": 745.1569999999999
+        },
+        "count": {
+          "LayoutCount": 11,
+          "RecalcStyleCount": 118
+        },
+        "nodes": [
+          2727,
+          2804
+        ],
+        "heapBytes": [
+          4793624,
+          5820024
+        ]
+      }
+    },
+    {
+      "count": 4,
+      "name": "rank",
+      "speed": "relaxed",
+      "controlledFace": 1,
+      "displayedFace": 1,
+      "expectedFinalState": true,
+      "idleSchedulerCallbacks": 0,
+      "stages": {
+        "dice": {
+          "durationMs": 1326.3000000000466,
+          "frame": {
+            "samples": 12,
+            "p50Ms": 33.29999999999973,
+            "p95Ms": 533.2999999999997,
+            "p99Ms": 533.2999999999997,
+            "maximumMs": 533.2999999999997
+          },
+          "scheduler": {
+            "samples": 6,
+            "p50Ms": 0.5999999998603016,
+            "p95Ms": 1,
+            "p99Ms": 1,
+            "maximumMs": 1
+          },
+          "schedulerSpanMs": 1152.6999999999534,
+          "visibleBeforeSchedulerMs": 154.69999999995343,
+          "estimatedDroppedFrameRatio": 0.8481012658227848,
+          "maximumSimultaneousElements": 1
+        },
+        "forward": {
+          "durationMs": 413.39999999990687,
+          "frame": {
+            "samples": 18,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 33.40000000000009,
+            "p99Ms": 33.40000000000009,
+            "maximumMs": 33.40000000000009
+          },
+          "scheduler": {
+            "samples": 18,
+            "p50Ms": 0.30000000004656613,
+            "p95Ms": 3.6000000000931323,
+            "p99Ms": 3.6000000000931323,
+            "maximumMs": 3.6000000000931323
+          },
+          "schedulerSpanMs": 385.80000000004657,
+          "visibleBeforeSchedulerMs": 3.8999999999068677,
+          "estimatedDroppedFrameRatio": 0.25,
+          "maximumSimultaneousElements": 1
+        },
+        "home": {
+          "durationMs": 764.4000000001397,
+          "frame": {
+            "samples": 18,
+            "p50Ms": 33.30000000000018,
+            "p95Ms": 183.30000000000018,
+            "p99Ms": 183.30000000000018,
+            "maximumMs": 183.30000000000018
+          },
+          "scheduler": {
+            "samples": 18,
+            "p50Ms": 0.09999999986030161,
+            "p95Ms": 0.8000000000465661,
+            "p99Ms": 0.8000000000465661,
+            "maximumMs": 0.8000000000465661
+          },
+          "schedulerSpanMs": 728,
+          "visibleBeforeSchedulerMs": 33.10000000009313,
+          "estimatedDroppedFrameRatio": 0.6086956521739131,
+          "maximumSimultaneousElements": 1
+        },
+        "rank": {
+          "durationMs": 1741,
+          "frame": {
+            "samples": 77,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 33.399999999999636,
+            "p99Ms": 183.30000000000018,
+            "maximumMs": 183.30000000000018
+          },
+          "scheduler": {
+            "samples": 77,
+            "p50Ms": 0.09999999986030161,
+            "p95Ms": 0.19999999995343387,
+            "p99Ms": 1,
+            "maximumMs": 1
+          },
+          "schedulerSpanMs": 1728,
+          "visibleBeforeSchedulerMs": 3.5,
+          "estimatedDroppedFrameRatio": 0.27358490566037735,
+          "maximumSimultaneousElements": 1
+        },
+        "window": {
+          "durationMs": null,
+          "frame": {
+            "samples": 116,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 50,
+            "p99Ms": 516.7000000000003,
+            "maximumMs": 533.2999999999997
+          },
+          "scheduler": {
+            "samples": 101,
+            "p50Ms": 0.09999999986030161,
+            "p95Ms": 0.8999999999068677,
+            "p99Ms": 2.3999999999068677,
+            "maximumMs": 3.6000000000931323
+          },
+          "schedulerSpanMs": 3316.5,
+          "visibleBeforeSchedulerMs": 277.89999999990687,
+          "estimatedDroppedFrameRatio": 0.4751131221719457,
+          "maximumSimultaneousElements": 0
+        }
+      },
+      "browserWork": {
+        "elapsedMs": 3659.486999999899,
+        "timingMs": {
+          "LayoutDuration": 15.418,
+          "RecalcStyleDuration": 58.506,
+          "ScriptDuration": 126.12799999999999,
+          "TaskDuration": 710.344
+        },
+        "count": {
+          "LayoutCount": 14,
+          "RecalcStyleCount": 115
+        },
+        "nodes": [
+          2730,
+          2918
+        ],
+        "heapBytes": [
+          4906060,
+          5623640
+        ]
+      }
+    },
+    {
+      "count": 6,
+      "name": "idle-board",
+      "idleSchedulerCallbacks": 0,
+      "stages": {
+        "window": {
+          "durationMs": null,
+          "frame": {
+            "samples": 66,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 16.800000000000182,
+            "p99Ms": 33.40000000000009,
+            "maximumMs": 33.40000000000009
+          },
+          "scheduler": {
+            "samples": 0,
+            "p50Ms": null,
+            "p95Ms": null,
+            "p99Ms": null,
+            "maximumMs": null
+          },
+          "schedulerSpanMs": null,
+          "visibleBeforeSchedulerMs": null,
+          "estimatedDroppedFrameRatio": 0.029411764705882353,
+          "maximumSimultaneousElements": 0
+        }
+      }
+    },
+    {
+      "count": 6,
+      "name": "six-step",
+      "speed": "fast",
+      "controlledFace": 6,
+      "displayedFace": 6,
+      "expectedFinalState": true,
+      "idleSchedulerCallbacks": 0,
+      "stages": {
+        "dice": {
+          "durationMs": 768.1999999999534,
+          "frame": {
+            "samples": 37,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 33.40000000000009,
+            "p99Ms": 33.40000000000009,
+            "maximumMs": 33.40000000000009
+          },
+          "scheduler": {
+            "samples": 32,
+            "p50Ms": 0.19999999995343387,
+            "p95Ms": 1.5999999998603016,
+            "p99Ms": 2.699999999953434,
+            "maximumMs": 2.699999999953434
+          },
+          "schedulerSpanMs": 609.2999999998137,
+          "visibleBeforeSchedulerMs": 148.60000000009313,
+          "estimatedDroppedFrameRatio": 0.17777777777777778,
+          "maximumSimultaneousElements": 1
+        },
+        "forward": {
+          "durationMs": 766.6999999999534,
+          "frame": {
+            "samples": 39,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 33.40000000000009,
+            "p99Ms": 33.40000000000009,
+            "maximumMs": 33.40000000000009
+          },
+          "scheduler": {
+            "samples": 39,
+            "p50Ms": 0.19999999995343387,
+            "p95Ms": 1.6000000000931323,
+            "p99Ms": 3.6000000000931323,
+            "maximumMs": 3.6000000000931323
+          },
+          "schedulerSpanMs": 751.8999999999069,
+          "visibleBeforeSchedulerMs": 0.4000000001396984,
+          "estimatedDroppedFrameRatio": 0.1702127659574468,
+          "maximumSimultaneousElements": 1
+        },
+        "window": {
+          "durationMs": null,
+          "frame": {
+            "samples": 95,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 33.40000000000009,
+            "p99Ms": 33.40000000000009,
+            "maximumMs": 33.40000000000009
+          },
+          "scheduler": {
+            "samples": 83,
+            "p50Ms": 0.19999999995343387,
+            "p95Ms": 1.5,
+            "p99Ms": 3.6000000000931323,
+            "maximumMs": 3.6000000000931323
+          },
+          "schedulerSpanMs": 1607.1999999999534,
+          "visibleBeforeSchedulerMs": 283.70000000018626,
+          "estimatedDroppedFrameRatio": 0.17391304347826086,
+          "maximumSimultaneousElements": 0
+        }
+      },
+      "browserWork": {
+        "elapsedMs": 1906.2410000001364,
+        "timingMs": {
+          "LayoutDuration": 15.298,
+          "RecalcStyleDuration": 68.47099999999999,
+          "ScriptDuration": 148.06,
+          "TaskDuration": 618.063
+        },
+        "count": {
+          "LayoutCount": 26,
+          "RecalcStyleCount": 108
+        },
+        "nodes": [
+          1735,
+          1834
+        ],
+        "heapBytes": [
+          4511792,
+          5047880
+        ]
+      }
+    },
+    {
+      "count": 6,
+      "name": "six-step",
+      "speed": "normal",
+      "controlledFace": 6,
+      "displayedFace": 6,
+      "expectedFinalState": true,
+      "idleSchedulerCallbacks": 0,
+      "stages": {
+        "dice": {
+          "durationMs": 932.5,
+          "frame": {
+            "samples": 54,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 33.29999999999973,
+            "p99Ms": 33.40000000000009,
+            "maximumMs": 33.40000000000009
+          },
+          "scheduler": {
+            "samples": 45,
+            "p50Ms": 0.19999999995343387,
+            "p95Ms": 1.5999999998603016,
+            "p99Ms": 1.8999999999068677,
+            "maximumMs": 1.8999999999068677
+          },
+          "schedulerSpanMs": 738,
+          "visibleBeforeSchedulerMs": 185.5,
+          "estimatedDroppedFrameRatio": 0.05263157894736842,
+          "maximumSimultaneousElements": 1
+        },
+        "forward": {
+          "durationMs": 946.9000000001397,
+          "frame": {
+            "samples": 46,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 33.400000000000546,
+            "p99Ms": 66.59999999999991,
+            "maximumMs": 66.59999999999991
+          },
+          "scheduler": {
+            "samples": 46,
+            "p50Ms": 0.19999999995343387,
+            "p95Ms": 0.9000000001396984,
+            "p99Ms": 3.800000000046566,
+            "maximumMs": 3.800000000046566
+          },
+          "schedulerSpanMs": 935,
+          "visibleBeforeSchedulerMs": 1.1999999999534339,
+          "estimatedDroppedFrameRatio": 0.19298245614035087,
+          "maximumSimultaneousElements": 1
+        },
+        "window": {
+          "durationMs": null,
+          "frame": {
+            "samples": 117,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 33.40000000000009,
+            "p99Ms": 50,
+            "maximumMs": 66.59999999999991
+          },
+          "scheduler": {
+            "samples": 100,
+            "p50Ms": 0.19999999995343387,
+            "p95Ms": 0.9000000001396984,
+            "p99Ms": 2.5,
+            "maximumMs": 3.800000000046566
+          },
+          "schedulerSpanMs": 1940,
+          "visibleBeforeSchedulerMs": 294.60000000009313,
+          "estimatedDroppedFrameRatio": 0.145985401459854,
+          "maximumSimultaneousElements": 0
+        }
+      },
+      "browserWork": {
+        "elapsedMs": 2274.8780000001716,
+        "timingMs": {
+          "LayoutDuration": 10.622,
+          "RecalcStyleDuration": 60.943,
+          "ScriptDuration": 148.251,
+          "TaskDuration": 607.22
+        },
+        "count": {
+          "LayoutCount": 26,
+          "RecalcStyleCount": 129
+        },
+        "nodes": [
+          1734,
+          1834
+        ],
+        "heapBytes": [
+          4479952,
+          5262412
+        ]
+      }
+    },
+    {
+      "count": 6,
+      "name": "six-step",
+      "speed": "relaxed",
+      "controlledFace": 6,
+      "displayedFace": 6,
+      "expectedFinalState": true,
+      "idleSchedulerCallbacks": 0,
+      "stages": {
+        "dice": {
+          "durationMs": 1837.5999999998603,
+          "frame": {
+            "samples": 71,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 33.40000000000009,
+            "p99Ms": 500,
+            "maximumMs": 500
+          },
+          "scheduler": {
+            "samples": 63,
+            "p50Ms": 0.19999999995343387,
+            "p95Ms": 1.0999999998603016,
+            "p99Ms": 3.800000000046566,
+            "maximumMs": 3.800000000046566
+          },
+          "schedulerSpanMs": 1128.5,
+          "visibleBeforeSchedulerMs": 699.5999999998603,
+          "estimatedDroppedFrameRatio": 0.35454545454545455,
+          "maximumSimultaneousElements": 1
+        },
+        "forward": {
+          "durationMs": 1399.5,
+          "frame": {
+            "samples": 68,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 33.399999999999636,
+            "p99Ms": 33.400000000000546,
+            "maximumMs": 33.400000000000546
+          },
+          "scheduler": {
+            "samples": 69,
+            "p50Ms": 0.19999999995343387,
+            "p95Ms": 1.1999999999534339,
+            "p99Ms": 1.3999999999068677,
+            "maximumMs": 1.3999999999068677
+          },
+          "schedulerSpanMs": 1387.4000000001397,
+          "visibleBeforeSchedulerMs": 0.09999999986030161,
+          "estimatedDroppedFrameRatio": 0.19047619047619047,
+          "maximumSimultaneousElements": 1
+        },
+        "window": {
+          "durationMs": null,
+          "frame": {
+            "samples": 163,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 33.40000000000009,
+            "p99Ms": 50,
+            "maximumMs": 500
+          },
+          "scheduler": {
+            "samples": 140,
+            "p50Ms": 0.19999999995343387,
+            "p95Ms": 1.1999999999534339,
+            "p99Ms": 2.0999999998603016,
+            "maximumMs": 3.800000000046566
+          },
+          "schedulerSpanMs": 2812.1999999999534,
+          "visibleBeforeSchedulerMs": 865.3000000000466,
+          "estimatedDroppedFrameRatio": 0.28193832599118945,
+          "maximumSimultaneousElements": 0
+        }
+      },
+      "browserWork": {
+        "elapsedMs": 3696.867000000111,
+        "timingMs": {
+          "LayoutDuration": 13.674999999999999,
+          "RecalcStyleDuration": 99.476,
+          "ScriptDuration": 198.241,
+          "TaskDuration": 892.555
+        },
+        "count": {
+          "LayoutCount": 27,
+          "RecalcStyleCount": 175
+        },
+        "nodes": [
+          1734,
+          1834
+        ],
+        "heapBytes": [
+          4466804,
+          5519516
+        ]
+      }
+    },
+    {
+      "count": 6,
+      "name": "six-step",
+      "speed": "cinematic",
+      "controlledFace": 6,
+      "displayedFace": 6,
+      "expectedFinalState": true,
+      "idleSchedulerCallbacks": 0,
+      "stages": {
+        "dice": {
+          "durationMs": 1777,
+          "frame": {
+            "samples": 94,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 33.40000000000009,
+            "p99Ms": 33.40000000000009,
+            "maximumMs": 33.40000000000009
+          },
+          "scheduler": {
+            "samples": 84,
+            "p50Ms": 0.19999999995343387,
+            "p95Ms": 1.8000000000465661,
+            "p99Ms": 2.3999999999068677,
+            "maximumMs": 2.3999999999068677
+          },
+          "schedulerSpanMs": 1477.6999999999534,
+          "visibleBeforeSchedulerMs": 287.9000000001397,
+          "estimatedDroppedFrameRatio": 0.13761467889908258,
+          "maximumSimultaneousElements": 1
+        },
+        "forward": {
+          "durationMs": 1853.8000000000466,
+          "frame": {
+            "samples": 88,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 33.400000000000546,
+            "p99Ms": 49.899999999999636,
+            "maximumMs": 49.899999999999636
+          },
+          "scheduler": {
+            "samples": 88,
+            "p50Ms": 0.19999999995343387,
+            "p95Ms": 1.1000000000931323,
+            "p99Ms": 5.800000000046566,
+            "maximumMs": 5.800000000046566
+          },
+          "schedulerSpanMs": 1842.3999999999069,
+          "visibleBeforeSchedulerMs": 2.199999999953434,
+          "estimatedDroppedFrameRatio": 0.2072072072072072,
+          "maximumSimultaneousElements": 1
+        },
+        "window": {
+          "durationMs": null,
+          "frame": {
+            "samples": 190,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 33.40000000000009,
+            "p99Ms": 33.5,
+            "maximumMs": 49.899999999999636
+          },
+          "scheduler": {
+            "samples": 177,
+            "p50Ms": 0.19999999995343387,
+            "p95Ms": 1.5999999998603016,
+            "p99Ms": 2.3999999999068677,
+            "maximumMs": 5.800000000046566
+          },
+          "schedulerSpanMs": 3471.899999999907,
+          "visibleBeforeSchedulerMs": 416.10000000009313,
+          "estimatedDroppedFrameRatio": 0.1810344827586207,
+          "maximumSimultaneousElements": 0
+        }
+      },
+      "browserWork": {
+        "elapsedMs": 3849.820000000136,
+        "timingMs": {
+          "LayoutDuration": 11.533,
+          "RecalcStyleDuration": 141.006,
+          "ScriptDuration": 269.02,
+          "TaskDuration": 1189.251
+        },
+        "count": {
+          "LayoutCount": 25,
+          "RecalcStyleCount": 204
+        },
+        "nodes": [
+          1734,
+          1834
+        ],
+        "heapBytes": [
+          4484288,
+          4650808
+        ]
+      }
+    },
+    {
+      "count": 6,
+      "name": "six-step",
+      "speed": "reduced",
+      "controlledFace": 6,
+      "displayedFace": 6,
+      "expectedFinalState": true,
+      "idleSchedulerCallbacks": 0,
+      "stages": {
+        "dice": {
+          "durationMs": 138,
+          "frame": {
+            "samples": 4,
+            "p50Ms": 33.30000000000018,
+            "p95Ms": 33.399999999999636,
+            "p99Ms": 33.399999999999636,
+            "maximumMs": 33.399999999999636
+          },
+          "scheduler": {
+            "samples": 0,
+            "p50Ms": null,
+            "p95Ms": null,
+            "p99Ms": null,
+            "maximumMs": null
+          },
+          "schedulerSpanMs": null,
+          "visibleBeforeSchedulerMs": null,
+          "estimatedDroppedFrameRatio": 0.42857142857142855,
+          "maximumSimultaneousElements": 1
+        },
+        "window": {
+          "durationMs": null,
+          "frame": {
+            "samples": 18,
+            "p50Ms": 33.30000000000018,
+            "p95Ms": 516.7000000000003,
+            "p99Ms": 516.7000000000003,
+            "maximumMs": 516.7000000000003
+          },
+          "scheduler": {
+            "samples": 0,
+            "p50Ms": null,
+            "p95Ms": null,
+            "p99Ms": null,
+            "maximumMs": null
+          },
+          "schedulerSpanMs": null,
+          "visibleBeforeSchedulerMs": null,
+          "estimatedDroppedFrameRatio": 0.7428571428571429,
+          "maximumSimultaneousElements": 0
+        }
+      },
+      "browserWork": {
+        "elapsedMs": 1132.2359999999208,
+        "timingMs": {
+          "LayoutDuration": 10.257,
+          "RecalcStyleDuration": 16.794,
+          "ScriptDuration": 38.772,
+          "TaskDuration": 231.944
+        },
+        "count": {
+          "LayoutCount": 3,
+          "RecalcStyleCount": 17
+        },
+        "nodes": [
+          1734,
+          1760
+        ],
+        "heapBytes": [
+          4413176,
+          4210844
+        ]
+      }
+    },
+    {
+      "count": 6,
+      "name": "reverse",
+      "speed": "relaxed",
+      "controlledFace": 1,
+      "displayedFace": 1,
+      "expectedFinalState": true,
+      "idleSchedulerCallbacks": 0,
+      "stages": {
+        "dice": {
+          "durationMs": 1308.6999999999534,
+          "frame": {
+            "samples": 64,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 33.40000000000009,
+            "p99Ms": 33.40000000000009,
+            "maximumMs": 33.40000000000009
+          },
+          "scheduler": {
+            "samples": 58,
+            "p50Ms": 0.19999999995343387,
+            "p95Ms": 1.8000000000465661,
+            "p99Ms": 2.8999999999068677,
+            "maximumMs": 2.8999999999068677
+          },
+          "schedulerSpanMs": 1120,
+          "visibleBeforeSchedulerMs": 166.5,
+          "estimatedDroppedFrameRatio": 0.189873417721519,
+          "maximumSimultaneousElements": 1
+        },
+        "forward": {
+          "durationMs": 384,
+          "frame": {
+            "samples": 15,
+            "p50Ms": 16.700000000000273,
+            "p95Ms": 50.09999999999991,
+            "p99Ms": 50.09999999999991,
+            "maximumMs": 50.09999999999991
+          },
+          "scheduler": {
+            "samples": 15,
+            "p50Ms": 0.30000000004656613,
+            "p95Ms": 4.400000000139698,
+            "p99Ms": 4.400000000139698,
+            "maximumMs": 4.400000000139698
+          },
+          "schedulerSpanMs": 371.0999999998603,
+          "visibleBeforeSchedulerMs": 3.1000000000931323,
+          "estimatedDroppedFrameRatio": 0.375,
+          "maximumSimultaneousElements": 1
+        },
+        "reverse": {
+          "durationMs": 2484.3000000000466,
+          "frame": {
+            "samples": 142,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 33.29999999999927,
+            "p99Ms": 33.400000000000546,
+            "maximumMs": 50
+          },
+          "scheduler": {
+            "samples": 142,
+            "p50Ms": 0.10000000009313226,
+            "p95Ms": 0.6999999999534339,
+            "p99Ms": 1.5999999998603016,
+            "maximumMs": 1.5999999998603016
+          },
+          "schedulerSpanMs": 2478.1999999999534,
+          "visibleBeforeSchedulerMs": 0.6000000000931323,
+          "estimatedDroppedFrameRatio": 0.059602649006622516,
+          "maximumSimultaneousElements": 1
+        },
+        "window": {
+          "durationMs": null,
+          "frame": {
+            "samples": 229,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 33.40000000000009,
+            "p99Ms": 50,
+            "maximumMs": 50.09999999999991
+          },
+          "scheduler": {
+            "samples": 217,
+            "p50Ms": 0.10000000009313226,
+            "p95Ms": 1,
+            "p99Ms": 2.8999999999068677,
+            "maximumMs": 4.400000000139698
+          },
+          "schedulerSpanMs": 4072.8000000000466,
+          "visibleBeforeSchedulerMs": 282.10000000009313,
+          "estimatedDroppedFrameRatio": 0.13257575757575757,
+          "maximumSimultaneousElements": 0
+        }
+      },
+      "browserWork": {
+        "elapsedMs": 4384.090000000015,
+        "timingMs": {
+          "LayoutDuration": 6.647,
+          "RecalcStyleDuration": 116.708,
+          "ScriptDuration": 256.172,
+          "TaskDuration": 1198.0369999999998
+        },
+        "count": {
+          "LayoutCount": 11,
+          "RecalcStyleCount": 234
+        },
+        "nodes": [
+          1735,
+          1819
+        ],
+        "heapBytes": [
+          4456040,
+          4831532
+        ]
+      }
+    },
+    {
+      "count": 6,
+      "name": "reverse",
+      "speed": "relaxed",
+      "controlledFace": 1,
+      "displayedFace": 1,
+      "expectedFinalState": true,
+      "idleSchedulerCallbacks": 0,
+      "stages": {
+        "dice": {
+          "durationMs": 1431.8999999999069,
+          "frame": {
+            "samples": 62,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 33.40000000000009,
+            "p99Ms": 50.09999999999991,
+            "maximumMs": 50.09999999999991
+          },
+          "scheduler": {
+            "samples": 54,
+            "p50Ms": 0.19999999995343387,
+            "p95Ms": 1,
+            "p99Ms": 4.7999999998137355,
+            "maximumMs": 4.7999999998137355
+          },
+          "schedulerSpanMs": 1122.8999999999069,
+          "visibleBeforeSchedulerMs": 294,
+          "estimatedDroppedFrameRatio": 0.27906976744186046,
+          "maximumSimultaneousElements": 1
+        },
+        "forward": {
+          "durationMs": 407.10000000009313,
+          "frame": {
+            "samples": 17,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 50,
+            "p99Ms": 50,
+            "maximumMs": 50
+          },
+          "scheduler": {
+            "samples": 17,
+            "p50Ms": 0.19999999995343387,
+            "p95Ms": 7.800000000046566,
+            "p99Ms": 7.800000000046566,
+            "maximumMs": 7.800000000046566
+          },
+          "schedulerSpanMs": 376.5,
+          "visibleBeforeSchedulerMs": 6.400000000139698,
+          "estimatedDroppedFrameRatio": 0.32,
+          "maximumSimultaneousElements": 1
+        },
+        "reverse": {
+          "durationMs": 2487.5,
+          "frame": {
+            "samples": 147,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 16.799999999999272,
+            "p99Ms": 33.30000000000018,
+            "maximumMs": 33.399999999999636
+          },
+          "scheduler": {
+            "samples": 147,
+            "p50Ms": 0.10000000009313226,
+            "p95Ms": 1.0999999998603016,
+            "p99Ms": 3.5,
+            "maximumMs": 5.7000000001862645
+          },
+          "schedulerSpanMs": 2469.3000000000466,
+          "visibleBeforeSchedulerMs": 12.900000000139698,
+          "estimatedDroppedFrameRatio": 0.013422818791946308,
+          "maximumSimultaneousElements": 1
+        },
+        "simultaneousReverse": {
+          "durationMs": 2487.5,
+          "frame": {
+            "samples": 147,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 16.799999999999272,
+            "p99Ms": 33.30000000000018,
+            "maximumMs": 33.399999999999636
+          },
+          "scheduler": {
+            "samples": 147,
+            "p50Ms": 0.10000000009313226,
+            "p95Ms": 1.0999999998603016,
+            "p99Ms": 3.5,
+            "maximumMs": 5.7000000001862645
+          },
+          "schedulerSpanMs": 2469.3000000000466,
+          "visibleBeforeSchedulerMs": 12.900000000139698,
+          "estimatedDroppedFrameRatio": 0.013422818791946308,
+          "maximumSimultaneousElements": 2
+        },
+        "window": {
+          "durationMs": null,
+          "frame": {
+            "samples": 233,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 33.40000000000009,
+            "p99Ms": 50,
+            "maximumMs": 50.09999999999991
+          },
+          "scheduler": {
+            "samples": 221,
+            "p50Ms": 0.10000000009313226,
+            "p95Ms": 1,
+            "p99Ms": 4.7999999998137355,
+            "maximumMs": 7.800000000046566
+          },
+          "schedulerSpanMs": 4068.8000000000466,
+          "visibleBeforeSchedulerMs": 397.60000000009313,
+          "estimatedDroppedFrameRatio": 0.13382899628252787,
+          "maximumSimultaneousElements": 0
+        }
+      },
+      "browserWork": {
+        "elapsedMs": 4463.55299999982,
+        "timingMs": {
+          "LayoutDuration": 7.061999999999999,
+          "RecalcStyleDuration": 138.013,
+          "ScriptDuration": 270.911,
+          "TaskDuration": 1218.564
+        },
+        "count": {
+          "LayoutCount": 11,
+          "RecalcStyleCount": 239
+        },
+        "nodes": [
+          1733,
+          1853
+        ],
+        "heapBytes": [
+          4478996,
+          5156796
+        ]
+      }
+    },
+    {
+      "count": 6,
+      "name": "reverse",
+      "speed": "normal",
+      "controlledFace": 1,
+      "displayedFace": 1,
+      "expectedFinalState": true,
+      "idleSchedulerCallbacks": 0,
+      "stages": {
+        "dice": {
+          "durationMs": 1317.1000000000931,
+          "frame": {
+            "samples": 34,
+            "p50Ms": 16.700000000000273,
+            "p95Ms": 66.59999999999991,
+            "p99Ms": 516.6999999999998,
+            "maximumMs": 516.6999999999998
+          },
+          "scheduler": {
+            "samples": 26,
+            "p50Ms": 0.30000000004656613,
+            "p95Ms": 1.5,
+            "p99Ms": 2.0999999998603016,
+            "maximumMs": 2.0999999998603016
+          },
+          "schedulerSpanMs": 1053.4000000001397,
+          "visibleBeforeSchedulerMs": 244.69999999995343,
+          "estimatedDroppedFrameRatio": 0.5802469135802469,
+          "maximumSimultaneousElements": 1
+        },
+        "forward": {
+          "durationMs": 244.29999999981374,
+          "frame": {
+            "samples": 8,
+            "p50Ms": 33.30000000000018,
+            "p95Ms": 50,
+            "p99Ms": 50,
+            "maximumMs": 50
+          },
+          "scheduler": {
+            "samples": 8,
+            "p50Ms": 0.30000000004656613,
+            "p95Ms": 4.199999999953434,
+            "p99Ms": 4.199999999953434,
+            "maximumMs": 4.199999999953434
+          },
+          "schedulerSpanMs": 191.89999999990687,
+          "visibleBeforeSchedulerMs": 41.699999999953434,
+          "estimatedDroppedFrameRatio": 0.5,
+          "maximumSimultaneousElements": 1
+        },
+        "reverse": {
+          "durationMs": 1654.1000000000931,
+          "frame": {
+            "samples": 96,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 16.800000000000182,
+            "p99Ms": 33.399999999999636,
+            "maximumMs": 33.399999999999636
+          },
+          "scheduler": {
+            "samples": 96,
+            "p50Ms": 0.10000000009313226,
+            "p95Ms": 0.30000000004656613,
+            "p99Ms": 1.4000000001396984,
+            "maximumMs": 1.4000000001396984
+          },
+          "schedulerSpanMs": 1633,
+          "visibleBeforeSchedulerMs": 14.899999999906868,
+          "estimatedDroppedFrameRatio": 0.04,
+          "maximumSimultaneousElements": 1
+        },
+        "window": {
+          "durationMs": null,
+          "frame": {
+            "samples": 150,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 33.399999999999636,
+            "p99Ms": 66.59999999999991,
+            "maximumMs": 516.6999999999998
+          },
+          "scheduler": {
+            "samples": 133,
+            "p50Ms": 0.10000000009313226,
+            "p95Ms": 1.3000000000465661,
+            "p99Ms": 3.9000000001396984,
+            "maximumMs": 4.199999999953434
+          },
+          "schedulerSpanMs": 3025.1999999999534,
+          "visibleBeforeSchedulerMs": 383.0999999998603,
+          "estimatedDroppedFrameRatio": 0.2857142857142857,
+          "maximumSimultaneousElements": 0
+        }
+      },
+      "browserWork": {
+        "elapsedMs": 3493.560000000116,
+        "timingMs": {
+          "LayoutDuration": 14.562000000000001,
+          "RecalcStyleDuration": 87.38799999999999,
+          "ScriptDuration": 180.598,
+          "TaskDuration": 849.8939999999999
+        },
+        "count": {
+          "LayoutCount": 10,
+          "RecalcStyleCount": 157
+        },
+        "nodes": [
+          1734,
+          1818
+        ],
+        "heapBytes": [
+          4483684,
+          5298864
+        ]
+      }
+    },
+    {
+      "count": 6,
+      "name": "home",
+      "speed": "relaxed",
+      "controlledFace": 1,
+      "displayedFace": 1,
+      "expectedFinalState": true,
+      "idleSchedulerCallbacks": 0,
+      "stages": {
+        "dice": {
+          "durationMs": 1374.7000000001863,
+          "frame": {
+            "samples": 64,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 33.40000000000009,
+            "p99Ms": 50,
+            "maximumMs": 50
+          },
+          "scheduler": {
+            "samples": 57,
+            "p50Ms": 0.19999999995343387,
+            "p95Ms": 1.3000000000465661,
+            "p99Ms": 2.9000000001396984,
+            "maximumMs": 2.9000000001396984
+          },
+          "schedulerSpanMs": 1128,
+          "visibleBeforeSchedulerMs": 232.30000000004657,
+          "estimatedDroppedFrameRatio": 0.21951219512195122,
+          "maximumSimultaneousElements": 1
+        },
+        "forward": {
+          "durationMs": 384.79999999981374,
+          "frame": {
+            "samples": 16,
+            "p50Ms": 16.700000000000273,
+            "p95Ms": 50,
+            "p99Ms": 50,
+            "maximumMs": 50
+          },
+          "scheduler": {
+            "samples": 16,
+            "p50Ms": 0.19999999995343387,
+            "p95Ms": 2.5,
+            "p99Ms": 2.5,
+            "maximumMs": 2.5
+          },
+          "schedulerSpanMs": 355.79999999981374,
+          "visibleBeforeSchedulerMs": 13,
+          "estimatedDroppedFrameRatio": 0.30434782608695654,
+          "maximumSimultaneousElements": 1
+        },
+        "home": {
+          "durationMs": 752.6000000000931,
+          "frame": {
+            "samples": 38,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 33.40000000000009,
+            "p99Ms": 50,
+            "maximumMs": 50
+          },
+          "scheduler": {
+            "samples": 38,
+            "p50Ms": 0.09999999986030161,
+            "p95Ms": 1.3000000000465661,
+            "p99Ms": 2.5,
+            "maximumMs": 2.5
+          },
+          "schedulerSpanMs": 725,
+          "visibleBeforeSchedulerMs": 23.700000000186265,
+          "estimatedDroppedFrameRatio": 0.17391304347826086,
+          "maximumSimultaneousElements": 1
+        },
+        "window": {
+          "durationMs": null,
+          "frame": {
+            "samples": 125,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 33.40000000000009,
+            "p99Ms": 50,
+            "maximumMs": 50
+          },
+          "scheduler": {
+            "samples": 107,
+            "p50Ms": 0.10000000009313226,
+            "p95Ms": 1.3000000000465661,
+            "p99Ms": 2.5,
+            "maximumMs": 2.9000000001396984
+          },
+          "schedulerSpanMs": 2151.9000000001397,
+          "visibleBeforeSchedulerMs": 357.19999999995343,
+          "estimatedDroppedFrameRatio": 0.20382165605095542,
+          "maximumSimultaneousElements": 0
+        }
+      },
+      "browserWork": {
+        "elapsedMs": 2530.4510000000846,
+        "timingMs": {
+          "LayoutDuration": 7.343,
+          "RecalcStyleDuration": 60.470000000000006,
+          "ScriptDuration": 136.83,
+          "TaskDuration": 624.0369999999999
+        },
+        "count": {
+          "LayoutCount": 9,
+          "RecalcStyleCount": 127
+        },
+        "nodes": [
+          1734,
+          1811
+        ],
+        "heapBytes": [
+          4450984,
+          4898152
+        ]
+      }
+    },
+    {
+      "count": 6,
+      "name": "rank",
+      "speed": "relaxed",
+      "controlledFace": 1,
+      "displayedFace": 1,
+      "expectedFinalState": true,
+      "idleSchedulerCallbacks": 0,
+      "stages": {
+        "dice": {
+          "durationMs": 1499.3999999999069,
+          "frame": {
+            "samples": 54,
+            "p50Ms": 33.29999999999973,
+            "p95Ms": 33.40000000000009,
+            "p99Ms": 66.69999999999982,
+            "maximumMs": 66.69999999999982
+          },
+          "scheduler": {
+            "samples": 44,
+            "p50Ms": 0.19999999995343387,
+            "p95Ms": 1.7000000001862645,
+            "p99Ms": 6.400000000139698,
+            "maximumMs": 6.400000000139698
+          },
+          "schedulerSpanMs": 1122.6000000000931,
+          "visibleBeforeSchedulerMs": 343.89999999990687,
+          "estimatedDroppedFrameRatio": 0.38636363636363635,
+          "maximumSimultaneousElements": 1
+        },
+        "forward": {
+          "durationMs": 365.5,
+          "frame": {
+            "samples": 10,
+            "p50Ms": 33.30000000000018,
+            "p95Ms": 66.70000000000027,
+            "p99Ms": 66.70000000000027,
+            "maximumMs": 66.70000000000027
+          },
+          "scheduler": {
+            "samples": 10,
+            "p50Ms": 0.2999999998137355,
+            "p95Ms": 1.4000000001396984,
+            "p99Ms": 1.4000000001396984,
+            "maximumMs": 1.4000000001396984
+          },
+          "schedulerSpanMs": 339.79999999981374,
+          "visibleBeforeSchedulerMs": 7.2000000001862645,
+          "estimatedDroppedFrameRatio": 0.5652173913043478,
+          "maximumSimultaneousElements": 1
+        },
+        "home": {
+          "durationMs": 765.5,
+          "frame": {
+            "samples": 25,
+            "p50Ms": 33.29999999999927,
+            "p95Ms": 83.29999999999927,
+            "p99Ms": 83.40000000000055,
+            "maximumMs": 83.40000000000055
+          },
+          "scheduler": {
+            "samples": 25,
+            "p50Ms": 0.09999999986030161,
+            "p95Ms": 0.6999999999534339,
+            "p99Ms": 2,
+            "maximumMs": 2
+          },
+          "schedulerSpanMs": 742.6999999999534,
+          "visibleBeforeSchedulerMs": 19.899999999906868,
+          "estimatedDroppedFrameRatio": 0.46808510638297873,
+          "maximumSimultaneousElements": 1
+        },
+        "rank": {
+          "durationMs": 1737.5,
+          "frame": {
+            "samples": 73,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 33.5,
+            "p99Ms": 83.40000000000055,
+            "maximumMs": 83.40000000000055
+          },
+          "scheduler": {
+            "samples": 73,
+            "p50Ms": 0.09999999986030161,
+            "p95Ms": 0.39999999990686774,
+            "p99Ms": 2.4000000001396984,
+            "maximumMs": 2.4000000001396984
+          },
+          "schedulerSpanMs": 1675.3999999999069,
+          "visibleBeforeSchedulerMs": 54.9000000001397,
+          "estimatedDroppedFrameRatio": 0.2980769230769231,
+          "maximumSimultaneousElements": 1
+        },
+        "window": {
+          "durationMs": null,
+          "frame": {
+            "samples": 142,
+            "p50Ms": 16.800000000000182,
+            "p95Ms": 50,
+            "p99Ms": 83.29999999999927,
+            "maximumMs": 83.40000000000055
+          },
+          "scheduler": {
+            "samples": 127,
+            "p50Ms": 0.10000000009313226,
+            "p95Ms": 1.6999999999534339,
+            "p99Ms": 2.4000000001396984,
+            "maximumMs": 6.400000000139698
+          },
+          "schedulerSpanMs": 3251.3000000000466,
+          "visibleBeforeSchedulerMs": 474.5999999998603,
+          "estimatedDroppedFrameRatio": 0.36607142857142855,
+          "maximumSimultaneousElements": 0
+        }
+      },
+      "browserWork": {
+        "elapsedMs": 3735.6210000000374,
+        "timingMs": {
+          "LayoutDuration": 8.815999999999999,
+          "RecalcStyleDuration": 71.845,
+          "ScriptDuration": 174.989,
+          "TaskDuration": 808.5759999999999
+        },
+        "count": {
+          "LayoutCount": 10,
+          "RecalcStyleCount": 147
+        },
+        "nodes": [
+          1733,
+          1920
+        ],
+        "heapBytes": [
+          4494104,
+          5043888
+        ]
+      }
+    },
+    {
+      "count": 8,
+      "name": "idle-board",
+      "idleSchedulerCallbacks": 0,
+      "stages": {
+        "window": {
+          "durationMs": null,
+          "frame": {
+            "samples": 41,
+            "p50Ms": 33.30000000000018,
+            "p95Ms": 33.400000000000546,
+            "p99Ms": 50.09999999999991,
+            "maximumMs": 50.09999999999991
+          },
+          "scheduler": {
+            "samples": 0,
+            "p50Ms": null,
+            "p95Ms": null,
+            "p99Ms": null,
+            "maximumMs": null
+          },
+          "schedulerSpanMs": null,
+          "visibleBeforeSchedulerMs": null,
+          "estimatedDroppedFrameRatio": 0.39705882352941174,
+          "maximumSimultaneousElements": 0
+        }
+      }
+    },
+    {
+      "count": 8,
+      "name": "six-step",
+      "speed": "relaxed",
+      "controlledFace": 6,
+      "displayedFace": 6,
+      "expectedFinalState": true,
+      "idleSchedulerCallbacks": 0,
+      "stages": {
+        "dice": {
+          "durationMs": 1493.0999999998603,
+          "frame": {
+            "samples": 46,
+            "p50Ms": 33.30000000000018,
+            "p95Ms": 50.09999999999991,
+            "p99Ms": 50.09999999999991,
+            "maximumMs": 50.09999999999991
+          },
+          "scheduler": {
+            "samples": 38,
+            "p50Ms": 0.19999999995343387,
+            "p95Ms": 1.5999999998603016,
+            "p99Ms": 2.2999999998137355,
+            "maximumMs": 2.2999999998137355
+          },
+          "schedulerSpanMs": 1130,
+          "visibleBeforeSchedulerMs": 352.89999999990687,
+          "estimatedDroppedFrameRatio": 0.4888888888888889,
+          "maximumSimultaneousElements": 1
+        },
+        "forward": {
+          "durationMs": 1398.8000000000466,
+          "frame": {
+            "samples": 42,
+            "p50Ms": 33.30000000000018,
+            "p95Ms": 50,
+            "p99Ms": 100.09999999999991,
+            "maximumMs": 100.09999999999991
+          },
+          "scheduler": {
+            "samples": 43,
+            "p50Ms": 0.19999999995343387,
+            "p95Ms": 0.7999999998137355,
+            "p99Ms": 1.3000000000465661,
+            "maximumMs": 1.3000000000465661
+          },
+          "schedulerSpanMs": 1384.8999999999069,
+          "visibleBeforeSchedulerMs": 0.30000000004656613,
+          "estimatedDroppedFrameRatio": 0.5,
+          "maximumSimultaneousElements": 1
+        },
+        "window": {
+          "durationMs": null,
+          "frame": {
+            "samples": 104,
+            "p50Ms": 33.30000000000018,
+            "p95Ms": 50,
+            "p99Ms": 50.09999999999991,
+            "maximumMs": 100.09999999999991
+          },
+          "scheduler": {
+            "samples": 86,
+            "p50Ms": 0.19999999995343387,
+            "p95Ms": 1.1999999999534339,
+            "p99Ms": 2.2999999998137355,
+            "maximumMs": 2.2999999998137355
+          },
+          "schedulerSpanMs": 2809.3000000000466,
+          "visibleBeforeSchedulerMs": 486.89999999990687,
+          "estimatedDroppedFrameRatio": 0.49514563106796117,
+          "maximumSimultaneousElements": 0
+        }
+      },
+      "browserWork": {
+        "elapsedMs": 3429.487999999992,
+        "timingMs": {
+          "LayoutDuration": 14.618,
+          "RecalcStyleDuration": 72.807,
+          "ScriptDuration": 165.239,
+          "TaskDuration": 769.6370000000001
+        },
+        "count": {
+          "LayoutCount": 25,
+          "RecalcStyleCount": 119
+        },
+        "nodes": [
+          2122,
+          2222
+        ],
+        "heapBytes": [
+          4755156,
+          4709460
+        ]
+      }
+    },
+    {
+      "count": 8,
+      "name": "reverse",
+      "speed": "relaxed",
+      "controlledFace": 1,
+      "displayedFace": 1,
+      "expectedFinalState": true,
+      "idleSchedulerCallbacks": 0,
+      "stages": {
+        "dice": {
+          "durationMs": 1407.0999999998603,
+          "frame": {
+            "samples": 57,
+            "p50Ms": 16.800000000000182,
+            "p95Ms": 33.5,
+            "p99Ms": 50,
+            "maximumMs": 50
+          },
+          "scheduler": {
+            "samples": 49,
+            "p50Ms": 0.19999999995343387,
+            "p95Ms": 1.6000000000931323,
+            "p99Ms": 1.6999999999534339,
+            "maximumMs": 1.6999999999534339
+          },
+          "schedulerSpanMs": 1118.6999999999534,
+          "visibleBeforeSchedulerMs": 275.89999999990687,
+          "estimatedDroppedFrameRatio": 0.3372093023255814,
+          "maximumSimultaneousElements": 1
+        },
+        "forward": {
+          "durationMs": 393.10000000009313,
+          "frame": {
+            "samples": 16,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 33.400000000000546,
+            "p99Ms": 33.400000000000546,
+            "maximumMs": 33.400000000000546
+          },
+          "scheduler": {
+            "samples": 16,
+            "p50Ms": 0.19999999995343387,
+            "p95Ms": 3.199999999953434,
+            "p99Ms": 3.199999999953434,
+            "maximumMs": 3.199999999953434
+          },
+          "schedulerSpanMs": 365.10000000009313,
+          "visibleBeforeSchedulerMs": 8.100000000093132,
+          "estimatedDroppedFrameRatio": 0.2727272727272727,
+          "maximumSimultaneousElements": 1
+        },
+        "reverse": {
+          "durationMs": 2486.6999999999534,
+          "frame": {
+            "samples": 125,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 33.399999999999636,
+            "p99Ms": 33.400000000000546,
+            "maximumMs": 33.400000000000546
+          },
+          "scheduler": {
+            "samples": 125,
+            "p50Ms": 0.10000000009313226,
+            "p95Ms": 0.9000000001396984,
+            "p99Ms": 2,
+            "maximumMs": 2.4000000001396984
+          },
+          "schedulerSpanMs": 2463.1999999999534,
+          "visibleBeforeSchedulerMs": 19,
+          "estimatedDroppedFrameRatio": 0.16666666666666666,
+          "maximumSimultaneousElements": 1
+        },
+        "window": {
+          "durationMs": null,
+          "frame": {
+            "samples": 210,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 33.40000000000009,
+            "p99Ms": 33.5,
+            "maximumMs": 50
+          },
+          "scheduler": {
+            "samples": 193,
+            "p50Ms": 0.10000000009313226,
+            "p95Ms": 1.5,
+            "p99Ms": 2.4000000001396984,
+            "maximumMs": 3.199999999953434
+          },
+          "schedulerSpanMs": 4070.3000000000466,
+          "visibleBeforeSchedulerMs": 389.0999999998603,
+          "estimatedDroppedFrameRatio": 0.2391304347826087,
+          "maximumSimultaneousElements": 0
+        }
+      },
+      "browserWork": {
+        "elapsedMs": 4579.784999999902,
+        "timingMs": {
+          "LayoutDuration": 7.207,
+          "RecalcStyleDuration": 127.216,
+          "ScriptDuration": 239.31900000000002,
+          "TaskDuration": 1197.318
+        },
+        "count": {
+          "LayoutCount": 11,
+          "RecalcStyleCount": 216
+        },
+        "nodes": [
+          2121,
+          2205
+        ],
+        "heapBytes": [
+          4774468,
+          5265304
+        ]
+      }
+    },
+    {
+      "count": 8,
+      "name": "reverse",
+      "speed": "relaxed",
+      "controlledFace": 1,
+      "displayedFace": 1,
+      "expectedFinalState": true,
+      "idleSchedulerCallbacks": 0,
+      "stages": {
+        "dice": {
+          "durationMs": 1391.6000000000931,
+          "frame": {
+            "samples": 56,
+            "p50Ms": 16.700000000000273,
+            "p95Ms": 33.40000000000009,
+            "p99Ms": 50,
+            "maximumMs": 50
+          },
+          "scheduler": {
+            "samples": 50,
+            "p50Ms": 0.20000000018626451,
+            "p95Ms": 2.300000000046566,
+            "p99Ms": 3.8999999999068677,
+            "maximumMs": 3.8999999999068677
+          },
+          "schedulerSpanMs": 1121,
+          "visibleBeforeSchedulerMs": 235.10000000009313,
+          "estimatedDroppedFrameRatio": 0.3170731707317073,
+          "maximumSimultaneousElements": 1
+        },
+        "forward": {
+          "durationMs": 372.39999999990687,
+          "frame": {
+            "samples": 13,
+            "p50Ms": 33.30000000000018,
+            "p95Ms": 50,
+            "p99Ms": 50,
+            "maximumMs": 50
+          },
+          "scheduler": {
+            "samples": 13,
+            "p50Ms": 0.5,
+            "p95Ms": 1.8999999999068677,
+            "p99Ms": 1.8999999999068677,
+            "maximumMs": 1.8999999999068677
+          },
+          "schedulerSpanMs": 357.69999999995343,
+          "visibleBeforeSchedulerMs": 2.800000000046566,
+          "estimatedDroppedFrameRatio": 0.4583333333333333,
+          "maximumSimultaneousElements": 1
+        },
+        "reverse": {
+          "durationMs": 2484,
+          "frame": {
+            "samples": 120,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 33.399999999999636,
+            "p99Ms": 33.400000000000546,
+            "maximumMs": 50
+          },
+          "scheduler": {
+            "samples": 120,
+            "p50Ms": 0.19999999995343387,
+            "p95Ms": 1.1999999999534339,
+            "p99Ms": 3.5,
+            "maximumMs": 3.7999999998137355
+          },
+          "schedulerSpanMs": 2447.899999999907,
+          "visibleBeforeSchedulerMs": 27.300000000046566,
+          "estimatedDroppedFrameRatio": 0.19463087248322147,
+          "maximumSimultaneousElements": 1
+        },
+        "simultaneousReverse": {
+          "durationMs": 2484,
+          "frame": {
+            "samples": 120,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 33.399999999999636,
+            "p99Ms": 33.400000000000546,
+            "maximumMs": 50
+          },
+          "scheduler": {
+            "samples": 120,
+            "p50Ms": 0.19999999995343387,
+            "p95Ms": 1.1999999999534339,
+            "p99Ms": 3.5,
+            "maximumMs": 3.7999999998137355
+          },
+          "schedulerSpanMs": 2447.899999999907,
+          "visibleBeforeSchedulerMs": 27.300000000046566,
+          "estimatedDroppedFrameRatio": 0.19463087248322147,
+          "maximumSimultaneousElements": 2
+        },
+        "window": {
+          "durationMs": null,
+          "frame": {
+            "samples": 199,
+            "p50Ms": 16.700000000000273,
+            "p95Ms": 33.40000000000009,
+            "p99Ms": 50,
+            "maximumMs": 50
+          },
+          "scheduler": {
+            "samples": 186,
+            "p50Ms": 0.19999999995343387,
+            "p95Ms": 1.3000000000465661,
+            "p99Ms": 3.7999999998137355,
+            "maximumMs": 3.8999999999068677
+          },
+          "schedulerSpanMs": 4097.399999999907,
+          "visibleBeforeSchedulerMs": 332.80000000004657,
+          "estimatedDroppedFrameRatio": 0.26296296296296295,
+          "maximumSimultaneousElements": 0
+        }
+      },
+      "browserWork": {
+        "elapsedMs": 4523.983000000044,
+        "timingMs": {
+          "LayoutDuration": 6.572,
+          "RecalcStyleDuration": 151.294,
+          "ScriptDuration": 282.733,
+          "TaskDuration": 1299.4999999999998
+        },
+        "count": {
+          "LayoutCount": 11,
+          "RecalcStyleCount": 205
+        },
+        "nodes": [
+          2121,
+          2241
+        ],
+        "heapBytes": [
+          4685276,
+          4774668
+        ]
+      }
+    },
+    {
+      "count": 8,
+      "name": "home",
+      "speed": "relaxed",
+      "controlledFace": 1,
+      "displayedFace": 1,
+      "expectedFinalState": true,
+      "idleSchedulerCallbacks": 0,
+      "stages": {
+        "dice": {
+          "durationMs": 1297.1999999999534,
+          "frame": {
+            "samples": 33,
+            "p50Ms": 16.700000000000273,
+            "p95Ms": 50,
+            "p99Ms": 516.5999999999999,
+            "maximumMs": 516.5999999999999
+          },
+          "scheduler": {
+            "samples": 28,
+            "p50Ms": 0.19999999995343387,
+            "p95Ms": 0.6999999999534339,
+            "p99Ms": 1.1000000000931323,
+            "maximumMs": 1.1000000000931323
+          },
+          "schedulerSpanMs": 1118.6999999999534,
+          "visibleBeforeSchedulerMs": 164.69999999995343,
+          "estimatedDroppedFrameRatio": 0.5769230769230769,
+          "maximumSimultaneousElements": 1
+        },
+        "forward": {
+          "durationMs": 727.0999999998603,
+          "frame": {
+            "samples": 7,
+            "p50Ms": 33.30000000000018,
+            "p95Ms": 550,
+            "p99Ms": 550,
+            "maximumMs": 550
+          },
+          "scheduler": {
+            "samples": 7,
+            "p50Ms": 0.19999999995343387,
+            "p95Ms": 6.300000000046566,
+            "p99Ms": 6.300000000046566,
+            "maximumMs": 6.300000000046566
+          },
+          "schedulerSpanMs": 677.3999999999069,
+          "visibleBeforeSchedulerMs": 15,
+          "estimatedDroppedFrameRatio": 0.8372093023255814,
+          "maximumSimultaneousElements": 1
+        },
+        "home": {
+          "durationMs": 744.7000000001863,
+          "frame": {
+            "samples": 34,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 50,
+            "p99Ms": 66.69999999999982,
+            "maximumMs": 66.69999999999982
+          },
+          "scheduler": {
+            "samples": 34,
+            "p50Ms": 0.09999999986030161,
+            "p95Ms": 0.20000000018626451,
+            "p99Ms": 0.6999999999534339,
+            "maximumMs": 0.6999999999534339
+          },
+          "schedulerSpanMs": 717.3999999999069,
+          "visibleBeforeSchedulerMs": 25.700000000186265,
+          "estimatedDroppedFrameRatio": 0.24444444444444444,
+          "maximumSimultaneousElements": 1
+        },
+        "window": {
+          "durationMs": null,
+          "frame": {
+            "samples": 84,
+            "p50Ms": 16.700000000000273,
+            "p95Ms": 50,
+            "p99Ms": 550,
+            "maximumMs": 550
+          },
+          "scheduler": {
+            "samples": 69,
+            "p50Ms": 0.10000000009313226,
+            "p95Ms": 1.1000000000931323,
+            "p99Ms": 6.300000000046566,
+            "maximumMs": 6.300000000046566
+          },
+          "schedulerSpanMs": 2602.6999999999534,
+          "visibleBeforeSchedulerMs": 736.6999999999534,
+          "estimatedDroppedFrameRatio": 0.5980861244019139,
+          "maximumSimultaneousElements": 0
+        }
+      },
+      "browserWork": {
+        "elapsedMs": 2989.955000000009,
+        "timingMs": {
+          "LayoutDuration": 4.526,
+          "RecalcStyleDuration": 35.861999999999995,
+          "ScriptDuration": 102.405,
+          "TaskDuration": 525.918
+        },
+        "count": {
+          "LayoutCount": 8,
+          "RecalcStyleCount": 88
+        },
+        "nodes": [
+          2121,
+          2198
+        ],
+        "heapBytes": [
+          4762424,
+          5109628
+        ]
+      }
+    },
+    {
+      "count": 8,
+      "name": "rank",
+      "speed": "relaxed",
+      "controlledFace": 1,
+      "displayedFace": 1,
+      "expectedFinalState": true,
+      "idleSchedulerCallbacks": 0,
+      "stages": {
+        "dice": {
+          "durationMs": 1470.1000000000931,
+          "frame": {
+            "samples": 56,
+            "p50Ms": 33.19999999999982,
+            "p95Ms": 49.90000000000009,
+            "p99Ms": 50,
+            "maximumMs": 50
+          },
+          "scheduler": {
+            "samples": 47,
+            "p50Ms": 0.19999999995343387,
+            "p95Ms": 1.4000000001396984,
+            "p99Ms": 3.6000000000931323,
+            "maximumMs": 3.6000000000931323
+          },
+          "schedulerSpanMs": 1139.2000000001863,
+          "visibleBeforeSchedulerMs": 310.39999999990687,
+          "estimatedDroppedFrameRatio": 0.36363636363636365,
+          "maximumSimultaneousElements": 1
+        },
+        "forward": {
+          "durationMs": 385.29999999981374,
+          "frame": {
+            "samples": 13,
+            "p50Ms": 33.29999999999927,
+            "p95Ms": 50,
+            "p99Ms": 50,
+            "maximumMs": 50
+          },
+          "scheduler": {
+            "samples": 13,
+            "p50Ms": 0.19999999995343387,
+            "p95Ms": 12.600000000093132,
+            "p99Ms": 12.600000000093132,
+            "maximumMs": 12.600000000093132
+          },
+          "schedulerSpanMs": 346.30000000004657,
+          "visibleBeforeSchedulerMs": 14.399999999906868,
+          "estimatedDroppedFrameRatio": 0.43478260869565216,
+          "maximumSimultaneousElements": 1
+        },
+        "home": {
+          "durationMs": 789.3000000000466,
+          "frame": {
+            "samples": 19,
+            "p50Ms": 33.30000000000018,
+            "p95Ms": 133.29999999999927,
+            "p99Ms": 133.29999999999927,
+            "maximumMs": 133.29999999999927
+          },
+          "scheduler": {
+            "samples": 19,
+            "p50Ms": 0.10000000009313226,
+            "p95Ms": 0.9000000001396984,
+            "p99Ms": 0.9000000001396984,
+            "maximumMs": 0.9000000001396984
+          },
+          "schedulerSpanMs": 781,
+          "visibleBeforeSchedulerMs": 1.1999999999534339,
+          "estimatedDroppedFrameRatio": 0.6122448979591837,
+          "maximumSimultaneousElements": 1
+        },
+        "rank": {
+          "durationMs": 1734.1000000000931,
+          "frame": {
+            "samples": 67,
+            "p50Ms": 16.700000000000728,
+            "p95Ms": 50,
+            "p99Ms": 133.29999999999927,
+            "maximumMs": 133.29999999999927
+          },
+          "scheduler": {
+            "samples": 67,
+            "p50Ms": 0.10000000009313226,
+            "p95Ms": 0.6999999999534339,
+            "p99Ms": 0.9000000001396984,
+            "maximumMs": 0.9000000001396984
+          },
+          "schedulerSpanMs": 1678.5,
+          "visibleBeforeSchedulerMs": 47.60000000009313,
+          "estimatedDroppedFrameRatio": 0.3557692307692308,
+          "maximumSimultaneousElements": 1
+        },
+        "window": {
+          "durationMs": null,
+          "frame": {
+            "samples": 142,
+            "p50Ms": 16.700000000000728,
+            "p95Ms": 50,
+            "p99Ms": 116.70000000000073,
+            "maximumMs": 133.29999999999927
+          },
+          "scheduler": {
+            "samples": 127,
+            "p50Ms": 0.10000000009313226,
+            "p95Ms": 0.9000000001396984,
+            "p99Ms": 3.6000000000931323,
+            "maximumMs": 12.600000000093132
+          },
+          "schedulerSpanMs": 3271.100000000093,
+          "visibleBeforeSchedulerMs": 424.89999999990687,
+          "estimatedDroppedFrameRatio": 0.36607142857142855,
+          "maximumSimultaneousElements": 0
+        }
+      },
+      "browserWork": {
+        "elapsedMs": 3723.3940000000985,
+        "timingMs": {
+          "LayoutDuration": 10.681,
+          "RecalcStyleDuration": 79.184,
+          "ScriptDuration": 164.45399999999998,
+          "TaskDuration": 939.028
+        },
+        "count": {
+          "LayoutCount": 10,
+          "RecalcStyleCount": 148
+        },
+        "nodes": [
+          2121,
+          2308
+        ],
+        "heapBytes": [
+          4737496,
+          5478168
+        ]
+      }
+    },
+    {
+      "name": "career",
+      "navigationMsIncludingCdp": 166,
+      "stages": {
+        "window": {
+          "durationMs": null,
+          "frame": {
+            "samples": 65,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 16.799999999999272,
+            "p99Ms": 16.800000000000182,
+            "maximumMs": 16.800000000000182
+          },
+          "scheduler": {
+            "samples": 0,
+            "p50Ms": null,
+            "p95Ms": null,
+            "p99Ms": null,
+            "maximumMs": null
+          },
+          "schedulerSpanMs": null,
+          "visibleBeforeSchedulerMs": null,
+          "estimatedDroppedFrameRatio": 0,
+          "maximumSimultaneousElements": 0
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "scope": "Targeted native fixtures at real frame cadence. Controlled dice draws only in this profile.",
+  "expectedFrameRateHz": 60,
+  "observeFeedback": false,
+  "measureBrowserWork": true,
+  "focusedTrace": false,
+  "browserDiagnosticsErrors": [],
+  "unobstructedWindowChecks": 43,
+  "status": "PASS"
+}

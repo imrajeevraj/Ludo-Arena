@@ -1,0 +1,32 @@
+[
+  {
+    "initialized": true,
+    "backendName": "android-durable-checkpoint-fsync",
+    "durableAvailable": true,
+    "migratedSaveFromWebView": false,
+    "migratedSaveFromV1": false,
+    "migratedPrefsFromWebView": false,
+    "migrationInterrupted": false,
+    "durationMs": 472.6
+  },
+  {
+    "initialized": true,
+    "backendName": "android-durable-checkpoint-fsync",
+    "durableAvailable": true,
+    "migratedSaveFromWebView": false,
+    "migratedSaveFromV1": false,
+    "migratedPrefsFromWebView": false,
+    "migrationInterrupted": false,
+    "durationMs": 474.1
+  },
+  {
+    "initialized": true,
+    "backendName": "android-durable-checkpoint-fsync",
+    "durableAvailable": true,
+    "migratedSaveFromWebView": false,
+    "migratedSaveFromV1": false,
+    "migratedPrefsFromWebView": false,
+    "migrationInterrupted": false,
+    "durationMs": 442.5
+  }
+]

@@ -1,0 +1,891 @@
+{
+  "edition": "personal",
+  "count": 8,
+  "appId": "com.smvmsoftware.ludoarena",
+  "installedSha256": "80e0b7ec82f9e8a079095b2521f080c7007d3a4e902c7bb00ec041ac2c8b56ea",
+  "airplaneMode": true,
+  "status": "PASS",
+  "applicationErrors": [],
+  "observedAnimationFailures": [],
+  "initialCheckpoint": {
+    "version": 2,
+    "sessionId": "sess-mx7fxlfs-ff2b64377e3d216a",
+    "revision": 1,
+    "lastWriterTabId": "tab-mx7fxjw0-b80f4fdfa17fc80b",
+    "metadata": {
+      "createdAt": 1796295452104,
+      "updatedAt": 1796295452104
+    },
+    "configuration": {
+      "players": [
+        {
+          "id": 1,
+          "name": "Arena QA",
+          "color": "red",
+          "type": "human"
+        },
+        {
+          "id": 2,
+          "name": "Green Player",
+          "color": "green",
+          "type": "computer",
+          "difficulty": "easy"
+        },
+        {
+          "id": 3,
+          "name": "Orange Player",
+          "color": "orange",
+          "type": "computer",
+          "difficulty": "medium"
+        },
+        {
+          "id": 4,
+          "name": "Blue Player",
+          "color": "blue",
+          "type": "computer",
+          "difficulty": "hard"
+        },
+        {
+          "id": 5,
+          "name": "Yellow Player",
+          "color": "yellow",
+          "type": "computer",
+          "difficulty": "easy"
+        },
+        {
+          "id": 6,
+          "name": "Purple Player",
+          "color": "purple",
+          "type": "computer",
+          "difficulty": "medium"
+        },
+        {
+          "id": 7,
+          "name": "Pink Player",
+          "color": "pink",
+          "type": "computer",
+          "difficulty": "hard"
+        },
+        {
+          "id": 8,
+          "name": "Teal Player",
+          "color": "teal",
+          "type": "computer",
+          "difficulty": "easy"
+        }
+      ],
+      "boardId": "octagonal-arena",
+      "boardVersion": 2,
+      "careerEdition": "personal",
+      "profileIds": [
+        "profile-04b80287-330e-4143-b272-971ab4bb4fcd",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "gameMode": "classic",
+      "advantagePreset": "strong",
+      "difficulty": "medium",
+      "maxConsecutiveSixes": 3,
+      "extraTurnOnCapture": true,
+      "ruleset": "traditional-v2",
+      "customProbabilities": {
+        "blueGreenSixPercent": 35,
+        "redYellowSixPercent": 8
+      }
+    },
+    "engine": {
+      "players": [
+        {
+          "id": 1,
+          "name": "Arena QA",
+          "color": "red",
+          "type": "human",
+          "tokens": [
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "finished": 0,
+          "captured": 0
+        },
+        {
+          "id": 2,
+          "name": "Green Player",
+          "color": "green",
+          "type": "computer",
+          "tokens": [
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "finished": 0,
+          "captured": 0
+        },
+        {
+          "id": 3,
+          "name": "Orange Player",
+          "color": "orange",
+          "type": "computer",
+          "tokens": [
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "finished": 0,
+          "captured": 0
+        },
+        {
+          "id": 4,
+          "name": "Blue Player",
+          "color": "blue",
+          "type": "computer",
+          "tokens": [
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "finished": 0,
+          "captured": 0
+        },
+        {
+          "id": 5,
+          "name": "Yellow Player",
+          "color": "yellow",
+          "type": "computer",
+          "tokens": [
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "finished": 0,
+          "captured": 0
+        },
+        {
+          "id": 6,
+          "name": "Purple Player",
+          "color": "purple",
+          "type": "computer",
+          "tokens": [
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "finished": 0,
+          "captured": 0
+        },
+        {
+          "id": 7,
+          "name": "Pink Player",
+          "color": "pink",
+          "type": "computer",
+          "tokens": [
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "finished": 0,
+          "captured": 0
+        },
+        {
+          "id": 8,
+          "name": "Teal Player",
+          "color": "teal",
+          "type": "computer",
+          "tokens": [
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "finished": 0,
+          "captured": 0
+        }
+      ],
+      "currentPlayerIndex": 0,
+      "phase": "WAITING_FOR_ROLL",
+      "dice": null,
+      "consecutiveSixes": 0,
+      "ranking": [],
+      "history": [],
+      "stats": {
+        "totalRolls": 0,
+        "totalMoves": 0,
+        "totalCaptures": 0,
+        "totalSixes": 0
+      },
+      "accounting": [
+        {
+          "rolls": 0,
+          "sixes": 0,
+          "automatic": 0,
+          "manual": 0,
+          "computer": 0,
+          "releases": 0,
+          "distance": 0,
+          "captureMoves": 0,
+          "captures": 0,
+          "captured": 0,
+          "finishes": 0,
+          "captureBonuses": 0,
+          "homeBonuses": 0,
+          "sixBonuses": 0
+        },
+        {
+          "rolls": 0,
+          "sixes": 0,
+          "automatic": 0,
+          "manual": 0,
+          "computer": 0,
+          "releases": 0,
+          "distance": 0,
+          "captureMoves": 0,
+          "captures": 0,
+          "captured": 0,
+          "finishes": 0,
+          "captureBonuses": 0,
+          "homeBonuses": 0,
+          "sixBonuses": 0
+        },
+        {
+          "rolls": 0,
+          "sixes": 0,
+          "automatic": 0,
+          "manual": 0,
+          "computer": 0,
+          "releases": 0,
+          "distance": 0,
+          "captureMoves": 0,
+          "captures": 0,
+          "captured": 0,
+          "finishes": 0,
+          "captureBonuses": 0,
+          "homeBonuses": 0,
+          "sixBonuses": 0
+        },
+        {
+          "rolls": 0,
+          "sixes": 0,
+          "automatic": 0,
+          "manual": 0,
+          "computer": 0,
+          "releases": 0,
+          "distance": 0,
+          "captureMoves": 0,
+          "captures": 0,
+          "captured": 0,
+          "finishes": 0,
+          "captureBonuses": 0,
+          "homeBonuses": 0,
+          "sixBonuses": 0
+        },
+        {
+          "rolls": 0,
+          "sixes": 0,
+          "automatic": 0,
+          "manual": 0,
+          "computer": 0,
+          "releases": 0,
+          "distance": 0,
+          "captureMoves": 0,
+          "captures": 0,
+          "captured": 0,
+          "finishes": 0,
+          "captureBonuses": 0,
+          "homeBonuses": 0,
+          "sixBonuses": 0
+        },
+        {
+          "rolls": 0,
+          "sixes": 0,
+          "automatic": 0,
+          "manual": 0,
+          "computer": 0,
+          "releases": 0,
+          "distance": 0,
+          "captureMoves": 0,
+          "captures": 0,
+          "captured": 0,
+          "finishes": 0,
+          "captureBonuses": 0,
+          "homeBonuses": 0,
+          "sixBonuses": 0
+        },
+        {
+          "rolls": 0,
+          "sixes": 0,
+          "automatic": 0,
+          "manual": 0,
+          "computer": 0,
+          "releases": 0,
+          "distance": 0,
+          "captureMoves": 0,
+          "captures": 0,
+          "captured": 0,
+          "finishes": 0,
+          "captureBonuses": 0,
+          "homeBonuses": 0,
+          "sixBonuses": 0
+        },
+        {
+          "rolls": 0,
+          "sixes": 0,
+          "automatic": 0,
+          "manual": 0,
+          "computer": 0,
+          "releases": 0,
+          "distance": 0,
+          "captureMoves": 0,
+          "captures": 0,
+          "captured": 0,
+          "finishes": 0,
+          "captureBonuses": 0,
+          "homeBonuses": 0,
+          "sixBonuses": 0
+        }
+      ]
+    },
+    "presentation": {
+      "diceDisplayByPlayer": []
+    }
+  },
+  "unobstructedWindowChecks": 221,
+  "durationMs": 1137812,
+  "standingsMoves": [
+    197,
+    289,
+    292,
+    263,
+    305,
+    412,
+    368,
+    452
+  ],
+  "recording": {
+    "file": "audit/phase-09/evidence/recordings/personal-8-release-uninterrupted.mp4",
+    "bytes": 53660782
+  },
+  "boardVersion": 2,
+  "stats": {
+    "totalRolls": 2938,
+    "totalMoves": 2578,
+    "totalCaptures": 155,
+    "totalSixes": 492
+  },
+  "accounting": [
+    {
+      "rolls": 384,
+      "sixes": 71,
+      "automatic": 228,
+      "manual": 77,
+      "computer": 0,
+      "releases": 18,
+      "distance": 985,
+      "captureMoves": 10,
+      "captures": 10,
+      "captured": 14,
+      "finishes": 4,
+      "captureBonuses": 10,
+      "homeBonuses": 3,
+      "sixBonuses": 69
+    },
+    {
+      "rolls": 449,
+      "sixes": 62,
+      "automatic": 0,
+      "manual": 0,
+      "computer": 368,
+      "releases": 28,
+      "distance": 1081,
+      "captureMoves": 11,
+      "captures": 11,
+      "captured": 24,
+      "finishes": 4,
+      "captureBonuses": 11,
+      "homeBonuses": 3,
+      "sixBonuses": 61
+    },
+    {
+      "rolls": 313,
+      "sixes": 46,
+      "automatic": 0,
+      "manual": 0,
+      "computer": 263,
+      "releases": 20,
+      "distance": 821,
+      "captureMoves": 24,
+      "captures": 24,
+      "captured": 16,
+      "finishes": 4,
+      "captureBonuses": 24,
+      "homeBonuses": 3,
+      "sixBonuses": 44
+    },
+    {
+      "rolls": 219,
+      "sixes": 38,
+      "automatic": 0,
+      "manual": 0,
+      "computer": 197,
+      "releases": 10,
+      "distance": 644,
+      "captureMoves": 17,
+      "captures": 17,
+      "captured": 6,
+      "finishes": 4,
+      "captureBonuses": 17,
+      "homeBonuses": 3,
+      "sixBonuses": 34
+    },
+    {
+      "rolls": 480,
+      "sixes": 95,
+      "automatic": 0,
+      "manual": 0,
+      "computer": 452,
+      "releases": 37,
+      "distance": 1421,
+      "captureMoves": 15,
+      "captures": 15,
+      "captured": 33,
+      "finishes": 2,
+      "captureBonuses": 15,
+      "homeBonuses": 2,
+      "sixBonuses": 90
+    },
+    {
+      "rolls": 315,
+      "sixes": 55,
+      "automatic": 0,
+      "manual": 0,
+      "computer": 289,
+      "releases": 22,
+      "distance": 853,
+      "captureMoves": 25,
+      "captures": 25,
+      "captured": 18,
+      "finishes": 4,
+      "captureBonuses": 25,
+      "homeBonuses": 3,
+      "sixBonuses": 48
+    },
+    {
+      "rolls": 326,
+      "sixes": 50,
+      "automatic": 0,
+      "manual": 0,
+      "computer": 292,
+      "releases": 21,
+      "distance": 915,
+      "captureMoves": 41,
+      "captures": 41,
+      "captured": 17,
+      "finishes": 4,
+      "captureBonuses": 41,
+      "homeBonuses": 3,
+      "sixBonuses": 43
+    },
+    {
+      "rolls": 452,
+      "sixes": 75,
+      "automatic": 0,
+      "manual": 0,
+      "computer": 412,
+      "releases": 31,
+      "distance": 1264,
+      "captureMoves": 12,
+      "captures": 12,
+      "captured": 27,
+      "finishes": 4,
+      "captureBonuses": 12,
+      "homeBonuses": 3,
+      "sixBonuses": 70
+    }
+  ],
+  "ranking": [
+    4,
+    6,
+    7,
+    3,
+    1,
+    8,
+    2,
+    5
+  ],
+  "finishes": [
+    {
+      "id": 1,
+      "finished": 4
+    },
+    {
+      "id": 2,
+      "finished": 4
+    },
+    {
+      "id": 3,
+      "finished": 4
+    },
+    {
+      "id": 4,
+      "finished": 4
+    },
+    {
+      "id": 5,
+      "finished": 2
+    },
+    {
+      "id": 6,
+      "finished": 4
+    },
+    {
+      "id": 7,
+      "finished": 4
+    },
+    {
+      "id": 8,
+      "finished": 4
+    }
+  ],
+  "bonusTurns": {
+    "sixBonuses": 459,
+    "captureBonuses": 155,
+    "homeBonuses": 23
+  },
+  "illegalActionsObserved": 0,
+  "career": {
+    "record": {
+      "id": "sess-mx7fxlfs-ff2b64377e3d216a",
+      "completedAt": 1796296586386,
+      "edition": "personal",
+      "ruleset": "traditional-v2",
+      "mode": "classic",
+      "boardId": "octagonal-arena",
+      "boardVersion": 2,
+      "playerCount": 8,
+      "opponents": "medium",
+      "rewardPolicy": 1,
+      "hardAiEligible": false,
+      "rolls": 2938,
+      "seats": [
+        {
+          "rank": 1,
+          "color": "blue",
+          "type": "computer",
+          "profileId": null,
+          "finishes": 4,
+          "captures": 17,
+          "events": {
+            "rolls": 219,
+            "sixes": 38,
+            "automatic": 0,
+            "manual": 0,
+            "computer": 197,
+            "releases": 10,
+            "distance": 644,
+            "captureMoves": 17,
+            "captures": 17,
+            "captured": 6,
+            "finishes": 4,
+            "captureBonuses": 17,
+            "homeBonuses": 3,
+            "sixBonuses": 34
+          },
+          "xp": 0,
+          "unlocks": []
+        },
+        {
+          "rank": 2,
+          "color": "purple",
+          "type": "computer",
+          "profileId": null,
+          "finishes": 4,
+          "captures": 25,
+          "events": {
+            "rolls": 315,
+            "sixes": 55,
+            "automatic": 0,
+            "manual": 0,
+            "computer": 289,
+            "releases": 22,
+            "distance": 853,
+            "captureMoves": 25,
+            "captures": 25,
+            "captured": 18,
+            "finishes": 4,
+            "captureBonuses": 25,
+            "homeBonuses": 3,
+            "sixBonuses": 48
+          },
+          "xp": 0,
+          "unlocks": []
+        },
+        {
+          "rank": 3,
+          "color": "pink",
+          "type": "computer",
+          "profileId": null,
+          "finishes": 4,
+          "captures": 41,
+          "events": {
+            "rolls": 326,
+            "sixes": 50,
+            "automatic": 0,
+            "manual": 0,
+            "computer": 292,
+            "releases": 21,
+            "distance": 915,
+            "captureMoves": 41,
+            "captures": 41,
+            "captured": 17,
+            "finishes": 4,
+            "captureBonuses": 41,
+            "homeBonuses": 3,
+            "sixBonuses": 43
+          },
+          "xp": 0,
+          "unlocks": []
+        },
+        {
+          "rank": 4,
+          "color": "orange",
+          "type": "computer",
+          "profileId": null,
+          "finishes": 4,
+          "captures": 24,
+          "events": {
+            "rolls": 313,
+            "sixes": 46,
+            "automatic": 0,
+            "manual": 0,
+            "computer": 263,
+            "releases": 20,
+            "distance": 821,
+            "captureMoves": 24,
+            "captures": 24,
+            "captured": 16,
+            "finishes": 4,
+            "captureBonuses": 24,
+            "homeBonuses": 3,
+            "sixBonuses": 44
+          },
+          "xp": 0,
+          "unlocks": []
+        },
+        {
+          "rank": 5,
+          "color": "red",
+          "type": "human",
+          "profileId": "profile-04b80287-330e-4143-b272-971ab4bb4fcd",
+          "finishes": 4,
+          "captures": 10,
+          "events": {
+            "rolls": 384,
+            "sixes": 71,
+            "automatic": 228,
+            "manual": 77,
+            "computer": 0,
+            "releases": 18,
+            "distance": 985,
+            "captureMoves": 10,
+            "captures": 10,
+            "captured": 14,
+            "finishes": 4,
+            "captureBonuses": 10,
+            "homeBonuses": 3,
+            "sixBonuses": 69
+          },
+          "xp": 60,
+          "unlocks": [
+            "first-match",
+            "capture-ten"
+          ]
+        },
+        {
+          "rank": 6,
+          "color": "teal",
+          "type": "computer",
+          "profileId": null,
+          "finishes": 4,
+          "captures": 12,
+          "events": {
+            "rolls": 452,
+            "sixes": 75,
+            "automatic": 0,
+            "manual": 0,
+            "computer": 412,
+            "releases": 31,
+            "distance": 1264,
+            "captureMoves": 12,
+            "captures": 12,
+            "captured": 27,
+            "finishes": 4,
+            "captureBonuses": 12,
+            "homeBonuses": 3,
+            "sixBonuses": 70
+          },
+          "xp": 0,
+          "unlocks": []
+        },
+        {
+          "rank": 7,
+          "color": "green",
+          "type": "computer",
+          "profileId": null,
+          "finishes": 4,
+          "captures": 11,
+          "events": {
+            "rolls": 449,
+            "sixes": 62,
+            "automatic": 0,
+            "manual": 0,
+            "computer": 368,
+            "releases": 28,
+            "distance": 1081,
+            "captureMoves": 11,
+            "captures": 11,
+            "captured": 24,
+            "finishes": 4,
+            "captureBonuses": 11,
+            "homeBonuses": 3,
+            "sixBonuses": 61
+          },
+          "xp": 0,
+          "unlocks": []
+        },
+        {
+          "rank": 8,
+          "color": "yellow",
+          "type": "computer",
+          "profileId": null,
+          "finishes": 2,
+          "captures": 15,
+          "events": {
+            "rolls": 480,
+            "sixes": 95,
+            "automatic": 0,
+            "manual": 0,
+            "computer": 452,
+            "releases": 37,
+            "distance": 1421,
+            "captureMoves": 15,
+            "captures": 15,
+            "captured": 33,
+            "finishes": 2,
+            "captureBonuses": 15,
+            "homeBonuses": 2,
+            "sixBonuses": 90
+          },
+          "xp": 0,
+          "unlocks": []
+        }
+      ]
+    },
+    "profile": {
+      "id": "profile-04b80287-330e-4143-b272-971ab4bb4fcd",
+      "name": "Arena QA",
+      "createdAt": 1796295451344,
+      "avatar": "red",
+      "xp": 60,
+      "achievements": [
+        "first-match",
+        "capture-ten"
+      ],
+      "totals": {
+        "matches": 1,
+        "wins": 0,
+        "ranks": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "captures": 10,
+        "finishes": 4,
+        "trackedMatches": 1,
+        "events": {
+          "rolls": 384,
+          "sixes": 71,
+          "automatic": 228,
+          "manual": 77,
+          "computer": 0,
+          "releases": 18,
+          "distance": 0,
+          "captureMoves": 10,
+          "captures": 10,
+          "captured": 14,
+          "finishes": 4,
+          "captureBonuses": 10,
+          "homeBonuses": 3,
+          "sixBonuses": 69
+        },
+        "fastestWinRolls": null
+      },
+      "categories": {
+        "traditional-v2/classic/medium/8": {
+          "matches": 1,
+          "wins": 0,
+          "ranks": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "captures": 10,
+          "finishes": 4,
+          "trackedMatches": 1,
+          "events": {
+            "rolls": 384,
+            "sixes": 71,
+            "automatic": 228,
+            "manual": 77,
+            "computer": 0,
+            "releases": 18,
+            "distance": 985,
+            "captureMoves": 10,
+            "captures": 10,
+            "captured": 14,
+            "finishes": 4,
+            "captureBonuses": 10,
+            "homeBonuses": 3,
+            "sixBonuses": 69
+          },
+          "fastestWinRolls": null
+        }
+      },
+      "streak": {
+        "current": 0,
+        "best": 0,
+        "partial": false
+      }
+    }
+  },
+  "uninterruptedProcess": true,
+  "input": {
+    "acceleratedBotPresentationPauses": 4827,
+    "humanRollClicks": 384,
+    "humanMoveClicks": 77,
+    "acceptedHumanRolls": 384,
+    "acceptedHumanMoves": 77,
+    "animationQuality": "REDUCED_MOTION",
+    "originalDiceSource": true
+  }
+}

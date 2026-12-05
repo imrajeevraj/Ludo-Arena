@@ -48,3 +48,16 @@ The versioned game state is stored in LocalStorage and validated when restored. 
 - `src/app/features/game`: board, player-panel, and dice components
 - `src/app/app.ts`: setup, turn lifecycle, settings, and save/restore
 - `public/manifest.webmanifest`, `ngsw-config.json`: install and offline configuration
+
+## Android beta
+
+The Android edition packages the same Angular game and works offline from its first launch. Android uses private checkpoint files. Browser and PWA saves stay in the browser that created them.
+
+Use Node 20.20, JDK 21, Android SDK platform 36 and build tools 36.1.0. Set JAVA_HOME and ANDROID_HOME to the installed tool directories. From the repository root run the following commands.
+
+```shell
+npm ci
+npm run android:build:debug
+```
+
+The debug APK is exported to dist/android-artifacts. With an Android test device selected, npm run android:run builds, syncs and launches the app. The commands npm run android:build:release and npm run android:bundle produce the release APK and AAB. These are unsigned unless all four LUDO_UPLOAD signing variables reference authorized credentials. See the [Phase 06 report](audit/phase-06/27_PHASE_06_FINAL_REPORT.md) for exact artifacts, checksums and qualification results.

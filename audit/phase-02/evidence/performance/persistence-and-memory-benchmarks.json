@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "1.0.0",
+  "environment": {
+    "nodeVersion": "v20.20.0",
+    "platform": "win32",
+    "arch": "x64",
+    "cpuModel": "13th Gen Intel(R) Core(TM) i5-13420H",
+    "logicalCores": 12,
+    "totalMemoryGiB": 15.71
+  },
+  "snapshotSizeGrowth": {
+    "initial_0_turns": {
+      "turnCount": 0,
+      "turnHistoryLength": 0,
+      "diceHistoryLength": 0,
+      "serializedBytes": 1241
+    },
+    "at_250_turns": {
+      "turnCount": 250,
+      "turnHistoryLength": 250,
+      "diceHistoryLength": 250,
+      "serializedBytes": 17001
+    },
+    "at_1000_turns": {
+      "turnCount": 1000,
+      "turnHistoryLength": 250,
+      "diceHistoryLength": 250,
+      "serializedBytes": 17005
+    },
+    "at_10000_turns": {
+      "turnCount": 10000,
+      "turnHistoryLength": 250,
+      "diceHistoryLength": 250,
+      "serializedBytes": 17013
+    }
+  },
+  "boundedPayloadVerified": true,
+  "latencyBenchmarks1000Ops": {
+    "snapshotSerialization": {
+      "samples": 1000,
+      "p50Ms": 0.2702,
+      "p95Ms": 0.8232,
+      "p99Ms": 1.4123,
+      "maxMs": 3.8857,
+      "targetP95Ms": 10,
+      "meetsTarget": true
+    },
+    "snapshotValidation": {
+      "samples": 1000,
+      "p50Ms": 0.0912,
+      "p95Ms": 0.2622,
+      "p99Ms": 0.5809,
+      "maxMs": 1.9725,
+      "targetP95Ms": 10,
+      "meetsTarget": true
+    },
+    "normalSaveOperation": {
+      "samples": 1000,
+      "p50Ms": 0.3515,
+      "p95Ms": 1.0352,
+      "p99Ms": 2.0308,
+      "maxMs": 3.3292,
+      "targetP95Ms": 50,
+      "meetsTarget": true
+    },
+    "matchHydrationExcludingRender": {
+      "samples": 1000,
+      "p50Ms": 0.3937,
+      "p95Ms": 1.1404,
+      "p99Ms": 1.916,
+      "maxMs": 4.084,
+      "targetP95Ms": 50,
+      "meetsTarget": true
+    },
+    "v1ToV2Migration": {
+      "samples": 1000,
+      "p50Ms": 0.071,
+      "p95Ms": 0.6172,
+      "p99Ms": 1.1041,
+      "maxMs": 1.8533,
+      "targetP95Ms": 50,
+      "meetsTarget": true
+    }
+  },
+  "stressVerification": {
+    "newGameReplayResetCycles": 100,
+    "sequentialHistoryUpdates": 10000,
+    "postResetDiceHistoryLength": 0,
+    "postResetTurnHistoryLength": 0,
+    "heapBeforeCyclesBytes": 19729336,
+    "heapAfterCyclesBytes": 13169056,
+    "heapDeltaKiB": -6406.52,
+    "storageFaultRecoveryCycles": 200,
+    "resurrectedDeletedSaves": 0,
+    "multiTabStaleRaceAttempts": 200,
+    "staleSessionWritesAccepted": 0
+  },
+  "boardGeometrySanity": {
+    "commonPathLength": 52,
+    "safeSquaresCount": 8,
+    "startOffsets": {
+      "red": 0,
+      "green": 13,
+      "yellow": 26,
+      "blue": 39
+    }
+  }
+}

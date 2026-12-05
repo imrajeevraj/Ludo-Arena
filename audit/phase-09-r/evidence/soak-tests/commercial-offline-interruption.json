@@ -1,0 +1,37 @@
+﻿{
+    "observedAt":  "2026-12-04T11:01:07.0467585+05:30",
+    "status":  "FAIL",
+    "classification":  "Interrupted host run",
+    "processPresent":  false,
+    "terminalReceiptPresent":  false,
+    "lastHeartbeat":  {
+                          "edition":  "commercial",
+                          "mode":  "offline",
+                          "status":  "RUNNING",
+                          "requiredMs":  28800000,
+                          "elapsedMs":  26320314,
+                          "timestamp":  "2026-12-04T03:34:21.460Z",
+                          "totals":  {
+                                         "completedMatches":  26,
+                                         "restarts":  26,
+                                         "savedAndResumed":  390,
+                                         "foregrounds":  0,
+                                         "rolls":  34976,
+                                         "captures":  1477
+                                     },
+                          "currentRolls":  142,
+                          "browserVersion":  "159.0.8154.6"
+                      },
+    "hostPowerEvent":  {
+                           "provider":  "Microsoft-Windows-Power-Troubleshooter",
+                           "eventId":  1,
+                           "observedAt":  "2026-12-04T09:05:34.2466568+05:30",
+                           "times":  {
+                                         "SleepTime":  "2026-12-04T03:35:06.3319947Z",
+                                         "WakeTime":  "2026-12-04T03:35:34.0293676Z"
+                                     }
+                       },
+    "archiveSha256":  "dcabc8d1344c57e1952eda65a080fd45a4465a44e2f62e1db5558da239b789b9",
+    "sourceCommit":  "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
+    "requiredAction":  "Fresh continuous run of 28800 seconds"
+}

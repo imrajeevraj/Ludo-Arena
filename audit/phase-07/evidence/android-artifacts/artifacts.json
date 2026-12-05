@@ -1,0 +1,62 @@
+{
+  "baseline": "bb0ab33fc402fbf1e35a3506469e1cddf9b51f0c",
+  "workingTreeDirtyAtBuild": true,
+  "artifacts": {
+    "personal": {
+      "applicationId": "com.smvmsoftware.ludoarena",
+      "files": [
+        {
+          "path": "dist/phase07-final-android-artifacts/personal/LudoArena-1.0.0-beta.1-debug.apk",
+          "sha256": "457afee234e04b5c0eb59758324fbe56ea23285eab8024e7ef97357c913fc905",
+          "bytes": 4329736,
+          "badging": "evidence/android-artifacts/personal-LudoArena-1.0.0-beta.1-debug-badging.txt",
+          "signature": "evidence/android-artifacts/personal-LudoArena-1.0.0-beta.1-debug-signature.txt",
+          "signing": "debug-signed"
+        },
+        {
+          "path": "dist/phase07-final-android-artifacts/personal/LudoArena-1.0.0-beta.1-release-unsigned.apk",
+          "sha256": "fa1c632ac8db626f36a0612030e07f3796c3d18f8db28a3394124d147c05bd8a",
+          "bytes": 3374570,
+          "badging": "evidence/android-artifacts/personal-LudoArena-1.0.0-beta.1-release-unsigned-badging.txt",
+          "signature": "evidence/android-artifacts/personal-LudoArena-1.0.0-beta.1-release-unsigned-signature.txt",
+          "signing": "unsigned"
+        },
+        {
+          "path": "dist/phase07-final-android-artifacts/personal/LudoArena-1.0.0-beta.1-release.aab",
+          "sha256": "4c6ad59183999d75aa7007239c29427711baed594659468eefdfc0f5ab08e402",
+          "bytes": 3246839,
+          "manifest": "evidence/android-artifacts/personal-aab-manifest.json",
+          "signing": "unsigned"
+        }
+      ]
+    },
+    "commercial": {
+      "applicationId": "com.smvmsoftware.ludoarena.commercial",
+      "files": [
+        {
+          "path": "dist/phase07-final-android-artifacts/commercial/LudoArena-1.0.0-beta.1-debug.apk",
+          "sha256": "995959a3ba13de8c6faa2f5d68ef570637fe1b815f038499c57e2615ecc7e5eb",
+          "bytes": 4329612,
+          "badging": "evidence/android-artifacts/commercial-LudoArena-1.0.0-beta.1-debug-badging.txt",
+          "signature": "evidence/android-artifacts/commercial-LudoArena-1.0.0-beta.1-debug-signature.txt",
+          "signing": "debug-signed"
+        },
+        {
+          "path": "dist/phase07-final-android-artifacts/commercial/LudoArena-1.0.0-beta.1-release-unsigned.apk",
+          "sha256": "decbfeb9566f7d3576c3b628cd7715012e02b591ec57c0137baf39eba7d36b05",
+          "bytes": 3374486,
+          "badging": "evidence/android-artifacts/commercial-LudoArena-1.0.0-beta.1-release-unsigned-badging.txt",
+          "signature": "evidence/android-artifacts/commercial-LudoArena-1.0.0-beta.1-release-unsigned-signature.txt",
+          "signing": "unsigned"
+        },
+        {
+          "path": "dist/phase07-final-android-artifacts/commercial/LudoArena-1.0.0-beta.1-release.aab",
+          "sha256": "80642cf1b384a7f32369173d3ef582640ec9e934b60d21a6f2a756089cc19518",
+          "bytes": 3246753,
+          "manifest": "evidence/android-artifacts/commercial-aab-manifest.json",
+          "signing": "unsigned"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "warningBudgetKB": 500,
+  "preferredKB": 480,
+  "stretchKB": 470,
+  "bundles": {
+    "personal": {
+      "before": {
+        "displayedInitialKB": 496.23,
+        "initialBytes": 496231,
+        "appJavaScriptAndCssBytes": 536450,
+        "totalOutputBytes": 869715,
+        "lazyJavaScriptAndCssBytes": 40219
+      },
+      "after": {
+        "displayedInitialKB": 497.35,
+        "initialBytes": 497354,
+        "appJavaScriptAndCssBytes": 544578,
+        "totalOutputBytes": 877943,
+        "lazyJavaScriptAndCssBytes": 47224
+      }
+    },
+    "commercial": {
+      "before": {
+        "displayedInitialKB": 495.82,
+        "initialBytes": 495819,
+        "appJavaScriptAndCssBytes": 536038,
+        "totalOutputBytes": 869303,
+        "lazyJavaScriptAndCssBytes": 40219
+      },
+      "after": {
+        "displayedInitialKB": 496.94,
+        "initialBytes": 496942,
+        "appJavaScriptAndCssBytes": 544166,
+        "totalOutputBytes": 877531,
+        "lazyJavaScriptAndCssBytes": 47224
+      }
+    }
+  },
+  "hostP95Ms": {
+    "accountingReducer": 0.027400000000056934,
+    "lookup": 0.0009000000027299393,
+    "cachedTotalsRead": 0.00020000000222353265,
+    "sampleHistoryFilter": 0.015300000000024738
+  },
+  "postGcHeapBytes": [
+    5514504,
+    5516448,
+    5566768,
+    5563112,
+    5541152,
+    5509232,
+    5561472,
+    5561232,
+    5564256,
+    5561528
+  ],
+  "browserTimings": {
+    "personal": {
+      "afterWriterReleaseToReadBackMs": 45.095400000000154,
+      "firstOfflineCareerReadyMs": 128.26609999999891,
+      "quotaRetryToReadBackMs": 136.44989999999962
+    },
+    "commercial": {
+      "afterWriterReleaseToReadBackMs": 173.89240000000063,
+      "firstOfflineCareerReadyMs": 125.08250000000044,
+      "quotaRetryToReadBackMs": 236.02019999999902
+    }
+  },
+  "inheritedNativeFrameP95Ms": 83.3,
+  "referenceFrameP95Ms": 20
+}

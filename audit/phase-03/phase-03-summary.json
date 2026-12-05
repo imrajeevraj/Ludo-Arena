@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "Ludo Arena",
+  "organization": "SMVM Software",
+  "phase": "Phase 03 — Computer AI 2.0",
+  "status": "COMPLETE",
+  "phase04AuthorizationReady": true,
+  "branch": "feature/phase-03-computer-ai-2",
+  "baselineCommit": "05d63bb63090411b81225ce9782077940213462e",
+  "originalMainCommit": "efbc038009f891fa463a60f184ae7afaa676abb5",
+  "scorecard": {
+    "phase00Pct": 53.75,
+    "phase01Pct": 75.00,
+    "phase02Pct": 83.00,
+    "phase03Pct": 84.50,
+    "phase03DeltaPct": 1.50,
+    "maturityClassification": "AI-Hardened Beta Candidate (Core Engine, Persistence & Tactical AI 2.0 Complete)",
+    "categories": [
+      { "name": "Architecture and maintainability", "weight": 10.0, "earned": 9.00, "delta": 0.50 },
+      { "name": "Core game engine", "weight": 18.0, "earned": 17.50, "delta": 0.00 },
+      { "name": "Dice probability and integrity", "weight": 8.0, "earned": 8.00, "delta": 0.00 },
+      { "name": "Computer AI", "weight": 7.0, "earned": 6.85, "delta": 0.60 },
+      { "name": "Animation system", "weight": 10.0, "earned": 9.25, "delta": 0.00 },
+      { "name": "UI/UX and accessibility", "weight": 10.0, "earned": 5.00, "delta": 0.00 },
+      { "name": "Persistence and state integrity", "weight": 8.0, "earned": 8.00, "delta": 0.00 },
+      { "name": "Security", "weight": 7.0, "earned": 6.00, "delta": 0.25 },
+      { "name": "Testing and quality assurance", "weight": 8.0, "earned": 7.90, "delta": 0.15 },
+      { "name": "PWA and offline support", "weight": 4.0, "earned": 3.00, "delta": 0.00 },
+      { "name": "Native Android readiness", "weight": 6.0, "earned": 1.50, "delta": 0.00 },
+      { "name": "CI/CD and release engineering", "weight": 4.0, "earned": 2.50, "delta": 0.00 }
+    ]
+  },
+  "verificationHighlights": {
+    "testSuitesPassed": 38,
+    "testsPassed": 155,
+    "testsFailed": 0,
+    "coverage": {
+      "statementsPct": 92.84,
+      "branchesPct": 88.05,
+      "functionsPct": 90.34,
+      "linesPct": 94.55
+    },
+    "productionBuild": {
+      "initialRawKB": 496.14,
+      "initialTransferKB": 123.77,
+      "budgetWarnKB": 500.0,
+      "warnings": 0,
+      "errors": 0,
+      "lazyChunks": 4
+    },
+    "differentialVerification": {
+      "reachableStates": 52079,
+      "hypotheticalDiceChecks": 312474,
+      "mismatches": 0
+    },
+    "tournaments70k": {
+      "matchesCompleted": 70000,
+      "invalidMoves": 0,
+      "stalledMatches": 0,
+      "mediumVsEasyPct": 85.84,
+      "hardVsMediumPct": 62.23,
+      "hardVsOriginalHardPct": 82.99,
+      "optionalExpertVsHardPct": 48.27,
+      "expertDisposition": "DEFERRED_NOT_SHIPPED"
+    },
+    "performanceBenchmark": {
+      "legalMoveEvaluations": 113976,
+      "advancedDecisions": 10000,
+      "cancellationCyclesPassed": 200,
+      "invalidDecisions": 0,
+      "p95Ms": {
+        "easy": 0.0342,
+        "medium": 0.3323,
+        "hard": 0.3980,
+        "expert": 2.4428
+      }
+    },
+    "regressionReVerification": {
+      "diceRolls1_8M": "16/16 PASS",
+      "regressionMatches70k": "70000/70000 PASS (0 violations)",
+      "persistenceRoundTrips": "187762/187762 PASS (0 failures)",
+      "browserE2E": "3/3 workflows PASS (Chrome 158.0.8127.37, 0 page errors)"
+    }
+  }
+}

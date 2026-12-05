@@ -1,0 +1,34 @@
+﻿personal debug 2B7FF0485A2DAAAB1F0970D50383F721ECCF540C510010F046344ADBB59E3512
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+personal release 8F7ABD9C901941693AB82BA1011B6CC35418AA4A154051FC0AD13E207A0AF9E4
+DOES NOT VERIFY
+ERROR: Missing META-INF/MANIFEST.MF
+personal bundle BE5F93BD7D149AEAC1F24E847E08725AF41BD98EDA86C40B3F40263AED08ECEF
+
+no manifest.
+
+jar is unsigned.
+commercial debug 8C58A6633BE3C73B6864F843C87EA0CE0D10292A7EE5076A518FF6E39FBF6B04
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+commercial release 294A74EB109110B6234F72F1ADDF07AD15B296ED65454AED81AAEA0A1B6EA1E0
+DOES NOT VERIFY
+ERROR: Missing META-INF/MANIFEST.MF
+commercial bundle C676F446096F89D3FF8586C88EC2D2C4FB077669A53103DAC870AF6FB6AA9701
+
+no manifest.
+
+jar is unsigned.

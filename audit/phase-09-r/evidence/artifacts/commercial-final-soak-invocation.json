@@ -1,0 +1,11 @@
+﻿{
+    "ed":  "commercial",
+    "mode":  "offline",
+    "durationSeconds":  28800,
+    "startedAt":  "2026-12-04T01:45:39.8420891+05:30",
+    "pid":  27456,
+    "archiveSha256":  "dcabc8d1344c57e1952eda65a080fd45a4465a44e2f62e1db5558da239b789b9",
+    "manifestSha256":  "3de8b8c7d0c29e4be905ea9ed00b92120fa1db51445a6beb94a8beac5c141483",
+    "sourceCommit":  "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
+    "log":  "dist/phase09r-final-commercial-offline.ndjson"
+}

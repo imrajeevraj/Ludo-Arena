@@ -1,0 +1,532 @@
+Automatically searching for and using Vitest configuration file.
+> Building...
+√ Building...
+Initial chunk files                                                                | Names                                                                           |  Raw size
+chunk-BO5CZGGZ.js                                                                  | -                                                                               | 250.22 kB |
+chunk-NMQDDJT5.js                                                                  | -                                                                               | 124.96 kB |
+chunk-2AUA2RBM.js                                                                  | -                                                                               |  96.43 kB |
+chunk-LYL37332.js                                                                  | -                                                                               |  49.04 kB |
+chunk-EBFPS5VU.js                                                                  | -                                                                               |  31.12 kB |
+styles.css                                                                         | styles                                                                          |  30.75 kB |
+chunk-G6SYZUQM.js                                                                  | -                                                                               |  29.98 kB |
+chunk-ESAGDFJJ.js                                                                  | -                                                                               |  27.05 kB |
+chunk-EOUJQOMV.js                                                                  | -                                                                               |  23.54 kB |
+chunk-EPCWNJ2J.js                                                                  | -                                                                               |  23.27 kB |
+chunk-INIVJ35Q.js                                                                  | -                                                                               |  18.25 kB |
+spec-app-core-persistence-game-save-v2-validator.js                                | spec-app-core-persistence-game-save-v2-validator                                |  17.24 kB |
+chunk-JM5OIM44.js                                                                  | -                                                                               |  16.97 kB |
+chunk-PPZQSOCF.js                                                                  | -                                                                               |  14.54 kB |
+chunk-XYFD377H.js                                                                  | -                                                                               |  13.70 kB |
+spec-tests-regression-ui-compatibility-phase01-compatibility.regression.js         | spec-tests-regression-ui-compatibility-phase01-compatibility.regression         |  13.64 kB |
+chunk-KGUTZJIC.js                                                                  | -                                                                               |  13.07 kB |
+chunk-7QO3EORR.js                                                                  | -                                                                               |  12.44 kB |
+spec-tests-regression-persistence-session-lifecycle.regression.js                  | spec-tests-regression-persistence-session-lifecycle.regression                  |  12.23 kB |
+spec-app-core-persistence-game-save-migrator.js                                    | spec-app-core-persistence-game-save-migrator                                    |  12.08 kB |
+spec-app-core-platform-storage-native-storage-adapter.js                           | spec-app-core-platform-storage-native-storage-adapter                           |  11.51 kB |
+chunk-6UJ3OVCT.js                                                                  | -                                                                               |  11.46 kB |
+chunk-YWCHTD4Z.js                                                                  | -                                                                               |  11.43 kB |
+spec-tests-regression-ui-compatibility-design-system-and-responsive.js             | spec-tests-regression-ui-compatibility-design-system-and-responsive             |  11.22 kB |
+spec-tests-regression-ai-ai-session-isolation.regression.js                        | spec-tests-regression-ai-ai-session-isolation.regression                        |  11.13 kB |
+spec-app-shared-directives-dialog-focus.regression.js                              | spec-app-shared-directives-dialog-focus.regression                              |  11.12 kB |
+chunk-PDSEWHAZ.js                                                                  | -                                                                               |  10.86 kB |
+chunk-FIP6CQNK.js                                                                  | -                                                                               |  10.70 kB |
+spec-app-core-animation-phase-07e-milestone-a.js                                   | spec-app-core-animation-phase-07e-milestone-a                                   |  10.51 kB |
+chunk-S64TE4XW.js                                                                  | -                                                                               |  10.50 kB |
+spec-app-core-services-animation-engine.js                                         | spec-app-core-services-animation-engine                                         |   9.89 kB |
+chunk-O6HKY6C3.js                                                                  | -                                                                               |   9.87 kB |
+spec-app-core-career-career.js                                                     | spec-app-core-career-career                                                     |   9.63 kB |
+spec-tests-regression-ai-ai-persistence-compatibility.regression.js                | spec-tests-regression-ai-ai-persistence-compatibility.regression                |   9.48 kB |
+spec-app-core-services-token-path-animation.js                                     | spec-app-core-services-token-path-animation                                     |   9.38 kB |
+spec-tests-regression-ui-compatibility-theme-and-session-ux.js                     | spec-tests-regression-ui-compatibility-theme-and-session-ux                     |   9.26 kB |
+chunk-6W4ISEJG.js                                                                  | -                                                                               |   9.00 kB |
+chunk-5K3LTRGL.js                                                                  | -                                                                               |   8.97 kB |
+spec-tests-regression-animation-recovery-rec020-background-lifecycle.regression.js | spec-tests-regression-animation-recovery-rec020-background-lifecycle.regression |   8.69 kB |
+chunk-KXCJ6RDS.js                                                                  | -                                                                               |   8.69 kB |
+spec-app-core-engine-expanded-arenas.js                                            | spec-app-core-engine-expanded-arenas                                            |   8.59 kB |
+chunk-L65Y4OV5.js                                                                  | -                                                                               |   8.55 kB |
+spec-tests-regression-persistence-multi-tab-persistence.regression.js              | spec-tests-regression-persistence-multi-tab-persistence.regression              |   8.53 kB |
+chunk-ZOORFGBK.js                                                                  | -                                                                               |   8.44 kB |
+spec-tests-regression-persistence-persistence-integrity.regression.js              | spec-tests-regression-persistence-persistence-integrity.regression              |   8.23 kB |
+spec-tests-regression-animation-recovery-animation-recovery.regression.js          | spec-tests-regression-animation-recovery-animation-recovery.regression          |   8.10 kB |
+spec-tests-regression-dice-validation-dice-validation.regression.js                | spec-tests-regression-dice-validation-dice-validation.regression                |   7.98 kB |
+spec-app-core-ai-engine-threat-analyzer.js                                         | spec-app-core-ai-engine-threat-analyzer                                         |   7.79 kB |
+chunk-54QGK7DU.js                                                                  | -                                                                               |   7.61 kB |
+chunk-PKI374P2.js                                                                  | -                                                                               |   7.58 kB |
+spec-app-core-state-game-session.facade.js                                         | spec-app-core-state-game-session.facade                                         |   7.47 kB |
+spec-app-core-engine-game-save-validator.js                                        | spec-app-core-engine-game-save-validator                                        |   7.08 kB |
+spec-app-core-animation-animation-scheduler.js                                     | spec-app-core-animation-animation-scheduler                                     |   7.03 kB |
+spec-app-core-ai-strategies-expert-strategy.js                                     | spec-app-core-ai-strategies-expert-strategy                                     |   7.02 kB |
+chunk-ZD65VXAW.js                                                                  | -                                                                               |   6.96 kB |
+spec-tests-regression-android-android-session-recovery.regression.js               | spec-tests-regression-android-android-session-recovery.regression               |   6.85 kB |
+chunk-KYHTPQ3B.js                                                                  | -                                                                               |   6.78 kB |
+spec-app-core-engine-game-engine.js                                                | spec-app-core-engine-game-engine                                                |   6.75 kB |
+chunk-YFTMCBEQ.js                                                                  | -                                                                               |   6.72 kB |
+spec-app-core-persistence-storage-adapter.js                                       | spec-app-core-persistence-storage-adapter                                       |   6.52 kB |
+chunk-ZBSBVMDH.js                                                                  | -                                                                               |   6.38 kB |
+chunk-YXMYYFAK.js                                                                  | -                                                                               |   6.30 kB |
+spec-app-core-persistence-resilient-storage.adapter.js                             | spec-app-core-persistence-resilient-storage.adapter                             |   6.26 kB |
+spec-app-features-game-game-board-geometry.js                                      | spec-app-features-game-game-board-geometry                                      |   6.22 kB |
+spec-app-core-career-career-qualification.js                                       | spec-app-core-career-career-qualification                                       |   6.14 kB |
+spec-tests-regression-animation-recovery-rec026-board-optimization.regression.js   | spec-tests-regression-animation-recovery-rec026-board-optimization.regression   |   6.12 kB |
+spec-app-core-platform-navigation-android-back-navigation.js                       | spec-app-core-platform-navigation-android-back-navigation                       |   6.12 kB |
+chunk-EQ2OPFWH.js                                                                  | -                                                                               |   5.96 kB |
+spec-app-core-engine-traditional-rules.js                                          | spec-app-core-engine-traditional-rules                                          |   5.89 kB |
+spec-app-core-ai-simulation-simulation-engine.js                                   | spec-app-core-ai-simulation-simulation-engine                                   |   5.87 kB |
+spec-tests-regression-bot-authorization-bot-authorization.regression.js            | spec-tests-regression-bot-authorization-bot-authorization.regression            |   5.81 kB |
+chunk-HIQF37BH.js                                                                  | -                                                                               |   5.80 kB |
+spec-app-core-platform-system-ui-android-insets.js                                 | spec-app-core-platform-system-ui-android-insets                                 |   5.64 kB |
+spec-app-core-platform-storage-native-migration.js                                 | spec-app-core-platform-storage-native-migration                                 |   5.62 kB |
+spec-app-core-platform-storage-native-checkpoint-durability.js                     | spec-app-core-platform-storage-native-checkpoint-durability                     |   5.61 kB |
+spec-tests-regression-persistence-checkpoint-recovery.regression.js                | spec-tests-regression-persistence-checkpoint-recovery.regression                |   5.60 kB |
+chunk-26HFFIXX.js                                                                  | -                                                                               |   5.58 kB |
+spec-tests-regression-android-android-permission-verification.js                   | spec-tests-regression-android-android-permission-verification                   |   5.12 kB |
+spec-tests-regression-turn-management-turn-management.regression.js                | spec-tests-regression-turn-management-turn-management.regression                |   5.06 kB |
+spec-app-core-services-pwa-installation.js                                         | spec-app-core-services-pwa-installation                                         |   5.04 kB |
+chunk-UU6YZVKP.js                                                                  | -                                                                               |   5.00 kB |
+spec-app-core-ai-engine-move-evaluator.js                                          | spec-app-core-ai-engine-move-evaluator                                          |   4.94 kB |
+spec-app-core-platform-lifecycle-android-lifecycle.js                              | spec-app-core-platform-lifecycle-android-lifecycle                              |   4.92 kB |
+spec-app-core-ai-engine-ai-state-snapshot.js                                       | spec-app-core-ai-engine-ai-state-snapshot                                       |   4.90 kB |
+spec-app-core-ai-strategies-hard-strategy.js                                       | spec-app-core-ai-strategies-hard-strategy                                       |   4.89 kB |
+chunk-RSTWSNOR.js                                                                  | -                                                                               |   4.75 kB |
+spec-tests-regression-ui-compatibility-keyboard-gameplay.regression.js             | spec-tests-regression-ui-compatibility-keyboard-gameplay.regression             |   4.75 kB |
+spec-tests-regression-player-ranking-player-ranking.regression.js                  | spec-tests-regression-player-ranking-player-ranking.regression                  |   4.72 kB |
+spec-app-core-animation-dice-orientation.js                                        | spec-app-core-animation-dice-orientation                                        |   4.60 kB |
+spec-app-core-ai-services-ai-performance.js                                        | spec-app-core-ai-services-ai-performance                                        |   4.41 kB |
+chunk-BKZNK52Y.js                                                                  | -                                                                               |   4.33 kB |
+spec-app-app.js                                                                    | spec-app-app                                                                    |   4.31 kB |
+chunk-OWPNXCNR.js                                                                  | -                                                                               |   4.29 kB |
+chunk-YJCJTXVM.js                                                                  | -                                                                               |   4.25 kB |
+spec-app-core-ai-simulation-ai-differential.js                                     | spec-app-core-ai-simulation-ai-differential                                     |   4.23 kB |
+chunk-BYMVW5IO.js                                                                  | -                                                                               |   4.14 kB |
+spec-app-core-services-preferences.service.js                                      | spec-app-core-services-preferences.service                                      |   4.10 kB |
+spec-app-core-ai-engine-board-analyzer.js                                          | spec-app-core-ai-engine-board-analyzer                                          |   4.06 kB |
+chunk-DRPZBDRN.js                                                                  | -                                                                               |   4.04 kB |
+spec-app-core-platform-platform-detection.js                                       | spec-app-core-platform-platform-detection                                       |   4.04 kB |
+spec-app-features-game-player-panel.js                                             | spec-app-features-game-player-panel                                             |   3.92 kB |
+chunk-KBOSLWLN.js                                                                  | -                                                                               |   3.70 kB |
+spec-app-core-platform-feedback-haptic-feedback.js                                 | spec-app-core-platform-feedback-haptic-feedback                                 |   3.69 kB |
+spec-tests-regression-animation-recovery-animation-ai-coordination.regression.js   | spec-tests-regression-animation-recovery-animation-ai-coordination.regression   |   3.67 kB |
+spec-app-core-platform-storage-native-storage-ordering.js                          | spec-app-core-platform-storage-native-storage-ordering                          |   3.47 kB |
+spec-app-core-animation-animation-clock.js                                         | spec-app-core-animation-animation-clock                                         |   3.38 kB |
+chunk-TVRFNTVC.js                                                                  | -                                                                               |   3.30 kB |
+spec-app-core-ai-strategies-medium-strategy.js                                     | spec-app-core-ai-strategies-medium-strategy                                     |   3.29 kB |
+spec-app-core-state-game-session.store.js                                          | spec-app-core-state-game-session.store                                          |   3.25 kB |
+spec-tests-simulation-full-match-full-match.simulation.js                          | spec-tests-simulation-full-match-full-match.simulation                          |   2.85 kB |
+spec-app-core-ai-strategies-easy-strategy.js                                       | spec-app-core-ai-strategies-easy-strategy                                       |   2.66 kB |
+spec-app-core-engine-board-geometry.js                                             | spec-app-core-engine-board-geometry                                             |   2.61 kB |
+spec-app-core-platform-feedback-native-audio-lifecycle.js                          | spec-app-core-platform-feedback-native-audio-lifecycle                          |   2.59 kB |
+spec-app-core-platform-pwa-platform-pwa-isolation.js                               | spec-app-core-platform-pwa-platform-pwa-isolation                               |   2.44 kB |
+spec-app-core-ai-engine-probability-analyzer.js                                    | spec-app-core-ai-engine-probability-analyzer                                    |   2.36 kB |
+spec-tests-simulation-dice-distribution-dice-distribution.simulation.js            | spec-tests-simulation-dice-distribution-dice-distribution.simulation            |   2.34 kB |
+spec-app-core-animation-easing.js                                                  | spec-app-core-animation-easing                                                  |   2.28 kB |
+chunk-IPHL67CI.js                                                                  | -                                                                               |   2.06 kB |
+chunk-JYYJ6VDN.js                                                                  | -                                                                               |   1.98 kB |
+chunk-XPZNXV7U.js                                                                  | -                                                                               |   1.92 kB |
+chunk-E6TY2U3P.js                                                                  | -                                                                               |   1.77 kB |
+chunk-7GDIZZTW.js                                                                  | -                                                                               |   1.75 kB |
+chunk-BGXARINJ.js                                                                  | -                                                                               |   1.73 kB |
+chunk-EY3T4KH4.js                                                                  | -                                                                               |   1.53 kB |
+spec-app-features-game-winner-celebration.component.js                             | spec-app-features-game-winner-celebration.component                             |   1.52 kB |
+chunk-RDKX7HGX.js                                                                  | -                                                                               |   1.41 kB |
+spec-app-core-services-game-persistence.service.js                                 | spec-app-core-services-game-persistence.service                                 |   1.37 kB |
+init-testbed.js                                                                    | init-testbed                                                                    |   1.21 kB |
+vitest-mock-patch.js                                                               | vitest-mock-patch                                                               | 974 bytes |
+chunk-QNQUK6XO.js                                                                  | -                                                                               | 848 bytes |
+chunk-IAEDXVWY.js                                                                  | -                                                                               | 767 bytes |
+chunk-XBZBSRPO.js                                                                  | -                                                                               | 457 bytes |
+chunk-HV6YFIWL.js                                                                  | -                                                                               | 124 bytes |
+
+                                                                                   | Initial total                                                                   |   1.46 MB
+
+Lazy chunk files                                                                   | Names                                                                           |  Raw size
+chunk-MIWQAHCV.js                                                                  | career-component                                                                |  70.89 kB |
+chunk-6Y2MXNOD.js                                                                  | radial-board-component                                                          |  57.41 kB |
+chunk-GGG3BQDX.js                                                                  | ludo-board-component                                                            | 946 bytes |
+chunk-R7B4FNBT.js                                                                  | ai-search-worker                                                                | 752 bytes |
+chunk-D6W5VQX5.js                                                                  | career-ledger                                                                   | 624 bytes |
+chunk-L72YKMC2.js                                                                  | expert-strategy                                                                 | 548 bytes |
+chunk-XFKCVAB2.js                                                                  | expectimax-engine                                                               | 402 bytes |
+chunk-W64ZUH3S.js                                                                  | career-storage                                                                  | 216 bytes |
+chunk-PPLXOU72.js                                                                  | capacitor-kv-driver                                                             | 188 bytes |
+
+Application bundle generation complete. [5.684 seconds] - 2026-12-02T20:02:35.428Z
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90mD:/Ludo[39m
+      [2mCoverage enabled with [22m[33mv8[39m
+
+node.exe : [90mstderr[2m | src/app/core/services/animation-engine.spec.ts
+At C:\nvm4w\nodejs\npx.ps1:16 char:5
++     & "$basedir/node$exe"  "$basedir/node_modules/npm/bin/npx-cli.js" ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([90mstderr[2m...-engine.spec.ts:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+[22m[39mCapacitor plugin "DurableCheckpoint" already registered. Cannot register plugins twice.
+
+[90mstderr[2m | src/tests/regression/ui-compatibility/phase01-compatibility.regression.spec.ts
+[22m[39mCapacitor plugin "DurableCheckpoint" already registered. Cannot register plugins twice.
+
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/ai/simulation/ai-differential.spec.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1158[2mms[22m[39m
+     [33m[2m✓[22m[39m verifies 0 rule mismatches across 5,000 reachable multi-player game states and all 6 dice faces (30,000+ transitions) [33m 1156[2mms[22m[39m
+[90mstderr[2m | src/tests/regression/ai/ai-persistence-compatibility.regression.spec.ts
+[22m[39mCapacitor plugin "DurableCheckpoint" already registered. Cannot register plugins twice.
+
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/tests/regression/ui-compatibility/phase01-compatibility.regression.spec.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 1557[2mms[22m[39m
+     [33m[2m✓[22m[39m verifies Home, Setup, 2P/3P/4P modes, Quick Preset, themes, sound toggle, rules/settings dialogs, and all 4 board orientations [33m 727[2mms[22m[39m
+     [33m[2m✓[22m[39m verifies interactive DOM button clicks across Home, Setup, Game topbar, Modals, and Winner Celebration [33m 304[2mms[22m[39m
+     [33m[2m✓[22m[39m verifies WinnerCelebrationComponent rendering, ranking display, Replay, Save & Exit, and valid session restoration [33m 349[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/tests/regression/ai/ai-persistence-compatibility.regression.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 1581[2mms[22m[39m
+     [33m[2m✓[22m[39m preserves Save & Continue, Replay difficulty, and deterministic mid-turn computer token selection [33m 710[2mms[22m[39m
+     [33m[2m✓[22m[39m migrates legacy V1 saves during computer SELECTING_TOKEN and executes AI 2.0 cleanly in memory-only mode [33m 336[2mms[22m[39m
+     [33m[2m✓[22m[39m supports interactive DOM controls across home, setup, modals, settings, and active computer matches [33m 534[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/tests/regression/persistence/session-lifecycle.regression.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 594[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/tests/regression/animation-recovery/rec026-board-optimization.regression.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 512[2mms[22m[39m
+     [33m[2m✓[22m[39m REC-026: executes 0 cellRenderMap recomputations across 60+ animation frames during an active 6-step token hop [33m 316[2mms[22m[39m
+[90mstderr[2m | src/tests/regression/animation-recovery/animation-recovery.regression.spec.ts[2m > [22m[2mPhase
+00 Regression — Animation Fault Recovery & Epoch Isolation (REC-003, REC-011)[2m > [22m[2mREC-003a: Dice animation
+failure restores engine.phase from ROLLING to a playable state
+[22m[39mDice animation failed; settling visual die face with authoritative roll. Error: Simulated WebGL/timer fault
+    at D:/Ludo/src/tests/regression/animation-recovery/animation-recovery.regression.spec.ts:21:70
+    at [90mfile:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:302:11
+    at [90mfile:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:1903:26
+    at [90mfile:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:2326:20
+    at new Promise (<anonymous>)
+    at runWithCancel
+[90m(file:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:2323:10[90m)[39m
+    at [90mfile:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:2305:20
+    at new Promise (<anonymous>)
+    at runWithTimeout
+[90m(file:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:2272:10[90m)[39m
+    at [90mfile:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:2956:64
+
+[90mstderr[2m | src/tests/regression/animation-recovery/animation-recovery.regression.spec.ts[2m > [22m[2mPhase
+00 Regression — Animation Fault Recovery & Epoch Isolation (REC-003, REC-011)[2m > [22m[2mREC-003b: Token hop
+animation failure does not leave animatingMove=true and engine stuck in MOVING
+[22m[39mToken hop animation failed; completing selected legal move deterministically. Error: Simulated hop animation
+fault
+    at D:/Ludo/src/tests/regression/animation-recovery/animation-recovery.regression.spec.ts:41:76
+    at [90mfile:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:302:11
+    at [90mfile:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:1903:26
+    at [90mfile:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:2326:20
+    at new Promise (<anonymous>)
+    at runWithCancel
+[90m(file:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:2323:10[90m)[39m
+    at [90mfile:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:2305:20
+    at new Promise (<anonymous>)
+    at runWithTimeout
+[90m(file:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:2272:10[90m)[39m
+    at [90mfile:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:2956:64
+
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/tests/regression/android/android-session-recovery.regression.spec.ts [2m([22m[2m1 test[22m[2m)[22m[33m 875[2mms[22m[39m
+     [33m[2m✓[22m[39m recovers cleanly across force-stop during token selection, capture animation, AI turn, Save & Exit, and GAME_OVER [33m 875[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/services/animation-engine.spec.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 3098[2mms[22m[39m
+     [33m[2m✓[22m[39m 1. Dice result never changes during animation [33m 537[2mms[22m[39m
+     [33m[2m✓[22m[39m 3 & 6. Every logical step produces an animated cell transition for 1 through 6 steps [33m 529[2mms[22m[39m
+     [33m[2m✓[22m[39m 7. Turn switches only after movement completes [33m 832[2mms[22m[39m
+     [33m[2m✓[22m[39m 9. Captures are previewed and processed once with capture animation [33m 465[2mms[22m[39m
+[90mstderr[2m | src/tests/regression/animation-recovery/animation-recovery.regression.spec.ts[2m > [22m[2mPhase
+00 Regression — Animation Fault Recovery & Epoch Isolation (REC-003, REC-011)[2m > [22m[2mP01.4: Dice animation
+failure preserves the single authoritative dice roll without re-rolling
+[22m[39mDice animation failed; settling visual die face with authoritative roll. Error: Dice render failure
+    at D:/Ludo/src/tests/regression/animation-recovery/animation-recovery.regression.spec.ts:82:70
+    at [90mfile:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:302:11
+    at [90mfile:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:1903:26
+    at [90mfile:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:2326:20
+    at new Promise (<anonymous>)
+    at runWithCancel
+[90m(file:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:2323:10[90m)[39m
+    at [90mfile:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:2305:20
+    at new Promise (<anonymous>)
+    at runWithTimeout
+[90m(file:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:2272:10[90m)[39m
+    at [90mfile:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:2956:64
+
+Not implemented: navigation to another Document
+[90mstderr[2m | src/tests/regression/animation-recovery/animation-recovery.regression.spec.ts[2m > [22m[2mPhase
+00 Regression — Animation Fault Recovery & Epoch Isolation (REC-003, REC-011)[2m > [22m[2mP01.4: Capture animation,
+audio, and visual-effect failures preserve committed captures without duplication
+[22m[39mToken hop animation failed; completing selected legal move deterministically. Error: Audio hardware failure
+    at _GameAudioService.<anonymous>
+(D:/Ludo/src/tests/regression/animation-recovery/animation-recovery.regression.spec.ts:110:13)
+    at _GameAudioService.play
+[90m(file:///D:/Ludo/[39mnode_modules/[4m@vitest/spy[24m/dist/index.js:332:34[90m)[39m
+    at Object.onEnter (D:/Ludo/src/app/core/services/token-animation.service.ts:313:20)
+    at Object.onUpdate (D:/Ludo/src/app/core/animation/animation-scheduler.ts:251:20)
+    at _AnimationScheduler.onFrame (D:/Ludo/src/app/core/animation/animation-scheduler.ts:370:15)
+    at D:/Ludo/src/app/core/animation/animation-scheduler.ts:397:63
+    at D:/Ludo/src/app/core/animation/animation-clock.ts:43:9
+    at invokeTheCallbackFunction
+[90m(D:\Ludo\[39mnode_modules\[4mjsdom[24m\lib\jsdom\living\generated\Function.js:19:26[90m)[39m
+    at runAnimationFrameCallbacks
+[90m(D:\Ludo\[39mnode_modules\[4mjsdom[24m\lib\jsdom\browser\Window.js:688:13[90m)[39m
+    at Timeout.<anonymous> [90m(D:\Ludo\[39mnode_modules\[4mjsdom[24m\lib\jsdom\browser\Window.js:666:11[90m)[39m
+
+[90mstderr[2m | src/tests/regression/animation-recovery/animation-recovery.regression.spec.ts[2m > [22m[2mPhase
+00 Regression — Animation Fault Recovery & Epoch Isolation (REC-003, REC-011)[2m > [22m[2mP01.4: Capture animation,
+audio, and visual-effect failures preserve committed captures without duplication
+[22m[39mCapture animation failed; preserving committed capture and snapping visuals. Error: Capture anim error
+    at D:/Ludo/src/tests/regression/animation-recovery/animation-recovery.regression.spec.ts:108:75
+    at [90mfile:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:302:11
+    at [90mfile:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:1903:26
+    at [90mfile:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:2326:20
+    at new Promise (<anonymous>)
+    at runWithCancel
+[90m(file:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:2323:10[90m)[39m
+    at [90mfile:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:2305:20
+    at new Promise (<anonymous>)
+    at runWithTimeout
+[90m(file:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:2272:10[90m)[39m
+    at [90mfile:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:2956:64
+Audio playback error ignored to preserve turn integrity. Error: Audio hardware failure
+    at _GameAudioService.<anonymous>
+(D:/Ludo/src/tests/regression/animation-recovery/animation-recovery.regression.spec.ts:110:13)
+    at _GameAudioService.play
+[90m(file:///D:/Ludo/[39mnode_modules/[4m@vitest/spy[24m/dist/index.js:332:34[90m)[39m
+    at _App.safePlaySound (D:/Ludo/src/app/app.ts:1798:18)
+    at _App.selectToken (D:/Ludo/src/app/app.ts:1221:12)
+    at D:/Ludo/src/tests/regression/animation-recovery/animation-recovery.regression.spec.ts:113:5
+    at [90mfile:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:1903:20
+
+[90mstderr[2m | src/tests/regression/animation-recovery/animation-recovery.regression.spec.ts[2m > [22m[2mPhase
+00 Regression — Animation Fault Recovery & Epoch Isolation (REC-003, REC-011)[2m > [22m[2mP01.4: Visual effects
+exception during hop recovers deterministically and moves token once
+[22m[39mToken hop animation failed; completing selected legal move deterministically. Error: Effects failure
+    at _VisualEffectsService.<anonymous>
+(D:/Ludo/src/tests/regression/animation-recovery/animation-recovery.regression.spec.ts:138:13)
+    at _VisualEffectsService.spawnLandingPulse
+[90m(file:///D:/Ludo/[39mnode_modules/[4m@vitest/spy[24m/dist/index.js:332:34[90m)[39m
+    at Object.onExit (D:/Ludo/src/app/core/services/token-animation.service.ts:398:24)
+    at Object.onUpdate (D:/Ludo/src/app/core/animation/animation-scheduler.ts:246:22)
+    at _AnimationScheduler.onFrame (D:/Ludo/src/app/core/animation/animation-scheduler.ts:370:15)
+    at D:/Ludo/src/app/core/animation/animation-scheduler.ts:397:63
+    at D:/Ludo/src/app/core/animation/animation-clock.ts:43:9
+    at invokeTheCallbackFunction
+[90m(D:\Ludo\[39mnode_modules\[4mjsdom[24m\lib\jsdom\living\generated\Function.js:19:26[90m)[39m
+    at runAnimationFrameCallbacks
+[90m(D:\Ludo\[39mnode_modules\[4mjsdom[24m\lib\jsdom\browser\Window.js:688:13[90m)[39m
+    at Timeout.<anonymous> [90m(D:\Ludo\[39mnode_modules\[4mjsdom[24m\lib\jsdom\browser\Window.js:666:11[90m)[39m
+
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/tests/regression/animation-recovery/animation-recovery.regression.spec.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 710[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/tests/regression/ui-compatibility/theme-and-session-ux.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 554[2mms[22m[39m
+     [33m[2m✓[22m[39m exercises Home topbar, PWA install/update banners, Setup sliders/selects/reset, Settings session buttons, and preference reload [33m 553[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/features/game/game-board-geometry.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 655[2mms[22m[39m
+     [33m[2m✓[22m[39m REC-017: reconciles all 8 SAFE_SQUARES (4 white stars + 4 colored starts) across all 4 orientations in visuals, ARIA labels, and Rules [33m 429[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/tests/regression/bot-authorization/bot-authorization.regression.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 242[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/tests/regression/ui-compatibility/design-system-and-responsive.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 337[2mms[22m[39m
+[90mstderr[2m | src/tests/regression/persistence/persistence-integrity.regression.spec.ts[2m > [22m[2mPhase 00
+Regression — Persistence & State Integrity (REC-004, REC-007, REC-009, REC-010, REC-014, REC-016, REC-018)[2m >
+[22m[2mREC-007a: Rejects corrupted save where player.finished count disagrees with tokens at position 57
+[22m[39mSaved Ludo game rejected (FINISHED_COUNT_MISMATCH); discarding corrupt snapshot.
+
+[90mstderr[2m | src/tests/regression/persistence/persistence-integrity.regression.spec.ts[2m > [22m[2mPhase 00
+Regression — Persistence & State Integrity (REC-004, REC-007, REC-009, REC-010, REC-014, REC-016, REC-018)[2m >
+[22m[2mREC-007b: Rejects or recovers save stuck in SELECTING_TOKEN when no legal moves exist for saved dice
+[22m[39mSaved Ludo game rejected (SELECTING_TOKEN_NO_LEGAL_MOVES); discarding corrupt snapshot.
+
+[90mstderr[2m | src/tests/regression/persistence/persistence-integrity.regression.spec.ts[2m > [22m[2mPhase 00
+Regression — Persistence & State Integrity (REC-004, REC-007, REC-009, REC-010, REC-014, REC-016, REC-018)[2m >
+[22m[2mREC-007c: Rejects save with duplicate ranking IDs or completed player set as active turn
+[22m[39mSaved Ludo game rejected (DUPLICATE_RANKING_IDS); discarding corrupt snapshot.
+
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/platform/storage/native-checkpoint-durability.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 375[2mms[22m[39m
+     [33m[2m✓[22m[39m flushes pending-roll checkpoint to native storage BEFORE dice animation settles and restores exact roll after abrupt process death [33m 312[2mms[22m[39m
+[90mstderr[2m | src/tests/regression/persistence/persistence-integrity.regression.spec.ts[2m > [22m[2mPhase 00
+Regression — Persistence & State Integrity (REC-004, REC-007, REC-009, REC-010, REC-014, REC-016, REC-018)[2m >
+[22m[2mREC-016: Rejects non-numeric customBlueSix/customRedSix types in persisted state
+[22m[39mSaved Ludo game rejected (INVALID_CUSTOM_BLUE_SIX); discarding corrupt snapshot.
+
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/tests/regression/persistence/persistence-integrity.regression.spec.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 238[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/tests/regression/turn-management/turn-management.regression.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 295[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/tests/regression/persistence/checkpoint-recovery.regression.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 246[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/shared/directives/dialog-focus.regression.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 153[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/tests/regression/ui-compatibility/keyboard-gameplay.regression.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 177[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/features/game/player-panel.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 96[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/platform/navigation/android-back-navigation.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 118[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/animation/phase-07e-milestone-a.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 171[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/tests/simulation/full-match/full-match.simulation.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 109[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/ai/services/ai-performance.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 127[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/engine/game-engine.spec.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 180[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/platform/storage/native-storage-adapter.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 43[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/platform/storage/native-storage-ordering.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 43[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/career/career.spec.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 42[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/app.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 61[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/tests/regression/dice-validation/dice-validation.regression.spec.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 30[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/tests/regression/ai/ai-session-isolation.regression.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 46[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/tests/regression/animation-recovery/rec020-background-lifecycle.regression.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 34[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/state/game-session.facade.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 25[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/tests/simulation/dice-distribution/dice-distribution.simulation.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 37[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/engine/board-geometry.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/animation/animation-clock.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/platform/feedback/haptic-feedback.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 36[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/engine/expanded-arenas.spec.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/platform/lifecycle/android-lifecycle.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/tests/regression/animation-recovery/animation-ai-coordination.regression.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 22[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/engine/traditional-rules.spec.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/animation/dice-orientation.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/platform/system-ui/android-insets.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 24[2mms[22m[39m
+[90mstderr[2m | src/app/core/engine/game-save-validator.spec.ts[2m > [22m[2mP01.6 — Saved-Game Cross-Field
+Invariant Validator (REC-007, REC-016, REC-024b)[2m > [22m[2mdiscards corrupt snapshots on boot without mutating
+engine state or allowing invalid snapshots to re-enter gameplay
+[22m[39mSaved Ludo game rejected (SELECTING_TOKEN_NO_LEGAL_MOVES); discarding corrupt snapshot.
+
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/tests/regression/persistence/multi-tab-persistence.regression.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/engine/game-save-validator.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/career/career-qualification.spec.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/features/game/winner-celebration.component.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/ai/engine/board-analyzer.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/persistence/game-save-v2-validator.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/ai/strategies/expert-strategy.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/persistence/game-save-migrator.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+Not implemented: navigation to another Document
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/persistence/storage-adapter.spec.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/services/pwa-installation.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/services/token-path-animation.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/ai/strategies/hard-strategy.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/ai/engine/probability-analyzer.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/animation/animation-scheduler.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/ai/strategies/easy-strategy.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/ai/simulation/simulation-engine.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/platform/storage/native-migration.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/ai/engine/threat-analyzer.spec.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/tests/regression/player-ranking/player-ranking.regression.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/ai/engine/ai-state-snapshot.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/services/preferences.service.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/ai/engine/move-evaluator.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/platform/platform-detection.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/animation/easing.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/persistence/resilient-storage.adapter.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/state/game-session.store.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/platform/pwa/platform-pwa-isolation.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/ai/strategies/medium-strategy.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/services/game-persistence.service.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/platform/feedback/native-audio-lifecycle.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/tests/regression/android/android-permission-verification.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 1[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m73 passed[39m[22m[90m (73)[39m
+[2m      Tests [22m [1m[32m253 passed[39m[22m[90m (253)[39m
+[2m   Start at [22m 01:32:36
+[2m   Duration [22m 10.48s[2m (transform 1.75s, setup 1.56s, import 5.60s, tests 14.84s, environment 91.02s)[22m
+
+[34m % [39m[2mCoverage report from [22m[33mv8[39m
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   91.61 |    87.63 |   89.16 |    93.6 |
+ app               |   86.42 |    76.46 |    77.7 |   89.15 |
+  app.html         |   86.76 |    77.61 |   70.45 |   91.07 | ...64,724,776,785
+  app.ts           |   86.02 |    76.13 |   80.67 |   88.08 | ...1788,1810,1817
+  edition.ts       |     100 |      100 |     100 |     100 |
+  ...imental-ai.ts |     100 |      100 |     100 |     100 |
+ ...core/ai/engine |   95.41 |     91.4 |     100 |   97.12 |
+  ...ion-engine.ts |   91.83 |    86.88 |     100 |   91.83 | 100,167,185,204
+  ...e-snapshot.ts |   95.65 |    90.42 |     100 |   95.38 | 36,122,126
+  ...d-analyzer.ts |   94.24 |    91.47 |     100 |    98.3 | 62,65
+  ...d-registry.ts |     100 |      100 |     100 |     100 |
+  ...-evaluator.ts |   97.76 |    94.35 |     100 |   99.21 | 264
+  ...-generator.ts |      80 |    71.42 |     100 |     100 | 20,23
+  ...y-analyzer.ts |    92.3 |    86.84 |     100 |      92 | 51,64,85,143
+  ...t-analyzer.ts |   98.19 |    95.12 |     100 |      99 | 53
+ ...core/ai/models |     100 |      100 |     100 |     100 |
+  ...ion.models.ts |     100 |      100 |     100 |     100 |
+  ai.models.ts     |     100 |      100 |     100 |     100 |
+ ...re/ai/services |   90.19 |    84.48 |   96.15 |   90.37 |
+  ...on.service.ts |   90.19 |    84.48 |   96.15 |   90.37 | ...42-343,365-366
+ .../ai/simulation |    98.1 |    93.35 |     100 |   99.12 |
+  ...max-engine.ts |     100 |    85.71 |     100 |     100 | 130-134
+  ...rlo-engine.ts |     100 |    94.44 |     100 |     100 | 61
+  ...out-policy.ts |   96.84 |     91.3 |     100 |   98.82 | 78,82
+  ...ion-engine.ts |   99.03 |    98.16 |     100 |   98.97 | 271
+ .../ai/strategies |   97.01 |    89.02 |     100 |   96.89 |
+  easy.strategy.ts |     100 |      100 |     100 |     100 |
+  ...t.strategy.ts |   96.36 |       85 |     100 |   96.22 | 118-119
+  hard.strategy.ts |   95.83 |       90 |     100 |   95.65 | 119-120
+  ...m.strategy.ts |     100 |      100 |     100 |     100 |
+ ...ore/ai/workers |     100 |       95 |     100 |     100 |
+  ...rch.worker.ts |     100 |       95 |     100 |     100 | 74
+ ...core/animation |   97.26 |    88.49 |   98.68 |   98.25 |
+  ...tion-clock.ts |    98.3 |     86.2 |     100 |     100 | 25,41,65,122
+  ...ty.service.ts |   90.54 |    91.22 |   91.66 |   88.88 | 178,194-201
+  ...-scheduler.ts |   98.27 |    88.23 |     100 |     100 | ...51-359,367-376
+  ...ed.service.ts |   97.87 |    83.87 |     100 |     100 | 94,111,188-196
+  easing.ts        |     100 |    91.66 |     100 |     100 | 92,120
+ app/core/career   |   77.28 |    84.09 |   73.33 |   83.15 |
+  career-ledger.ts |   89.23 |    88.67 |   96.66 |   95.88 | ...46,186-188,221
+  ...er-storage.ts |   30.76 |    22.22 |   31.25 |   31.03 | 14-40
+  career.models.ts |     100 |      100 |     100 |     100 |
+  ...er.service.ts |   65.93 |    67.92 |   46.42 |   72.22 | 31-34,36-41,69-93
+ app/core/engine   |   96.05 |    90.18 |     100 |   96.78 |
+  ...efinitions.ts |   94.32 |    78.12 |     100 |   94.94 | ...79,584,587,600
+  ...d-geometry.ts |     100 |     93.4 |     100 |     100 | 129,244,282-291
+  board-routes.ts  |     100 |    95.83 |     100 |     100 | 176
+  game-engine.ts   |   94.82 |    90.87 |     100 |      96 | ...30,340,501-502
+  ...-validator.ts |     100 |      100 |     100 |     100 |
+  ....generated.ts |     100 |      100 |     100 |     100 |
+  ring-buffer.ts   |     100 |      100 |     100 |     100 |
+ app/core/models   |   96.55 |    90.69 |     100 |   98.03 |
+  game.models.ts   |     100 |      100 |     100 |     100 |
+  ...nce.models.ts |     100 |      100 |     100 |     100 |
+  ...ces.models.ts |     100 |      100 |     100 |     100 |
+  ...lem.models.ts |   93.54 |    85.18 |     100 |   96.55 | 157
+  ...ion.models.ts |     100 |      100 |     100 |     100 |
+  ...age.models.ts |     100 |      100 |     100 |     100 |
+ ...re/persistence |   94.94 |    93.73 |   96.29 |    95.3 |
+  ...ge.adapter.ts |     100 |     92.3 |     100 |     100 | 9-10,42
+  ...e-migrator.ts |     100 |      100 |     100 |     100 |
+  ...-validator.ts |   92.95 |    94.29 |     100 |   93.06 | ...41,644,657,665
+  ...ge.adapter.ts |     100 |     91.3 |     100 |     100 | 37,57
+  ...-validator.ts |   83.33 |    87.87 |     100 |     100 | 22-23,28,35
+  ...ge.adapter.ts |   95.19 |    89.04 |   83.33 |      95 | 53-57,149-150,281
+  ...ge-adapter.ts |     100 |      100 |     100 |     100 |
+ app/core/platform |   93.25 |    95.12 |   95.23 |   93.75 |
+  ...ap.service.ts |   93.33 |    88.88 |      80 |   92.59 | 55,62
+  ...orm.models.ts |     100 |      100 |     100 |     100 |
+  ...rm.service.ts |   92.45 |    96.87 |     100 |   93.61 | 15,22,29
+ ...tform/feedback |   90.19 |    96.77 |   76.92 |    90.9 |
+  ...ck.service.ts |   90.19 |    96.77 |   76.92 |    90.9 | 30-35
+ ...form/lifecycle |     100 |       96 |     100 |     100 |
+  ...le.service.ts |     100 |       96 |     100 |     100 | 92
+ ...orm/navigation |    92.5 |    90.69 |     100 |   94.66 |
+  ...on.service.ts |    92.5 |    90.69 |     100 |   94.66 | 83,89,98-99
+ ...e/platform/pwa |      95 |    94.44 |     100 |   93.33 |
+  ...on.service.ts |      95 |    94.44 |     100 |   93.33 | 42
+ ...tform/security |     100 |      100 |     100 |     100 |
+  ...ity-policy.ts |     100 |      100 |     100 |     100 |
+ ...atform/storage |   98.73 |    94.31 |   96.87 |   98.66 |
+  ...-kv.driver.ts |   89.47 |       75 |     100 |   89.47 | 24,33
+  ...ge.adapter.ts |   99.54 |    95.23 |   95.83 |   99.51 | 320
+ ...form/system-ui |    91.2 |    92.15 |     100 |   92.85 |
+  ...ui.service.ts |    91.2 |    92.15 |     100 |   92.85 | 30,35,39-42,57
+ app/core/services |   92.22 |    84.91 |   97.01 |   94.04 |
+  ...or.service.ts |     100 |      100 |     100 |     100 |
+  ...er.service.ts |   81.25 |    73.68 |     100 |     100 | 30-44
+  ...on.service.ts |   91.71 |       80 |   96.29 |   92.41 | ...84-385,397-402
+  dice.service.ts  |   93.93 |    84.94 |     100 |   96.47 | 193,201,206
+  ...io.service.ts |   91.22 |    83.58 |    90.9 |   95.04 | 161,209-212
+  ...ne.service.ts |     100 |      100 |     100 |     100 |
+  ...ce.service.ts |   88.57 |    85.34 |     100 |    89.1 | ...40,354,396-399
+  ...es.service.ts |   94.87 |     91.2 |     100 |   98.01 | 32,212
+  ...ll.service.ts |   98.01 |       85 |     100 |     100 | ...89,133-146,151
+  ...on.service.ts |   87.79 |    81.59 |   88.88 |   89.16 | ...14-726,733-744
+  ...er.service.ts |    93.1 |    89.47 |     100 |      96 | 53
+  ...ts.service.ts |   97.26 |    83.67 |     100 |     100 | ...,90-91,112-128
+ app/core/state    |   88.49 |    78.65 |    88.7 |   89.34 |
+  ...ion.facade.ts |   84.58 |    75.95 |   84.09 |   85.42 | ...42-747,753-754
+  ...sion.store.ts |   98.98 |     87.5 |     100 |     100 | ...65-175,179,251
+ app/features/game |   91.68 |    91.72 |   83.05 |   93.16 |
+  ....component.ts |   97.22 |    92.85 |     100 |     100 | 47,124
+  ....component.ts |   96.96 |      100 |      50 |     100 |
+  ....component.ts |     100 |    93.33 |     100 |     100 | 33
+  ...d-renderer.ts |     100 |      100 |     100 |     100 |
+  ....component.ts |   97.67 |    88.46 |      75 |     100 | 187,192
+  ....component.ts |   92.05 |    90.78 |   85.41 |   93.53 | ...67-585,591-592
+  ....component.ts |   93.33 |    95.23 |     100 |    90.9 | 38-43
+  ....component.ts |   97.59 |    98.46 |   89.47 |   97.67 | 105,166-167
+  ....component.ts |   25.71 |    70.58 |      50 |   22.72 | 18-49
+  ....component.ts |     100 |      100 |     100 |     100 |
+  ....component.ts |     100 |      100 |     100 |     100 |
+  ....component.ts |     100 |      100 |     100 |     100 |
+  ....component.ts |      90 |    81.25 |   71.42 |   91.77 | ...83-185,537,570
+ ...red/directives |   94.93 |    83.63 |     100 |   95.94 |
+  ....directive.ts |   94.93 |    83.63 |     100 |   95.94 | 70,84,95
+-------------------|---------|----------|---------|---------|-------------------

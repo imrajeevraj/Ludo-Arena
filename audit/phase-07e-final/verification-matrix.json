@@ -1,0 +1,69 @@
+{
+  "qualifier": "CONDITIONAL",
+  "sourceCommit": "48deeac9bd199c54074f0e5acbb7ff7311c12a07",
+  "boardSourceCommit": "be0236a0b48e4245cfa22df9914ce7258804c321",
+  "baselineEvidenceCommit": "54d3c331ba1a7ecb86e6f5b92f20914f652a4d53",
+  "tests": {
+    "passed": 253,
+    "failed": 0
+  },
+  "score": 94.85,
+  "requirements": [
+    {
+      "name": "Canonical boards and legacy layout structure",
+      "status": "PASS"
+    },
+    {
+      "name": "Motion, speed modes, exact faces, and canonical travel",
+      "status": "PASS"
+    },
+    {
+      "name": "Audio output and tactile feedback timing on hardware",
+      "status": "BLOCKED"
+    },
+    {
+      "name": "Home, ranking, and emblems through recovery",
+      "status": "PASS"
+    },
+    {
+      "name": "Displayed human and computer move totals match authoritative standings",
+      "status": "PASS"
+    },
+    {
+      "name": "All six uninterrupted Android matches and required recordings",
+      "status": "PASS"
+    },
+    {
+      "name": "Android frame intervals and dropped-frame gate",
+      "status": "FAIL"
+    },
+    {
+      "name": "Physical Android devices and human TalkBack",
+      "status": "BLOCKED"
+    },
+    {
+      "name": "Engine, AI, dice, and historical regression",
+      "status": "PASS"
+    },
+    {
+      "name": "Career, checkpoint recovery, and version separation",
+      "status": "PASS"
+    },
+    {
+      "name": "Edition isolation and fair Commercial probability",
+      "status": "PASS"
+    },
+    {
+      "name": "Both initial Web bundles and offline lazy chunks",
+      "status": "PASS"
+    },
+    {
+      "name": "Android artifacts, identity, signatures, and asset digests",
+      "status": "PASS"
+    },
+    {
+      "name": "Production signing and release authorization",
+      "status": "BLOCKED"
+    }
+  ]
+}

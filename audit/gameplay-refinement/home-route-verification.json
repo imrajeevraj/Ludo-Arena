@@ -1,0 +1,35 @@
+{
+  "sharedTrackCells": 52,
+  "traditionalLastTrackPosition": 50,
+  "traditionalFirstHomePosition": 51,
+  "traditionalFinishPosition": 56,
+  "legacyFinishPosition": 57,
+  "testedColors": [
+    "red",
+    "green",
+    "yellow",
+    "blue"
+  ],
+  "orientations": 4,
+  "entryCoordinates": {
+    "red": [
+      7,
+      0
+    ],
+    "green": [
+      0,
+      7
+    ],
+    "yellow": [
+      7,
+      14
+    ],
+    "blue": [
+      14,
+      7
+    ]
+  },
+  "bulkAnimationPathCases": 50000,
+  "incorrectPaths": 0,
+  "incorrectFinalPositions": 0
+}

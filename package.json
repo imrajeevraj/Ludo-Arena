@@ -1,12 +1,25 @@
 {
   "name": "ludo-arena",
-  "version": "0.0.0",
+  "version": "1.0.0-beta.1",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
+    "build:personal": "ng build --configuration production,personal",
+    "build:commercial": "ng build --configuration production,commercial",
+    "android:build:personal": "node scripts/android/android-workflow.mjs package-all personal",
+    "android:build:commercial": "node scripts/android/android-workflow.mjs package-all commercial",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "test:ci": "ng test --watch=false --coverage",
+    "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.spec.json",
+    "verify:release": "node --test scripts/release/release-checks.test.mjs",
+    "android:sync": "node scripts/android/android-workflow.mjs sync",
+    "android:open": "node scripts/android/android-workflow.mjs open",
+    "android:run": "node scripts/android/android-workflow.mjs run",
+    "android:build:debug": "node scripts/android/android-workflow.mjs build:debug",
+    "android:build:release": "node scripts/android/android-workflow.mjs build:release",
+    "android:bundle": "node scripts/android/android-workflow.mjs bundle"
   },
   "prettier": {
     "printWidth": 100,
@@ -30,6 +43,13 @@
     "@angular/platform-browser": "^21.1.0",
     "@angular/router": "^21.1.0",
     "@angular/service-worker": "^21.1.0",
+    "@capacitor/android": "7.6.11",
+    "@capacitor/app": "7.1.2",
+    "@capacitor/core": "7.6.11",
+    "@capacitor/haptics": "7.0.5",
+    "@capacitor/preferences": "7.0.4",
+    "@capacitor/splash-screen": "7.0.5",
+    "@capacitor/status-bar": "7.0.6",
     "@tailwindcss/postcss": "^4.3.5",
     "rxjs": "~7.8.0",
     "tailwindcss": "^4.3.5",
@@ -39,8 +59,17 @@
     "@angular/build": "^21.1.2",
     "@angular/cli": "^21.1.2",
     "@angular/compiler-cli": "^21.1.0",
+    "@capacitor/cli": "7.6.11",
+    "@vitest/coverage-v8": "^4.1.12",
     "jsdom": "^27.1.0",
+    "playwright-core": "^1.65.1",
     "typescript": "~5.9.2",
     "vitest": "^4.0.8"
+  },
+  "overrides": {
+    "cross-spawn": "^7.1.2",
+    "glob": "^14.0.7",
+    "minimatch": "^11.0.10",
+    "tar": "^8.1.0"
   }
 }

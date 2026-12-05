@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0.0",
+  "seed": 20260301,
+  "matchesSimulatedForReachableStates": 203,
+  "totalReachableStatesEvaluated": 52079,
+  "totalHypotheticalDiceEvaluations": 312474,
+  "totalTurnTransitionsCompared": 52079,
+  "mismatchesByCategory": {
+    "legalMoves": 0,
+    "tokenPositions": 0,
+    "captures": 0,
+    "rankings": 0,
+    "bonusTurnBehavior": 0,
+    "gameOverState": 0,
+    "activePlayerTransitions": 0
+  },
+  "authoritativeSimulationRuleMismatches": 0,
+  "liveStateMutationsFromSearch": 0,
+  "authoritativeRngConsumptionBySearch": 0,
+  "executionDurationMs": 2954.8
+}

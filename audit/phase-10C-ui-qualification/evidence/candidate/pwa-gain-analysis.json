@@ -1,0 +1,82 @@
+[
+  {
+    "file": "pwa-gain-commercial-gain-0.webm",
+    "gain": 0,
+    "peak": 0.0,
+    "sampleValues": 161280,
+    "rms": 0.0,
+    "fullScaleSamples": 0
+  },
+  {
+    "file": "pwa-gain-commercial-gain-100.webm",
+    "gain": 100,
+    "peak": 0.15656982362270355,
+    "sampleValues": 161280,
+    "rms": 0.011302860631186592,
+    "fullScaleSamples": 0
+  },
+  {
+    "file": "pwa-gain-commercial-gain-200.webm",
+    "gain": 200,
+    "peak": 0.30059418082237244,
+    "sampleValues": 161280,
+    "rms": 0.02213787982382605,
+    "fullScaleSamples": 0
+  },
+  {
+    "file": "pwa-gain-commercial-gain-250.webm",
+    "gain": 250,
+    "peak": 0.386808305978775,
+    "sampleValues": 161280,
+    "rms": 0.028151291745727697,
+    "fullScaleSamples": 0
+  },
+  {
+    "file": "pwa-gain-commercial-gain-300.webm",
+    "gain": 300,
+    "peak": 0.45765936374664307,
+    "sampleValues": 161280,
+    "rms": 0.03348400870514189,
+    "fullScaleSamples": 0
+  },
+  {
+    "file": "pwa-gain-personal-gain-0.webm",
+    "gain": 0,
+    "peak": 0.0,
+    "sampleValues": 161280,
+    "rms": 0.0,
+    "fullScaleSamples": 0
+  },
+  {
+    "file": "pwa-gain-personal-gain-100.webm",
+    "gain": 100,
+    "peak": 0.13769347965717316,
+    "sampleValues": 161280,
+    "rms": 0.010914422063389058,
+    "fullScaleSamples": 0
+  },
+  {
+    "file": "pwa-gain-personal-gain-200.webm",
+    "gain": 200,
+    "peak": 0.3160417079925537,
+    "sampleValues": 161280,
+    "rms": 0.022414681225436953,
+    "fullScaleSamples": 0
+  },
+  {
+    "file": "pwa-gain-personal-gain-250.webm",
+    "gain": 250,
+    "peak": 0.386808305978775,
+    "sampleValues": 161280,
+    "rms": 0.02813169445981683,
+    "fullScaleSamples": 0
+  },
+  {
+    "file": "pwa-gain-personal-gain-300.webm",
+    "gain": 300,
+    "peak": 0.44416165351867676,
+    "sampleValues": 161280,
+    "rms": 0.03322799330522754,
+    "fullScaleSamples": 0
+  }
+]

@@ -1,0 +1,84 @@
+name: Android Build and Artifact Verification
+
+on:
+  push:
+    branches: [main, 'feature/**']
+  pull_request:
+    branches: [main]
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CI: 'true'
+  NG_CLI_ANALYTICS: 'false'
+  LUDO_REQUIRE_UNSIGNED_RELEASE: '1'
+
+jobs:
+  android-verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        edition: [personal, commercial]
+    env:
+      LUDO_EDITION: ${{ matrix.edition }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22.23.5'
+          cache: npm
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: sdkmanager 'platforms;android-36' 'build-tools;36.1.0'
+      - run: npm ci
+      - run: chmod +x android/gradlew
+      - run: node scripts/android/android-workflow.mjs package-all "$LUDO_EDITION" release-android
+      - name: Run Android unit tests and lint
+        working-directory: android
+        run: |
+          if [[ "$LUDO_EDITION" == commercial ]]; then
+            ./gradlew testDebugUnitTest lintDebug -PludoCommercialEdition=true
+          else
+            ./gradlew testDebugUnitTest lintDebug
+          fi
+      - name: Verify the unsigned release artifacts
+        shell: bash
+        run: |
+          curl -fsSL --retry 3 --max-time 120 \
+            https://github.com/google/bundletool/releases/download/1.18.3/bundletool-all-1.18.3.jar \
+            -o "$RUNNER_TEMP/ludo-bundletool.jar"
+          printf '%s  %s\n' a099cfa1543f55593bc2ed16a70a7c67fe54b1747bb7301f37fdfd6d91028e29 \
+            "$RUNNER_TEMP/ludo-bundletool.jar" | sha256sum --check
+          LUDO_BUNDLETOOL_JAR="$RUNNER_TEMP/ludo-bundletool.jar" \
+            python scripts/release/verify-android-artifacts.py "dist/release-android/$LUDO_EDITION"
+      - name: Generate runtime dependency inventory and SBOMs
+        shell: bash
+        run: |
+          mkdir -p audit/phase-09/evidence/dependencies
+          (cd android && ./gradlew :app:dependencies --configuration releaseRuntimeClasspath --console=plain) \
+            > audit/phase-09/evidence/dependencies/gradle-release-final.txt
+          node scripts/security/generate-sboms.mjs phase-09
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always()
+        with:
+          name: ludo-android-${{ matrix.edition }}
+          retention-days: 14
+          if-no-files-found: error
+          path: |
+            dist/release-android/${{ matrix.edition }}/
+            android/app/build/reports/lint-results-debug.html
+            android/app/build/reports/tests/testDebugUnitTest/
+            audit/phase-09/evidence/sbom/
+            audit/phase-09/evidence/dependencies/gradle-release-final.txt

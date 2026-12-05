@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "Ludo Arena",
+  "phase": "Phase 05 — Complete UI/UX Enhancement & Accessibility Remediation",
+  "summary": {
+    "totalMandatoryWorkflows": 27,
+    "passedWorkflows": 27,
+    "failedWorkflows": 0,
+    "consolePageErrorsCount": 0,
+    "all14MandatoryViewportsPassed": true,
+    "all6IntermediateViewportsPassed": true
+  },
+  "browsers": {
+    "googleChrome": {
+      "status": "VERIFIED",
+      "version": "158.0.8127.37",
+      "scope": "All 14 mandatory viewports, 6 intermediate viewports, 10 contrast probes, modal focus containment, PWA SW offline lifecycle, CDP frame profiling, and all 27 end-to-end workflows",
+      "passed": true
+    },
+    "microsoftEdge": {
+      "status": "VERIFIED",
+      "version": "158.0.4370.45",
+      "scope": "Critical REC-021 regression viewports (844x390 landscape & 1366x768 laptop) against production dist/ludo-arena/browser",
+      "landscape844x390OverflowPx": 0,
+      "laptop1366x768OverflowPx": 0,
+      "passed": true
+    },
+    "mozillaFirefox": {
+      "status": "UNVERIFIED",
+      "reason": "Playwright Firefox browser binary not installed in offline local workspace"
+    },
+    "appleSafariWebKit": {
+      "status": "UNVERIFIED",
+      "reason": "Windows x64 host without macOS/iOS Safari or WebKit binary"
+    },
+    "physicalAndroidChrome": {
+      "status": "UNVERIFIED",
+      "reason": "No physical Android handset attached (scheduled for Phase 06 Capacitor Android verification)"
+    },
+    "physicalIosSafari": {
+      "status": "UNVERIFIED",
+      "reason": "No physical iOS device attached"
+    }
+  },
+  "workflows27": [
+    { "id": 1, "name": "Home to two-player human match", "status": "PASS" },
+    { "id": 2, "name": "Home to three-player mixed match", "status": "PASS" },
+    { "id": 3, "name": "Home to four-player match", "status": "PASS" },
+    { "id": 4, "name": "Human versus EASY AI", "status": "PASS" },
+    { "id": 5, "name": "Human versus MEDIUM AI", "status": "PASS" },
+    { "id": 6, "name": "Human versus HARD AI", "status": "PASS" },
+    { "id": 7, "name": "Custom probability setup and reset", "status": "PASS" },
+    { "id": 8, "name": "Save and exit to Home", "status": "PASS" },
+    { "id": 9, "name": "Continue Game without reload", "status": "PASS" },
+    { "id": 10, "name": "Resume after browser reload", "status": "PASS" },
+    { "id": 11, "name": "Replay preserving configuration", "status": "PASS" },
+    { "id": 12, "name": "Restart confirmation workflow", "status": "PASS" },
+    { "id": 13, "name": "Settings in Home", "status": "PASS" },
+    { "id": 14, "name": "Settings during gameplay", "status": "PASS" },
+    { "id": 15, "name": "Light and dark theme switching without clobbering save", "status": "PASS" },
+    { "id": 16, "name": "Mobile portrait gameplay (390x844)", "status": "PASS" },
+    { "id": 17, "name": "Mobile landscape gameplay (844x390)", "status": "PASS" },
+    { "id": 18, "name": "Tablet gameplay (1024x768)", "status": "PASS" },
+    { "id": 19, "name": "Desktop gameplay (1920x1080)", "status": "PASS" },
+    { "id": 20, "name": "Keyboard-only match flow (<15 Tab stops)", "status": "PASS" },
+    { "id": 21, "name": "Reduced-motion gameplay (60ms settle)", "status": "PASS" },
+    { "id": 22, "name": "Storage failure and memory-only gameplay", "status": "PASS" },
+    { "id": 23, "name": "Offline PWA startup, assets, lazy AI, and gameplay", "status": "PASS" },
+    { "id": 24, "name": "Game completion and result presentation", "status": "PASS" },
+    { "id": 25, "name": "Backgrounding and foreground recovery (100ms)", "status": "PASS" },
+    { "id": 26, "name": "Viewport resize during dice animation", "status": "PASS" },
+    { "id": 27, "name": "Orientation rotation (390x844 -> 844x390) during token movement", "status": "PASS" }
+  ],
+  "rawEvidencePath": "audit/phase-05/evidence/browser/phase05-full-browser-verification.json"
+}

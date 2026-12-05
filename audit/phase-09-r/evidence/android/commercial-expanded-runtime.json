@@ -1,0 +1,31 @@
+{
+  "edition": "commercial",
+  "applicationId": "com.smvmsoftware.ludoarena.commercial",
+  "status": "failed",
+  "completed": [
+    {
+      "count": 4,
+      "board": "classic-square",
+      "offlineLaunch": true,
+      "portrait": true,
+      "landscape": true,
+      "nativeRestore": true,
+      "observedHomeCelebration": true,
+      "replay": true,
+      "careerExactlyOnce": true,
+      "samples": {},
+      "ranking": [
+        2,
+        3,
+        1,
+        4
+      ],
+      "scenario": "Game set up in UI and completed from a prepared final checkpoint",
+      "recording": "commercial-4-finish.mp4"
+    }
+  ],
+  "errors": [],
+  "airplaneMode": true,
+  "installedSha256": "dd5133b5f7e7c963f9b5fe12aa86571270be63b95bda1424a770a34994c9cd4b",
+  "error": "Error: Expected persisted state did not arrive\n    at waitFor (file:///D:/Ludo/scripts/android/verify-phase07-career.mjs:61:9)\n    at async verifyExpandedAndroid (file:///D:/Ludo/scripts/android/verify-phase07e-e2e.mjs:178:9)\n    at async file:///D:/Ludo/scripts/android/run-android-emulator-e2e.mjs:331:3"
+}

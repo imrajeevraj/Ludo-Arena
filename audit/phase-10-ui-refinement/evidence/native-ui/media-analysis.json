@@ -1,0 +1,44 @@
+[
+  {
+    "file": "commercial-gameplay.webm",
+    "streams": [
+      [
+        "video",
+        "vp9"
+      ],
+      [
+        "audio",
+        "vorbis"
+      ]
+    ],
+    "frames": 621,
+    "videoSeconds": 29.962,
+    "changingFramePairs": 172,
+    "decodedSampleValues": 118784,
+    "peak": 9.533935372019187e-05,
+    "rms": 4.55859195102002e-05,
+    "fullScaleSamples": 0,
+    "firstNonSilentPacketSec": null
+  },
+  {
+    "file": "personal-gameplay.webm",
+    "streams": [
+      [
+        "video",
+        "vp9"
+      ],
+      [
+        "audio",
+        "vorbis"
+      ]
+    ],
+    "frames": 509,
+    "videoSeconds": 29.938,
+    "changingFramePairs": 150,
+    "decodedSampleValues": 960512,
+    "peak": 0.008718379773199558,
+    "rms": 0.00013686449369655932,
+    "fullScaleSamples": 0,
+    "firstNonSilentPacketSec": 27.07
+  }
+]

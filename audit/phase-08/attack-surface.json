@@ -1,0 +1,32 @@
+[
+  {
+    "area": "Presentation",
+    "entry": "Player and profile names, avatars, dialogs and SVG labels",
+    "control": "Angular text and typed bindings"
+  },
+  {
+    "area": "Web state",
+    "entry": "LocalStorage, IndexedDB and cross-tab state",
+    "control": "Validation, origin isolation and transaction boundaries"
+  },
+  {
+    "area": "Native state",
+    "entry": "Durable checkpoint files and legacy preferences",
+    "control": "Bounded keys, atomic file writes and backup policy"
+  },
+  {
+    "area": "Runtime code",
+    "entry": "Service workers, lazy modules and AI workers",
+    "control": "Same-origin scripts and narrowed Trusted Types policy"
+  },
+  {
+    "area": "Android host",
+    "entry": "Launcher activity, WebView navigation and bridge plugins",
+    "control": "Packaged assets and Android application sandbox"
+  },
+  {
+    "area": "Distribution",
+    "entry": "npm/Gradle resolution and APK/AAB artifacts",
+    "control": "Dependency inventory, signatures and digests"
+  }
+]

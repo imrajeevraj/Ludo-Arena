@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none">
+  <defs>
+    <linearGradient id="silverDisc" x1="24" y1="26" x2="72" y2="80" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="52%" stop-color="#CBD5E1"/>
+      <stop offset="100%" stop-color="#64748B"/>
+    </linearGradient>
+  </defs>
+  <path d="M35 12 H46 L52 34 H41 L35 12 Z" fill="#3B82F6" stroke="#1E3A8A" stroke-width="1.8"/>
+  <path d="M61 12 H50 L44 34 H55 L61 12 Z" fill="#60A5FA" stroke="#1E3A8A" stroke-width="1.8"/>
+  <circle cx="48" cy="56" r="26" fill="url(#silverDisc)" stroke="#334155" stroke-width="2.4"/>
+  <circle cx="48" cy="56" r="20" fill="none" stroke="#F8FAFC" stroke-width="1.6"/>
+  <text x="48" y="64" text-anchor="middle" font-family="system-ui, sans-serif" font-size="23" font-weight="900" fill="#0F172A">2</text>
+</svg>

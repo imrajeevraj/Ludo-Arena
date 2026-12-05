@@ -1,0 +1,3350 @@
+[
+  {
+    "playerCount": 6,
+    "track": [
+      {
+        "id": "red-r5-c0",
+        "center": [
+          -2.4150635094610964,
+          -2.1830127018922196
+        ],
+        "safe": false
+      },
+      {
+        "id": "red-r4-c0",
+        "center": [
+          -2.9150635094610964,
+          -3.0490381056766584
+        ],
+        "safe": false
+      },
+      {
+        "id": "red-r3-c0",
+        "center": [
+          -3.4150635094610964,
+          -3.9150635094610973
+        ],
+        "safe": false
+      },
+      {
+        "id": "red-r2-c0",
+        "center": [
+          -3.9150635094610964,
+          -4.781088913245536
+        ],
+        "safe": true
+      },
+      {
+        "id": "red-r1-c0",
+        "center": [
+          -4.415063509461096,
+          -5.647114317029974
+        ],
+        "safe": false
+      },
+      {
+        "id": "red-r0-c0",
+        "center": [
+          -4.9150635094610955,
+          -6.513139720814413
+        ],
+        "safe": false
+      },
+      {
+        "id": "red-r0-c1",
+        "center": [
+          -4.049038105676657,
+          -7.013139720814413
+        ],
+        "safe": false
+      },
+      {
+        "id": "red-r0-c2",
+        "center": [
+          -3.1830127018922183,
+          -7.513139720814413
+        ],
+        "safe": false
+      },
+      {
+        "id": "red-r1-c2",
+        "center": [
+          -2.6830127018922187,
+          -6.647114317029974
+        ],
+        "safe": true
+      },
+      {
+        "id": "red-r2-c2",
+        "center": [
+          -2.1830127018922187,
+          -5.781088913245536
+        ],
+        "safe": false
+      },
+      {
+        "id": "red-r3-c2",
+        "center": [
+          -1.6830127018922187,
+          -4.915063509461097
+        ],
+        "safe": false
+      },
+      {
+        "id": "red-r4-c2",
+        "center": [
+          -1.1830127018922187,
+          -4.049038105676658
+        ],
+        "safe": false
+      },
+      {
+        "id": "red-r5-c2",
+        "center": [
+          -0.6830127018922191,
+          -3.1830127018922196
+        ],
+        "safe": false
+      },
+      {
+        "id": "green-r5-c0",
+        "center": [
+          0.6830127018922191,
+          -3.1830127018922196
+        ],
+        "safe": false
+      },
+      {
+        "id": "green-r4-c0",
+        "center": [
+          1.1830127018922187,
+          -4.049038105676658
+        ],
+        "safe": false
+      },
+      {
+        "id": "green-r3-c0",
+        "center": [
+          1.6830127018922187,
+          -4.915063509461097
+        ],
+        "safe": false
+      },
+      {
+        "id": "green-r2-c0",
+        "center": [
+          2.1830127018922187,
+          -5.781088913245536
+        ],
+        "safe": true
+      },
+      {
+        "id": "green-r1-c0",
+        "center": [
+          2.6830127018922187,
+          -6.647114317029974
+        ],
+        "safe": false
+      },
+      {
+        "id": "green-r0-c0",
+        "center": [
+          3.1830127018922183,
+          -7.513139720814413
+        ],
+        "safe": false
+      },
+      {
+        "id": "green-r0-c1",
+        "center": [
+          4.049038105676657,
+          -7.013139720814413
+        ],
+        "safe": false
+      },
+      {
+        "id": "green-r0-c2",
+        "center": [
+          4.9150635094610955,
+          -6.513139720814413
+        ],
+        "safe": false
+      },
+      {
+        "id": "green-r1-c2",
+        "center": [
+          4.415063509461096,
+          -5.647114317029974
+        ],
+        "safe": true
+      },
+      {
+        "id": "green-r2-c2",
+        "center": [
+          3.9150635094610964,
+          -4.781088913245536
+        ],
+        "safe": false
+      },
+      {
+        "id": "green-r3-c2",
+        "center": [
+          3.4150635094610964,
+          -3.9150635094610973
+        ],
+        "safe": false
+      },
+      {
+        "id": "green-r4-c2",
+        "center": [
+          2.9150635094610964,
+          -3.0490381056766584
+        ],
+        "safe": false
+      },
+      {
+        "id": "green-r5-c2",
+        "center": [
+          2.4150635094610964,
+          -2.1830127018922196
+        ],
+        "safe": false
+      },
+      {
+        "id": "orange-r5-c0",
+        "center": [
+          3.098076211353316,
+          -1.0000000000000002
+        ],
+        "safe": false
+      },
+      {
+        "id": "orange-r4-c0",
+        "center": [
+          4.098076211353316,
+          -1.0000000000000002
+        ],
+        "safe": false
+      },
+      {
+        "id": "orange-r3-c0",
+        "center": [
+          5.098076211353316,
+          -1.0000000000000002
+        ],
+        "safe": false
+      },
+      {
+        "id": "orange-r2-c0",
+        "center": [
+          6.098076211353316,
+          -1.0000000000000004
+        ],
+        "safe": true
+      },
+      {
+        "id": "orange-r1-c0",
+        "center": [
+          7.098076211353316,
+          -1.0000000000000004
+        ],
+        "safe": false
+      },
+      {
+        "id": "orange-r0-c0",
+        "center": [
+          8.098076211353316,
+          -1.0000000000000004
+        ],
+        "safe": false
+      },
+      {
+        "id": "orange-r0-c1",
+        "center": [
+          8.098076211353316,
+          -4.958641555742582e-16
+        ],
+        "safe": false
+      },
+      {
+        "id": "orange-r0-c2",
+        "center": [
+          8.098076211353316,
+          0.9999999999999996
+        ],
+        "safe": false
+      },
+      {
+        "id": "orange-r1-c2",
+        "center": [
+          7.098076211353316,
+          0.9999999999999996
+        ],
+        "safe": true
+      },
+      {
+        "id": "orange-r2-c2",
+        "center": [
+          6.098076211353316,
+          0.9999999999999997
+        ],
+        "safe": false
+      },
+      {
+        "id": "orange-r3-c2",
+        "center": [
+          5.098076211353316,
+          0.9999999999999997
+        ],
+        "safe": false
+      },
+      {
+        "id": "orange-r4-c2",
+        "center": [
+          4.098076211353316,
+          0.9999999999999998
+        ],
+        "safe": false
+      },
+      {
+        "id": "orange-r5-c2",
+        "center": [
+          3.098076211353316,
+          0.9999999999999998
+        ],
+        "safe": false
+      },
+      {
+        "id": "blue-r5-c0",
+        "center": [
+          2.4150635094610964,
+          2.1830127018922196
+        ],
+        "safe": false
+      },
+      {
+        "id": "blue-r4-c0",
+        "center": [
+          2.9150635094610964,
+          3.0490381056766584
+        ],
+        "safe": false
+      },
+      {
+        "id": "blue-r3-c0",
+        "center": [
+          3.4150635094610964,
+          3.9150635094610973
+        ],
+        "safe": false
+      },
+      {
+        "id": "blue-r2-c0",
+        "center": [
+          3.9150635094610964,
+          4.781088913245536
+        ],
+        "safe": true
+      },
+      {
+        "id": "blue-r1-c0",
+        "center": [
+          4.415063509461096,
+          5.647114317029974
+        ],
+        "safe": false
+      },
+      {
+        "id": "blue-r0-c0",
+        "center": [
+          4.9150635094610955,
+          6.513139720814413
+        ],
+        "safe": false
+      },
+      {
+        "id": "blue-r0-c1",
+        "center": [
+          4.049038105676657,
+          7.013139720814413
+        ],
+        "safe": false
+      },
+      {
+        "id": "blue-r0-c2",
+        "center": [
+          3.1830127018922183,
+          7.513139720814413
+        ],
+        "safe": false
+      },
+      {
+        "id": "blue-r1-c2",
+        "center": [
+          2.6830127018922187,
+          6.647114317029974
+        ],
+        "safe": true
+      },
+      {
+        "id": "blue-r2-c2",
+        "center": [
+          2.1830127018922187,
+          5.781088913245536
+        ],
+        "safe": false
+      },
+      {
+        "id": "blue-r3-c2",
+        "center": [
+          1.6830127018922187,
+          4.915063509461097
+        ],
+        "safe": false
+      },
+      {
+        "id": "blue-r4-c2",
+        "center": [
+          1.1830127018922187,
+          4.049038105676658
+        ],
+        "safe": false
+      },
+      {
+        "id": "blue-r5-c2",
+        "center": [
+          0.6830127018922191,
+          3.1830127018922196
+        ],
+        "safe": false
+      },
+      {
+        "id": "yellow-r5-c0",
+        "center": [
+          -0.6830127018922183,
+          3.1830127018922196
+        ],
+        "safe": false
+      },
+      {
+        "id": "yellow-r4-c0",
+        "center": [
+          -1.1830127018922179,
+          4.049038105676659
+        ],
+        "safe": false
+      },
+      {
+        "id": "yellow-r3-c0",
+        "center": [
+          -1.6830127018922179,
+          4.915063509461097
+        ],
+        "safe": false
+      },
+      {
+        "id": "yellow-r2-c0",
+        "center": [
+          -2.1830127018922174,
+          5.7810889132455365
+        ],
+        "safe": true
+      },
+      {
+        "id": "yellow-r1-c0",
+        "center": [
+          -2.6830127018922174,
+          6.647114317029975
+        ],
+        "safe": false
+      },
+      {
+        "id": "yellow-r0-c0",
+        "center": [
+          -3.1830127018922165,
+          7.513139720814414
+        ],
+        "safe": false
+      },
+      {
+        "id": "yellow-r0-c1",
+        "center": [
+          -4.049038105676655,
+          7.013139720814414
+        ],
+        "safe": false
+      },
+      {
+        "id": "yellow-r0-c2",
+        "center": [
+          -4.915063509461094,
+          6.513139720814414
+        ],
+        "safe": false
+      },
+      {
+        "id": "yellow-r1-c2",
+        "center": [
+          -4.4150635094610955,
+          5.647114317029975
+        ],
+        "safe": true
+      },
+      {
+        "id": "yellow-r2-c2",
+        "center": [
+          -3.915063509461095,
+          4.7810889132455365
+        ],
+        "safe": false
+      },
+      {
+        "id": "yellow-r3-c2",
+        "center": [
+          -3.4150635094610955,
+          3.9150635094610977
+        ],
+        "safe": false
+      },
+      {
+        "id": "yellow-r4-c2",
+        "center": [
+          -2.9150635094610955,
+          3.0490381056766593
+        ],
+        "safe": false
+      },
+      {
+        "id": "yellow-r5-c2",
+        "center": [
+          -2.415063509461096,
+          2.1830127018922205
+        ],
+        "safe": false
+      },
+      {
+        "id": "purple-r5-c0",
+        "center": [
+          -3.098076211353315,
+          1.0000000000000033
+        ],
+        "safe": false
+      },
+      {
+        "id": "purple-r4-c0",
+        "center": [
+          -4.098076211353315,
+          1.0000000000000044
+        ],
+        "safe": false
+      },
+      {
+        "id": "purple-r3-c0",
+        "center": [
+          -5.098076211353315,
+          1.0000000000000056
+        ],
+        "safe": false
+      },
+      {
+        "id": "purple-r2-c0",
+        "center": [
+          -6.098076211353315,
+          1.0000000000000064
+        ],
+        "safe": true
+      },
+      {
+        "id": "purple-r1-c0",
+        "center": [
+          -7.098076211353315,
+          1.0000000000000075
+        ],
+        "safe": false
+      },
+      {
+        "id": "purple-r0-c0",
+        "center": [
+          -8.098076211353314,
+          1.0000000000000087
+        ],
+        "safe": false
+      },
+      {
+        "id": "purple-r0-c1",
+        "center": [
+          -8.098076211353316,
+          8.680128998733739e-15
+        ],
+        "safe": false
+      },
+      {
+        "id": "purple-r0-c2",
+        "center": [
+          -8.098076211353318,
+          -0.9999999999999913
+        ],
+        "safe": false
+      },
+      {
+        "id": "purple-r1-c2",
+        "center": [
+          -7.098076211353317,
+          -0.9999999999999923
+        ],
+        "safe": true
+      },
+      {
+        "id": "purple-r2-c2",
+        "center": [
+          -6.098076211353317,
+          -0.9999999999999934
+        ],
+        "safe": false
+      },
+      {
+        "id": "purple-r3-c2",
+        "center": [
+          -5.098076211353317,
+          -0.9999999999999946
+        ],
+        "safe": false
+      },
+      {
+        "id": "purple-r4-c2",
+        "center": [
+          -4.098076211353317,
+          -0.9999999999999956
+        ],
+        "safe": false
+      },
+      {
+        "id": "purple-r5-c2",
+        "center": [
+          -3.098076211353317,
+          -0.9999999999999967
+        ],
+        "safe": false
+      }
+    ],
+    "seats": [
+      {
+        "color": "red",
+        "startIndex": 8,
+        "entryIndex": 6,
+        "homeLane": [
+          "red-r1-c1",
+          "red-r2-c1",
+          "red-r3-c1",
+          "red-r4-c1",
+          "red-r5-c1",
+          "red-finish"
+        ],
+        "homeCenters": [
+          [
+            -3.5490381056766576,
+            -6.147114317029974
+          ],
+          [
+            -3.0490381056766576,
+            -5.281088913245536
+          ],
+          [
+            -2.5490381056766576,
+            -4.415063509461097
+          ],
+          [
+            -2.0490381056766576,
+            -3.5490381056766584
+          ],
+          [
+            -1.5490381056766578,
+            -2.6830127018922196
+          ],
+          [
+            -0.9742785792574934,
+            -1.6875000000000002
+          ]
+        ],
+        "sharedRoute": [
+          "red-r1-c2",
+          "red-r2-c2",
+          "red-r3-c2",
+          "red-r4-c2",
+          "red-r5-c2",
+          "green-r5-c0",
+          "green-r4-c0",
+          "green-r3-c0",
+          "green-r2-c0",
+          "green-r1-c0",
+          "green-r0-c0",
+          "green-r0-c1",
+          "green-r0-c2",
+          "green-r1-c2",
+          "green-r2-c2",
+          "green-r3-c2",
+          "green-r4-c2",
+          "green-r5-c2",
+          "orange-r5-c0",
+          "orange-r4-c0",
+          "orange-r3-c0",
+          "orange-r2-c0",
+          "orange-r1-c0",
+          "orange-r0-c0",
+          "orange-r0-c1",
+          "orange-r0-c2",
+          "orange-r1-c2",
+          "orange-r2-c2",
+          "orange-r3-c2",
+          "orange-r4-c2",
+          "orange-r5-c2",
+          "blue-r5-c0",
+          "blue-r4-c0",
+          "blue-r3-c0",
+          "blue-r2-c0",
+          "blue-r1-c0",
+          "blue-r0-c0",
+          "blue-r0-c1",
+          "blue-r0-c2",
+          "blue-r1-c2",
+          "blue-r2-c2",
+          "blue-r3-c2",
+          "blue-r4-c2",
+          "blue-r5-c2",
+          "yellow-r5-c0",
+          "yellow-r4-c0",
+          "yellow-r3-c0",
+          "yellow-r2-c0",
+          "yellow-r1-c0",
+          "yellow-r0-c0",
+          "yellow-r0-c1",
+          "yellow-r0-c2",
+          "yellow-r1-c2",
+          "yellow-r2-c2",
+          "yellow-r3-c2",
+          "yellow-r4-c2",
+          "yellow-r5-c2",
+          "purple-r5-c0",
+          "purple-r4-c0",
+          "purple-r3-c0",
+          "purple-r2-c0",
+          "purple-r1-c0",
+          "purple-r0-c0",
+          "purple-r0-c1",
+          "purple-r0-c2",
+          "purple-r1-c2",
+          "purple-r2-c2",
+          "purple-r3-c2",
+          "purple-r4-c2",
+          "purple-r5-c2",
+          "red-r5-c0",
+          "red-r4-c0",
+          "red-r3-c0",
+          "red-r2-c0",
+          "red-r1-c0",
+          "red-r0-c0",
+          "red-r0-c1"
+        ]
+      },
+      {
+        "color": "green",
+        "startIndex": 21,
+        "entryIndex": 19,
+        "homeLane": [
+          "green-r1-c1",
+          "green-r2-c1",
+          "green-r3-c1",
+          "green-r4-c1",
+          "green-r5-c1",
+          "green-finish"
+        ],
+        "homeCenters": [
+          [
+            3.5490381056766576,
+            -6.147114317029974
+          ],
+          [
+            3.0490381056766576,
+            -5.281088913245536
+          ],
+          [
+            2.5490381056766576,
+            -4.415063509461097
+          ],
+          [
+            2.0490381056766576,
+            -3.5490381056766584
+          ],
+          [
+            1.5490381056766578,
+            -2.6830127018922196
+          ],
+          [
+            0.9742785792574934,
+            -1.6875000000000002
+          ]
+        ],
+        "sharedRoute": [
+          "green-r1-c2",
+          "green-r2-c2",
+          "green-r3-c2",
+          "green-r4-c2",
+          "green-r5-c2",
+          "orange-r5-c0",
+          "orange-r4-c0",
+          "orange-r3-c0",
+          "orange-r2-c0",
+          "orange-r1-c0",
+          "orange-r0-c0",
+          "orange-r0-c1",
+          "orange-r0-c2",
+          "orange-r1-c2",
+          "orange-r2-c2",
+          "orange-r3-c2",
+          "orange-r4-c2",
+          "orange-r5-c2",
+          "blue-r5-c0",
+          "blue-r4-c0",
+          "blue-r3-c0",
+          "blue-r2-c0",
+          "blue-r1-c0",
+          "blue-r0-c0",
+          "blue-r0-c1",
+          "blue-r0-c2",
+          "blue-r1-c2",
+          "blue-r2-c2",
+          "blue-r3-c2",
+          "blue-r4-c2",
+          "blue-r5-c2",
+          "yellow-r5-c0",
+          "yellow-r4-c0",
+          "yellow-r3-c0",
+          "yellow-r2-c0",
+          "yellow-r1-c0",
+          "yellow-r0-c0",
+          "yellow-r0-c1",
+          "yellow-r0-c2",
+          "yellow-r1-c2",
+          "yellow-r2-c2",
+          "yellow-r3-c2",
+          "yellow-r4-c2",
+          "yellow-r5-c2",
+          "purple-r5-c0",
+          "purple-r4-c0",
+          "purple-r3-c0",
+          "purple-r2-c0",
+          "purple-r1-c0",
+          "purple-r0-c0",
+          "purple-r0-c1",
+          "purple-r0-c2",
+          "purple-r1-c2",
+          "purple-r2-c2",
+          "purple-r3-c2",
+          "purple-r4-c2",
+          "purple-r5-c2",
+          "red-r5-c0",
+          "red-r4-c0",
+          "red-r3-c0",
+          "red-r2-c0",
+          "red-r1-c0",
+          "red-r0-c0",
+          "red-r0-c1",
+          "red-r0-c2",
+          "red-r1-c2",
+          "red-r2-c2",
+          "red-r3-c2",
+          "red-r4-c2",
+          "red-r5-c2",
+          "green-r5-c0",
+          "green-r4-c0",
+          "green-r3-c0",
+          "green-r2-c0",
+          "green-r1-c0",
+          "green-r0-c0",
+          "green-r0-c1"
+        ]
+      },
+      {
+        "color": "orange",
+        "startIndex": 34,
+        "entryIndex": 32,
+        "homeLane": [
+          "orange-r1-c1",
+          "orange-r2-c1",
+          "orange-r3-c1",
+          "orange-r4-c1",
+          "orange-r5-c1",
+          "orange-finish"
+        ],
+        "homeCenters": [
+          [
+            7.098076211353316,
+            -4.346318156168905e-16
+          ],
+          [
+            6.098076211353316,
+            -3.7339947565952283e-16
+          ],
+          [
+            5.098076211353316,
+            -3.121671357021552e-16
+          ],
+          [
+            4.098076211353316,
+            -2.5093479574478753e-16
+          ],
+          [
+            3.098076211353316,
+            -1.8970245578741986e-16
+          ],
+          [
+            1.948557158514987,
+            -1.1931471435655202e-16
+          ]
+        ],
+        "sharedRoute": [
+          "orange-r1-c2",
+          "orange-r2-c2",
+          "orange-r3-c2",
+          "orange-r4-c2",
+          "orange-r5-c2",
+          "blue-r5-c0",
+          "blue-r4-c0",
+          "blue-r3-c0",
+          "blue-r2-c0",
+          "blue-r1-c0",
+          "blue-r0-c0",
+          "blue-r0-c1",
+          "blue-r0-c2",
+          "blue-r1-c2",
+          "blue-r2-c2",
+          "blue-r3-c2",
+          "blue-r4-c2",
+          "blue-r5-c2",
+          "yellow-r5-c0",
+          "yellow-r4-c0",
+          "yellow-r3-c0",
+          "yellow-r2-c0",
+          "yellow-r1-c0",
+          "yellow-r0-c0",
+          "yellow-r0-c1",
+          "yellow-r0-c2",
+          "yellow-r1-c2",
+          "yellow-r2-c2",
+          "yellow-r3-c2",
+          "yellow-r4-c2",
+          "yellow-r5-c2",
+          "purple-r5-c0",
+          "purple-r4-c0",
+          "purple-r3-c0",
+          "purple-r2-c0",
+          "purple-r1-c0",
+          "purple-r0-c0",
+          "purple-r0-c1",
+          "purple-r0-c2",
+          "purple-r1-c2",
+          "purple-r2-c2",
+          "purple-r3-c2",
+          "purple-r4-c2",
+          "purple-r5-c2",
+          "red-r5-c0",
+          "red-r4-c0",
+          "red-r3-c0",
+          "red-r2-c0",
+          "red-r1-c0",
+          "red-r0-c0",
+          "red-r0-c1",
+          "red-r0-c2",
+          "red-r1-c2",
+          "red-r2-c2",
+          "red-r3-c2",
+          "red-r4-c2",
+          "red-r5-c2",
+          "green-r5-c0",
+          "green-r4-c0",
+          "green-r3-c0",
+          "green-r2-c0",
+          "green-r1-c0",
+          "green-r0-c0",
+          "green-r0-c1",
+          "green-r0-c2",
+          "green-r1-c2",
+          "green-r2-c2",
+          "green-r3-c2",
+          "green-r4-c2",
+          "green-r5-c2",
+          "orange-r5-c0",
+          "orange-r4-c0",
+          "orange-r3-c0",
+          "orange-r2-c0",
+          "orange-r1-c0",
+          "orange-r0-c0",
+          "orange-r0-c1"
+        ]
+      },
+      {
+        "color": "blue",
+        "startIndex": 47,
+        "entryIndex": 45,
+        "homeLane": [
+          "blue-r1-c1",
+          "blue-r2-c1",
+          "blue-r3-c1",
+          "blue-r4-c1",
+          "blue-r5-c1",
+          "blue-finish"
+        ],
+        "homeCenters": [
+          [
+            3.5490381056766576,
+            6.147114317029974
+          ],
+          [
+            3.0490381056766576,
+            5.281088913245536
+          ],
+          [
+            2.5490381056766576,
+            4.415063509461097
+          ],
+          [
+            2.0490381056766576,
+            3.5490381056766584
+          ],
+          [
+            1.5490381056766578,
+            2.6830127018922196
+          ],
+          [
+            0.9742785792574934,
+            1.6875000000000002
+          ]
+        ],
+        "sharedRoute": [
+          "blue-r1-c2",
+          "blue-r2-c2",
+          "blue-r3-c2",
+          "blue-r4-c2",
+          "blue-r5-c2",
+          "yellow-r5-c0",
+          "yellow-r4-c0",
+          "yellow-r3-c0",
+          "yellow-r2-c0",
+          "yellow-r1-c0",
+          "yellow-r0-c0",
+          "yellow-r0-c1",
+          "yellow-r0-c2",
+          "yellow-r1-c2",
+          "yellow-r2-c2",
+          "yellow-r3-c2",
+          "yellow-r4-c2",
+          "yellow-r5-c2",
+          "purple-r5-c0",
+          "purple-r4-c0",
+          "purple-r3-c0",
+          "purple-r2-c0",
+          "purple-r1-c0",
+          "purple-r0-c0",
+          "purple-r0-c1",
+          "purple-r0-c2",
+          "purple-r1-c2",
+          "purple-r2-c2",
+          "purple-r3-c2",
+          "purple-r4-c2",
+          "purple-r5-c2",
+          "red-r5-c0",
+          "red-r4-c0",
+          "red-r3-c0",
+          "red-r2-c0",
+          "red-r1-c0",
+          "red-r0-c0",
+          "red-r0-c1",
+          "red-r0-c2",
+          "red-r1-c2",
+          "red-r2-c2",
+          "red-r3-c2",
+          "red-r4-c2",
+          "red-r5-c2",
+          "green-r5-c0",
+          "green-r4-c0",
+          "green-r3-c0",
+          "green-r2-c0",
+          "green-r1-c0",
+          "green-r0-c0",
+          "green-r0-c1",
+          "green-r0-c2",
+          "green-r1-c2",
+          "green-r2-c2",
+          "green-r3-c2",
+          "green-r4-c2",
+          "green-r5-c2",
+          "orange-r5-c0",
+          "orange-r4-c0",
+          "orange-r3-c0",
+          "orange-r2-c0",
+          "orange-r1-c0",
+          "orange-r0-c0",
+          "orange-r0-c1",
+          "orange-r0-c2",
+          "orange-r1-c2",
+          "orange-r2-c2",
+          "orange-r3-c2",
+          "orange-r4-c2",
+          "orange-r5-c2",
+          "blue-r5-c0",
+          "blue-r4-c0",
+          "blue-r3-c0",
+          "blue-r2-c0",
+          "blue-r1-c0",
+          "blue-r0-c0",
+          "blue-r0-c1"
+        ]
+      },
+      {
+        "color": "yellow",
+        "startIndex": 60,
+        "entryIndex": 58,
+        "homeLane": [
+          "yellow-r1-c1",
+          "yellow-r2-c1",
+          "yellow-r3-c1",
+          "yellow-r4-c1",
+          "yellow-r5-c1",
+          "yellow-finish"
+        ],
+        "homeCenters": [
+          [
+            -3.5490381056766562,
+            6.147114317029975
+          ],
+          [
+            -3.0490381056766562,
+            5.2810889132455365
+          ],
+          [
+            -2.5490381056766567,
+            4.415063509461097
+          ],
+          [
+            -2.0490381056766567,
+            3.549038105676659
+          ],
+          [
+            -1.5490381056766571,
+            2.68301270189222
+          ],
+          [
+            -0.974278579257493,
+            1.6875000000000004
+          ]
+        ],
+        "sharedRoute": [
+          "yellow-r1-c2",
+          "yellow-r2-c2",
+          "yellow-r3-c2",
+          "yellow-r4-c2",
+          "yellow-r5-c2",
+          "purple-r5-c0",
+          "purple-r4-c0",
+          "purple-r3-c0",
+          "purple-r2-c0",
+          "purple-r1-c0",
+          "purple-r0-c0",
+          "purple-r0-c1",
+          "purple-r0-c2",
+          "purple-r1-c2",
+          "purple-r2-c2",
+          "purple-r3-c2",
+          "purple-r4-c2",
+          "purple-r5-c2",
+          "red-r5-c0",
+          "red-r4-c0",
+          "red-r3-c0",
+          "red-r2-c0",
+          "red-r1-c0",
+          "red-r0-c0",
+          "red-r0-c1",
+          "red-r0-c2",
+          "red-r1-c2",
+          "red-r2-c2",
+          "red-r3-c2",
+          "red-r4-c2",
+          "red-r5-c2",
+          "green-r5-c0",
+          "green-r4-c0",
+          "green-r3-c0",
+          "green-r2-c0",
+          "green-r1-c0",
+          "green-r0-c0",
+          "green-r0-c1",
+          "green-r0-c2",
+          "green-r1-c2",
+          "green-r2-c2",
+          "green-r3-c2",
+          "green-r4-c2",
+          "green-r5-c2",
+          "orange-r5-c0",
+          "orange-r4-c0",
+          "orange-r3-c0",
+          "orange-r2-c0",
+          "orange-r1-c0",
+          "orange-r0-c0",
+          "orange-r0-c1",
+          "orange-r0-c2",
+          "orange-r1-c2",
+          "orange-r2-c2",
+          "orange-r3-c2",
+          "orange-r4-c2",
+          "orange-r5-c2",
+          "blue-r5-c0",
+          "blue-r4-c0",
+          "blue-r3-c0",
+          "blue-r2-c0",
+          "blue-r1-c0",
+          "blue-r0-c0",
+          "blue-r0-c1",
+          "blue-r0-c2",
+          "blue-r1-c2",
+          "blue-r2-c2",
+          "blue-r3-c2",
+          "blue-r4-c2",
+          "blue-r5-c2",
+          "yellow-r5-c0",
+          "yellow-r4-c0",
+          "yellow-r3-c0",
+          "yellow-r2-c0",
+          "yellow-r1-c0",
+          "yellow-r0-c0",
+          "yellow-r0-c1"
+        ]
+      },
+      {
+        "color": "purple",
+        "startIndex": 73,
+        "entryIndex": 71,
+        "homeLane": [
+          "purple-r1-c1",
+          "purple-r2-c1",
+          "purple-r3-c1",
+          "purple-r4-c1",
+          "purple-r5-c1",
+          "purple-finish"
+        ],
+        "homeCenters": [
+          [
+            -7.098076211353316,
+            7.608253559161511e-15
+          ],
+          [
+            -6.098076211353316,
+            6.536378119589283e-15
+          ],
+          [
+            -5.098076211353316,
+            5.464502680017055e-15
+          ],
+          [
+            -4.098076211353316,
+            4.392627240444827e-15
+          ],
+          [
+            -3.098076211353316,
+            3.3207518008725987e-15
+          ],
+          [
+            -1.948557158514987,
+            2.0886105608148635e-15
+          ]
+        ],
+        "sharedRoute": [
+          "purple-r1-c2",
+          "purple-r2-c2",
+          "purple-r3-c2",
+          "purple-r4-c2",
+          "purple-r5-c2",
+          "red-r5-c0",
+          "red-r4-c0",
+          "red-r3-c0",
+          "red-r2-c0",
+          "red-r1-c0",
+          "red-r0-c0",
+          "red-r0-c1",
+          "red-r0-c2",
+          "red-r1-c2",
+          "red-r2-c2",
+          "red-r3-c2",
+          "red-r4-c2",
+          "red-r5-c2",
+          "green-r5-c0",
+          "green-r4-c0",
+          "green-r3-c0",
+          "green-r2-c0",
+          "green-r1-c0",
+          "green-r0-c0",
+          "green-r0-c1",
+          "green-r0-c2",
+          "green-r1-c2",
+          "green-r2-c2",
+          "green-r3-c2",
+          "green-r4-c2",
+          "green-r5-c2",
+          "orange-r5-c0",
+          "orange-r4-c0",
+          "orange-r3-c0",
+          "orange-r2-c0",
+          "orange-r1-c0",
+          "orange-r0-c0",
+          "orange-r0-c1",
+          "orange-r0-c2",
+          "orange-r1-c2",
+          "orange-r2-c2",
+          "orange-r3-c2",
+          "orange-r4-c2",
+          "orange-r5-c2",
+          "blue-r5-c0",
+          "blue-r4-c0",
+          "blue-r3-c0",
+          "blue-r2-c0",
+          "blue-r1-c0",
+          "blue-r0-c0",
+          "blue-r0-c1",
+          "blue-r0-c2",
+          "blue-r1-c2",
+          "blue-r2-c2",
+          "blue-r3-c2",
+          "blue-r4-c2",
+          "blue-r5-c2",
+          "yellow-r5-c0",
+          "yellow-r4-c0",
+          "yellow-r3-c0",
+          "yellow-r2-c0",
+          "yellow-r1-c0",
+          "yellow-r0-c0",
+          "yellow-r0-c1",
+          "yellow-r0-c2",
+          "yellow-r1-c2",
+          "yellow-r2-c2",
+          "yellow-r3-c2",
+          "yellow-r4-c2",
+          "yellow-r5-c2",
+          "purple-r5-c0",
+          "purple-r4-c0",
+          "purple-r3-c0",
+          "purple-r2-c0",
+          "purple-r1-c0",
+          "purple-r0-c0",
+          "purple-r0-c1"
+        ]
+      }
+    ],
+    "geometryValidation": {
+      "uncoveredArea": 0.0,
+      "overlapArea": 2.842170943040401e-14,
+      "sharedTrackCells": 78,
+      "safeCells": 12,
+      "sharedTrackAdjacency": "PASS",
+      "equalSeatDistance": "PASS"
+    },
+    "notes": "Proposed new board topology. No production game-engine integration tested. Finish zones are distinct from central dice."
+  },
+  {
+    "playerCount": 8,
+    "track": [
+      {
+        "id": "red-r5-c0",
+        "center": [
+          -2.5010405474607618,
+          -3.424920079972048
+        ],
+        "safe": false
+      },
+      {
+        "id": "red-r4-c0",
+        "center": [
+          -2.8837239798258514,
+          -4.348799612483335
+        ],
+        "safe": false
+      },
+      {
+        "id": "red-r3-c0",
+        "center": [
+          -3.266407412190941,
+          -5.272679144994622
+        ],
+        "safe": false
+      },
+      {
+        "id": "red-r2-c0",
+        "center": [
+          -3.6490908445560306,
+          -6.196558677505908
+        ],
+        "safe": true
+      },
+      {
+        "id": "red-r1-c0",
+        "center": [
+          -4.031774276921121,
+          -7.120438210017195
+        ],
+        "safe": false
+      },
+      {
+        "id": "red-r0-c0",
+        "center": [
+          -4.414457709286211,
+          -8.04431774252848
+        ],
+        "safe": false
+      },
+      {
+        "id": "red-r0-c1",
+        "center": [
+          -3.4905781767749238,
+          -8.42700117489357
+        ],
+        "safe": false
+      },
+      {
+        "id": "red-r0-c2",
+        "center": [
+          -2.566698644263637,
+          -8.80968460725866
+        ],
+        "safe": false
+      },
+      {
+        "id": "red-r1-c2",
+        "center": [
+          -2.184015211898547,
+          -7.885805074747374
+        ],
+        "safe": true
+      },
+      {
+        "id": "red-r2-c2",
+        "center": [
+          -1.8013317795334574,
+          -6.961925542236087
+        ],
+        "safe": false
+      },
+      {
+        "id": "red-r3-c2",
+        "center": [
+          -1.4186483471683677,
+          -6.038046009724801
+        ],
+        "safe": false
+      },
+      {
+        "id": "red-r4-c2",
+        "center": [
+          -1.035964914803278,
+          -5.114166477213514
+        ],
+        "safe": false
+      },
+      {
+        "id": "red-r5-c2",
+        "center": [
+          -0.6532814824381881,
+          -4.190286944702227
+        ],
+        "safe": false
+      },
+      {
+        "id": "green-r5-c0",
+        "center": [
+          0.6532814824381881,
+          -4.190286944702227
+        ],
+        "safe": false
+      },
+      {
+        "id": "green-r4-c0",
+        "center": [
+          1.035964914803278,
+          -5.114166477213514
+        ],
+        "safe": false
+      },
+      {
+        "id": "green-r3-c0",
+        "center": [
+          1.4186483471683677,
+          -6.038046009724801
+        ],
+        "safe": false
+      },
+      {
+        "id": "green-r2-c0",
+        "center": [
+          1.8013317795334574,
+          -6.961925542236087
+        ],
+        "safe": true
+      },
+      {
+        "id": "green-r1-c0",
+        "center": [
+          2.184015211898547,
+          -7.885805074747374
+        ],
+        "safe": false
+      },
+      {
+        "id": "green-r0-c0",
+        "center": [
+          2.566698644263637,
+          -8.80968460725866
+        ],
+        "safe": false
+      },
+      {
+        "id": "green-r0-c1",
+        "center": [
+          3.4905781767749238,
+          -8.42700117489357
+        ],
+        "safe": false
+      },
+      {
+        "id": "green-r0-c2",
+        "center": [
+          4.414457709286211,
+          -8.04431774252848
+        ],
+        "safe": false
+      },
+      {
+        "id": "green-r1-c2",
+        "center": [
+          4.031774276921121,
+          -7.120438210017195
+        ],
+        "safe": true
+      },
+      {
+        "id": "green-r2-c2",
+        "center": [
+          3.6490908445560306,
+          -6.196558677505908
+        ],
+        "safe": false
+      },
+      {
+        "id": "green-r3-c2",
+        "center": [
+          3.266407412190941,
+          -5.272679144994622
+        ],
+        "safe": false
+      },
+      {
+        "id": "green-r4-c2",
+        "center": [
+          2.8837239798258514,
+          -4.348799612483335
+        ],
+        "safe": false
+      },
+      {
+        "id": "green-r5-c2",
+        "center": [
+          2.5010405474607618,
+          -3.424920079972048
+        ],
+        "safe": false
+      },
+      {
+        "id": "orange-r5-c0",
+        "center": [
+          3.424920079972048,
+          -2.5010405474607618
+        ],
+        "safe": false
+      },
+      {
+        "id": "orange-r4-c0",
+        "center": [
+          4.348799612483335,
+          -2.8837239798258514
+        ],
+        "safe": false
+      },
+      {
+        "id": "orange-r3-c0",
+        "center": [
+          5.272679144994622,
+          -3.266407412190942
+        ],
+        "safe": false
+      },
+      {
+        "id": "orange-r2-c0",
+        "center": [
+          6.196558677505908,
+          -3.6490908445560315
+        ],
+        "safe": true
+      },
+      {
+        "id": "orange-r1-c0",
+        "center": [
+          7.120438210017195,
+          -4.031774276921121
+        ],
+        "safe": false
+      },
+      {
+        "id": "orange-r0-c0",
+        "center": [
+          8.04431774252848,
+          -4.414457709286211
+        ],
+        "safe": false
+      },
+      {
+        "id": "orange-r0-c1",
+        "center": [
+          8.42700117489357,
+          -3.490578176774924
+        ],
+        "safe": false
+      },
+      {
+        "id": "orange-r0-c2",
+        "center": [
+          8.80968460725866,
+          -2.5666986442636377
+        ],
+        "safe": false
+      },
+      {
+        "id": "orange-r1-c2",
+        "center": [
+          7.885805074747374,
+          -2.184015211898548
+        ],
+        "safe": true
+      },
+      {
+        "id": "orange-r2-c2",
+        "center": [
+          6.961925542236087,
+          -1.8013317795334578
+        ],
+        "safe": false
+      },
+      {
+        "id": "orange-r3-c2",
+        "center": [
+          6.038046009724801,
+          -1.4186483471683682
+        ],
+        "safe": false
+      },
+      {
+        "id": "orange-r4-c2",
+        "center": [
+          5.114166477213514,
+          -1.0359649148032781
+        ],
+        "safe": false
+      },
+      {
+        "id": "orange-r5-c2",
+        "center": [
+          4.190286944702227,
+          -0.6532814824381883
+        ],
+        "safe": false
+      },
+      {
+        "id": "blue-r5-c0",
+        "center": [
+          4.190286944702227,
+          0.6532814824381878
+        ],
+        "safe": false
+      },
+      {
+        "id": "blue-r4-c0",
+        "center": [
+          5.114166477213514,
+          1.0359649148032777
+        ],
+        "safe": false
+      },
+      {
+        "id": "blue-r3-c0",
+        "center": [
+          6.038046009724801,
+          1.4186483471683673
+        ],
+        "safe": false
+      },
+      {
+        "id": "blue-r2-c0",
+        "center": [
+          6.961925542236087,
+          1.801331779533457
+        ],
+        "safe": true
+      },
+      {
+        "id": "blue-r1-c0",
+        "center": [
+          7.885805074747374,
+          2.184015211898547
+        ],
+        "safe": false
+      },
+      {
+        "id": "blue-r0-c0",
+        "center": [
+          8.80968460725866,
+          2.566698644263637
+        ],
+        "safe": false
+      },
+      {
+        "id": "blue-r0-c1",
+        "center": [
+          8.42700117489357,
+          3.4905781767749233
+        ],
+        "safe": false
+      },
+      {
+        "id": "blue-r0-c2",
+        "center": [
+          8.04431774252848,
+          4.41445770928621
+        ],
+        "safe": false
+      },
+      {
+        "id": "blue-r1-c2",
+        "center": [
+          7.120438210017195,
+          4.03177427692112
+        ],
+        "safe": true
+      },
+      {
+        "id": "blue-r2-c2",
+        "center": [
+          6.196558677505908,
+          3.6490908445560306
+        ],
+        "safe": false
+      },
+      {
+        "id": "blue-r3-c2",
+        "center": [
+          5.272679144994622,
+          3.266407412190941
+        ],
+        "safe": false
+      },
+      {
+        "id": "blue-r4-c2",
+        "center": [
+          4.348799612483335,
+          2.8837239798258514
+        ],
+        "safe": false
+      },
+      {
+        "id": "blue-r5-c2",
+        "center": [
+          3.424920079972048,
+          2.5010405474607613
+        ],
+        "safe": false
+      },
+      {
+        "id": "yellow-r5-c0",
+        "center": [
+          2.5010405474607618,
+          3.4249200799720474
+        ],
+        "safe": false
+      },
+      {
+        "id": "yellow-r4-c0",
+        "center": [
+          2.883723979825852,
+          4.348799612483335
+        ],
+        "safe": false
+      },
+      {
+        "id": "yellow-r3-c0",
+        "center": [
+          3.266407412190942,
+          5.272679144994622
+        ],
+        "safe": false
+      },
+      {
+        "id": "yellow-r2-c0",
+        "center": [
+          3.6490908445560315,
+          6.196558677505908
+        ],
+        "safe": true
+      },
+      {
+        "id": "yellow-r1-c0",
+        "center": [
+          4.031774276921122,
+          7.120438210017195
+        ],
+        "safe": false
+      },
+      {
+        "id": "yellow-r0-c0",
+        "center": [
+          4.414457709286212,
+          8.04431774252848
+        ],
+        "safe": false
+      },
+      {
+        "id": "yellow-r0-c1",
+        "center": [
+          3.4905781767749247,
+          8.42700117489357
+        ],
+        "safe": false
+      },
+      {
+        "id": "yellow-r0-c2",
+        "center": [
+          2.5666986442636377,
+          8.80968460725866
+        ],
+        "safe": false
+      },
+      {
+        "id": "yellow-r1-c2",
+        "center": [
+          2.184015211898548,
+          7.885805074747374
+        ],
+        "safe": true
+      },
+      {
+        "id": "yellow-r2-c2",
+        "center": [
+          1.8013317795334582,
+          6.961925542236087
+        ],
+        "safe": false
+      },
+      {
+        "id": "yellow-r3-c2",
+        "center": [
+          1.4186483471683682,
+          6.038046009724801
+        ],
+        "safe": false
+      },
+      {
+        "id": "yellow-r4-c2",
+        "center": [
+          1.0359649148032783,
+          5.114166477213514
+        ],
+        "safe": false
+      },
+      {
+        "id": "yellow-r5-c2",
+        "center": [
+          0.6532814824381885,
+          4.190286944702227
+        ],
+        "safe": false
+      },
+      {
+        "id": "purple-r5-c0",
+        "center": [
+          -0.6532814824381875,
+          4.190286944702228
+        ],
+        "safe": false
+      },
+      {
+        "id": "purple-r4-c0",
+        "center": [
+          -1.035964914803277,
+          5.114166477213515
+        ],
+        "safe": false
+      },
+      {
+        "id": "purple-r3-c0",
+        "center": [
+          -1.4186483471683666,
+          6.038046009724801
+        ],
+        "safe": false
+      },
+      {
+        "id": "purple-r2-c0",
+        "center": [
+          -1.8013317795334562,
+          6.961925542236088
+        ],
+        "safe": true
+      },
+      {
+        "id": "purple-r1-c0",
+        "center": [
+          -2.1840152118985463,
+          7.885805074747375
+        ],
+        "safe": false
+      },
+      {
+        "id": "purple-r0-c0",
+        "center": [
+          -2.566698644263636,
+          8.809684607258662
+        ],
+        "safe": false
+      },
+      {
+        "id": "purple-r0-c1",
+        "center": [
+          -3.490578176774923,
+          8.427001174893572
+        ],
+        "safe": false
+      },
+      {
+        "id": "purple-r0-c2",
+        "center": [
+          -4.41445770928621,
+          8.044317742528483
+        ],
+        "safe": false
+      },
+      {
+        "id": "purple-r1-c2",
+        "center": [
+          -4.03177427692112,
+          7.120438210017196
+        ],
+        "safe": true
+      },
+      {
+        "id": "purple-r2-c2",
+        "center": [
+          -3.64909084455603,
+          6.196558677505909
+        ],
+        "safe": false
+      },
+      {
+        "id": "purple-r3-c2",
+        "center": [
+          -3.2664074121909406,
+          5.272679144994622
+        ],
+        "safe": false
+      },
+      {
+        "id": "purple-r4-c2",
+        "center": [
+          -2.883723979825851,
+          4.348799612483336
+        ],
+        "safe": false
+      },
+      {
+        "id": "purple-r5-c2",
+        "center": [
+          -2.5010405474607613,
+          3.4249200799720483
+        ],
+        "safe": false
+      },
+      {
+        "id": "pink-r5-c0",
+        "center": [
+          -3.424920079972046,
+          2.5010405474607635
+        ],
+        "safe": false
+      },
+      {
+        "id": "pink-r4-c0",
+        "center": [
+          -4.348799612483333,
+          2.883723979825854
+        ],
+        "safe": false
+      },
+      {
+        "id": "pink-r3-c0",
+        "center": [
+          -5.272679144994619,
+          3.266407412190944
+        ],
+        "safe": false
+      },
+      {
+        "id": "pink-r2-c0",
+        "center": [
+          -6.196558677505906,
+          3.6490908445560346
+        ],
+        "safe": true
+      },
+      {
+        "id": "pink-r1-c0",
+        "center": [
+          -7.120438210017192,
+          4.031774276921125
+        ],
+        "safe": false
+      },
+      {
+        "id": "pink-r0-c0",
+        "center": [
+          -8.044317742528479,
+          4.414457709286215
+        ],
+        "safe": false
+      },
+      {
+        "id": "pink-r0-c1",
+        "center": [
+          -8.427001174893569,
+          3.4905781767749287
+        ],
+        "safe": false
+      },
+      {
+        "id": "pink-r0-c2",
+        "center": [
+          -8.809684607258658,
+          2.566698644263642
+        ],
+        "safe": false
+      },
+      {
+        "id": "pink-r1-c2",
+        "center": [
+          -7.885805074747373,
+          2.184015211898552
+        ],
+        "safe": true
+      },
+      {
+        "id": "pink-r2-c2",
+        "center": [
+          -6.961925542236087,
+          1.8013317795334616
+        ],
+        "safe": false
+      },
+      {
+        "id": "pink-r3-c2",
+        "center": [
+          -6.0380460097248,
+          1.418648347168371
+        ],
+        "safe": false
+      },
+      {
+        "id": "pink-r4-c2",
+        "center": [
+          -5.114166477213514,
+          1.035964914803281
+        ],
+        "safe": false
+      },
+      {
+        "id": "pink-r5-c2",
+        "center": [
+          -4.190286944702227,
+          0.6532814824381905
+        ],
+        "safe": false
+      },
+      {
+        "id": "teal-r5-c0",
+        "center": [
+          -4.190286944702227,
+          -0.6532814824381891
+        ],
+        "safe": false
+      },
+      {
+        "id": "teal-r4-c0",
+        "center": [
+          -5.114166477213513,
+          -1.0359649148032792
+        ],
+        "safe": false
+      },
+      {
+        "id": "teal-r3-c0",
+        "center": [
+          -6.0380460097248,
+          -1.4186483471683693
+        ],
+        "safe": false
+      },
+      {
+        "id": "teal-r2-c0",
+        "center": [
+          -6.961925542236087,
+          -1.8013317795334594
+        ],
+        "safe": true
+      },
+      {
+        "id": "teal-r1-c0",
+        "center": [
+          -7.885805074747373,
+          -2.1840152118985494
+        ],
+        "safe": false
+      },
+      {
+        "id": "teal-r0-c0",
+        "center": [
+          -8.80968460725866,
+          -2.566698644263639
+        ],
+        "safe": false
+      },
+      {
+        "id": "teal-r0-c1",
+        "center": [
+          -8.42700117489357,
+          -3.4905781767749255
+        ],
+        "safe": false
+      },
+      {
+        "id": "teal-r0-c2",
+        "center": [
+          -8.04431774252848,
+          -4.4144577092862125
+        ],
+        "safe": false
+      },
+      {
+        "id": "teal-r1-c2",
+        "center": [
+          -7.120438210017194,
+          -4.031774276921123
+        ],
+        "safe": true
+      },
+      {
+        "id": "teal-r2-c2",
+        "center": [
+          -6.196558677505908,
+          -3.6490908445560324
+        ],
+        "safe": false
+      },
+      {
+        "id": "teal-r3-c2",
+        "center": [
+          -5.272679144994621,
+          -3.2664074121909423
+        ],
+        "safe": false
+      },
+      {
+        "id": "teal-r4-c2",
+        "center": [
+          -4.348799612483334,
+          -2.8837239798258523
+        ],
+        "safe": false
+      },
+      {
+        "id": "teal-r5-c2",
+        "center": [
+          -3.424920079972047,
+          -2.501040547460762
+        ],
+        "safe": false
+      }
+    ],
+    "seats": [
+      {
+        "color": "red",
+        "startIndex": 8,
+        "entryIndex": 6,
+        "homeLane": [
+          "red-r1-c1",
+          "red-r2-c1",
+          "red-r3-c1",
+          "red-r4-c1",
+          "red-r5-c1",
+          "red-finish"
+        ],
+        "homeCenters": [
+          [
+            -3.107894744409834,
+            -7.503121642382284
+          ],
+          [
+            -2.725211312044744,
+            -6.5792421098709974
+          ],
+          [
+            -2.3425278796796545,
+            -5.655362577359711
+          ],
+          [
+            -1.9598444473145646,
+            -4.731483044848424
+          ],
+          [
+            -1.5771610149494748,
+            -3.8076035123371375
+          ],
+          [
+            -1.0393644740751977,
+            -2.5092478095611215
+          ]
+        ],
+        "sharedRoute": [
+          "red-r1-c2",
+          "red-r2-c2",
+          "red-r3-c2",
+          "red-r4-c2",
+          "red-r5-c2",
+          "green-r5-c0",
+          "green-r4-c0",
+          "green-r3-c0",
+          "green-r2-c0",
+          "green-r1-c0",
+          "green-r0-c0",
+          "green-r0-c1",
+          "green-r0-c2",
+          "green-r1-c2",
+          "green-r2-c2",
+          "green-r3-c2",
+          "green-r4-c2",
+          "green-r5-c2",
+          "orange-r5-c0",
+          "orange-r4-c0",
+          "orange-r3-c0",
+          "orange-r2-c0",
+          "orange-r1-c0",
+          "orange-r0-c0",
+          "orange-r0-c1",
+          "orange-r0-c2",
+          "orange-r1-c2",
+          "orange-r2-c2",
+          "orange-r3-c2",
+          "orange-r4-c2",
+          "orange-r5-c2",
+          "blue-r5-c0",
+          "blue-r4-c0",
+          "blue-r3-c0",
+          "blue-r2-c0",
+          "blue-r1-c0",
+          "blue-r0-c0",
+          "blue-r0-c1",
+          "blue-r0-c2",
+          "blue-r1-c2",
+          "blue-r2-c2",
+          "blue-r3-c2",
+          "blue-r4-c2",
+          "blue-r5-c2",
+          "yellow-r5-c0",
+          "yellow-r4-c0",
+          "yellow-r3-c0",
+          "yellow-r2-c0",
+          "yellow-r1-c0",
+          "yellow-r0-c0",
+          "yellow-r0-c1",
+          "yellow-r0-c2",
+          "yellow-r1-c2",
+          "yellow-r2-c2",
+          "yellow-r3-c2",
+          "yellow-r4-c2",
+          "yellow-r5-c2",
+          "purple-r5-c0",
+          "purple-r4-c0",
+          "purple-r3-c0",
+          "purple-r2-c0",
+          "purple-r1-c0",
+          "purple-r0-c0",
+          "purple-r0-c1",
+          "purple-r0-c2",
+          "purple-r1-c2",
+          "purple-r2-c2",
+          "purple-r3-c2",
+          "purple-r4-c2",
+          "purple-r5-c2",
+          "pink-r5-c0",
+          "pink-r4-c0",
+          "pink-r3-c0",
+          "pink-r2-c0",
+          "pink-r1-c0",
+          "pink-r0-c0",
+          "pink-r0-c1",
+          "pink-r0-c2",
+          "pink-r1-c2",
+          "pink-r2-c2",
+          "pink-r3-c2",
+          "pink-r4-c2",
+          "pink-r5-c2",
+          "teal-r5-c0",
+          "teal-r4-c0",
+          "teal-r3-c0",
+          "teal-r2-c0",
+          "teal-r1-c0",
+          "teal-r0-c0",
+          "teal-r0-c1",
+          "teal-r0-c2",
+          "teal-r1-c2",
+          "teal-r2-c2",
+          "teal-r3-c2",
+          "teal-r4-c2",
+          "teal-r5-c2",
+          "red-r5-c0",
+          "red-r4-c0",
+          "red-r3-c0",
+          "red-r2-c0",
+          "red-r1-c0",
+          "red-r0-c0",
+          "red-r0-c1"
+        ]
+      },
+      {
+        "color": "green",
+        "startIndex": 21,
+        "entryIndex": 19,
+        "homeLane": [
+          "green-r1-c1",
+          "green-r2-c1",
+          "green-r3-c1",
+          "green-r4-c1",
+          "green-r5-c1",
+          "green-finish"
+        ],
+        "homeCenters": [
+          [
+            3.107894744409834,
+            -7.503121642382284
+          ],
+          [
+            2.725211312044744,
+            -6.5792421098709974
+          ],
+          [
+            2.3425278796796545,
+            -5.655362577359711
+          ],
+          [
+            1.9598444473145646,
+            -4.731483044848424
+          ],
+          [
+            1.5771610149494748,
+            -3.8076035123371375
+          ],
+          [
+            1.0393644740751977,
+            -2.5092478095611215
+          ]
+        ],
+        "sharedRoute": [
+          "green-r1-c2",
+          "green-r2-c2",
+          "green-r3-c2",
+          "green-r4-c2",
+          "green-r5-c2",
+          "orange-r5-c0",
+          "orange-r4-c0",
+          "orange-r3-c0",
+          "orange-r2-c0",
+          "orange-r1-c0",
+          "orange-r0-c0",
+          "orange-r0-c1",
+          "orange-r0-c2",
+          "orange-r1-c2",
+          "orange-r2-c2",
+          "orange-r3-c2",
+          "orange-r4-c2",
+          "orange-r5-c2",
+          "blue-r5-c0",
+          "blue-r4-c0",
+          "blue-r3-c0",
+          "blue-r2-c0",
+          "blue-r1-c0",
+          "blue-r0-c0",
+          "blue-r0-c1",
+          "blue-r0-c2",
+          "blue-r1-c2",
+          "blue-r2-c2",
+          "blue-r3-c2",
+          "blue-r4-c2",
+          "blue-r5-c2",
+          "yellow-r5-c0",
+          "yellow-r4-c0",
+          "yellow-r3-c0",
+          "yellow-r2-c0",
+          "yellow-r1-c0",
+          "yellow-r0-c0",
+          "yellow-r0-c1",
+          "yellow-r0-c2",
+          "yellow-r1-c2",
+          "yellow-r2-c2",
+          "yellow-r3-c2",
+          "yellow-r4-c2",
+          "yellow-r5-c2",
+          "purple-r5-c0",
+          "purple-r4-c0",
+          "purple-r3-c0",
+          "purple-r2-c0",
+          "purple-r1-c0",
+          "purple-r0-c0",
+          "purple-r0-c1",
+          "purple-r0-c2",
+          "purple-r1-c2",
+          "purple-r2-c2",
+          "purple-r3-c2",
+          "purple-r4-c2",
+          "purple-r5-c2",
+          "pink-r5-c0",
+          "pink-r4-c0",
+          "pink-r3-c0",
+          "pink-r2-c0",
+          "pink-r1-c0",
+          "pink-r0-c0",
+          "pink-r0-c1",
+          "pink-r0-c2",
+          "pink-r1-c2",
+          "pink-r2-c2",
+          "pink-r3-c2",
+          "pink-r4-c2",
+          "pink-r5-c2",
+          "teal-r5-c0",
+          "teal-r4-c0",
+          "teal-r3-c0",
+          "teal-r2-c0",
+          "teal-r1-c0",
+          "teal-r0-c0",
+          "teal-r0-c1",
+          "teal-r0-c2",
+          "teal-r1-c2",
+          "teal-r2-c2",
+          "teal-r3-c2",
+          "teal-r4-c2",
+          "teal-r5-c2",
+          "red-r5-c0",
+          "red-r4-c0",
+          "red-r3-c0",
+          "red-r2-c0",
+          "red-r1-c0",
+          "red-r0-c0",
+          "red-r0-c1",
+          "red-r0-c2",
+          "red-r1-c2",
+          "red-r2-c2",
+          "red-r3-c2",
+          "red-r4-c2",
+          "red-r5-c2",
+          "green-r5-c0",
+          "green-r4-c0",
+          "green-r3-c0",
+          "green-r2-c0",
+          "green-r1-c0",
+          "green-r0-c0",
+          "green-r0-c1"
+        ]
+      },
+      {
+        "color": "orange",
+        "startIndex": 34,
+        "entryIndex": 32,
+        "homeLane": [
+          "orange-r1-c1",
+          "orange-r2-c1",
+          "orange-r3-c1",
+          "orange-r4-c1",
+          "orange-r5-c1",
+          "orange-finish"
+        ],
+        "homeCenters": [
+          [
+            7.503121642382284,
+            -3.1078947444098346
+          ],
+          [
+            6.5792421098709974,
+            -2.7252113120447445
+          ],
+          [
+            5.655362577359711,
+            -2.342527879679655
+          ],
+          [
+            4.731483044848424,
+            -1.9598444473145649
+          ],
+          [
+            3.8076035123371375,
+            -1.577161014949475
+          ],
+          [
+            2.5092478095611215,
+            -1.039364474075198
+          ]
+        ],
+        "sharedRoute": [
+          "orange-r1-c2",
+          "orange-r2-c2",
+          "orange-r3-c2",
+          "orange-r4-c2",
+          "orange-r5-c2",
+          "blue-r5-c0",
+          "blue-r4-c0",
+          "blue-r3-c0",
+          "blue-r2-c0",
+          "blue-r1-c0",
+          "blue-r0-c0",
+          "blue-r0-c1",
+          "blue-r0-c2",
+          "blue-r1-c2",
+          "blue-r2-c2",
+          "blue-r3-c2",
+          "blue-r4-c2",
+          "blue-r5-c2",
+          "yellow-r5-c0",
+          "yellow-r4-c0",
+          "yellow-r3-c0",
+          "yellow-r2-c0",
+          "yellow-r1-c0",
+          "yellow-r0-c0",
+          "yellow-r0-c1",
+          "yellow-r0-c2",
+          "yellow-r1-c2",
+          "yellow-r2-c2",
+          "yellow-r3-c2",
+          "yellow-r4-c2",
+          "yellow-r5-c2",
+          "purple-r5-c0",
+          "purple-r4-c0",
+          "purple-r3-c0",
+          "purple-r2-c0",
+          "purple-r1-c0",
+          "purple-r0-c0",
+          "purple-r0-c1",
+          "purple-r0-c2",
+          "purple-r1-c2",
+          "purple-r2-c2",
+          "purple-r3-c2",
+          "purple-r4-c2",
+          "purple-r5-c2",
+          "pink-r5-c0",
+          "pink-r4-c0",
+          "pink-r3-c0",
+          "pink-r2-c0",
+          "pink-r1-c0",
+          "pink-r0-c0",
+          "pink-r0-c1",
+          "pink-r0-c2",
+          "pink-r1-c2",
+          "pink-r2-c2",
+          "pink-r3-c2",
+          "pink-r4-c2",
+          "pink-r5-c2",
+          "teal-r5-c0",
+          "teal-r4-c0",
+          "teal-r3-c0",
+          "teal-r2-c0",
+          "teal-r1-c0",
+          "teal-r0-c0",
+          "teal-r0-c1",
+          "teal-r0-c2",
+          "teal-r1-c2",
+          "teal-r2-c2",
+          "teal-r3-c2",
+          "teal-r4-c2",
+          "teal-r5-c2",
+          "red-r5-c0",
+          "red-r4-c0",
+          "red-r3-c0",
+          "red-r2-c0",
+          "red-r1-c0",
+          "red-r0-c0",
+          "red-r0-c1",
+          "red-r0-c2",
+          "red-r1-c2",
+          "red-r2-c2",
+          "red-r3-c2",
+          "red-r4-c2",
+          "red-r5-c2",
+          "green-r5-c0",
+          "green-r4-c0",
+          "green-r3-c0",
+          "green-r2-c0",
+          "green-r1-c0",
+          "green-r0-c0",
+          "green-r0-c1",
+          "green-r0-c2",
+          "green-r1-c2",
+          "green-r2-c2",
+          "green-r3-c2",
+          "green-r4-c2",
+          "green-r5-c2",
+          "orange-r5-c0",
+          "orange-r4-c0",
+          "orange-r3-c0",
+          "orange-r2-c0",
+          "orange-r1-c0",
+          "orange-r0-c0",
+          "orange-r0-c1"
+        ]
+      },
+      {
+        "color": "blue",
+        "startIndex": 47,
+        "entryIndex": 45,
+        "homeLane": [
+          "blue-r1-c1",
+          "blue-r2-c1",
+          "blue-r3-c1",
+          "blue-r4-c1",
+          "blue-r5-c1",
+          "blue-finish"
+        ],
+        "homeCenters": [
+          [
+            7.503121642382284,
+            3.1078947444098337
+          ],
+          [
+            6.5792421098709974,
+            2.7252113120447437
+          ],
+          [
+            5.655362577359711,
+            2.342527879679654
+          ],
+          [
+            4.731483044848424,
+            1.9598444473145644
+          ],
+          [
+            3.8076035123371375,
+            1.5771610149494746
+          ],
+          [
+            2.5092478095611215,
+            1.0393644740751977
+          ]
+        ],
+        "sharedRoute": [
+          "blue-r1-c2",
+          "blue-r2-c2",
+          "blue-r3-c2",
+          "blue-r4-c2",
+          "blue-r5-c2",
+          "yellow-r5-c0",
+          "yellow-r4-c0",
+          "yellow-r3-c0",
+          "yellow-r2-c0",
+          "yellow-r1-c0",
+          "yellow-r0-c0",
+          "yellow-r0-c1",
+          "yellow-r0-c2",
+          "yellow-r1-c2",
+          "yellow-r2-c2",
+          "yellow-r3-c2",
+          "yellow-r4-c2",
+          "yellow-r5-c2",
+          "purple-r5-c0",
+          "purple-r4-c0",
+          "purple-r3-c0",
+          "purple-r2-c0",
+          "purple-r1-c0",
+          "purple-r0-c0",
+          "purple-r0-c1",
+          "purple-r0-c2",
+          "purple-r1-c2",
+          "purple-r2-c2",
+          "purple-r3-c2",
+          "purple-r4-c2",
+          "purple-r5-c2",
+          "pink-r5-c0",
+          "pink-r4-c0",
+          "pink-r3-c0",
+          "pink-r2-c0",
+          "pink-r1-c0",
+          "pink-r0-c0",
+          "pink-r0-c1",
+          "pink-r0-c2",
+          "pink-r1-c2",
+          "pink-r2-c2",
+          "pink-r3-c2",
+          "pink-r4-c2",
+          "pink-r5-c2",
+          "teal-r5-c0",
+          "teal-r4-c0",
+          "teal-r3-c0",
+          "teal-r2-c0",
+          "teal-r1-c0",
+          "teal-r0-c0",
+          "teal-r0-c1",
+          "teal-r0-c2",
+          "teal-r1-c2",
+          "teal-r2-c2",
+          "teal-r3-c2",
+          "teal-r4-c2",
+          "teal-r5-c2",
+          "red-r5-c0",
+          "red-r4-c0",
+          "red-r3-c0",
+          "red-r2-c0",
+          "red-r1-c0",
+          "red-r0-c0",
+          "red-r0-c1",
+          "red-r0-c2",
+          "red-r1-c2",
+          "red-r2-c2",
+          "red-r3-c2",
+          "red-r4-c2",
+          "red-r5-c2",
+          "green-r5-c0",
+          "green-r4-c0",
+          "green-r3-c0",
+          "green-r2-c0",
+          "green-r1-c0",
+          "green-r0-c0",
+          "green-r0-c1",
+          "green-r0-c2",
+          "green-r1-c2",
+          "green-r2-c2",
+          "green-r3-c2",
+          "green-r4-c2",
+          "green-r5-c2",
+          "orange-r5-c0",
+          "orange-r4-c0",
+          "orange-r3-c0",
+          "orange-r2-c0",
+          "orange-r1-c0",
+          "orange-r0-c0",
+          "orange-r0-c1",
+          "orange-r0-c2",
+          "orange-r1-c2",
+          "orange-r2-c2",
+          "orange-r3-c2",
+          "orange-r4-c2",
+          "orange-r5-c2",
+          "blue-r5-c0",
+          "blue-r4-c0",
+          "blue-r3-c0",
+          "blue-r2-c0",
+          "blue-r1-c0",
+          "blue-r0-c0",
+          "blue-r0-c1"
+        ]
+      },
+      {
+        "color": "yellow",
+        "startIndex": 60,
+        "entryIndex": 58,
+        "homeLane": [
+          "yellow-r1-c1",
+          "yellow-r2-c1",
+          "yellow-r3-c1",
+          "yellow-r4-c1",
+          "yellow-r5-c1",
+          "yellow-finish"
+        ],
+        "homeCenters": [
+          [
+            3.107894744409835,
+            7.503121642382284
+          ],
+          [
+            2.725211312044745,
+            6.5792421098709974
+          ],
+          [
+            2.342527879679655,
+            5.655362577359711
+          ],
+          [
+            1.959844447314565,
+            4.731483044848424
+          ],
+          [
+            1.5771610149494752,
+            3.8076035123371375
+          ],
+          [
+            1.0393644740751982,
+            2.5092478095611215
+          ]
+        ],
+        "sharedRoute": [
+          "yellow-r1-c2",
+          "yellow-r2-c2",
+          "yellow-r3-c2",
+          "yellow-r4-c2",
+          "yellow-r5-c2",
+          "purple-r5-c0",
+          "purple-r4-c0",
+          "purple-r3-c0",
+          "purple-r2-c0",
+          "purple-r1-c0",
+          "purple-r0-c0",
+          "purple-r0-c1",
+          "purple-r0-c2",
+          "purple-r1-c2",
+          "purple-r2-c2",
+          "purple-r3-c2",
+          "purple-r4-c2",
+          "purple-r5-c2",
+          "pink-r5-c0",
+          "pink-r4-c0",
+          "pink-r3-c0",
+          "pink-r2-c0",
+          "pink-r1-c0",
+          "pink-r0-c0",
+          "pink-r0-c1",
+          "pink-r0-c2",
+          "pink-r1-c2",
+          "pink-r2-c2",
+          "pink-r3-c2",
+          "pink-r4-c2",
+          "pink-r5-c2",
+          "teal-r5-c0",
+          "teal-r4-c0",
+          "teal-r3-c0",
+          "teal-r2-c0",
+          "teal-r1-c0",
+          "teal-r0-c0",
+          "teal-r0-c1",
+          "teal-r0-c2",
+          "teal-r1-c2",
+          "teal-r2-c2",
+          "teal-r3-c2",
+          "teal-r4-c2",
+          "teal-r5-c2",
+          "red-r5-c0",
+          "red-r4-c0",
+          "red-r3-c0",
+          "red-r2-c0",
+          "red-r1-c0",
+          "red-r0-c0",
+          "red-r0-c1",
+          "red-r0-c2",
+          "red-r1-c2",
+          "red-r2-c2",
+          "red-r3-c2",
+          "red-r4-c2",
+          "red-r5-c2",
+          "green-r5-c0",
+          "green-r4-c0",
+          "green-r3-c0",
+          "green-r2-c0",
+          "green-r1-c0",
+          "green-r0-c0",
+          "green-r0-c1",
+          "green-r0-c2",
+          "green-r1-c2",
+          "green-r2-c2",
+          "green-r3-c2",
+          "green-r4-c2",
+          "green-r5-c2",
+          "orange-r5-c0",
+          "orange-r4-c0",
+          "orange-r3-c0",
+          "orange-r2-c0",
+          "orange-r1-c0",
+          "orange-r0-c0",
+          "orange-r0-c1",
+          "orange-r0-c2",
+          "orange-r1-c2",
+          "orange-r2-c2",
+          "orange-r3-c2",
+          "orange-r4-c2",
+          "orange-r5-c2",
+          "blue-r5-c0",
+          "blue-r4-c0",
+          "blue-r3-c0",
+          "blue-r2-c0",
+          "blue-r1-c0",
+          "blue-r0-c0",
+          "blue-r0-c1",
+          "blue-r0-c2",
+          "blue-r1-c2",
+          "blue-r2-c2",
+          "blue-r3-c2",
+          "blue-r4-c2",
+          "blue-r5-c2",
+          "yellow-r5-c0",
+          "yellow-r4-c0",
+          "yellow-r3-c0",
+          "yellow-r2-c0",
+          "yellow-r1-c0",
+          "yellow-r0-c0",
+          "yellow-r0-c1"
+        ]
+      },
+      {
+        "color": "purple",
+        "startIndex": 73,
+        "entryIndex": 71,
+        "homeLane": [
+          "purple-r1-c1",
+          "purple-r2-c1",
+          "purple-r3-c1",
+          "purple-r4-c1",
+          "purple-r5-c1",
+          "purple-finish"
+        ],
+        "homeCenters": [
+          [
+            -3.1078947444098333,
+            7.503121642382285
+          ],
+          [
+            -2.725211312044743,
+            6.579242109870998
+          ],
+          [
+            -2.3425278796796536,
+            5.655362577359711
+          ],
+          [
+            -1.959844447314564,
+            4.731483044848425
+          ],
+          [
+            -1.5771610149494744,
+            3.807603512337138
+          ],
+          [
+            -1.0393644740751975,
+            2.509247809561122
+          ]
+        ],
+        "sharedRoute": [
+          "purple-r1-c2",
+          "purple-r2-c2",
+          "purple-r3-c2",
+          "purple-r4-c2",
+          "purple-r5-c2",
+          "pink-r5-c0",
+          "pink-r4-c0",
+          "pink-r3-c0",
+          "pink-r2-c0",
+          "pink-r1-c0",
+          "pink-r0-c0",
+          "pink-r0-c1",
+          "pink-r0-c2",
+          "pink-r1-c2",
+          "pink-r2-c2",
+          "pink-r3-c2",
+          "pink-r4-c2",
+          "pink-r5-c2",
+          "teal-r5-c0",
+          "teal-r4-c0",
+          "teal-r3-c0",
+          "teal-r2-c0",
+          "teal-r1-c0",
+          "teal-r0-c0",
+          "teal-r0-c1",
+          "teal-r0-c2",
+          "teal-r1-c2",
+          "teal-r2-c2",
+          "teal-r3-c2",
+          "teal-r4-c2",
+          "teal-r5-c2",
+          "red-r5-c0",
+          "red-r4-c0",
+          "red-r3-c0",
+          "red-r2-c0",
+          "red-r1-c0",
+          "red-r0-c0",
+          "red-r0-c1",
+          "red-r0-c2",
+          "red-r1-c2",
+          "red-r2-c2",
+          "red-r3-c2",
+          "red-r4-c2",
+          "red-r5-c2",
+          "green-r5-c0",
+          "green-r4-c0",
+          "green-r3-c0",
+          "green-r2-c0",
+          "green-r1-c0",
+          "green-r0-c0",
+          "green-r0-c1",
+          "green-r0-c2",
+          "green-r1-c2",
+          "green-r2-c2",
+          "green-r3-c2",
+          "green-r4-c2",
+          "green-r5-c2",
+          "orange-r5-c0",
+          "orange-r4-c0",
+          "orange-r3-c0",
+          "orange-r2-c0",
+          "orange-r1-c0",
+          "orange-r0-c0",
+          "orange-r0-c1",
+          "orange-r0-c2",
+          "orange-r1-c2",
+          "orange-r2-c2",
+          "orange-r3-c2",
+          "orange-r4-c2",
+          "orange-r5-c2",
+          "blue-r5-c0",
+          "blue-r4-c0",
+          "blue-r3-c0",
+          "blue-r2-c0",
+          "blue-r1-c0",
+          "blue-r0-c0",
+          "blue-r0-c1",
+          "blue-r0-c2",
+          "blue-r1-c2",
+          "blue-r2-c2",
+          "blue-r3-c2",
+          "blue-r4-c2",
+          "blue-r5-c2",
+          "yellow-r5-c0",
+          "yellow-r4-c0",
+          "yellow-r3-c0",
+          "yellow-r2-c0",
+          "yellow-r1-c0",
+          "yellow-r0-c0",
+          "yellow-r0-c1",
+          "yellow-r0-c2",
+          "yellow-r1-c2",
+          "yellow-r2-c2",
+          "yellow-r3-c2",
+          "yellow-r4-c2",
+          "yellow-r5-c2",
+          "purple-r5-c0",
+          "purple-r4-c0",
+          "purple-r3-c0",
+          "purple-r2-c0",
+          "purple-r1-c0",
+          "purple-r0-c0",
+          "purple-r0-c1"
+        ]
+      },
+      {
+        "color": "pink",
+        "startIndex": 86,
+        "entryIndex": 84,
+        "homeLane": [
+          "pink-r1-c1",
+          "pink-r2-c1",
+          "pink-r3-c1",
+          "pink-r4-c1",
+          "pink-r5-c1",
+          "pink-finish"
+        ],
+        "homeCenters": [
+          [
+            -7.503121642382283,
+            3.1078947444098386
+          ],
+          [
+            -6.579242109870997,
+            2.725211312044748
+          ],
+          [
+            -5.65536257735971,
+            2.3425278796796576
+          ],
+          [
+            -4.7314830448484235,
+            1.9598444473145675
+          ],
+          [
+            -3.8076035123371366,
+            1.577161014949477
+          ],
+          [
+            -2.509247809561121,
+            1.0393644740751993
+          ]
+        ],
+        "sharedRoute": [
+          "pink-r1-c2",
+          "pink-r2-c2",
+          "pink-r3-c2",
+          "pink-r4-c2",
+          "pink-r5-c2",
+          "teal-r5-c0",
+          "teal-r4-c0",
+          "teal-r3-c0",
+          "teal-r2-c0",
+          "teal-r1-c0",
+          "teal-r0-c0",
+          "teal-r0-c1",
+          "teal-r0-c2",
+          "teal-r1-c2",
+          "teal-r2-c2",
+          "teal-r3-c2",
+          "teal-r4-c2",
+          "teal-r5-c2",
+          "red-r5-c0",
+          "red-r4-c0",
+          "red-r3-c0",
+          "red-r2-c0",
+          "red-r1-c0",
+          "red-r0-c0",
+          "red-r0-c1",
+          "red-r0-c2",
+          "red-r1-c2",
+          "red-r2-c2",
+          "red-r3-c2",
+          "red-r4-c2",
+          "red-r5-c2",
+          "green-r5-c0",
+          "green-r4-c0",
+          "green-r3-c0",
+          "green-r2-c0",
+          "green-r1-c0",
+          "green-r0-c0",
+          "green-r0-c1",
+          "green-r0-c2",
+          "green-r1-c2",
+          "green-r2-c2",
+          "green-r3-c2",
+          "green-r4-c2",
+          "green-r5-c2",
+          "orange-r5-c0",
+          "orange-r4-c0",
+          "orange-r3-c0",
+          "orange-r2-c0",
+          "orange-r1-c0",
+          "orange-r0-c0",
+          "orange-r0-c1",
+          "orange-r0-c2",
+          "orange-r1-c2",
+          "orange-r2-c2",
+          "orange-r3-c2",
+          "orange-r4-c2",
+          "orange-r5-c2",
+          "blue-r5-c0",
+          "blue-r4-c0",
+          "blue-r3-c0",
+          "blue-r2-c0",
+          "blue-r1-c0",
+          "blue-r0-c0",
+          "blue-r0-c1",
+          "blue-r0-c2",
+          "blue-r1-c2",
+          "blue-r2-c2",
+          "blue-r3-c2",
+          "blue-r4-c2",
+          "blue-r5-c2",
+          "yellow-r5-c0",
+          "yellow-r4-c0",
+          "yellow-r3-c0",
+          "yellow-r2-c0",
+          "yellow-r1-c0",
+          "yellow-r0-c0",
+          "yellow-r0-c1",
+          "yellow-r0-c2",
+          "yellow-r1-c2",
+          "yellow-r2-c2",
+          "yellow-r3-c2",
+          "yellow-r4-c2",
+          "yellow-r5-c2",
+          "purple-r5-c0",
+          "purple-r4-c0",
+          "purple-r3-c0",
+          "purple-r2-c0",
+          "purple-r1-c0",
+          "purple-r0-c0",
+          "purple-r0-c1",
+          "purple-r0-c2",
+          "purple-r1-c2",
+          "purple-r2-c2",
+          "purple-r3-c2",
+          "purple-r4-c2",
+          "purple-r5-c2",
+          "pink-r5-c0",
+          "pink-r4-c0",
+          "pink-r3-c0",
+          "pink-r2-c0",
+          "pink-r1-c0",
+          "pink-r0-c0",
+          "pink-r0-c1"
+        ]
+      },
+      {
+        "color": "teal",
+        "startIndex": 99,
+        "entryIndex": 97,
+        "homeLane": [
+          "teal-r1-c1",
+          "teal-r2-c1",
+          "teal-r3-c1",
+          "teal-r4-c1",
+          "teal-r5-c1",
+          "teal-finish"
+        ],
+        "homeCenters": [
+          [
+            -7.5031216423822835,
+            -3.107894744409836
+          ],
+          [
+            -6.5792421098709974,
+            -2.725211312044746
+          ],
+          [
+            -5.6553625773597105,
+            -2.342527879679656
+          ],
+          [
+            -4.7314830448484235,
+            -1.9598444473145658
+          ],
+          [
+            -3.807603512337137,
+            -1.5771610149494757
+          ],
+          [
+            -2.509247809561121,
+            -1.0393644740751984
+          ]
+        ],
+        "sharedRoute": [
+          "teal-r1-c2",
+          "teal-r2-c2",
+          "teal-r3-c2",
+          "teal-r4-c2",
+          "teal-r5-c2",
+          "red-r5-c0",
+          "red-r4-c0",
+          "red-r3-c0",
+          "red-r2-c0",
+          "red-r1-c0",
+          "red-r0-c0",
+          "red-r0-c1",
+          "red-r0-c2",
+          "red-r1-c2",
+          "red-r2-c2",
+          "red-r3-c2",
+          "red-r4-c2",
+          "red-r5-c2",
+          "green-r5-c0",
+          "green-r4-c0",
+          "green-r3-c0",
+          "green-r2-c0",
+          "green-r1-c0",
+          "green-r0-c0",
+          "green-r0-c1",
+          "green-r0-c2",
+          "green-r1-c2",
+          "green-r2-c2",
+          "green-r3-c2",
+          "green-r4-c2",
+          "green-r5-c2",
+          "orange-r5-c0",
+          "orange-r4-c0",
+          "orange-r3-c0",
+          "orange-r2-c0",
+          "orange-r1-c0",
+          "orange-r0-c0",
+          "orange-r0-c1",
+          "orange-r0-c2",
+          "orange-r1-c2",
+          "orange-r2-c2",
+          "orange-r3-c2",
+          "orange-r4-c2",
+          "orange-r5-c2",
+          "blue-r5-c0",
+          "blue-r4-c0",
+          "blue-r3-c0",
+          "blue-r2-c0",
+          "blue-r1-c0",
+          "blue-r0-c0",
+          "blue-r0-c1",
+          "blue-r0-c2",
+          "blue-r1-c2",
+          "blue-r2-c2",
+          "blue-r3-c2",
+          "blue-r4-c2",
+          "blue-r5-c2",
+          "yellow-r5-c0",
+          "yellow-r4-c0",
+          "yellow-r3-c0",
+          "yellow-r2-c0",
+          "yellow-r1-c0",
+          "yellow-r0-c0",
+          "yellow-r0-c1",
+          "yellow-r0-c2",
+          "yellow-r1-c2",
+          "yellow-r2-c2",
+          "yellow-r3-c2",
+          "yellow-r4-c2",
+          "yellow-r5-c2",
+          "purple-r5-c0",
+          "purple-r4-c0",
+          "purple-r3-c0",
+          "purple-r2-c0",
+          "purple-r1-c0",
+          "purple-r0-c0",
+          "purple-r0-c1",
+          "purple-r0-c2",
+          "purple-r1-c2",
+          "purple-r2-c2",
+          "purple-r3-c2",
+          "purple-r4-c2",
+          "purple-r5-c2",
+          "pink-r5-c0",
+          "pink-r4-c0",
+          "pink-r3-c0",
+          "pink-r2-c0",
+          "pink-r1-c0",
+          "pink-r0-c0",
+          "pink-r0-c1",
+          "pink-r0-c2",
+          "pink-r1-c2",
+          "pink-r2-c2",
+          "pink-r3-c2",
+          "pink-r4-c2",
+          "pink-r5-c2",
+          "teal-r5-c0",
+          "teal-r4-c0",
+          "teal-r3-c0",
+          "teal-r2-c0",
+          "teal-r1-c0",
+          "teal-r0-c0",
+          "teal-r0-c1"
+        ]
+      }
+    ],
+    "geometryValidation": {
+      "uncoveredArea": 7.854827899222983e-15,
+      "overlapArea": -5.684341886080802e-14,
+      "sharedTrackCells": 104,
+      "safeCells": 16,
+      "sharedTrackAdjacency": "PASS",
+      "equalSeatDistance": "PASS"
+    },
+    "notes": "Proposed new board topology. No production game-engine integration tested. Finish zones are distinct from central dice."
+  }
+]

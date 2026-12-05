@@ -1,0 +1,34 @@
+[
+  {
+    "edition": "personal",
+    "players": 6,
+    "file": "dist/phase07ef-pre-standings-recordings/personal-6-clean-uninterrupted.mp4",
+    "sha256": "967a527cb5ed87b9b989c1810606ed13125a31b59e9f671a0c027d1dd4446047",
+    "bytes": 31062730,
+    "reason": "Recorded before correcting displayed computer move totals."
+  },
+  {
+    "edition": "personal",
+    "players": 8,
+    "file": "dist/phase07ef-pre-standings-recordings/personal-8-clean-uninterrupted.mp4",
+    "sha256": "9ebc9deeaca5c256209a65d9372d364c7f2e8669a00a2e5462be54cdc3c8f7d8",
+    "bytes": 73733624,
+    "reason": "Recorded before correcting displayed computer move totals."
+  },
+  {
+    "edition": "commercial",
+    "players": 6,
+    "file": "dist/phase07ef-pre-standings-recordings/commercial-6-clean-uninterrupted.mp4",
+    "sha256": "2806f051fad85f5fc9ba2b2243c6293a2866bc06b95de45c03e84737db932235",
+    "bytes": 31608588,
+    "reason": "Recorded before correcting displayed computer move totals."
+  },
+  {
+    "edition": "commercial",
+    "players": 8,
+    "file": "dist/phase07ef-pre-standings-recordings/commercial-8-clean-uninterrupted.mp4",
+    "sha256": "faf601609139d775cddbbc0180c35e661b05eebac2a63a284b1531c4033e2c05",
+    "bytes": 67330182,
+    "reason": "Recorded before correcting displayed computer move totals."
+  }
+]

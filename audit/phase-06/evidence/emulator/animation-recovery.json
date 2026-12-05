@@ -1,0 +1,64 @@
+[
+  {
+    "phase": "waiting",
+    "observedSelector": ".dice-3d-stage:not([disabled])",
+    "checkpointPhase": "WAITING_FOR_ROLL",
+    "die": null,
+    "pendingAtDeath": false,
+    "revisionAtDeath": 1,
+    "recoveredRevision": 1,
+    "sameSessionAndBoard": true
+  },
+  {
+    "phase": "dice",
+    "observedSelector": ".dice-3d-stage.is-rolling",
+    "checkpointPhase": "WAITING_FOR_ROLL",
+    "die": 1,
+    "pendingAtDeath": true,
+    "revisionAtDeath": 2,
+    "recoveredRevision": 3,
+    "sameSessionAndBoard": true
+  },
+  {
+    "phase": "selection",
+    "observedSelector": ".move-choice:not([disabled])",
+    "checkpointPhase": "SELECTING_TOKEN",
+    "die": 5,
+    "pendingAtDeath": false,
+    "revisionAtDeath": 1,
+    "recoveredRevision": 1,
+    "sameSessionAndBoard": true
+  },
+  {
+    "phase": "hop",
+    "observedSelector": ".hopping-token-stage",
+    "checkpointPhase": "SELECTING_TOKEN",
+    "die": 5,
+    "pendingAtDeath": false,
+    "revisionAtDeath": 1,
+    "recoveredRevision": 1,
+    "sameSessionAndBoard": true,
+    "replayStats": {
+      "totalRolls": 1,
+      "totalMoves": 1,
+      "totalCaptures": 1,
+      "totalSixes": 0
+    }
+  },
+  {
+    "phase": "capture",
+    "observedSelector": ".captured-traveler",
+    "checkpointPhase": "SELECTING_TOKEN",
+    "die": 5,
+    "pendingAtDeath": false,
+    "revisionAtDeath": 1,
+    "recoveredRevision": 1,
+    "sameSessionAndBoard": true,
+    "replayStats": {
+      "totalRolls": 1,
+      "totalMoves": 1,
+      "totalCaptures": 1,
+      "totalSixes": 0
+    }
+  }
+]

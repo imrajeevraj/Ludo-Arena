@@ -1,0 +1,5975 @@
+[
+  {
+    "id": "classic-square",
+    "version": 1,
+    "type": "classic-square",
+    "capacity": 4,
+    "supportedPlayerCounts": [
+      2,
+      3,
+      4
+    ],
+    "sectorCount": 4,
+    "sectorLength": 13,
+    "sharedTrackLength": 52,
+    "homeLaneLength": 5,
+    "cellPitch": 66.67,
+    "hubRadius": 100,
+    "sharedTrack": [
+      {
+        "id": "classic-square-track-0",
+        "coord": [
+          6,
+          1
+        ],
+        "point": {
+          "x": 100,
+          "y": 433.33
+        },
+        "safe": true,
+        "isStar": false,
+        "startForColor": "red",
+        "homeEntryForColor": null
+      },
+      {
+        "id": "classic-square-track-1",
+        "coord": [
+          6,
+          2
+        ],
+        "point": {
+          "x": 166.67,
+          "y": 433.33
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "classic-square-track-2",
+        "coord": [
+          6,
+          3
+        ],
+        "point": {
+          "x": 233.33,
+          "y": 433.33
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "classic-square-track-3",
+        "coord": [
+          6,
+          4
+        ],
+        "point": {
+          "x": 300,
+          "y": 433.33
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "classic-square-track-4",
+        "coord": [
+          6,
+          5
+        ],
+        "point": {
+          "x": 366.67,
+          "y": 433.33
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "classic-square-track-5",
+        "coord": [
+          5,
+          6
+        ],
+        "point": {
+          "x": 433.33,
+          "y": 366.67
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "classic-square-track-6",
+        "coord": [
+          4,
+          6
+        ],
+        "point": {
+          "x": 433.33,
+          "y": 300
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "classic-square-track-7",
+        "coord": [
+          3,
+          6
+        ],
+        "point": {
+          "x": 433.33,
+          "y": 233.33
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "classic-square-track-8",
+        "coord": [
+          2,
+          6
+        ],
+        "point": {
+          "x": 433.33,
+          "y": 166.67
+        },
+        "safe": true,
+        "isStar": true,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "classic-square-track-9",
+        "coord": [
+          1,
+          6
+        ],
+        "point": {
+          "x": 433.33,
+          "y": 100
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "classic-square-track-10",
+        "coord": [
+          0,
+          6
+        ],
+        "point": {
+          "x": 433.33,
+          "y": 33.33
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "classic-square-track-11",
+        "coord": [
+          0,
+          7
+        ],
+        "point": {
+          "x": 500,
+          "y": 33.33
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": "green"
+      },
+      {
+        "id": "classic-square-track-12",
+        "coord": [
+          0,
+          8
+        ],
+        "point": {
+          "x": 566.67,
+          "y": 33.33
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "classic-square-track-13",
+        "coord": [
+          1,
+          8
+        ],
+        "point": {
+          "x": 566.67,
+          "y": 100
+        },
+        "safe": true,
+        "isStar": false,
+        "startForColor": "green",
+        "homeEntryForColor": null
+      },
+      {
+        "id": "classic-square-track-14",
+        "coord": [
+          2,
+          8
+        ],
+        "point": {
+          "x": 566.67,
+          "y": 166.67
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "classic-square-track-15",
+        "coord": [
+          3,
+          8
+        ],
+        "point": {
+          "x": 566.67,
+          "y": 233.33
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "classic-square-track-16",
+        "coord": [
+          4,
+          8
+        ],
+        "point": {
+          "x": 566.67,
+          "y": 300
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "classic-square-track-17",
+        "coord": [
+          5,
+          8
+        ],
+        "point": {
+          "x": 566.67,
+          "y": 366.67
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "classic-square-track-18",
+        "coord": [
+          6,
+          9
+        ],
+        "point": {
+          "x": 633.33,
+          "y": 433.33
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "classic-square-track-19",
+        "coord": [
+          6,
+          10
+        ],
+        "point": {
+          "x": 700,
+          "y": 433.33
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "classic-square-track-20",
+        "coord": [
+          6,
+          11
+        ],
+        "point": {
+          "x": 766.67,
+          "y": 433.33
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "classic-square-track-21",
+        "coord": [
+          6,
+          12
+        ],
+        "point": {
+          "x": 833.33,
+          "y": 433.33
+        },
+        "safe": true,
+        "isStar": true,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "classic-square-track-22",
+        "coord": [
+          6,
+          13
+        ],
+        "point": {
+          "x": 900,
+          "y": 433.33
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "classic-square-track-23",
+        "coord": [
+          6,
+          14
+        ],
+        "point": {
+          "x": 966.67,
+          "y": 433.33
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "classic-square-track-24",
+        "coord": [
+          7,
+          14
+        ],
+        "point": {
+          "x": 966.67,
+          "y": 500
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": "yellow"
+      },
+      {
+        "id": "classic-square-track-25",
+        "coord": [
+          8,
+          14
+        ],
+        "point": {
+          "x": 966.67,
+          "y": 566.67
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "classic-square-track-26",
+        "coord": [
+          8,
+          13
+        ],
+        "point": {
+          "x": 900,
+          "y": 566.67
+        },
+        "safe": true,
+        "isStar": false,
+        "startForColor": "yellow",
+        "homeEntryForColor": null
+      },
+      {
+        "id": "classic-square-track-27",
+        "coord": [
+          8,
+          12
+        ],
+        "point": {
+          "x": 833.33,
+          "y": 566.67
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "classic-square-track-28",
+        "coord": [
+          8,
+          11
+        ],
+        "point": {
+          "x": 766.67,
+          "y": 566.67
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "classic-square-track-29",
+        "coord": [
+          8,
+          10
+        ],
+        "point": {
+          "x": 700,
+          "y": 566.67
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "classic-square-track-30",
+        "coord": [
+          8,
+          9
+        ],
+        "point": {
+          "x": 633.33,
+          "y": 566.67
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "classic-square-track-31",
+        "coord": [
+          9,
+          8
+        ],
+        "point": {
+          "x": 566.67,
+          "y": 633.33
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "classic-square-track-32",
+        "coord": [
+          10,
+          8
+        ],
+        "point": {
+          "x": 566.67,
+          "y": 700
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "classic-square-track-33",
+        "coord": [
+          11,
+          8
+        ],
+        "point": {
+          "x": 566.67,
+          "y": 766.67
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "classic-square-track-34",
+        "coord": [
+          12,
+          8
+        ],
+        "point": {
+          "x": 566.67,
+          "y": 833.33
+        },
+        "safe": true,
+        "isStar": true,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "classic-square-track-35",
+        "coord": [
+          13,
+          8
+        ],
+        "point": {
+          "x": 566.67,
+          "y": 900
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "classic-square-track-36",
+        "coord": [
+          14,
+          8
+        ],
+        "point": {
+          "x": 566.67,
+          "y": 966.67
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "classic-square-track-37",
+        "coord": [
+          14,
+          7
+        ],
+        "point": {
+          "x": 500,
+          "y": 966.67
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": "blue"
+      },
+      {
+        "id": "classic-square-track-38",
+        "coord": [
+          14,
+          6
+        ],
+        "point": {
+          "x": 433.33,
+          "y": 966.67
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "classic-square-track-39",
+        "coord": [
+          13,
+          6
+        ],
+        "point": {
+          "x": 433.33,
+          "y": 900
+        },
+        "safe": true,
+        "isStar": false,
+        "startForColor": "blue",
+        "homeEntryForColor": null
+      },
+      {
+        "id": "classic-square-track-40",
+        "coord": [
+          12,
+          6
+        ],
+        "point": {
+          "x": 433.33,
+          "y": 833.33
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "classic-square-track-41",
+        "coord": [
+          11,
+          6
+        ],
+        "point": {
+          "x": 433.33,
+          "y": 766.67
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "classic-square-track-42",
+        "coord": [
+          10,
+          6
+        ],
+        "point": {
+          "x": 433.33,
+          "y": 700
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "classic-square-track-43",
+        "coord": [
+          9,
+          6
+        ],
+        "point": {
+          "x": 433.33,
+          "y": 633.33
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "classic-square-track-44",
+        "coord": [
+          8,
+          5
+        ],
+        "point": {
+          "x": 366.67,
+          "y": 566.67
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "classic-square-track-45",
+        "coord": [
+          8,
+          4
+        ],
+        "point": {
+          "x": 300,
+          "y": 566.67
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "classic-square-track-46",
+        "coord": [
+          8,
+          3
+        ],
+        "point": {
+          "x": 233.33,
+          "y": 566.67
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "classic-square-track-47",
+        "coord": [
+          8,
+          2
+        ],
+        "point": {
+          "x": 166.67,
+          "y": 566.67
+        },
+        "safe": true,
+        "isStar": true,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "classic-square-track-48",
+        "coord": [
+          8,
+          1
+        ],
+        "point": {
+          "x": 100,
+          "y": 566.67
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "classic-square-track-49",
+        "coord": [
+          8,
+          0
+        ],
+        "point": {
+          "x": 33.33,
+          "y": 566.67
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "classic-square-track-50",
+        "coord": [
+          7,
+          0
+        ],
+        "point": {
+          "x": 33.33,
+          "y": 500
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": "red"
+      },
+      {
+        "id": "classic-square-track-51",
+        "coord": [
+          6,
+          0
+        ],
+        "point": {
+          "x": 33.33,
+          "y": 433.33
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      }
+    ],
+    "safeCellIds": [
+      "classic-square-track-0",
+      "classic-square-track-8",
+      "classic-square-track-13",
+      "classic-square-track-21",
+      "classic-square-track-26",
+      "classic-square-track-34",
+      "classic-square-track-39",
+      "classic-square-track-47"
+    ],
+    "seats": [
+      {
+        "id": "seat-1",
+        "seatIndex": 0,
+        "color": "red",
+        "angleDeg": 180,
+        "startCellId": "classic-square-track-0",
+        "startTrackIndex": 0,
+        "homeEntryCellId": "classic-square-track-50",
+        "homeEntryTrackIndex": 50,
+        "homeLane": [
+          {
+            "id": "classic-square-seat-0-lane-0",
+            "coord": [
+              7,
+              1
+            ],
+            "point": {
+              "x": 100,
+              "y": 500
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "classic-square-seat-0-lane-1",
+            "coord": [
+              7,
+              2
+            ],
+            "point": {
+              "x": 166.67,
+              "y": 500
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "classic-square-seat-0-lane-2",
+            "coord": [
+              7,
+              3
+            ],
+            "point": {
+              "x": 233.33,
+              "y": 500
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "classic-square-seat-0-lane-3",
+            "coord": [
+              7,
+              4
+            ],
+            "point": {
+              "x": 300,
+              "y": 500
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "classic-square-seat-0-lane-4",
+            "coord": [
+              7,
+              5
+            ],
+            "point": {
+              "x": 366.67,
+              "y": 500
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          }
+        ],
+        "finishCell": {
+          "id": "classic-square-seat-0-finish",
+          "coord": [
+            7,
+            6
+          ],
+          "point": {
+            "x": 433.33,
+            "y": 500
+          },
+          "safe": true,
+          "isStar": false,
+          "startForColor": null,
+          "homeEntryForColor": null
+        },
+        "yardCenter": {
+          "x": 200,
+          "y": 200
+        },
+        "yardRadius": 110,
+        "yardSlots": [
+          {
+            "x": 130,
+            "y": 130
+          },
+          {
+            "x": 270,
+            "y": 130
+          },
+          {
+            "x": 130,
+            "y": 270
+          },
+          {
+            "x": 270,
+            "y": 270
+          }
+        ]
+      },
+      {
+        "id": "seat-2",
+        "seatIndex": 1,
+        "color": "green",
+        "angleDeg": 270,
+        "startCellId": "classic-square-track-13",
+        "startTrackIndex": 13,
+        "homeEntryCellId": "classic-square-track-11",
+        "homeEntryTrackIndex": 11,
+        "homeLane": [
+          {
+            "id": "classic-square-seat-1-lane-0",
+            "coord": [
+              1,
+              7
+            ],
+            "point": {
+              "x": 500,
+              "y": 100
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "classic-square-seat-1-lane-1",
+            "coord": [
+              2,
+              7
+            ],
+            "point": {
+              "x": 500,
+              "y": 166.67
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "classic-square-seat-1-lane-2",
+            "coord": [
+              3,
+              7
+            ],
+            "point": {
+              "x": 500,
+              "y": 233.33
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "classic-square-seat-1-lane-3",
+            "coord": [
+              4,
+              7
+            ],
+            "point": {
+              "x": 500,
+              "y": 300
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "classic-square-seat-1-lane-4",
+            "coord": [
+              5,
+              7
+            ],
+            "point": {
+              "x": 500,
+              "y": 366.67
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          }
+        ],
+        "finishCell": {
+          "id": "classic-square-seat-1-finish",
+          "coord": [
+            6,
+            7
+          ],
+          "point": {
+            "x": 500,
+            "y": 433.33
+          },
+          "safe": true,
+          "isStar": false,
+          "startForColor": null,
+          "homeEntryForColor": null
+        },
+        "yardCenter": {
+          "x": 800,
+          "y": 200
+        },
+        "yardRadius": 110,
+        "yardSlots": [
+          {
+            "x": 730,
+            "y": 130
+          },
+          {
+            "x": 870,
+            "y": 130
+          },
+          {
+            "x": 730,
+            "y": 270
+          },
+          {
+            "x": 870,
+            "y": 270
+          }
+        ]
+      },
+      {
+        "id": "seat-3",
+        "seatIndex": 2,
+        "color": "yellow",
+        "angleDeg": 0,
+        "startCellId": "classic-square-track-26",
+        "startTrackIndex": 26,
+        "homeEntryCellId": "classic-square-track-24",
+        "homeEntryTrackIndex": 24,
+        "homeLane": [
+          {
+            "id": "classic-square-seat-2-lane-0",
+            "coord": [
+              7,
+              13
+            ],
+            "point": {
+              "x": 900,
+              "y": 500
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "classic-square-seat-2-lane-1",
+            "coord": [
+              7,
+              12
+            ],
+            "point": {
+              "x": 833.33,
+              "y": 500
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "classic-square-seat-2-lane-2",
+            "coord": [
+              7,
+              11
+            ],
+            "point": {
+              "x": 766.67,
+              "y": 500
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "classic-square-seat-2-lane-3",
+            "coord": [
+              7,
+              10
+            ],
+            "point": {
+              "x": 700,
+              "y": 500
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "classic-square-seat-2-lane-4",
+            "coord": [
+              7,
+              9
+            ],
+            "point": {
+              "x": 633.33,
+              "y": 500
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          }
+        ],
+        "finishCell": {
+          "id": "classic-square-seat-2-finish",
+          "coord": [
+            7,
+            8
+          ],
+          "point": {
+            "x": 566.67,
+            "y": 500
+          },
+          "safe": true,
+          "isStar": false,
+          "startForColor": null,
+          "homeEntryForColor": null
+        },
+        "yardCenter": {
+          "x": 800,
+          "y": 800
+        },
+        "yardRadius": 110,
+        "yardSlots": [
+          {
+            "x": 730,
+            "y": 730
+          },
+          {
+            "x": 870,
+            "y": 730
+          },
+          {
+            "x": 730,
+            "y": 870
+          },
+          {
+            "x": 870,
+            "y": 870
+          }
+        ]
+      },
+      {
+        "id": "seat-4",
+        "seatIndex": 3,
+        "color": "blue",
+        "angleDeg": 90,
+        "startCellId": "classic-square-track-39",
+        "startTrackIndex": 39,
+        "homeEntryCellId": "classic-square-track-37",
+        "homeEntryTrackIndex": 37,
+        "homeLane": [
+          {
+            "id": "classic-square-seat-3-lane-0",
+            "coord": [
+              13,
+              7
+            ],
+            "point": {
+              "x": 500,
+              "y": 900
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "classic-square-seat-3-lane-1",
+            "coord": [
+              12,
+              7
+            ],
+            "point": {
+              "x": 500,
+              "y": 833.33
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "classic-square-seat-3-lane-2",
+            "coord": [
+              11,
+              7
+            ],
+            "point": {
+              "x": 500,
+              "y": 766.67
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "classic-square-seat-3-lane-3",
+            "coord": [
+              10,
+              7
+            ],
+            "point": {
+              "x": 500,
+              "y": 700
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "classic-square-seat-3-lane-4",
+            "coord": [
+              9,
+              7
+            ],
+            "point": {
+              "x": 500,
+              "y": 633.33
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          }
+        ],
+        "finishCell": {
+          "id": "classic-square-seat-3-finish",
+          "coord": [
+            8,
+            7
+          ],
+          "point": {
+            "x": 500,
+            "y": 566.67
+          },
+          "safe": true,
+          "isStar": false,
+          "startForColor": null,
+          "homeEntryForColor": null
+        },
+        "yardCenter": {
+          "x": 200,
+          "y": 800
+        },
+        "yardRadius": 110,
+        "yardSlots": [
+          {
+            "x": 130,
+            "y": 730
+          },
+          {
+            "x": 270,
+            "y": 730
+          },
+          {
+            "x": 130,
+            "y": 870
+          },
+          {
+            "x": 270,
+            "y": 870
+          }
+        ]
+      }
+    ],
+    "safeCoordinates": [
+      "6,1",
+      "2,6",
+      "1,8",
+      "6,12",
+      "8,13",
+      "12,8",
+      "13,6",
+      "8,2"
+    ],
+    "checks": {
+      "boardId": "classic-square",
+      "valid": true,
+      "sharedTrackLength": 52,
+      "safeSquareCount": 8,
+      "seatCount": 4,
+      "routeLength": 57,
+      "errors": []
+    },
+    "traditional": {
+      "startOffsets": {
+        "red": 0,
+        "green": 13,
+        "yellow": 26,
+        "blue": 39,
+        "purple": 0,
+        "orange": 0,
+        "pink": 0,
+        "teal": 0
+      },
+      "homeStart": 51,
+      "finish": 56
+    },
+    "legacyFinish": 57
+  },
+  {
+    "id": "hexagonal-arena",
+    "version": 1,
+    "type": "hexagonal-arena",
+    "capacity": 6,
+    "supportedPlayerCounts": [
+      6
+    ],
+    "sectorCount": 6,
+    "sectorLength": 13,
+    "sharedTrackLength": 78,
+    "homeLaneLength": 5,
+    "cellPitch": 36,
+    "hubRadius": 124,
+    "sharedTrack": [
+      {
+        "id": "hexagonal-arena-track-0",
+        "coord": [
+          100,
+          0
+        ],
+        "point": {
+          "x": 334,
+          "y": 787.52
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": "red"
+      },
+      {
+        "id": "hexagonal-arena-track-1",
+        "coord": [
+          100,
+          1
+        ],
+        "point": {
+          "x": 302.82,
+          "y": 769.52
+        },
+        "safe": true,
+        "isStar": false,
+        "startForColor": "red",
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-2",
+        "coord": [
+          100,
+          2
+        ],
+        "point": {
+          "x": 320.82,
+          "y": 738.34
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-3",
+        "coord": [
+          100,
+          3
+        ],
+        "point": {
+          "x": 338.82,
+          "y": 707.17
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-4",
+        "coord": [
+          100,
+          4
+        ],
+        "point": {
+          "x": 356.82,
+          "y": 675.99
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-5",
+        "coord": [
+          100,
+          5
+        ],
+        "point": {
+          "x": 374.82,
+          "y": 644.81
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-6",
+        "coord": [
+          100,
+          6
+        ],
+        "point": {
+          "x": 392.82,
+          "y": 613.64
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-7",
+        "coord": [
+          100,
+          7
+        ],
+        "point": {
+          "x": 348,
+          "y": 536
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-8",
+        "coord": [
+          100,
+          8
+        ],
+        "point": {
+          "x": 312,
+          "y": 536
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-9",
+        "coord": [
+          100,
+          9
+        ],
+        "point": {
+          "x": 276,
+          "y": 536
+        },
+        "safe": true,
+        "isStar": true,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-10",
+        "coord": [
+          100,
+          10
+        ],
+        "point": {
+          "x": 240,
+          "y": 536
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-11",
+        "coord": [
+          100,
+          11
+        ],
+        "point": {
+          "x": 204,
+          "y": 536
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-12",
+        "coord": [
+          100,
+          12
+        ],
+        "point": {
+          "x": 168,
+          "y": 536
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-13",
+        "coord": [
+          100,
+          13
+        ],
+        "point": {
+          "x": 168,
+          "y": 500
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": "green"
+      },
+      {
+        "id": "hexagonal-arena-track-14",
+        "coord": [
+          100,
+          14
+        ],
+        "point": {
+          "x": 168,
+          "y": 464
+        },
+        "safe": true,
+        "isStar": false,
+        "startForColor": "green",
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-15",
+        "coord": [
+          100,
+          15
+        ],
+        "point": {
+          "x": 204,
+          "y": 464
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-16",
+        "coord": [
+          100,
+          16
+        ],
+        "point": {
+          "x": 240,
+          "y": 464
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-17",
+        "coord": [
+          100,
+          17
+        ],
+        "point": {
+          "x": 276,
+          "y": 464
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-18",
+        "coord": [
+          100,
+          18
+        ],
+        "point": {
+          "x": 312,
+          "y": 464
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-19",
+        "coord": [
+          100,
+          19
+        ],
+        "point": {
+          "x": 348,
+          "y": 464
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-20",
+        "coord": [
+          100,
+          20
+        ],
+        "point": {
+          "x": 392.82,
+          "y": 386.36
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-21",
+        "coord": [
+          100,
+          21
+        ],
+        "point": {
+          "x": 374.82,
+          "y": 355.19
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-22",
+        "coord": [
+          100,
+          22
+        ],
+        "point": {
+          "x": 356.82,
+          "y": 324.01
+        },
+        "safe": true,
+        "isStar": true,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-23",
+        "coord": [
+          100,
+          23
+        ],
+        "point": {
+          "x": 338.82,
+          "y": 292.83
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-24",
+        "coord": [
+          100,
+          24
+        ],
+        "point": {
+          "x": 320.82,
+          "y": 261.66
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-25",
+        "coord": [
+          100,
+          25
+        ],
+        "point": {
+          "x": 302.82,
+          "y": 230.48
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-26",
+        "coord": [
+          100,
+          26
+        ],
+        "point": {
+          "x": 334,
+          "y": 212.48
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": "yellow"
+      },
+      {
+        "id": "hexagonal-arena-track-27",
+        "coord": [
+          100,
+          27
+        ],
+        "point": {
+          "x": 365.18,
+          "y": 194.48
+        },
+        "safe": true,
+        "isStar": false,
+        "startForColor": "yellow",
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-28",
+        "coord": [
+          100,
+          28
+        ],
+        "point": {
+          "x": 383.18,
+          "y": 225.66
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-29",
+        "coord": [
+          100,
+          29
+        ],
+        "point": {
+          "x": 401.18,
+          "y": 256.83
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-30",
+        "coord": [
+          100,
+          30
+        ],
+        "point": {
+          "x": 419.18,
+          "y": 288.01
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-31",
+        "coord": [
+          100,
+          31
+        ],
+        "point": {
+          "x": 437.18,
+          "y": 319.19
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-32",
+        "coord": [
+          100,
+          32
+        ],
+        "point": {
+          "x": 455.18,
+          "y": 350.36
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-33",
+        "coord": [
+          100,
+          33
+        ],
+        "point": {
+          "x": 544.82,
+          "y": 350.36
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-34",
+        "coord": [
+          100,
+          34
+        ],
+        "point": {
+          "x": 562.82,
+          "y": 319.19
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-35",
+        "coord": [
+          100,
+          35
+        ],
+        "point": {
+          "x": 580.82,
+          "y": 288.01
+        },
+        "safe": true,
+        "isStar": true,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-36",
+        "coord": [
+          100,
+          36
+        ],
+        "point": {
+          "x": 598.82,
+          "y": 256.83
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-37",
+        "coord": [
+          100,
+          37
+        ],
+        "point": {
+          "x": 616.82,
+          "y": 225.66
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-38",
+        "coord": [
+          100,
+          38
+        ],
+        "point": {
+          "x": 634.82,
+          "y": 194.48
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-39",
+        "coord": [
+          100,
+          39
+        ],
+        "point": {
+          "x": 666,
+          "y": 212.48
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": "blue"
+      },
+      {
+        "id": "hexagonal-arena-track-40",
+        "coord": [
+          100,
+          40
+        ],
+        "point": {
+          "x": 697.18,
+          "y": 230.48
+        },
+        "safe": true,
+        "isStar": false,
+        "startForColor": "blue",
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-41",
+        "coord": [
+          100,
+          41
+        ],
+        "point": {
+          "x": 679.18,
+          "y": 261.66
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-42",
+        "coord": [
+          100,
+          42
+        ],
+        "point": {
+          "x": 661.18,
+          "y": 292.83
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-43",
+        "coord": [
+          100,
+          43
+        ],
+        "point": {
+          "x": 643.18,
+          "y": 324.01
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-44",
+        "coord": [
+          100,
+          44
+        ],
+        "point": {
+          "x": 625.18,
+          "y": 355.19
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-45",
+        "coord": [
+          100,
+          45
+        ],
+        "point": {
+          "x": 607.18,
+          "y": 386.36
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-46",
+        "coord": [
+          100,
+          46
+        ],
+        "point": {
+          "x": 652,
+          "y": 464
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-47",
+        "coord": [
+          100,
+          47
+        ],
+        "point": {
+          "x": 688,
+          "y": 464
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-48",
+        "coord": [
+          100,
+          48
+        ],
+        "point": {
+          "x": 724,
+          "y": 464
+        },
+        "safe": true,
+        "isStar": true,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-49",
+        "coord": [
+          100,
+          49
+        ],
+        "point": {
+          "x": 760,
+          "y": 464
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-50",
+        "coord": [
+          100,
+          50
+        ],
+        "point": {
+          "x": 796,
+          "y": 464
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-51",
+        "coord": [
+          100,
+          51
+        ],
+        "point": {
+          "x": 832,
+          "y": 464
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-52",
+        "coord": [
+          100,
+          52
+        ],
+        "point": {
+          "x": 832,
+          "y": 500
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": "purple"
+      },
+      {
+        "id": "hexagonal-arena-track-53",
+        "coord": [
+          100,
+          53
+        ],
+        "point": {
+          "x": 832,
+          "y": 536
+        },
+        "safe": true,
+        "isStar": false,
+        "startForColor": "purple",
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-54",
+        "coord": [
+          100,
+          54
+        ],
+        "point": {
+          "x": 796,
+          "y": 536
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-55",
+        "coord": [
+          100,
+          55
+        ],
+        "point": {
+          "x": 760,
+          "y": 536
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-56",
+        "coord": [
+          100,
+          56
+        ],
+        "point": {
+          "x": 724,
+          "y": 536
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-57",
+        "coord": [
+          100,
+          57
+        ],
+        "point": {
+          "x": 688,
+          "y": 536
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-58",
+        "coord": [
+          100,
+          58
+        ],
+        "point": {
+          "x": 652,
+          "y": 536
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-59",
+        "coord": [
+          100,
+          59
+        ],
+        "point": {
+          "x": 607.18,
+          "y": 613.64
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-60",
+        "coord": [
+          100,
+          60
+        ],
+        "point": {
+          "x": 625.18,
+          "y": 644.81
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-61",
+        "coord": [
+          100,
+          61
+        ],
+        "point": {
+          "x": 643.18,
+          "y": 675.99
+        },
+        "safe": true,
+        "isStar": true,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-62",
+        "coord": [
+          100,
+          62
+        ],
+        "point": {
+          "x": 661.18,
+          "y": 707.17
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-63",
+        "coord": [
+          100,
+          63
+        ],
+        "point": {
+          "x": 679.18,
+          "y": 738.34
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-64",
+        "coord": [
+          100,
+          64
+        ],
+        "point": {
+          "x": 697.18,
+          "y": 769.52
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-65",
+        "coord": [
+          100,
+          65
+        ],
+        "point": {
+          "x": 666,
+          "y": 787.52
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": "orange"
+      },
+      {
+        "id": "hexagonal-arena-track-66",
+        "coord": [
+          100,
+          66
+        ],
+        "point": {
+          "x": 634.82,
+          "y": 805.52
+        },
+        "safe": true,
+        "isStar": false,
+        "startForColor": "orange",
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-67",
+        "coord": [
+          100,
+          67
+        ],
+        "point": {
+          "x": 616.82,
+          "y": 774.34
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-68",
+        "coord": [
+          100,
+          68
+        ],
+        "point": {
+          "x": 598.82,
+          "y": 743.17
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-69",
+        "coord": [
+          100,
+          69
+        ],
+        "point": {
+          "x": 580.82,
+          "y": 711.99
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-70",
+        "coord": [
+          100,
+          70
+        ],
+        "point": {
+          "x": 562.82,
+          "y": 680.81
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-71",
+        "coord": [
+          100,
+          71
+        ],
+        "point": {
+          "x": 544.82,
+          "y": 649.64
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-72",
+        "coord": [
+          100,
+          72
+        ],
+        "point": {
+          "x": 455.18,
+          "y": 649.64
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-73",
+        "coord": [
+          100,
+          73
+        ],
+        "point": {
+          "x": 437.18,
+          "y": 680.81
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-74",
+        "coord": [
+          100,
+          74
+        ],
+        "point": {
+          "x": 419.18,
+          "y": 711.99
+        },
+        "safe": true,
+        "isStar": true,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-75",
+        "coord": [
+          100,
+          75
+        ],
+        "point": {
+          "x": 401.18,
+          "y": 743.17
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-76",
+        "coord": [
+          100,
+          76
+        ],
+        "point": {
+          "x": 383.18,
+          "y": 774.34
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "hexagonal-arena-track-77",
+        "coord": [
+          100,
+          77
+        ],
+        "point": {
+          "x": 365.18,
+          "y": 805.52
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      }
+    ],
+    "safeCellIds": [
+      "hexagonal-arena-track-1",
+      "hexagonal-arena-track-9",
+      "hexagonal-arena-track-14",
+      "hexagonal-arena-track-22",
+      "hexagonal-arena-track-27",
+      "hexagonal-arena-track-35",
+      "hexagonal-arena-track-40",
+      "hexagonal-arena-track-48",
+      "hexagonal-arena-track-53",
+      "hexagonal-arena-track-61",
+      "hexagonal-arena-track-66",
+      "hexagonal-arena-track-74"
+    ],
+    "seats": [
+      {
+        "id": "seat-1",
+        "seatIndex": 0,
+        "color": "red",
+        "angleDeg": 120,
+        "startCellId": "hexagonal-arena-track-1",
+        "startTrackIndex": 1,
+        "homeEntryCellId": "hexagonal-arena-track-0",
+        "homeEntryTrackIndex": 0,
+        "homeLane": [
+          {
+            "id": "hexagonal-arena-seat-0-lane-0",
+            "coord": [
+              101,
+              0
+            ],
+            "point": {
+              "x": 352,
+              "y": 756.34
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "hexagonal-arena-seat-0-lane-1",
+            "coord": [
+              101,
+              1
+            ],
+            "point": {
+              "x": 370,
+              "y": 725.17
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "hexagonal-arena-seat-0-lane-2",
+            "coord": [
+              101,
+              2
+            ],
+            "point": {
+              "x": 388,
+              "y": 693.99
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "hexagonal-arena-seat-0-lane-3",
+            "coord": [
+              101,
+              3
+            ],
+            "point": {
+              "x": 406,
+              "y": 662.81
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "hexagonal-arena-seat-0-lane-4",
+            "coord": [
+              101,
+              4
+            ],
+            "point": {
+              "x": 424,
+              "y": 631.64
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          }
+        ],
+        "finishCell": {
+          "id": "hexagonal-arena-seat-0-finish",
+          "coord": [
+            101,
+            5
+          ],
+          "point": {
+            "x": 461,
+            "y": 567.55
+          },
+          "safe": true,
+          "isStar": false,
+          "startForColor": null,
+          "homeEntryForColor": null
+        },
+        "yardCenter": {
+          "x": 202.09,
+          "y": 672
+        },
+        "yardRadius": 68,
+        "yardSlots": [
+          {
+            "x": 172.17,
+            "y": 642.08
+          },
+          {
+            "x": 232.01,
+            "y": 642.08
+          },
+          {
+            "x": 172.17,
+            "y": 701.92
+          },
+          {
+            "x": 232.01,
+            "y": 701.92
+          }
+        ]
+      },
+      {
+        "id": "seat-2",
+        "seatIndex": 1,
+        "color": "green",
+        "angleDeg": 180,
+        "startCellId": "hexagonal-arena-track-14",
+        "startTrackIndex": 14,
+        "homeEntryCellId": "hexagonal-arena-track-13",
+        "homeEntryTrackIndex": 13,
+        "homeLane": [
+          {
+            "id": "hexagonal-arena-seat-1-lane-0",
+            "coord": [
+              102,
+              0
+            ],
+            "point": {
+              "x": 204,
+              "y": 500
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "hexagonal-arena-seat-1-lane-1",
+            "coord": [
+              102,
+              1
+            ],
+            "point": {
+              "x": 240,
+              "y": 500
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "hexagonal-arena-seat-1-lane-2",
+            "coord": [
+              102,
+              2
+            ],
+            "point": {
+              "x": 276,
+              "y": 500
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "hexagonal-arena-seat-1-lane-3",
+            "coord": [
+              102,
+              3
+            ],
+            "point": {
+              "x": 312,
+              "y": 500
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "hexagonal-arena-seat-1-lane-4",
+            "coord": [
+              102,
+              4
+            ],
+            "point": {
+              "x": 348,
+              "y": 500
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          }
+        ],
+        "finishCell": {
+          "id": "hexagonal-arena-seat-1-finish",
+          "coord": [
+            102,
+            5
+          ],
+          "point": {
+            "x": 422,
+            "y": 500
+          },
+          "safe": true,
+          "isStar": false,
+          "startForColor": null,
+          "homeEntryForColor": null
+        },
+        "yardCenter": {
+          "x": 202.09,
+          "y": 328
+        },
+        "yardRadius": 68,
+        "yardSlots": [
+          {
+            "x": 172.17,
+            "y": 298.08
+          },
+          {
+            "x": 232.01,
+            "y": 298.08
+          },
+          {
+            "x": 172.17,
+            "y": 357.92
+          },
+          {
+            "x": 232.01,
+            "y": 357.92
+          }
+        ]
+      },
+      {
+        "id": "seat-3",
+        "seatIndex": 2,
+        "color": "yellow",
+        "angleDeg": 240,
+        "startCellId": "hexagonal-arena-track-27",
+        "startTrackIndex": 27,
+        "homeEntryCellId": "hexagonal-arena-track-26",
+        "homeEntryTrackIndex": 26,
+        "homeLane": [
+          {
+            "id": "hexagonal-arena-seat-2-lane-0",
+            "coord": [
+              103,
+              0
+            ],
+            "point": {
+              "x": 352,
+              "y": 243.66
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "hexagonal-arena-seat-2-lane-1",
+            "coord": [
+              103,
+              1
+            ],
+            "point": {
+              "x": 370,
+              "y": 274.83
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "hexagonal-arena-seat-2-lane-2",
+            "coord": [
+              103,
+              2
+            ],
+            "point": {
+              "x": 388,
+              "y": 306.01
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "hexagonal-arena-seat-2-lane-3",
+            "coord": [
+              103,
+              3
+            ],
+            "point": {
+              "x": 406,
+              "y": 337.19
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "hexagonal-arena-seat-2-lane-4",
+            "coord": [
+              103,
+              4
+            ],
+            "point": {
+              "x": 424,
+              "y": 368.36
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          }
+        ],
+        "finishCell": {
+          "id": "hexagonal-arena-seat-2-finish",
+          "coord": [
+            103,
+            5
+          ],
+          "point": {
+            "x": 461,
+            "y": 432.45
+          },
+          "safe": true,
+          "isStar": false,
+          "startForColor": null,
+          "homeEntryForColor": null
+        },
+        "yardCenter": {
+          "x": 500,
+          "y": 156
+        },
+        "yardRadius": 68,
+        "yardSlots": [
+          {
+            "x": 470.08,
+            "y": 126.08
+          },
+          {
+            "x": 529.92,
+            "y": 126.08
+          },
+          {
+            "x": 470.08,
+            "y": 185.92
+          },
+          {
+            "x": 529.92,
+            "y": 185.92
+          }
+        ]
+      },
+      {
+        "id": "seat-4",
+        "seatIndex": 3,
+        "color": "blue",
+        "angleDeg": 300,
+        "startCellId": "hexagonal-arena-track-40",
+        "startTrackIndex": 40,
+        "homeEntryCellId": "hexagonal-arena-track-39",
+        "homeEntryTrackIndex": 39,
+        "homeLane": [
+          {
+            "id": "hexagonal-arena-seat-3-lane-0",
+            "coord": [
+              104,
+              0
+            ],
+            "point": {
+              "x": 648,
+              "y": 243.66
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "hexagonal-arena-seat-3-lane-1",
+            "coord": [
+              104,
+              1
+            ],
+            "point": {
+              "x": 630,
+              "y": 274.83
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "hexagonal-arena-seat-3-lane-2",
+            "coord": [
+              104,
+              2
+            ],
+            "point": {
+              "x": 612,
+              "y": 306.01
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "hexagonal-arena-seat-3-lane-3",
+            "coord": [
+              104,
+              3
+            ],
+            "point": {
+              "x": 594,
+              "y": 337.19
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "hexagonal-arena-seat-3-lane-4",
+            "coord": [
+              104,
+              4
+            ],
+            "point": {
+              "x": 576,
+              "y": 368.36
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          }
+        ],
+        "finishCell": {
+          "id": "hexagonal-arena-seat-3-finish",
+          "coord": [
+            104,
+            5
+          ],
+          "point": {
+            "x": 539,
+            "y": 432.45
+          },
+          "safe": true,
+          "isStar": false,
+          "startForColor": null,
+          "homeEntryForColor": null
+        },
+        "yardCenter": {
+          "x": 797.91,
+          "y": 328
+        },
+        "yardRadius": 68,
+        "yardSlots": [
+          {
+            "x": 767.99,
+            "y": 298.08
+          },
+          {
+            "x": 827.83,
+            "y": 298.08
+          },
+          {
+            "x": 767.99,
+            "y": 357.92
+          },
+          {
+            "x": 827.83,
+            "y": 357.92
+          }
+        ]
+      },
+      {
+        "id": "seat-5",
+        "seatIndex": 4,
+        "color": "purple",
+        "angleDeg": 0,
+        "startCellId": "hexagonal-arena-track-53",
+        "startTrackIndex": 53,
+        "homeEntryCellId": "hexagonal-arena-track-52",
+        "homeEntryTrackIndex": 52,
+        "homeLane": [
+          {
+            "id": "hexagonal-arena-seat-4-lane-0",
+            "coord": [
+              105,
+              0
+            ],
+            "point": {
+              "x": 796,
+              "y": 500
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "hexagonal-arena-seat-4-lane-1",
+            "coord": [
+              105,
+              1
+            ],
+            "point": {
+              "x": 760,
+              "y": 500
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "hexagonal-arena-seat-4-lane-2",
+            "coord": [
+              105,
+              2
+            ],
+            "point": {
+              "x": 724,
+              "y": 500
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "hexagonal-arena-seat-4-lane-3",
+            "coord": [
+              105,
+              3
+            ],
+            "point": {
+              "x": 688,
+              "y": 500
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "hexagonal-arena-seat-4-lane-4",
+            "coord": [
+              105,
+              4
+            ],
+            "point": {
+              "x": 652,
+              "y": 500
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          }
+        ],
+        "finishCell": {
+          "id": "hexagonal-arena-seat-4-finish",
+          "coord": [
+            105,
+            5
+          ],
+          "point": {
+            "x": 578,
+            "y": 500
+          },
+          "safe": true,
+          "isStar": false,
+          "startForColor": null,
+          "homeEntryForColor": null
+        },
+        "yardCenter": {
+          "x": 797.91,
+          "y": 672
+        },
+        "yardRadius": 68,
+        "yardSlots": [
+          {
+            "x": 767.99,
+            "y": 642.08
+          },
+          {
+            "x": 827.83,
+            "y": 642.08
+          },
+          {
+            "x": 767.99,
+            "y": 701.92
+          },
+          {
+            "x": 827.83,
+            "y": 701.92
+          }
+        ]
+      },
+      {
+        "id": "seat-6",
+        "seatIndex": 5,
+        "color": "orange",
+        "angleDeg": 60,
+        "startCellId": "hexagonal-arena-track-66",
+        "startTrackIndex": 66,
+        "homeEntryCellId": "hexagonal-arena-track-65",
+        "homeEntryTrackIndex": 65,
+        "homeLane": [
+          {
+            "id": "hexagonal-arena-seat-5-lane-0",
+            "coord": [
+              106,
+              0
+            ],
+            "point": {
+              "x": 648,
+              "y": 756.34
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "hexagonal-arena-seat-5-lane-1",
+            "coord": [
+              106,
+              1
+            ],
+            "point": {
+              "x": 630,
+              "y": 725.17
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "hexagonal-arena-seat-5-lane-2",
+            "coord": [
+              106,
+              2
+            ],
+            "point": {
+              "x": 612,
+              "y": 693.99
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "hexagonal-arena-seat-5-lane-3",
+            "coord": [
+              106,
+              3
+            ],
+            "point": {
+              "x": 594,
+              "y": 662.81
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "hexagonal-arena-seat-5-lane-4",
+            "coord": [
+              106,
+              4
+            ],
+            "point": {
+              "x": 576,
+              "y": 631.64
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          }
+        ],
+        "finishCell": {
+          "id": "hexagonal-arena-seat-5-finish",
+          "coord": [
+            106,
+            5
+          ],
+          "point": {
+            "x": 539,
+            "y": 567.55
+          },
+          "safe": true,
+          "isStar": false,
+          "startForColor": null,
+          "homeEntryForColor": null
+        },
+        "yardCenter": {
+          "x": 500,
+          "y": 844
+        },
+        "yardRadius": 68,
+        "yardSlots": [
+          {
+            "x": 470.08,
+            "y": 814.08
+          },
+          {
+            "x": 529.92,
+            "y": 814.08
+          },
+          {
+            "x": 470.08,
+            "y": 873.92
+          },
+          {
+            "x": 529.92,
+            "y": 873.92
+          }
+        ]
+      }
+    ],
+    "safeCoordinates": [
+      "100,1",
+      "100,9",
+      "100,14",
+      "100,22",
+      "100,27",
+      "100,35",
+      "100,40",
+      "100,48",
+      "100,53",
+      "100,61",
+      "100,66",
+      "100,74"
+    ],
+    "checks": {
+      "boardId": "hexagonal-arena",
+      "valid": true,
+      "sharedTrackLength": 78,
+      "safeSquareCount": 12,
+      "seatCount": 6,
+      "routeLength": 84,
+      "errors": []
+    },
+    "traditional": {
+      "startOffsets": {
+        "red": 1,
+        "green": 14,
+        "yellow": 27,
+        "blue": 40,
+        "purple": 53,
+        "orange": 66,
+        "pink": 0,
+        "teal": 0
+      },
+      "homeStart": 78,
+      "finish": 83
+    }
+  },
+  {
+    "id": "octagonal-arena",
+    "version": 1,
+    "type": "octagonal-arena",
+    "capacity": 8,
+    "supportedPlayerCounts": [
+      8
+    ],
+    "sectorCount": 8,
+    "sectorLength": 13,
+    "sharedTrackLength": 104,
+    "homeLaneLength": 5,
+    "cellPitch": 28,
+    "hubRadius": 128,
+    "sharedTrack": [
+      {
+        "id": "octagonal-arena-track-0",
+        "coord": [
+          200,
+          0
+        ],
+        "point": {
+          "x": 386.73,
+          "y": 773.47
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": "red"
+      },
+      {
+        "id": "octagonal-arena-track-1",
+        "coord": [
+          200,
+          1
+        ],
+        "point": {
+          "x": 360.86,
+          "y": 762.75
+        },
+        "safe": true,
+        "isStar": false,
+        "startForColor": "red",
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-2",
+        "coord": [
+          200,
+          2
+        ],
+        "point": {
+          "x": 371.57,
+          "y": 736.88
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-3",
+        "coord": [
+          200,
+          3
+        ],
+        "point": {
+          "x": 382.29,
+          "y": 711.02
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-4",
+        "coord": [
+          200,
+          4
+        ],
+        "point": {
+          "x": 393,
+          "y": 685.15
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-5",
+        "coord": [
+          200,
+          5
+        ],
+        "point": {
+          "x": 403.72,
+          "y": 659.28
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-6",
+        "coord": [
+          200,
+          6
+        ],
+        "point": {
+          "x": 414.43,
+          "y": 633.41
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-7",
+        "coord": [
+          200,
+          7
+        ],
+        "point": {
+          "x": 366.59,
+          "y": 585.57
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-8",
+        "coord": [
+          200,
+          8
+        ],
+        "point": {
+          "x": 340.72,
+          "y": 596.28
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-9",
+        "coord": [
+          200,
+          9
+        ],
+        "point": {
+          "x": 314.85,
+          "y": 607
+        },
+        "safe": true,
+        "isStar": true,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-10",
+        "coord": [
+          200,
+          10
+        ],
+        "point": {
+          "x": 288.98,
+          "y": 617.71
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-11",
+        "coord": [
+          200,
+          11
+        ],
+        "point": {
+          "x": 263.12,
+          "y": 628.43
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-12",
+        "coord": [
+          200,
+          12
+        ],
+        "point": {
+          "x": 237.25,
+          "y": 639.14
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-13",
+        "coord": [
+          200,
+          13
+        ],
+        "point": {
+          "x": 226.53,
+          "y": 613.27
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": "green"
+      },
+      {
+        "id": "octagonal-arena-track-14",
+        "coord": [
+          200,
+          14
+        ],
+        "point": {
+          "x": 215.82,
+          "y": 587.41
+        },
+        "safe": true,
+        "isStar": false,
+        "startForColor": "green",
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-15",
+        "coord": [
+          200,
+          15
+        ],
+        "point": {
+          "x": 241.69,
+          "y": 576.69
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-16",
+        "coord": [
+          200,
+          16
+        ],
+        "point": {
+          "x": 267.55,
+          "y": 565.98
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-17",
+        "coord": [
+          200,
+          17
+        ],
+        "point": {
+          "x": 293.42,
+          "y": 555.26
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-18",
+        "coord": [
+          200,
+          18
+        ],
+        "point": {
+          "x": 319.29,
+          "y": 544.55
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-19",
+        "coord": [
+          200,
+          19
+        ],
+        "point": {
+          "x": 345.16,
+          "y": 533.83
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-20",
+        "coord": [
+          200,
+          20
+        ],
+        "point": {
+          "x": 345.16,
+          "y": 466.17
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-21",
+        "coord": [
+          200,
+          21
+        ],
+        "point": {
+          "x": 319.29,
+          "y": 455.45
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-22",
+        "coord": [
+          200,
+          22
+        ],
+        "point": {
+          "x": 293.42,
+          "y": 444.74
+        },
+        "safe": true,
+        "isStar": true,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-23",
+        "coord": [
+          200,
+          23
+        ],
+        "point": {
+          "x": 267.55,
+          "y": 434.02
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-24",
+        "coord": [
+          200,
+          24
+        ],
+        "point": {
+          "x": 241.69,
+          "y": 423.31
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-25",
+        "coord": [
+          200,
+          25
+        ],
+        "point": {
+          "x": 215.82,
+          "y": 412.59
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-26",
+        "coord": [
+          200,
+          26
+        ],
+        "point": {
+          "x": 226.53,
+          "y": 386.73
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": "yellow"
+      },
+      {
+        "id": "octagonal-arena-track-27",
+        "coord": [
+          200,
+          27
+        ],
+        "point": {
+          "x": 237.25,
+          "y": 360.86
+        },
+        "safe": true,
+        "isStar": false,
+        "startForColor": "yellow",
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-28",
+        "coord": [
+          200,
+          28
+        ],
+        "point": {
+          "x": 263.12,
+          "y": 371.57
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-29",
+        "coord": [
+          200,
+          29
+        ],
+        "point": {
+          "x": 288.98,
+          "y": 382.29
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-30",
+        "coord": [
+          200,
+          30
+        ],
+        "point": {
+          "x": 314.85,
+          "y": 393
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-31",
+        "coord": [
+          200,
+          31
+        ],
+        "point": {
+          "x": 340.72,
+          "y": 403.72
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-32",
+        "coord": [
+          200,
+          32
+        ],
+        "point": {
+          "x": 366.59,
+          "y": 414.43
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-33",
+        "coord": [
+          200,
+          33
+        ],
+        "point": {
+          "x": 414.43,
+          "y": 366.59
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-34",
+        "coord": [
+          200,
+          34
+        ],
+        "point": {
+          "x": 403.72,
+          "y": 340.72
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-35",
+        "coord": [
+          200,
+          35
+        ],
+        "point": {
+          "x": 393,
+          "y": 314.85
+        },
+        "safe": true,
+        "isStar": true,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-36",
+        "coord": [
+          200,
+          36
+        ],
+        "point": {
+          "x": 382.29,
+          "y": 288.98
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-37",
+        "coord": [
+          200,
+          37
+        ],
+        "point": {
+          "x": 371.57,
+          "y": 263.12
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-38",
+        "coord": [
+          200,
+          38
+        ],
+        "point": {
+          "x": 360.86,
+          "y": 237.25
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-39",
+        "coord": [
+          200,
+          39
+        ],
+        "point": {
+          "x": 386.73,
+          "y": 226.53
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": "blue"
+      },
+      {
+        "id": "octagonal-arena-track-40",
+        "coord": [
+          200,
+          40
+        ],
+        "point": {
+          "x": 412.59,
+          "y": 215.82
+        },
+        "safe": true,
+        "isStar": false,
+        "startForColor": "blue",
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-41",
+        "coord": [
+          200,
+          41
+        ],
+        "point": {
+          "x": 423.31,
+          "y": 241.69
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-42",
+        "coord": [
+          200,
+          42
+        ],
+        "point": {
+          "x": 434.02,
+          "y": 267.55
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-43",
+        "coord": [
+          200,
+          43
+        ],
+        "point": {
+          "x": 444.74,
+          "y": 293.42
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-44",
+        "coord": [
+          200,
+          44
+        ],
+        "point": {
+          "x": 455.45,
+          "y": 319.29
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-45",
+        "coord": [
+          200,
+          45
+        ],
+        "point": {
+          "x": 466.17,
+          "y": 345.16
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-46",
+        "coord": [
+          200,
+          46
+        ],
+        "point": {
+          "x": 533.83,
+          "y": 345.16
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-47",
+        "coord": [
+          200,
+          47
+        ],
+        "point": {
+          "x": 544.55,
+          "y": 319.29
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-48",
+        "coord": [
+          200,
+          48
+        ],
+        "point": {
+          "x": 555.26,
+          "y": 293.42
+        },
+        "safe": true,
+        "isStar": true,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-49",
+        "coord": [
+          200,
+          49
+        ],
+        "point": {
+          "x": 565.98,
+          "y": 267.55
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-50",
+        "coord": [
+          200,
+          50
+        ],
+        "point": {
+          "x": 576.69,
+          "y": 241.69
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-51",
+        "coord": [
+          200,
+          51
+        ],
+        "point": {
+          "x": 587.41,
+          "y": 215.82
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-52",
+        "coord": [
+          200,
+          52
+        ],
+        "point": {
+          "x": 613.27,
+          "y": 226.53
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": "purple"
+      },
+      {
+        "id": "octagonal-arena-track-53",
+        "coord": [
+          200,
+          53
+        ],
+        "point": {
+          "x": 639.14,
+          "y": 237.25
+        },
+        "safe": true,
+        "isStar": false,
+        "startForColor": "purple",
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-54",
+        "coord": [
+          200,
+          54
+        ],
+        "point": {
+          "x": 628.43,
+          "y": 263.12
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-55",
+        "coord": [
+          200,
+          55
+        ],
+        "point": {
+          "x": 617.71,
+          "y": 288.98
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-56",
+        "coord": [
+          200,
+          56
+        ],
+        "point": {
+          "x": 607,
+          "y": 314.85
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-57",
+        "coord": [
+          200,
+          57
+        ],
+        "point": {
+          "x": 596.28,
+          "y": 340.72
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-58",
+        "coord": [
+          200,
+          58
+        ],
+        "point": {
+          "x": 585.57,
+          "y": 366.59
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-59",
+        "coord": [
+          200,
+          59
+        ],
+        "point": {
+          "x": 633.41,
+          "y": 414.43
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-60",
+        "coord": [
+          200,
+          60
+        ],
+        "point": {
+          "x": 659.28,
+          "y": 403.72
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-61",
+        "coord": [
+          200,
+          61
+        ],
+        "point": {
+          "x": 685.15,
+          "y": 393
+        },
+        "safe": true,
+        "isStar": true,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-62",
+        "coord": [
+          200,
+          62
+        ],
+        "point": {
+          "x": 711.02,
+          "y": 382.29
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-63",
+        "coord": [
+          200,
+          63
+        ],
+        "point": {
+          "x": 736.88,
+          "y": 371.57
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-64",
+        "coord": [
+          200,
+          64
+        ],
+        "point": {
+          "x": 762.75,
+          "y": 360.86
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-65",
+        "coord": [
+          200,
+          65
+        ],
+        "point": {
+          "x": 773.47,
+          "y": 386.73
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": "orange"
+      },
+      {
+        "id": "octagonal-arena-track-66",
+        "coord": [
+          200,
+          66
+        ],
+        "point": {
+          "x": 784.18,
+          "y": 412.59
+        },
+        "safe": true,
+        "isStar": false,
+        "startForColor": "orange",
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-67",
+        "coord": [
+          200,
+          67
+        ],
+        "point": {
+          "x": 758.31,
+          "y": 423.31
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-68",
+        "coord": [
+          200,
+          68
+        ],
+        "point": {
+          "x": 732.45,
+          "y": 434.02
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-69",
+        "coord": [
+          200,
+          69
+        ],
+        "point": {
+          "x": 706.58,
+          "y": 444.74
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-70",
+        "coord": [
+          200,
+          70
+        ],
+        "point": {
+          "x": 680.71,
+          "y": 455.45
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-71",
+        "coord": [
+          200,
+          71
+        ],
+        "point": {
+          "x": 654.84,
+          "y": 466.17
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-72",
+        "coord": [
+          200,
+          72
+        ],
+        "point": {
+          "x": 654.84,
+          "y": 533.83
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-73",
+        "coord": [
+          200,
+          73
+        ],
+        "point": {
+          "x": 680.71,
+          "y": 544.55
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-74",
+        "coord": [
+          200,
+          74
+        ],
+        "point": {
+          "x": 706.58,
+          "y": 555.26
+        },
+        "safe": true,
+        "isStar": true,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-75",
+        "coord": [
+          200,
+          75
+        ],
+        "point": {
+          "x": 732.45,
+          "y": 565.98
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-76",
+        "coord": [
+          200,
+          76
+        ],
+        "point": {
+          "x": 758.31,
+          "y": 576.69
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-77",
+        "coord": [
+          200,
+          77
+        ],
+        "point": {
+          "x": 784.18,
+          "y": 587.41
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-78",
+        "coord": [
+          200,
+          78
+        ],
+        "point": {
+          "x": 773.47,
+          "y": 613.27
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": "pink"
+      },
+      {
+        "id": "octagonal-arena-track-79",
+        "coord": [
+          200,
+          79
+        ],
+        "point": {
+          "x": 762.75,
+          "y": 639.14
+        },
+        "safe": true,
+        "isStar": false,
+        "startForColor": "pink",
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-80",
+        "coord": [
+          200,
+          80
+        ],
+        "point": {
+          "x": 736.88,
+          "y": 628.43
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-81",
+        "coord": [
+          200,
+          81
+        ],
+        "point": {
+          "x": 711.02,
+          "y": 617.71
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-82",
+        "coord": [
+          200,
+          82
+        ],
+        "point": {
+          "x": 685.15,
+          "y": 607
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-83",
+        "coord": [
+          200,
+          83
+        ],
+        "point": {
+          "x": 659.28,
+          "y": 596.28
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-84",
+        "coord": [
+          200,
+          84
+        ],
+        "point": {
+          "x": 633.41,
+          "y": 585.57
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-85",
+        "coord": [
+          200,
+          85
+        ],
+        "point": {
+          "x": 585.57,
+          "y": 633.41
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-86",
+        "coord": [
+          200,
+          86
+        ],
+        "point": {
+          "x": 596.28,
+          "y": 659.28
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-87",
+        "coord": [
+          200,
+          87
+        ],
+        "point": {
+          "x": 607,
+          "y": 685.15
+        },
+        "safe": true,
+        "isStar": true,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-88",
+        "coord": [
+          200,
+          88
+        ],
+        "point": {
+          "x": 617.71,
+          "y": 711.02
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-89",
+        "coord": [
+          200,
+          89
+        ],
+        "point": {
+          "x": 628.43,
+          "y": 736.88
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-90",
+        "coord": [
+          200,
+          90
+        ],
+        "point": {
+          "x": 639.14,
+          "y": 762.75
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-91",
+        "coord": [
+          200,
+          91
+        ],
+        "point": {
+          "x": 613.27,
+          "y": 773.47
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": "teal"
+      },
+      {
+        "id": "octagonal-arena-track-92",
+        "coord": [
+          200,
+          92
+        ],
+        "point": {
+          "x": 587.41,
+          "y": 784.18
+        },
+        "safe": true,
+        "isStar": false,
+        "startForColor": "teal",
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-93",
+        "coord": [
+          200,
+          93
+        ],
+        "point": {
+          "x": 576.69,
+          "y": 758.31
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-94",
+        "coord": [
+          200,
+          94
+        ],
+        "point": {
+          "x": 565.98,
+          "y": 732.45
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-95",
+        "coord": [
+          200,
+          95
+        ],
+        "point": {
+          "x": 555.26,
+          "y": 706.58
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-96",
+        "coord": [
+          200,
+          96
+        ],
+        "point": {
+          "x": 544.55,
+          "y": 680.71
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-97",
+        "coord": [
+          200,
+          97
+        ],
+        "point": {
+          "x": 533.83,
+          "y": 654.84
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-98",
+        "coord": [
+          200,
+          98
+        ],
+        "point": {
+          "x": 466.17,
+          "y": 654.84
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-99",
+        "coord": [
+          200,
+          99
+        ],
+        "point": {
+          "x": 455.45,
+          "y": 680.71
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-100",
+        "coord": [
+          200,
+          100
+        ],
+        "point": {
+          "x": 444.74,
+          "y": 706.58
+        },
+        "safe": true,
+        "isStar": true,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-101",
+        "coord": [
+          200,
+          101
+        ],
+        "point": {
+          "x": 434.02,
+          "y": 732.45
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-102",
+        "coord": [
+          200,
+          102
+        ],
+        "point": {
+          "x": 423.31,
+          "y": 758.31
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      },
+      {
+        "id": "octagonal-arena-track-103",
+        "coord": [
+          200,
+          103
+        ],
+        "point": {
+          "x": 412.59,
+          "y": 784.18
+        },
+        "safe": false,
+        "isStar": false,
+        "startForColor": null,
+        "homeEntryForColor": null
+      }
+    ],
+    "safeCellIds": [
+      "octagonal-arena-track-1",
+      "octagonal-arena-track-9",
+      "octagonal-arena-track-14",
+      "octagonal-arena-track-22",
+      "octagonal-arena-track-27",
+      "octagonal-arena-track-35",
+      "octagonal-arena-track-40",
+      "octagonal-arena-track-48",
+      "octagonal-arena-track-53",
+      "octagonal-arena-track-61",
+      "octagonal-arena-track-66",
+      "octagonal-arena-track-74",
+      "octagonal-arena-track-79",
+      "octagonal-arena-track-87",
+      "octagonal-arena-track-92",
+      "octagonal-arena-track-100"
+    ],
+    "seats": [
+      {
+        "id": "seat-1",
+        "seatIndex": 0,
+        "color": "red",
+        "angleDeg": 112.5,
+        "startCellId": "octagonal-arena-track-1",
+        "startTrackIndex": 1,
+        "homeEntryCellId": "octagonal-arena-track-0",
+        "homeEntryTrackIndex": 0,
+        "homeLane": [
+          {
+            "id": "octagonal-arena-seat-0-lane-0",
+            "coord": [
+              201,
+              0
+            ],
+            "point": {
+              "x": 397.44,
+              "y": 747.6
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "octagonal-arena-seat-0-lane-1",
+            "coord": [
+              201,
+              1
+            ],
+            "point": {
+              "x": 408.16,
+              "y": 721.73
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "octagonal-arena-seat-0-lane-2",
+            "coord": [
+              201,
+              2
+            ],
+            "point": {
+              "x": 418.87,
+              "y": 695.86
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "octagonal-arena-seat-0-lane-3",
+            "coord": [
+              201,
+              3
+            ],
+            "point": {
+              "x": 429.59,
+              "y": 669.99
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "octagonal-arena-seat-0-lane-4",
+            "coord": [
+              201,
+              4
+            ],
+            "point": {
+              "x": 440.3,
+              "y": 644.13
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          }
+        ],
+        "finishCell": {
+          "id": "octagonal-arena-seat-0-finish",
+          "coord": [
+            201,
+            5
+          ],
+          "point": {
+            "x": 468.62,
+            "y": 575.76
+          },
+          "safe": true,
+          "isStar": false,
+          "startForColor": null,
+          "homeEntryForColor": null
+        },
+        "yardCenter": {
+          "x": 242.61,
+          "y": 757.39
+        },
+        "yardRadius": 56,
+        "yardSlots": [
+          {
+            "x": 217.97,
+            "y": 732.75
+          },
+          {
+            "x": 267.25,
+            "y": 732.75
+          },
+          {
+            "x": 217.97,
+            "y": 782.03
+          },
+          {
+            "x": 267.25,
+            "y": 782.03
+          }
+        ]
+      },
+      {
+        "id": "seat-2",
+        "seatIndex": 1,
+        "color": "green",
+        "angleDeg": 157.5,
+        "startCellId": "octagonal-arena-track-14",
+        "startTrackIndex": 14,
+        "homeEntryCellId": "octagonal-arena-track-13",
+        "homeEntryTrackIndex": 13,
+        "homeLane": [
+          {
+            "id": "octagonal-arena-seat-1-lane-0",
+            "coord": [
+              202,
+              0
+            ],
+            "point": {
+              "x": 252.4,
+              "y": 602.56
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "octagonal-arena-seat-1-lane-1",
+            "coord": [
+              202,
+              1
+            ],
+            "point": {
+              "x": 278.27,
+              "y": 591.84
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "octagonal-arena-seat-1-lane-2",
+            "coord": [
+              202,
+              2
+            ],
+            "point": {
+              "x": 304.14,
+              "y": 581.13
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "octagonal-arena-seat-1-lane-3",
+            "coord": [
+              202,
+              3
+            ],
+            "point": {
+              "x": 330.01,
+              "y": 570.41
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "octagonal-arena-seat-1-lane-4",
+            "coord": [
+              202,
+              4
+            ],
+            "point": {
+              "x": 355.87,
+              "y": 559.7
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          }
+        ],
+        "finishCell": {
+          "id": "octagonal-arena-seat-1-finish",
+          "coord": [
+            202,
+            5
+          ],
+          "point": {
+            "x": 424.24,
+            "y": 531.38
+          },
+          "safe": true,
+          "isStar": false,
+          "startForColor": null,
+          "homeEntryForColor": null
+        },
+        "yardCenter": {
+          "x": 136,
+          "y": 500
+        },
+        "yardRadius": 56,
+        "yardSlots": [
+          {
+            "x": 111.36,
+            "y": 475.36
+          },
+          {
+            "x": 160.64,
+            "y": 475.36
+          },
+          {
+            "x": 111.36,
+            "y": 524.64
+          },
+          {
+            "x": 160.64,
+            "y": 524.64
+          }
+        ]
+      },
+      {
+        "id": "seat-3",
+        "seatIndex": 2,
+        "color": "yellow",
+        "angleDeg": 202.5,
+        "startCellId": "octagonal-arena-track-27",
+        "startTrackIndex": 27,
+        "homeEntryCellId": "octagonal-arena-track-26",
+        "homeEntryTrackIndex": 26,
+        "homeLane": [
+          {
+            "id": "octagonal-arena-seat-2-lane-0",
+            "coord": [
+              203,
+              0
+            ],
+            "point": {
+              "x": 252.4,
+              "y": 397.44
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "octagonal-arena-seat-2-lane-1",
+            "coord": [
+              203,
+              1
+            ],
+            "point": {
+              "x": 278.27,
+              "y": 408.16
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "octagonal-arena-seat-2-lane-2",
+            "coord": [
+              203,
+              2
+            ],
+            "point": {
+              "x": 304.14,
+              "y": 418.87
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "octagonal-arena-seat-2-lane-3",
+            "coord": [
+              203,
+              3
+            ],
+            "point": {
+              "x": 330.01,
+              "y": 429.59
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "octagonal-arena-seat-2-lane-4",
+            "coord": [
+              203,
+              4
+            ],
+            "point": {
+              "x": 355.87,
+              "y": 440.3
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          }
+        ],
+        "finishCell": {
+          "id": "octagonal-arena-seat-2-finish",
+          "coord": [
+            203,
+            5
+          ],
+          "point": {
+            "x": 424.24,
+            "y": 468.62
+          },
+          "safe": true,
+          "isStar": false,
+          "startForColor": null,
+          "homeEntryForColor": null
+        },
+        "yardCenter": {
+          "x": 242.61,
+          "y": 242.61
+        },
+        "yardRadius": 56,
+        "yardSlots": [
+          {
+            "x": 217.97,
+            "y": 217.97
+          },
+          {
+            "x": 267.25,
+            "y": 217.97
+          },
+          {
+            "x": 217.97,
+            "y": 267.25
+          },
+          {
+            "x": 267.25,
+            "y": 267.25
+          }
+        ]
+      },
+      {
+        "id": "seat-4",
+        "seatIndex": 3,
+        "color": "blue",
+        "angleDeg": 247.5,
+        "startCellId": "octagonal-arena-track-40",
+        "startTrackIndex": 40,
+        "homeEntryCellId": "octagonal-arena-track-39",
+        "homeEntryTrackIndex": 39,
+        "homeLane": [
+          {
+            "id": "octagonal-arena-seat-3-lane-0",
+            "coord": [
+              204,
+              0
+            ],
+            "point": {
+              "x": 397.44,
+              "y": 252.4
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "octagonal-arena-seat-3-lane-1",
+            "coord": [
+              204,
+              1
+            ],
+            "point": {
+              "x": 408.16,
+              "y": 278.27
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "octagonal-arena-seat-3-lane-2",
+            "coord": [
+              204,
+              2
+            ],
+            "point": {
+              "x": 418.87,
+              "y": 304.14
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "octagonal-arena-seat-3-lane-3",
+            "coord": [
+              204,
+              3
+            ],
+            "point": {
+              "x": 429.59,
+              "y": 330.01
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "octagonal-arena-seat-3-lane-4",
+            "coord": [
+              204,
+              4
+            ],
+            "point": {
+              "x": 440.3,
+              "y": 355.87
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          }
+        ],
+        "finishCell": {
+          "id": "octagonal-arena-seat-3-finish",
+          "coord": [
+            204,
+            5
+          ],
+          "point": {
+            "x": 468.62,
+            "y": 424.24
+          },
+          "safe": true,
+          "isStar": false,
+          "startForColor": null,
+          "homeEntryForColor": null
+        },
+        "yardCenter": {
+          "x": 500,
+          "y": 136
+        },
+        "yardRadius": 56,
+        "yardSlots": [
+          {
+            "x": 475.36,
+            "y": 111.36
+          },
+          {
+            "x": 524.64,
+            "y": 111.36
+          },
+          {
+            "x": 475.36,
+            "y": 160.64
+          },
+          {
+            "x": 524.64,
+            "y": 160.64
+          }
+        ]
+      },
+      {
+        "id": "seat-5",
+        "seatIndex": 4,
+        "color": "purple",
+        "angleDeg": 292.5,
+        "startCellId": "octagonal-arena-track-53",
+        "startTrackIndex": 53,
+        "homeEntryCellId": "octagonal-arena-track-52",
+        "homeEntryTrackIndex": 52,
+        "homeLane": [
+          {
+            "id": "octagonal-arena-seat-4-lane-0",
+            "coord": [
+              205,
+              0
+            ],
+            "point": {
+              "x": 602.56,
+              "y": 252.4
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "octagonal-arena-seat-4-lane-1",
+            "coord": [
+              205,
+              1
+            ],
+            "point": {
+              "x": 591.84,
+              "y": 278.27
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "octagonal-arena-seat-4-lane-2",
+            "coord": [
+              205,
+              2
+            ],
+            "point": {
+              "x": 581.13,
+              "y": 304.14
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "octagonal-arena-seat-4-lane-3",
+            "coord": [
+              205,
+              3
+            ],
+            "point": {
+              "x": 570.41,
+              "y": 330.01
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "octagonal-arena-seat-4-lane-4",
+            "coord": [
+              205,
+              4
+            ],
+            "point": {
+              "x": 559.7,
+              "y": 355.87
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          }
+        ],
+        "finishCell": {
+          "id": "octagonal-arena-seat-4-finish",
+          "coord": [
+            205,
+            5
+          ],
+          "point": {
+            "x": 531.38,
+            "y": 424.24
+          },
+          "safe": true,
+          "isStar": false,
+          "startForColor": null,
+          "homeEntryForColor": null
+        },
+        "yardCenter": {
+          "x": 757.39,
+          "y": 242.61
+        },
+        "yardRadius": 56,
+        "yardSlots": [
+          {
+            "x": 732.75,
+            "y": 217.97
+          },
+          {
+            "x": 782.03,
+            "y": 217.97
+          },
+          {
+            "x": 732.75,
+            "y": 267.25
+          },
+          {
+            "x": 782.03,
+            "y": 267.25
+          }
+        ]
+      },
+      {
+        "id": "seat-6",
+        "seatIndex": 5,
+        "color": "orange",
+        "angleDeg": 337.5,
+        "startCellId": "octagonal-arena-track-66",
+        "startTrackIndex": 66,
+        "homeEntryCellId": "octagonal-arena-track-65",
+        "homeEntryTrackIndex": 65,
+        "homeLane": [
+          {
+            "id": "octagonal-arena-seat-5-lane-0",
+            "coord": [
+              206,
+              0
+            ],
+            "point": {
+              "x": 747.6,
+              "y": 397.44
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "octagonal-arena-seat-5-lane-1",
+            "coord": [
+              206,
+              1
+            ],
+            "point": {
+              "x": 721.73,
+              "y": 408.16
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "octagonal-arena-seat-5-lane-2",
+            "coord": [
+              206,
+              2
+            ],
+            "point": {
+              "x": 695.86,
+              "y": 418.87
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "octagonal-arena-seat-5-lane-3",
+            "coord": [
+              206,
+              3
+            ],
+            "point": {
+              "x": 669.99,
+              "y": 429.59
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "octagonal-arena-seat-5-lane-4",
+            "coord": [
+              206,
+              4
+            ],
+            "point": {
+              "x": 644.13,
+              "y": 440.3
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          }
+        ],
+        "finishCell": {
+          "id": "octagonal-arena-seat-5-finish",
+          "coord": [
+            206,
+            5
+          ],
+          "point": {
+            "x": 575.76,
+            "y": 468.62
+          },
+          "safe": true,
+          "isStar": false,
+          "startForColor": null,
+          "homeEntryForColor": null
+        },
+        "yardCenter": {
+          "x": 864,
+          "y": 500
+        },
+        "yardRadius": 56,
+        "yardSlots": [
+          {
+            "x": 839.36,
+            "y": 475.36
+          },
+          {
+            "x": 888.64,
+            "y": 475.36
+          },
+          {
+            "x": 839.36,
+            "y": 524.64
+          },
+          {
+            "x": 888.64,
+            "y": 524.64
+          }
+        ]
+      },
+      {
+        "id": "seat-7",
+        "seatIndex": 6,
+        "color": "pink",
+        "angleDeg": 22.5,
+        "startCellId": "octagonal-arena-track-79",
+        "startTrackIndex": 79,
+        "homeEntryCellId": "octagonal-arena-track-78",
+        "homeEntryTrackIndex": 78,
+        "homeLane": [
+          {
+            "id": "octagonal-arena-seat-6-lane-0",
+            "coord": [
+              207,
+              0
+            ],
+            "point": {
+              "x": 747.6,
+              "y": 602.56
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "octagonal-arena-seat-6-lane-1",
+            "coord": [
+              207,
+              1
+            ],
+            "point": {
+              "x": 721.73,
+              "y": 591.84
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "octagonal-arena-seat-6-lane-2",
+            "coord": [
+              207,
+              2
+            ],
+            "point": {
+              "x": 695.86,
+              "y": 581.13
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "octagonal-arena-seat-6-lane-3",
+            "coord": [
+              207,
+              3
+            ],
+            "point": {
+              "x": 669.99,
+              "y": 570.41
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "octagonal-arena-seat-6-lane-4",
+            "coord": [
+              207,
+              4
+            ],
+            "point": {
+              "x": 644.13,
+              "y": 559.7
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          }
+        ],
+        "finishCell": {
+          "id": "octagonal-arena-seat-6-finish",
+          "coord": [
+            207,
+            5
+          ],
+          "point": {
+            "x": 575.76,
+            "y": 531.38
+          },
+          "safe": true,
+          "isStar": false,
+          "startForColor": null,
+          "homeEntryForColor": null
+        },
+        "yardCenter": {
+          "x": 757.39,
+          "y": 757.39
+        },
+        "yardRadius": 56,
+        "yardSlots": [
+          {
+            "x": 732.75,
+            "y": 732.75
+          },
+          {
+            "x": 782.03,
+            "y": 732.75
+          },
+          {
+            "x": 732.75,
+            "y": 782.03
+          },
+          {
+            "x": 782.03,
+            "y": 782.03
+          }
+        ]
+      },
+      {
+        "id": "seat-8",
+        "seatIndex": 7,
+        "color": "teal",
+        "angleDeg": 67.5,
+        "startCellId": "octagonal-arena-track-92",
+        "startTrackIndex": 92,
+        "homeEntryCellId": "octagonal-arena-track-91",
+        "homeEntryTrackIndex": 91,
+        "homeLane": [
+          {
+            "id": "octagonal-arena-seat-7-lane-0",
+            "coord": [
+              208,
+              0
+            ],
+            "point": {
+              "x": 602.56,
+              "y": 747.6
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "octagonal-arena-seat-7-lane-1",
+            "coord": [
+              208,
+              1
+            ],
+            "point": {
+              "x": 591.84,
+              "y": 721.73
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "octagonal-arena-seat-7-lane-2",
+            "coord": [
+              208,
+              2
+            ],
+            "point": {
+              "x": 581.13,
+              "y": 695.86
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "octagonal-arena-seat-7-lane-3",
+            "coord": [
+              208,
+              3
+            ],
+            "point": {
+              "x": 570.41,
+              "y": 669.99
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          },
+          {
+            "id": "octagonal-arena-seat-7-lane-4",
+            "coord": [
+              208,
+              4
+            ],
+            "point": {
+              "x": 559.7,
+              "y": 644.13
+            },
+            "safe": true,
+            "isStar": false,
+            "startForColor": null,
+            "homeEntryForColor": null
+          }
+        ],
+        "finishCell": {
+          "id": "octagonal-arena-seat-7-finish",
+          "coord": [
+            208,
+            5
+          ],
+          "point": {
+            "x": 531.38,
+            "y": 575.76
+          },
+          "safe": true,
+          "isStar": false,
+          "startForColor": null,
+          "homeEntryForColor": null
+        },
+        "yardCenter": {
+          "x": 500,
+          "y": 864
+        },
+        "yardRadius": 56,
+        "yardSlots": [
+          {
+            "x": 475.36,
+            "y": 839.36
+          },
+          {
+            "x": 524.64,
+            "y": 839.36
+          },
+          {
+            "x": 475.36,
+            "y": 888.64
+          },
+          {
+            "x": 524.64,
+            "y": 888.64
+          }
+        ]
+      }
+    ],
+    "safeCoordinates": [
+      "200,1",
+      "200,9",
+      "200,14",
+      "200,22",
+      "200,27",
+      "200,35",
+      "200,40",
+      "200,48",
+      "200,53",
+      "200,61",
+      "200,66",
+      "200,74",
+      "200,79",
+      "200,87",
+      "200,92",
+      "200,100"
+    ],
+    "checks": {
+      "boardId": "octagonal-arena",
+      "valid": true,
+      "sharedTrackLength": 104,
+      "safeSquareCount": 16,
+      "seatCount": 8,
+      "routeLength": 110,
+      "errors": []
+    },
+    "traditional": {
+      "startOffsets": {
+        "red": 1,
+        "green": 14,
+        "yellow": 27,
+        "blue": 40,
+        "purple": 53,
+        "orange": 66,
+        "pink": 79,
+        "teal": 92
+      },
+      "homeStart": 104,
+      "finish": 109
+    }
+  }
+]

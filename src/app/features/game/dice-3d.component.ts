@@ -1,23 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { Dice3DRotation } from '../../core/models/animation.models';
-
-const PIP_PATTERNS: Record<number, number[]> = {
-  1: [5],
-  2: [1, 9],
-  3: [1, 5, 9],
-  4: [1, 3, 7, 9],
-  5: [1, 3, 5, 7, 9],
-  6: [1, 3, 4, 6, 7, 9]
-};
-
-const DEFAULT_ROTATIONS: Record<number, Dice3DRotation> = {
-  1: { x: 0, y: 0, z: 0 },
-  2: { x: 0, y: 180, z: 0 },
-  3: { x: 0, y: -90, z: 0 },
-  4: { x: 0, y: 90, z: 0 },
-  5: { x: -90, y: 0, z: 0 },
-  6: { x: 90, y: 0, z: 0 }
-};
+import { Dice3DRotation, PIP_PATTERNS } from '../../core/models/animation.models';
+import { DICE_FACE_ROTATIONS } from '../../core/services/dice-animation.service';
 
 @Component({
   selector: 'app-dice-3d',
@@ -34,9 +17,8 @@ const DEFAULT_ROTATIONS: Record<number, Dice3DRotation> = {
       <span
         class="dice-ground-shadow"
         aria-hidden="true"
-        [style.transform]="'translateX(-50%) scale(' + shadowScale() + ')'"
-        [style.opacity]="shadowOpacity()"
-        [style.filter]="'blur(' + shadowBlurPx() + 'px)'"></span>
+        [style.transform]="groundShadowTransform()"
+        [style.opacity]="shadowOpacity()"></span>
 
       <span
         class="dice-lift-wrapper"
@@ -47,8 +29,8 @@ const DEFAULT_ROTATIONS: Record<number, Dice3DRotation> = {
           [style.transform]="cubeTransform()">
           @for (face of faces; track face.num) {
             <span class="cube-face" [class]="'face-' + face.pos">
-              @for (pip of ninePips; track pip) {
-                <i [class.visible]="pipsForFace(face.num).includes(pip)"></i>
+              @for (pip of pipsForFace(face.num); track pip) {
+                <i class="visible" [style.gridRow]="pipRows[pip]" [style.gridColumn]="pipColumns[pip]"></i>
               }
             </span>
           }
@@ -61,7 +43,7 @@ const DEFAULT_ROTATIONS: Record<number, Dice3DRotation> = {
       display: inline-flex;
       width: 100%;
       height: 100%;
-      --cube-size: clamp(42px, 11.2vw, 56px);
+      --cube-size: var(--pod-cube-size, 44px);
       --half-cube: calc(var(--cube-size) / 2);
     }
 
@@ -73,10 +55,12 @@ const DEFAULT_ROTATIONS: Record<number, Dice3DRotation> = {
       place-items: center;
       padding: 0;
       border: 0;
+      border-radius: 8px;
       background: transparent;
       perspective: 360px;
       cursor: pointer;
       overflow: visible;
+      touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -85,20 +69,31 @@ const DEFAULT_ROTATIONS: Record<number, Dice3DRotation> = {
       opacity: 1;
     }
 
-    .dice-3d-stage.can-roll:hover .dice-lift-wrapper {
-      filter: brightness(1.04);
+    .dice-3d-stage:focus-visible {
+      outline: 3px solid #FDE047;
+      outline-offset: 2px;
+    }
+
+    @media (hover: hover) {
+      .dice-3d-stage.can-roll:hover .cube-face {
+        filter: brightness(1.05);
+      }
     }
 
     .dice-ground-shadow {
       position: absolute;
       bottom: 4%;
       left: 50%;
-      width: 78%;
-      height: 22%;
+      width: 82%;
+      height: 24%;
       border-radius: 50%;
-      background: radial-gradient(ellipse at center, rgba(9, 13, 28, 0.72) 0%, rgba(9, 13, 28, 0) 75%);
+      background: radial-gradient(
+        ellipse at center,
+        rgba(9, 13, 28, 0.70) 0%,
+        rgba(9, 13, 28, 0.30) 46%,
+        rgba(9, 13, 28, 0) 76%
+      );
       pointer-events: none;
-      will-change: transform, opacity;
     }
 
     .dice-lift-wrapper {
@@ -107,7 +102,6 @@ const DEFAULT_ROTATIONS: Record<number, Dice3DRotation> = {
       display: grid;
       place-items: center;
       transform-style: preserve-3d;
-      will-change: transform;
     }
 
     .dice-cube {
@@ -115,6 +109,14 @@ const DEFAULT_ROTATIONS: Record<number, Dice3DRotation> = {
       width: var(--cube-size);
       height: var(--cube-size);
       transform-style: preserve-3d;
+    }
+
+    .dice-3d-stage.is-rolling .dice-ground-shadow {
+      will-change: transform, opacity;
+    }
+
+    .dice-3d-stage.is-rolling .dice-lift-wrapper,
+    .dice-3d-stage.is-rolling .dice-cube {
       will-change: transform;
     }
 
@@ -126,12 +128,12 @@ const DEFAULT_ROTATIONS: Record<number, Dice3DRotation> = {
       place-items: center;
       gap: 2px;
       padding: 13.5%;
-      border: 1.5px solid #4b5563;
-      border-radius: 9px;
-      background: linear-gradient(155deg, #ffffff 0%, #eceef2 42%, #c3c7cf 82%, #a2a7b0 100%);
+      border: 1.4px solid #475569;
+      border-radius: 8px;
+      background: linear-gradient(155deg, #ffffff 0%, #f1f5f9 45%, #cbd5e1 85%, #94a3b8 100%);
       box-shadow:
         inset 0 2px 2px rgba(255, 255, 255, 0.96),
-        inset 0 -2px 3px rgba(30, 41, 59, 0.28);
+        inset 0 -2px 3px rgba(30, 41, 59, 0.25);
       backface-visibility: hidden;
     }
 
@@ -150,10 +152,8 @@ const DEFAULT_ROTATIONS: Record<number, Dice3DRotation> = {
     }
 
     .cube-face i.visible {
-      background: radial-gradient(circle at 36% 34%, #2f2f35 0%, #09090b 65%, #000000 100%);
-      box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.22),
-        0 0.5px 0.5px rgba(255, 255, 255, 0.6);
+      background: radial-gradient(circle at 36% 34%, #334155 0%, #0f172a 68%, #020617 100%);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.22);
     }
   `]
 })
@@ -170,7 +170,8 @@ export class Dice3DComponent {
   shadowOpacity = input(0.35);
   roll = output<void>();
 
-  readonly ninePips = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+  readonly pipRows = [0, 1, 1, 1, 2, 2, 2, 3, 3, 3];
+  readonly pipColumns = [0, 1, 2, 3, 1, 2, 3, 1, 2, 3];
   readonly faces = [
     { num: 1, pos: 'front' },
     { num: 2, pos: 'back' },
@@ -182,11 +183,17 @@ export class Dice3DComponent {
 
   readonly cubeTransform = computed(() => {
     const customRot = this.rotation();
-    const rot = customRot ?? DEFAULT_ROTATIONS[this.value()] ?? DEFAULT_ROTATIONS[1];
+    const rot = customRot ?? DICE_FACE_ROTATIONS[this.value()] ?? DICE_FACE_ROTATIONS[1];
     return `rotateX(${rot.x.toFixed(1)}deg) rotateY(${rot.y.toFixed(1)}deg) rotateZ(${rot.z.toFixed(1)}deg)`;
   });
 
-  pipsForFace(faceNumber: number): number[] {
+  readonly groundShadowTransform = computed(() => {
+    const spread = 1 + Math.max(0, this.shadowBlurPx() - 4) * 0.03;
+    const combinedScale = (this.shadowScale() * spread).toFixed(3);
+    return `translate3d(-50%, 0, 0) scale(${combinedScale})`;
+  });
+
+  pipsForFace(faceNumber: number): readonly number[] {
     return PIP_PATTERNS[faceNumber] ?? PIP_PATTERNS[1];
   }
 }

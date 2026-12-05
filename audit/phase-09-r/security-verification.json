@@ -1,0 +1,67 @@
+{
+  "status": "PASS",
+  "npmAdvisories": {
+    "npm-all": 0,
+    "npm-production": 0
+  },
+  "androidOsv": {
+    "status": "COMPLETE",
+    "checkedAt": "2026-12-04T01:16:21.0962336+05:30",
+    "source": "https://api.osv.dev/v1/querybatch",
+    "matched": [],
+    "scanned": 52
+  },
+  "secretScan": {
+    "tool": "Gitleaks 8.30.0",
+    "scope": "All reachable local branch and tag history",
+    "scannerExit": 1,
+    "findings": 5,
+    "unresolvedFindings": 0,
+    "matchedValuesRetained": false,
+    "review": [
+      {
+        "rule": "generic-api-key",
+        "file": "scripts/android/run-android-emulator-e2e.mjs",
+        "line": 321,
+        "commit": "18c140d649f033509e0304f4501bffda191526e8",
+        "classification": "Build QA local durable-checkpoint test key"
+      },
+      {
+        "rule": "generic-api-key",
+        "file": "audit/phase-06/evidence/android-build/apksigner-debug.txt",
+        "line": 15,
+        "commit": "b67f578c526b8c29956f21d1af20ea1b06198580",
+        "classification": "Public debug certificate key fingerprint"
+      },
+      {
+        "rule": "generic-api-key",
+        "file": "audit/phase-06/evidence/android-build/apksigner-debug.txt",
+        "line": 16,
+        "commit": "b67f578c526b8c29956f21d1af20ea1b06198580",
+        "classification": "Public debug certificate key fingerprint"
+      },
+      {
+        "rule": "generic-api-key",
+        "file": "audit/phase-06/evidence/android-build/apksigner-debug.txt",
+        "line": 15,
+        "commit": "1ff2dfdbfd055e8dac3c697d38cfd43e4a7dc7ce",
+        "classification": "Public debug certificate key fingerprint"
+      },
+      {
+        "rule": "generic-api-key",
+        "file": "audit/phase-06/evidence/android-build/apksigner-debug.txt",
+        "line": 16,
+        "commit": "1ff2dfdbfd055e8dac3c697d38cfd43e4a7dc7ce",
+        "classification": "Public debug certificate key fingerprint"
+      }
+    ]
+  },
+  "remoteProductionHeadersVerified": false,
+  "evidence": [
+    "evidence/security/npm-all.json",
+    "evidence/security/npm-production.json",
+    "evidence/security/android-osv.json",
+    "evidence/security/gitleaks.json",
+    "pwa-verification-results.json"
+  ]
+}

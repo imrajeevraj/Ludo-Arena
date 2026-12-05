@@ -1,0 +1,260 @@
+{
+  "edition": "personal",
+  "counts": [
+    {
+      "n": 2,
+      "cubes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "width": 411,
+      "height": 914,
+      "overflows": false,
+      "pips": 21,
+      "webview": "Mozilla/5.0 (Linux; Android 16; sdk_gphone64_x86_64 Build/BE4B.251210.005; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/158.0.8127.46 Mobile Safari/537.36",
+      "boardRect": {
+        "x": 5,
+        "y": 249.42857360839844,
+        "width": 401.4285888671875,
+        "height": 401.4285888671875,
+        "top": 249.42857360839844,
+        "right": 406.4285888671875,
+        "bottom": 650.8571624755859,
+        "left": 5
+      },
+      "diceRect": {
+        "x": 135.30357360839844,
+        "y": 667.90478515625,
+        "width": 36.19047546386719,
+        "height": 36.19047546386719,
+        "top": 667.90478515625,
+        "right": 171.49404907226562,
+        "bottom": 704.0952606201172,
+        "left": 135.30357360839844
+      }
+    },
+    {
+      "n": 3,
+      "cubes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "width": 411,
+      "height": 914,
+      "overflows": false,
+      "pips": 21,
+      "webview": "Mozilla/5.0 (Linux; Android 16; sdk_gphone64_x86_64 Build/BE4B.251210.005; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/158.0.8127.46 Mobile Safari/537.36",
+      "boardRect": {
+        "x": 5,
+        "y": 249.42857360839844,
+        "width": 401.4285888671875,
+        "height": 401.4285888671875,
+        "top": 249.42857360839844,
+        "right": 406.4285888671875,
+        "bottom": 650.8571624755859,
+        "left": 5
+      },
+      "diceRect": {
+        "x": 135.30357360839844,
+        "y": 667.90478515625,
+        "width": 36.19047546386719,
+        "height": 36.19047546386719,
+        "top": 667.90478515625,
+        "right": 171.49404907226562,
+        "bottom": 704.0952606201172,
+        "left": 135.30357360839844
+      }
+    },
+    {
+      "n": 4,
+      "cubes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "width": 411,
+      "height": 914,
+      "overflows": false,
+      "pips": 21,
+      "webview": "Mozilla/5.0 (Linux; Android 16; sdk_gphone64_x86_64 Build/BE4B.251210.005; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/158.0.8127.46 Mobile Safari/537.36",
+      "boardRect": {
+        "x": 5,
+        "y": 249.42857360839844,
+        "width": 401.4285888671875,
+        "height": 401.4285888671875,
+        "top": 249.42857360839844,
+        "right": 406.4285888671875,
+        "bottom": 650.8571624755859,
+        "left": 5
+      },
+      "diceRect": {
+        "x": 135.30357360839844,
+        "y": 667.90478515625,
+        "width": 36.19047546386719,
+        "height": 36.19047546386719,
+        "top": 667.90478515625,
+        "right": 171.49404907226562,
+        "bottom": 704.0952606201172,
+        "left": 135.30357360839844
+      }
+    },
+    {
+      "n": 5,
+      "cubes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "width": 411,
+      "height": 914,
+      "overflows": false,
+      "pips": 21,
+      "webview": "Mozilla/5.0 (Linux; Android 16; sdk_gphone64_x86_64 Build/BE4B.251210.005; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/158.0.8127.46 Mobile Safari/537.36",
+      "boardRect": {
+        "x": 4,
+        "y": 276.7678527832031,
+        "width": 403.4285888671875,
+        "height": 403.4285888671875,
+        "top": 276.7678527832031,
+        "right": 407.4285888671875,
+        "bottom": 680.1964416503906,
+        "left": 4
+      },
+      "diceRect": {
+        "x": 183.52679443359375,
+        "y": 456.2946472167969,
+        "width": 44.375,
+        "height": 44.375,
+        "top": 456.2946472167969,
+        "right": 227.90179443359375,
+        "bottom": 500.6696472167969,
+        "left": 183.52679443359375
+      }
+    },
+    {
+      "n": 6,
+      "cubes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "width": 411,
+      "height": 914,
+      "overflows": false,
+      "pips": 21,
+      "webview": "Mozilla/5.0 (Linux; Android 16; sdk_gphone64_x86_64 Build/BE4B.251210.005; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/158.0.8127.46 Mobile Safari/537.36",
+      "boardRect": {
+        "x": 4,
+        "y": 276.7678527832031,
+        "width": 403.4285888671875,
+        "height": 403.4285888671875,
+        "top": 276.7678527832031,
+        "right": 407.4285888671875,
+        "bottom": 680.1964416503906,
+        "left": 4
+      },
+      "diceRect": {
+        "x": 183.52679443359375,
+        "y": 456.2946472167969,
+        "width": 44.375,
+        "height": 44.375,
+        "top": 456.2946472167969,
+        "right": 227.90179443359375,
+        "bottom": 500.6696472167969,
+        "left": 183.52679443359375
+      }
+    },
+    {
+      "n": 7,
+      "cubes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "width": 411,
+      "height": 914,
+      "overflows": false,
+      "pips": 21,
+      "webview": "Mozilla/5.0 (Linux; Android 16; sdk_gphone64_x86_64 Build/BE4B.251210.005; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/158.0.8127.46 Mobile Safari/537.36",
+      "boardRect": {
+        "x": 4,
+        "y": 276.9583435058594,
+        "width": 403.0476379394531,
+        "height": 403.0476379394531,
+        "top": 276.9583435058594,
+        "right": 407.0476379394531,
+        "bottom": 680.0059814453125,
+        "left": 4
+      },
+      "diceRect": {
+        "x": 183.35714721679688,
+        "y": 456.31549072265625,
+        "width": 44.333335876464844,
+        "height": 44.333335876464844,
+        "top": 456.31549072265625,
+        "right": 227.69048309326172,
+        "bottom": 500.6488265991211,
+        "left": 183.35714721679688
+      }
+    },
+    {
+      "n": 8,
+      "cubes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "width": 411,
+      "height": 914,
+      "overflows": false,
+      "pips": 21,
+      "webview": "Mozilla/5.0 (Linux; Android 16; sdk_gphone64_x86_64 Build/BE4B.251210.005; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/158.0.8127.46 Mobile Safari/537.36",
+      "boardRect": {
+        "x": 4,
+        "y": 276.7678527832031,
+        "width": 403.4285888671875,
+        "height": 403.4285888671875,
+        "top": 276.7678527832031,
+        "right": 407.4285888671875,
+        "bottom": 680.1964416503906,
+        "left": 4
+      },
+      "diceRect": {
+        "x": 183.52679443359375,
+        "y": 456.2946472167969,
+        "width": 44.375,
+        "height": 44.375,
+        "top": 456.2946472167969,
+        "right": 227.90179443359375,
+        "bottom": 500.6696472167969,
+        "left": 183.52679443359375
+      }
+    }
+  ],
+  "errors": [],
+  "status": "PASS",
+  "installedSha256": "0e3ffc285e7515ab48f0ba01541b2770fe8a94f3869be2091cf9a27a645806d2"
+}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <circle cx="32" cy="32" r="29" fill="#0D281D" stroke="#F3C56C" stroke-width="2.5"/>
+  <circle cx="32" cy="32" r="24" fill="#38AE76"/>
+  <!-- Leaf/Chevron Crest (color-independent shape: Twin Chevron for Green) -->
+  <circle cx="32" cy="32" r="16" fill="#F0FDF4" stroke="#1E293B" stroke-width="2"/>
+  <path d="M23 35 L32 23 L41 35 M25 41 L32 31 L39 41" stroke="#15803D" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

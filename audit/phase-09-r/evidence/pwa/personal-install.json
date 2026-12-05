@@ -1,0 +1,9 @@
+{
+  "edition": "personal",
+  "status": "PASS",
+  "browser": "Google Chrome persistent isolated headless profile",
+  "installSucceeded": true,
+  "launchedInstalledOrigin": true,
+  "standaloneDisplayMode": true,
+  "uninstalledAfterCheck": true
+}

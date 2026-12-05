@@ -1,0 +1,17 @@
+{
+  "edition": "personal",
+  "applicationId": "com.smvmsoftware.ludoarena",
+  "installedSha256": "618b83af98dad6126caad6d79286d8045e9a00f688e25975dc3d74d3b9b34eaf",
+  "airplaneMode": true,
+  "checkpointBeforeLedger": true,
+  "restartAfterBlockedLedgerWrite": true,
+  "restartAfterLedgerCommit": true,
+  "automaticMoves": 1,
+  "rolls": 1,
+  "xp": 70,
+  "duplicateRecords": 0,
+  "duplicateRewards": 0,
+  "replayCreatedNewSession": true,
+  "traditionalReplay": true,
+  "profileHistoryUi": true
+}

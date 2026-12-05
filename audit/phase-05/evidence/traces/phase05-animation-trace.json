@@ -1,0 +1,55 @@
+{
+  "traceEventsCount": 57398,
+  "topDurationEventsMs": [
+    {
+      "name": "EventDispatch",
+      "cat": "devtools.timeline",
+      "durMs": 27.19
+    },
+    {
+      "name": "FunctionCall",
+      "cat": "devtools.timeline",
+      "durMs": 27.15
+    },
+    {
+      "name": "BackgroundJSStreamManager::RunScriptStreamingTask",
+      "cat": "v8,devtools.timeline,disabled-by-default-v8.compile",
+      "durMs": 5.7
+    },
+    {
+      "name": "v8.parseOnBackground",
+      "cat": "v8,devtools.timeline,disabled-by-default-v8.compile",
+      "durMs": 5.69
+    },
+    {
+      "name": "v8.parseOnBackgroundParsing",
+      "cat": "v8,devtools.timeline,disabled-by-default-v8.compile",
+      "durMs": 5.68
+    },
+    {
+      "name": "BackgroundJSStreamManager::RunScriptStreamingTask",
+      "cat": "v8,devtools.timeline,disabled-by-default-v8.compile",
+      "durMs": 5.62
+    },
+    {
+      "name": "v8.parseOnBackground",
+      "cat": "v8,devtools.timeline,disabled-by-default-v8.compile",
+      "durMs": 5.61
+    },
+    {
+      "name": "v8.parseOnBackgroundParsing",
+      "cat": "v8,devtools.timeline,disabled-by-default-v8.compile",
+      "durMs": 5.61
+    },
+    {
+      "name": "Layout",
+      "cat": "devtools.timeline",
+      "durMs": 5.4
+    },
+    {
+      "name": "Layout",
+      "cat": "devtools.timeline",
+      "durMs": 4.89
+    }
+  ]
+}

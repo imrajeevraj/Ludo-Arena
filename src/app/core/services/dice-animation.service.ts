@@ -1,9 +1,23 @@
-import { Injectable, signal } from '@angular/core';
+import { Injectable, Optional, signal } from '@angular/core';
+import { AnimationQualityService } from '../animation/animation-quality.service';
+import { AnimationSpeedService } from '../animation/animation-speed.service';
+import {
+  AnimationHandle,
+  AnimationScheduler,
+  AnimationTerminalOutcome
+} from '../animation/animation-scheduler';
+import {
+  createPresentationRng,
+  dampedSpring,
+  easeInCubic,
+  easeOutCubic,
+  lerp
+} from '../animation/easing';
 import { Dice3DRotation, DiceAnimationSnapshot, DiceRollStage } from '../models/animation.models';
 import { GameAudioService } from './game-audio.service';
 
 /**
- * Target 3D Euler rotations (in degrees) that bring each die face (1..6) directly to the front viewer.
+ * Target 3D Euler rotations (in degrees) that bring each die face (1..6) directly to the front viewer (+Z).
  * Cube faces in Dice3DComponent:
  * - Face 1: front  (rotateY(0deg))
  * - Face 2: back   (rotateY(180deg))
@@ -29,16 +43,26 @@ export interface DiceTimingProfile {
   settleMs: number;
 }
 
+/**
+ * Tuned 5-stage commercial dice timing (`P04.3`, total = 735ms within 700-950ms target).
+ */
 export const DEFAULT_DICE_TIMING: DiceTimingProfile = {
-  pressMs: 50,
-  liftMs: 90,
+  pressMs: 55,
+  liftMs: 120,
   tumbleMs: 290,
-  alignMs: 120,
-  settleMs: 75
+  alignMs: 155,
+  settleMs: 115
 };
+
+const PRESS_START_SCALE = 0.96;
+const PRESS_START_TWIST = 5;
 
 @Injectable({ providedIn: 'root' })
 export class DiceAnimationService {
+  private readonly scheduler: AnimationScheduler;
+  private readonly quality: AnimationQualityService | null;
+  private readonly speedPolicy: AnimationSpeedService | null;
+
   readonly snapshot = signal<DiceAnimationSnapshot>({
     playerId: null,
     stage: 'IDLE',
@@ -54,14 +78,34 @@ export class DiceAnimationService {
 
   readonly faceByPlayer = signal<Record<number, number>>({});
   readonly rotationByPlayer = signal<Record<number, Dice3DRotation>>({});
+  readonly lastOutcome = signal<AnimationTerminalOutcome>('COMPLETED');
+  readonly lastCapturedTiming = signal<DiceTimingProfile>({ ...DEFAULT_DICE_TIMING });
 
-  private activeTimer: ReturnType<typeof setTimeout> | null = null;
+  private activeHandle: AnimationHandle | null = null;
   private pendingResolve: ((value: number) => void) | null = null;
   private activeRunId = 0;
   private rollingLock = false;
+  private presentationRng = createPresentationRng(0x51d1ce42);
 
-  /** Configurable timing multiplier (e.g. 1 for normal gameplay, smaller for fast tests) */
+  /** Configurable timing multiplier (1 for normal gameplay, smaller for fast tests). */
   timeScale = 1;
+
+  constructor(
+    @Optional() scheduler?: AnimationScheduler,
+    @Optional() quality?: AnimationQualityService,
+    @Optional() speedPolicy?: AnimationSpeedService
+  ) {
+    this.scheduler = scheduler ?? new AnimationScheduler();
+    this.quality = quality ?? null;
+    this.speedPolicy = speedPolicy ?? null;
+  }
+
+  /**
+   * Seeds the presentation-only visual spin variation RNG (strictly separate from DiceProbabilityService).
+   */
+  setPresentationSeed(seed: number): void {
+    this.presentationRng = createPresentationRng(seed);
+  }
 
   isAnimating(): boolean {
     return this.rollingLock;
@@ -69,6 +113,17 @@ export class DiceAnimationService {
 
   getFaceForPlayer(playerId: number): number {
     return this.faceByPlayer()[playerId] ?? 1;
+  }
+
+  /** A result-independent twist that can run while the pending roll is being saved. */
+  prepareRoll(playerId: number): void {
+    const face = this.getFaceForPlayer(playerId);
+    this.activeHandle = this.scheduler.scheduleTrack({
+      tag: 'dice-preview',
+      durationMs: DEFAULT_DICE_TIMING.pressMs * this.timeScale,
+      onUpdate: progress => this.publishFace(playerId, face, 'PRESSING',
+        lerp(PRESS_START_SCALE, 0.91, progress), PRESS_START_TWIST + 10 * progress)
+    });
   }
 
   getRotationForPlayer(playerId: number): Dice3DRotation {
@@ -94,6 +149,32 @@ export class DiceAnimationService {
     this.rotationByPlayer.set(rotations);
   }
 
+  /**
+   * Deterministic visual recovery helper (P01.4 / REC-003a): settles a single player's die face
+   * to the authoritative result and releases any active animation lock without wiping other players.
+   */
+  settleFaceImmediately(playerId: number, finalResult: number): void {
+    this.activeRunId++;
+    this.rollingLock = false;
+    this.activeHandle?.cancel();
+    this.activeHandle = null;
+    this.pendingResolve = null;
+    const clamped = Math.min(6, Math.max(1, Math.round(finalResult)));
+    const targetRot = DICE_FACE_ROTATIONS[clamped] ?? DICE_FACE_ROTATIONS[1];
+    this.lastOutcome.set('COMPLETED');
+    this.commitSettledFace(playerId, clamped, targetRot);
+  }
+
+  /**
+   * Background-tab fast-forward policy (`P04.9` / `REC-020`): completes any in-flight roll timeline
+   * immediately on the authoritative result so background tabs never stall for seconds.
+   */
+  fastForwardActiveRoll(): void {
+    if (this.activeHandle?.isActive()) {
+      this.activeHandle.finishImmediately();
+    }
+  }
+
   reset(): void {
     this.cancel();
     this.faceByPlayer.set({});
@@ -103,10 +184,11 @@ export class DiceAnimationService {
   cancel(): void {
     this.activeRunId++;
     this.rollingLock = false;
-    if (this.activeTimer !== null) {
-      clearTimeout(this.activeTimer);
-      this.activeTimer = null;
-    }
+    const handle = this.activeHandle;
+    this.activeHandle = null;
+    handle?.cancel();
+    this.lastOutcome.set('CANCELLED');
+
     const current = this.snapshot();
     const settledRotation = DICE_FACE_ROTATIONS[current.targetValue] ?? DICE_FACE_ROTATIONS[1];
     this.snapshot.set({
@@ -129,14 +211,15 @@ export class DiceAnimationService {
 
   /**
    * Animates a 3D dice roll for `playerId` landing on the predetermined `finalResult` (1..6).
-   * Never alters `finalResult`. Resolves once the die has settled back into its tray.
+   * Driven by `AnimationScheduler` (`requestAnimationFrame`), frame-rate independent (30-144Hz),
+   * and guaranteed to settle on the exact authoritative target face without altering `finalResult`.
    */
   animateRoll(
     playerId: number,
     finalResult: number,
     audio?: GameAudioService,
     reducedMotion = false,
-    timing: DiceTimingProfile = DEFAULT_DICE_TIMING
+    explicitTiming?: DiceTimingProfile
   ): Promise<number> {
     if (this.rollingLock) {
       return Promise.reject(new Error('Dice animation is already in progress'));
@@ -149,155 +232,207 @@ export class DiceAnimationService {
     this.rollingLock = true;
     const runId = ++this.activeRunId;
     const startFace = this.getFaceForPlayer(playerId);
-    const startRot = DICE_FACE_ROTATIONS[startFace] ?? DICE_FACE_ROTATIONS[1];
+    const current = this.snapshot();
+    const preview = current.playerId === playerId && current.stage === 'PRESSING' ? current : null;
+    this.activeHandle?.cancel();
+    this.activeHandle = null;
+    const startRot = preview?.rotation ?? DICE_FACE_ROTATIONS[startFace];
+    const startScale = preview?.scale ?? PRESS_START_SCALE;
     const targetBaseRot = DICE_FACE_ROTATIONS[storedResult];
+    const effectiveReduced = reducedMotion || (this.quality?.isReducedMotion() ?? false);
+    const capturedSpeedSnap = this.speedPolicy?.captureSnapshot(effectiveReduced);
+    const timing: DiceTimingProfile = explicitTiming
+      ? { ...explicitTiming }
+      : capturedSpeedSnap
+        ? {
+            pressMs: capturedSpeedSnap.dice.pressMs,
+            liftMs: capturedSpeedSnap.dice.liftMs,
+            tumbleMs: capturedSpeedSnap.dice.tumbleMs,
+            alignMs: capturedSpeedSnap.dice.alignMs,
+            settleMs: capturedSpeedSnap.dice.settleMs
+          }
+        : { ...DEFAULT_DICE_TIMING };
+    this.lastCapturedTiming.set(timing);
+    const qualityProfile = this.quality?.profile();
+    const enableBounce = qualityProfile?.enableBounce ?? true;
 
-    audio?.play('dice-activate');
+    this.safePlay(audio, 'dice-activate');
 
-    if (reducedMotion || this.timeScale <= 0) {
+    if (effectiveReduced || this.timeScale <= 0) {
       this.commitSettledFace(playerId, storedResult, targetBaseRot);
+      this.safePlay(audio, 'dice-settle');
       this.rollingLock = false;
+      this.lastOutcome.set('COMPLETED');
       return Promise.resolve(storedResult);
     }
 
-    const totalMs = Math.max(
-      16,
-      (timing.pressMs + timing.liftMs + timing.tumbleMs + timing.alignMs + timing.settleMs) * this.timeScale
-    );
-    const tPressEnd = (timing.pressMs * this.timeScale) / totalMs;
-    const tLiftEnd = ((timing.pressMs + timing.liftMs) * this.timeScale) / totalMs;
-    const tTumbleEnd = ((timing.pressMs + timing.liftMs + timing.tumbleMs) * this.timeScale) / totalMs;
-    const tAlignEnd = ((timing.pressMs + timing.liftMs + timing.tumbleMs + timing.alignMs) * this.timeScale) / totalMs;
+    // Presentation-only varied full-turn spin multiples so every roll looks organic while ending on exact face
+    const extraTurnsX = this.presentationRng() > 0.5 ? 720 : 1080;
+    const extraTurnsY = this.presentationRng() > 0.5 ? 1080 : 720;
+    const spinDirectionZ = this.presentationRng() > 0.5 ? 360 : -360;
+    const spinX = extraTurnsX + targetBaseRot.x;
+    const spinY = extraTurnsY + targetBaseRot.y;
+    const spinZ = spinDirectionZ + targetBaseRot.z;
 
-    // Multi-axis 3D spin ends cleanly on a multiple of 360deg + targetBaseRot
-    const spinX = 720 + targetBaseRot.x;
-    const spinY = 1080 + targetBaseRot.y;
-    const spinZ = 360 + targetBaseRot.z;
+    let tumbleStarted = false;
+    let settleAudioPlayed = false;
 
-    // Plausible intermediate cycling faces shown during tumble
-    const cycleFaces = [1, 2, 3, 4, 5, 6].filter(f => f !== storedResult);
-    let lastTumbleTick = 0;
+    const emitFrame = (
+      stage: DiceRollStage,
+      rotProgress: number,
+      scale: number,
+      liftPx: number,
+      tiltZ: number
+    ) => {
+      const currentRotation: Dice3DRotation = {
+        x: lerp(startRot.x, spinX, rotProgress),
+        y: lerp(startRot.y, spinY, rotProgress),
+        z: lerp(startRot.z, spinZ, rotProgress) + tiltZ
+      };
+      const elevationRatio = Math.max(0, -liftPx / 24);
+      this.snapshot.set({
+        playerId,
+        stage,
+        targetValue: storedResult,
+        visibleValue: startFace,
+        rotation: currentRotation,
+        scale,
+        liftPx,
+        shadowScale: 1 + 0.42 * elevationRatio,
+        shadowBlurPx: 4 + 10 * elevationRatio,
+        shadowOpacity: 0.38 - 0.16 * elevationRatio
+      });
+    };
 
     return new Promise<number>(resolve => {
       this.pendingResolve = resolve;
-      const startTime = this.now();
-      const frameIntervalMs = Math.max(4, Math.min(16, totalMs / 24));
 
-      const stepFrame = () => {
-        if (this.activeRunId !== runId) {
-          if (this.pendingResolve === resolve) this.pendingResolve = null;
-          resolve(storedResult);
-          return;
-        }
-        const elapsed = this.now() - startTime;
-        const p = Math.min(1, elapsed / totalMs);
-
-        let stage: DiceRollStage = 'PRESSING';
-        let scale = 1;
-        let liftPx = 0;
-        let rotProgress = 0;
-        let tiltZ = 0;
-        let visibleValue = startFace;
-
-        if (p < tPressEnd) {
-          stage = 'PRESSING';
-          const localT = p / Math.max(0.001, tPressEnd);
-          scale = 1 - 0.08 * localT;
-          liftPx = 2 * localT;
-          rotProgress = 0.02 * localT;
-        } else if (p < tLiftEnd) {
-          stage = 'LIFTING';
-          const localT = (p - tPressEnd) / Math.max(0.001, tLiftEnd - tPressEnd);
-          const easeOut = 1 - Math.pow(1 - localT, 2);
-          scale = 0.92 + 0.50 * easeOut; // lifts up to 1.42x
-          liftPx = -20 * easeOut;
-          rotProgress = 0.02 + 0.18 * easeOut;
-          tiltZ = 18 * Math.sin(localT * Math.PI);
-          visibleValue = cycleFaces[0];
-        } else if (p < tTumbleEnd) {
-          stage = 'TUMBLING';
-          const localT = (p - tLiftEnd) / Math.max(0.001, tTumbleEnd - tLiftEnd);
-          // Decelerating non-linear tumble curve
-          const decel = 1 - Math.pow(1 - localT, 2.2);
-          scale = 1.42 - 0.08 * localT;
-          liftPx = -20 - 4 * Math.sin(localT * Math.PI);
-          rotProgress = 0.20 + 0.65 * decel;
-          tiltZ = 22 * Math.sin(localT * Math.PI * 2.5) * (1 - localT * 0.5);
-          const idx = Math.floor(localT * cycleFaces.length * 1.6) % cycleFaces.length;
-          visibleValue = cycleFaces[idx];
-
-          const tickBucket = Math.floor(localT * 3);
-          if (tickBucket > lastTumbleTick) {
-            lastTumbleTick = tickBucket;
-            audio?.play('dice-tumble');
+      this.activeHandle = this.scheduler.runTimeline(
+        [
+          {
+            name: 'dice-anticipation',
+            stage: 'ANTICIPATION',
+            durationMs: timing.pressMs,
+            onUpdate: t => {
+              const e = easeInCubic(t);
+              emitFrame('PRESSING', 0.02 * e, lerp(startScale, 0.91, e), 2.5 * e, 0);
+            }
+          },
+          {
+            name: 'dice-acceleration',
+            stage: 'ACCELERATION',
+            durationMs: timing.liftMs,
+            onUpdate: t => {
+              const e = easeOutCubic(t);
+              emitFrame(
+                'LIFTING',
+                0.02 + 0.18 * e,
+                0.91 + 0.49 * e,
+                -22 * e,
+                18 * Math.sin(t * Math.PI)
+              );
+            }
+          },
+          {
+            name: 'dice-free-rotation',
+            stage: 'ACTIVE_MOTION',
+            durationMs: timing.tumbleMs,
+            onUpdate: t => {
+              const decel = 1 - Math.pow(1 - t, 2.2);
+              if (!tumbleStarted && t < 1) {
+                tumbleStarted = true;
+                this.safePlay(audio, 'dice-tumble');
+              }
+              emitFrame(
+                'TUMBLING',
+                0.20 + 0.64 * decel,
+                1.40 - 0.08 * t,
+                -22 - 4 * Math.sin(t * Math.PI),
+                22 * Math.sin(t * Math.PI * 2.5) * (1 - t * 0.5)
+              );
+            }
+          },
+          {
+            name: 'dice-deceleration',
+            stage: 'DECELERATION',
+            durationMs: timing.alignMs,
+            onUpdate: t => {
+              const e = easeOutCubic(t);
+              emitFrame(
+                'ALIGNING',
+                0.84 + 0.16 * e,
+                1.32 - 0.36 * e,
+                -22 * (1 - e),
+                6 * (1 - e)
+              );
+            }
+          },
+          {
+            name: 'dice-landing-settle',
+            stage: 'SETTLE',
+            durationMs: timing.settleMs,
+            onEnter: () => {
+              if (!settleAudioPlayed) {
+                settleAudioPlayed = true;
+                this.safePlay(audio, 'dice-settle');
+              }
+            },
+            onUpdate: t => {
+              const spring = enableBounce ? dampedSpring(t, 6.5, 11) : t;
+              const scale = enableBounce ? 0.96 + 0.04 * spring : 1;
+              const lift = enableBounce ? 2.2 * (1 - t) * Math.cos(t * Math.PI) : 0;
+              emitFrame('SETTLING', 1, scale, lift, 0);
+            }
           }
-        } else if (p < tAlignEnd) {
-          stage = 'ALIGNING';
-          const localT = (p - tTumbleEnd) / Math.max(0.001, tAlignEnd - tTumbleEnd);
-          const easeOut = 1 - Math.pow(1 - localT, 3);
-          scale = 1.34 - 0.38 * easeOut; // descends toward 0.96
-          liftPx = -20 * (1 - easeOut);
-          rotProgress = 0.85 + 0.15 * easeOut;
-          tiltZ = 6 * (1 - easeOut);
-          visibleValue = storedResult;
-        } else {
-          stage = 'SETTLING';
-          const localT = (p - tAlignEnd) / Math.max(0.001, 1 - tAlignEnd);
-          // Micro landing bounce: 0.95 -> 1.04 -> 1.00
-          const bounce = Math.sin(localT * Math.PI) * 0.05;
-          scale = 0.96 + 0.04 * localT + bounce;
-          liftPx = 2 * (1 - localT) * Math.cos(localT * Math.PI);
-          rotProgress = 1;
-          tiltZ = 0;
-          visibleValue = storedResult;
+        ],
+        {
+          tag: `dice-roll-${playerId}`,
+          timeScale: this.timeScale,
+          onComplete: () => {
+            if (this.activeRunId !== runId) return;
+            this.activeHandle = null;
+            this.rollingLock = false;
+            this.lastOutcome.set('COMPLETED');
+            if (!settleAudioPlayed) {
+              settleAudioPlayed = true;
+              this.safePlay(audio, 'dice-settle');
+            }
+            this.commitSettledFace(playerId, storedResult, targetBaseRot);
+            if (this.pendingResolve === resolve) this.pendingResolve = null;
+            resolve(storedResult);
+          },
+          onCancel: () => {
+            if (this.pendingResolve === resolve) this.pendingResolve = null;
+            this.lastOutcome.set('CANCELLED');
+            resolve(storedResult);
+          },
+          onError: () => {
+            this.activeHandle = null;
+            this.rollingLock = false;
+            this.lastOutcome.set('FAILED');
+            this.commitSettledFace(playerId, storedResult, targetBaseRot);
+            if (this.pendingResolve === resolve) this.pendingResolve = null;
+            resolve(storedResult);
+          }
         }
-
-        const currentRotation: Dice3DRotation = {
-          x: startRot.x * (1 - rotProgress) + spinX * rotProgress,
-          y: startRot.y * (1 - rotProgress) + spinY * rotProgress,
-          z: startRot.z * (1 - rotProgress) + spinZ * rotProgress + tiltZ
-        };
-
-        const elevationRatio = Math.max(0, -liftPx / 24);
-        this.snapshot.set({
-          playerId,
-          stage,
-          targetValue: storedResult,
-          visibleValue,
-          rotation: currentRotation,
-          scale,
-          liftPx,
-          shadowScale: 1 + 0.38 * elevationRatio,
-          shadowBlurPx: 4 + 10 * elevationRatio,
-          shadowOpacity: 0.38 - 0.16 * elevationRatio
-        });
-
-        if (p < 1) {
-          this.activeTimer = setTimeout(stepFrame, frameIntervalMs);
-        } else {
-          this.activeTimer = null;
-          this.rollingLock = false;
-          if (this.pendingResolve === resolve) this.pendingResolve = null;
-          audio?.play('dice-settle');
-          this.commitSettledFace(playerId, storedResult, targetBaseRot);
-          resolve(storedResult);
-        }
-      };
-
-      stepFrame();
+      );
     });
   }
 
   private commitSettledFace(playerId: number, finalResult: number, targetBaseRot: Dice3DRotation): void {
     this.faceByPlayer.update(prev => ({ ...prev, [playerId]: finalResult }));
     this.rotationByPlayer.update(prev => ({ ...prev, [playerId]: { ...targetBaseRot } }));
+    this.publishFace(playerId, finalResult, 'IDLE', 1);
+  }
+
+  private publishFace(playerId: number, face: number, stage: DiceRollStage, scale: number, twist = 0): void {
     this.snapshot.set({
       playerId,
-      stage: 'IDLE',
-      targetValue: finalResult,
-      visibleValue: finalResult,
-      rotation: { ...targetBaseRot },
-      scale: 1,
+      stage,
+      targetValue: face,
+      visibleValue: face,
+      rotation: { ...DICE_FACE_ROTATIONS[face], z: twist },
+      scale,
       liftPx: 0,
       shadowScale: 1,
       shadowBlurPx: 4,
@@ -305,7 +440,12 @@ export class DiceAnimationService {
     });
   }
 
-  private now(): number {
-    return typeof performance !== 'undefined' ? performance.now() : Date.now();
+  private safePlay(audio: GameAudioService | undefined, sound: 'dice-activate' | 'dice-tumble' | 'dice-settle'): void {
+    if (!audio) return;
+    try {
+      audio.play(sound);
+    } catch {
+      // Visual/audio side effects must never interrupt dice settlement
+    }
   }
 }

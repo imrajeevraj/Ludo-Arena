@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <circle cx="32" cy="32" r="29" fill="#2B1219" stroke="#F3C56C" stroke-width="2.5"/>
+  <circle cx="32" cy="32" r="24" fill="#E15555"/>
+  <!-- Shield emblem (color-independent shape: Diamond/Shield for Red) -->
+  <path d="M32 14 L46 21 V32 C46 41.5 39.8 47.6 32 51 C24.2 47.6 18 41.5 18 32 V21 L32 14 Z" fill="#FFF5F5" stroke="#1E293B" stroke-width="2"/>
+  <polygon points="32,21 39,32 32,43 25,32" fill="#C81E1E"/>
+</svg>

@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "algorithm": "SHA-256",
+  "files": {
+    "dist/phase09-web/LudoArena-1.0.0-beta.1-personal-web-pwa.zip": "6266ef523cef3dbae3f1be1acabf28857759137bb9c0322b560ab919ed231f6f",
+    "dist/phase09-web/LudoArena-1.0.0-beta.1-commercial-web-pwa.zip": "cc1ca3e12302ea5e817f0879cb85f943d2ed1f7608fe6ff2ab69afe05a0714ed",
+    "dist/phase09-android-artifacts/personal/LudoArena-1.0.0-beta.1-debug.apk": "80e0b7ec82f9e8a079095b2521f080c7007d3a4e902c7bb00ec041ac2c8b56ea",
+    "dist/phase09-android-artifacts/personal/LudoArena-1.0.0-beta.1-release-unsigned.apk": "c40ca3d0e86b62dca810ee609e751a7675b5ec5512dacfbf33b9dbfa26dd370a",
+    "dist/phase09-android-artifacts/personal/LudoArena-1.0.0-beta.1-release.aab": "ba3a3cc9f6a7d1a2d5432a3575d8442cac908487e66a89b6a085c500baa341d1",
+    "dist/phase09-android-artifacts/commercial/LudoArena-1.0.0-beta.1-debug.apk": "dd5133b5f7e7c963f9b5fe12aa86571270be63b95bda1424a770a34994c9cd4b",
+    "dist/phase09-android-artifacts/commercial/LudoArena-1.0.0-beta.1-release-unsigned.apk": "034ee59bf0fcdab25c98172471c308b7f2536b7686d08ebd5e348c01b43e0c8b",
+    "dist/phase09-android-artifacts/commercial/LudoArena-1.0.0-beta.1-release.aab": "b26e85262ecc794e5ae1a5c7040001b12ba0bfb9ffd7fa7dbaa999c6145ad5d9"
+  }
+}

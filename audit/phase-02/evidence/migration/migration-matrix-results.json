@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "1.0.0",
+  "validFixturesTested": 4,
+  "validFixturesPassed": 4,
+  "fixtureOutcomes": [
+    {
+      "name": "v1_2p_classic_waiting",
+      "status": "SUCCESS",
+      "idempotent": true,
+      "sessionId": "v1-6cfe92ba4952b414",
+      "historyLengthAfter": 0,
+      "historyTruncatedCount": 0
+    },
+    {
+      "name": "v1_3p_strong_selecting_token",
+      "status": "SUCCESS",
+      "idempotent": true,
+      "sessionId": "v1-7d77170f689c2155",
+      "historyLengthAfter": 0,
+      "historyTruncatedCount": 0
+    },
+    {
+      "name": "v1_4p_custom_oversized_history_600",
+      "status": "SUCCESS",
+      "idempotent": true,
+      "sessionId": "v1-b63201a0e97d0dd9",
+      "historyLengthAfter": 250,
+      "historyTruncatedCount": 350
+    },
+    {
+      "name": "v1_2p_completed_minimal_optionals_missing",
+      "status": "SUCCESS",
+      "idempotent": true,
+      "sessionId": "v1-80ebc85d6192aa70",
+      "historyLengthAfter": 0,
+      "historyTruncatedCount": 0
+    }
+  ],
+  "invalidFixturesTested": 7,
+  "invalidFixturesRejectedCleanly": 7,
+  "invalidOutcomes": [
+    {
+      "name": "null_payload",
+      "status": "INVALID_DATA",
+      "reason": "SNAPSHOT_NOT_OBJECT",
+      "matchesExpected": true
+    },
+    {
+      "name": "prototype_pollution_payload",
+      "status": "INVALID_DATA",
+      "reason": "DANGEROUS_OBJECT_KEYS",
+      "matchesExpected": true
+    },
+    {
+      "name": "duplicate_player_ids",
+      "status": "INVALID_DATA",
+      "reason": "DUPLICATE_PLAYER_ID",
+      "matchesExpected": true
+    },
+    {
+      "name": "duplicate_rankings",
+      "status": "INVALID_DATA",
+      "reason": "DUPLICATE_RANKING_IDS",
+      "matchesExpected": true
+    },
+    {
+      "name": "invalid_token_position_99",
+      "status": "INVALID_DATA",
+      "reason": "INVALID_PLAYER_TOKENS",
+      "matchesExpected": true
+    },
+    {
+      "name": "non_numeric_custom_probabilities",
+      "status": "INVALID_DATA",
+      "reason": "INVALID_CUSTOM_BLUE_SIX",
+      "matchesExpected": true
+    },
+    {
+      "name": "selecting_token_deadlock_no_legal_moves",
+      "status": "INVALID_DATA",
+      "reason": "SELECTING_TOKEN_NO_LEGAL_MOVES",
+      "matchesExpected": true
+    }
+  ],
+  "unsupportedVersionVerification": {
+    "detectedStatus": "UNSUPPORTED_VERSION",
+    "rawDataPreservedUntouched": true
+  },
+  "failedWriteRecoveryVerification": {
+    "loadStatus": "SUCCESS",
+    "durableFlagFalse": true,
+    "originalV1PreservedInDurableStorage": true
+  },
+  "benchmark1000Migrations": {
+    "iterations": 1000,
+    "p50Ms": 0.071,
+    "p95Ms": 0.6172,
+    "p99Ms": 1.1041,
+    "maxMs": 1.8533,
+    "targetP95Ms": 50,
+    "meetsTarget": true
+  }
+}

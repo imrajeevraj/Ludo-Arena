@@ -1,0 +1,85 @@
+{
+  "platform": "android",
+  "edition": "personal",
+  "sourceCommit": "b15c7b547a49d8c9b6870643f38b1343ab53aa97",
+  "expectedInteractions": 6,
+  "status": "FAIL",
+  "samples": [
+    {
+      "face": 1,
+      "pointerDown": 29082.100000000035,
+      "eventTime": 29087.20000000001,
+      "start": 30294.20000000001,
+      "draws": 1,
+      "checkpoints": [
+        {
+          "start": 30403.100000000035,
+          "revision": 2,
+          "finished": 31955.29999999999
+        }
+      ],
+      "frames": [
+        666.5999999999985,
+        333.40000000000146,
+        566.5999999999985,
+        233.40000000000146,
+        133.29999999999927,
+        116.70000000000073,
+        166.59999999999854,
+        133.40000000000146,
+        300,
+        216.59999999999854,
+        133.40000000000146
+      ],
+      "accepted": 30475.70000000001,
+      "feedback": 30475.70000000001,
+      "spin": 32285.400000000023,
+      "diceSettled": 33817.5,
+      "movesAvailable": false
+    },
+    {
+      "face": 2,
+      "pointerDown": 38888.79999999999,
+      "eventTime": 38895.20000000001,
+      "start": 39386.90000000002,
+      "draws": 1,
+      "checkpoints": [
+        {
+          "start": 39409.70000000001,
+          "revision": 4,
+          "finished": 40422.29999999999
+        }
+      ],
+      "frames": [
+        183.3000000000029,
+        133.39999999999418,
+        483.3000000000029,
+        300,
+        366.6999999999971,
+        83.30000000000291,
+        316.59999999999854,
+        100,
+        316.70000000000437
+      ],
+      "accepted": 39599.70000000001,
+      "feedback": 39599.70000000001,
+      "spin": 40876.79999999999,
+      "diceSettled": 41993.5,
+      "movesAvailable": false
+    }
+  ],
+  "errors": [
+    "locator.click: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - waiting for locator('button.dice-3d-stage:enabled').first()\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" _ngcontent-ng-c2618016546=\"\" class=\"dice-3d-stage can-roll\" aria-label=\"Roll dice for Orange Player, showing 1\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\n    at D:\\Ludo\\audit\\scripts\\phase10c-dice-benchmark.mjs:169:54"
+  ],
+  "artifactSha256": "0e3ffc285e7515ab48f0ba01541b2770fe8a94f3869be2091cf9a27a645806d2",
+  "androidApi": "36",
+  "environment": {
+    "userAgent": "Mozilla/5.0 (Linux; Android 16; sdk_gphone64_x86_64 Build/BE4B.251210.005; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/158.0.8127.46 Mobile Safari/537.36",
+    "width": 411,
+    "height": 914,
+    "dpr": 2.625,
+    "platform": "Linux x86_64",
+    "standalone": false
+  },
+  "elapsedMs": 86986
+}

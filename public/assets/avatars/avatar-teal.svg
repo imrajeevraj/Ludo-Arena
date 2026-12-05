@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <circle cx="32" cy="32" r="29" fill="#082828" stroke="#F3C56C" stroke-width="2.5"/>
+  <circle cx="32" cy="32" r="24" fill="#0D9488"/>
+  <!-- Trident Crest (color-independent shape: 3-Prong Trident for Teal) -->
+  <circle cx="32" cy="32" r="16" fill="#F0FDFA" stroke="#1E293B" stroke-width="2"/>
+  <path d="M32 20 V43 M24 23 V30 C24 34 28 35.5 32 35.5 C36 35.5 40 34 40 30 V23" stroke="#0F766E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="32,18 35,23 29,23" fill="#0F766E"/>
+</svg>

@@ -1,0 +1,54 @@
+{
+  "devices": [
+    {
+      "serial": "emulator-5554",
+      "unit": "emulator",
+      "android": "16",
+      "webView": "Current WebView package (name, version): (com.google.android.webview, 134.0.6998.135)",
+      "renderer": "GLES: Google (NVIDIA Corporation), Android Emulator OpenGL ES Translator (NVIDIA GeForce RTX 3050 6GB Laptop GPU/PCIe/SSE2), OpenGL ES 3.1 (4.5.0 NVIDIA 621.40)"
+    },
+    {
+      "serial": "emulator-5556",
+      "unit": "emulator",
+      "android": "16",
+      "webView": "Current WebView package (name, version): (com.google.android.webview, 134.0.6998.135)",
+      "renderer": "GLES: Google (NVIDIA Corporation), Android Emulator OpenGL ES Translator (NVIDIA GeForce RTX 3050 6GB Laptop GPU/PCIe/SSE2), OpenGL ES 3.1 (4.5.0 NVIDIA 621.40)"
+    }
+  ],
+  "rendererWorkloads": [
+    {
+      "file": "phase08-host-native-profile.json",
+      "renderer": "GLES: Google (NVIDIA Corporation), Android Emulator OpenGL ES Translator (NVIDIA GeForce RTX 3050 6GB Laptop GPU/PCIe/SSE2), OpenGL ES 3.1 (4.5.0 NVIDIA 621.40)",
+      "edition": "commercial",
+      "status": "PASS"
+    },
+    {
+      "file": "phase08-software-native-profile.json",
+      "renderer": "GLES: Google (Google Inc.), Android Emulator OpenGL ES Translator (Google SwiftShader), OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1)",
+      "edition": "personal",
+      "status": "PASS"
+    }
+  ],
+  "blockers": [
+    {
+      "name": "Physical Android",
+      "reason": "No physical device was attached to the qualification host.",
+      "status": "BLOCKED"
+    },
+    {
+      "name": "Human TalkBack",
+      "reason": "Hands-on assistive-technology verification requires a supported physical device and tester.",
+      "status": "BLOCKED"
+    },
+    {
+      "name": "Hardware audio and haptics",
+      "reason": "Browser scheduling and bridge calls provide software timing. Physical playback and actuator timing are pending.",
+      "status": "BLOCKED"
+    },
+    {
+      "name": "Public signing and remote release governance",
+      "reason": "Only debug and unsigned release outputs were authorized during this phase.",
+      "status": "BLOCKED"
+    }
+  ]
+}

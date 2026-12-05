@@ -1,0 +1,21 @@
+{
+  "platform": "Android emulator (airplane mode)",
+  "edition": "commercial",
+  "build": {
+    "applicationId": "com.smvmsoftware.ludoarena.commercial",
+    "debugSha256": "474f7a588d438d316b403d6162e85cef0ffb78b68d4787f54366ed68739e3ac5",
+    "androidVersion": "16",
+    "webview": "Chrome/134.0.6998.135"
+  },
+  "scenarios": {
+    "initialMatch": true,
+    "manualSix": true,
+    "automaticHomeEntry": {
+      "totalRolls": 1,
+      "totalMoves": 1,
+      "totalCaptures": 0,
+      "totalSixes": 0
+    },
+    "portraitAndLandscape": true
+  }
+}

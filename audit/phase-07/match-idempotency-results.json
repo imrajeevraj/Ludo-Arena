@@ -1,0 +1,108 @@
+{
+  "durabilityBoundary": "Validated completed checkpoint followed by an atomic durable receipt and reward transaction.",
+  "tests": "evidence/tests/automated-tests.txt",
+  "unitGate": true,
+  "faultInjection": [
+    "Before final checkpoint verification",
+    "After checkpoint with ledger write rejected",
+    "After durable ledger acknowledgement lost",
+    "Repeated observation after restart"
+  ],
+  "interruptionEvidence": {
+    "beforeFinalCheckpoint": "Injected verification failure and native restore from a prepared authoritative pending-roll checkpoint.",
+    "afterFinalCheckpointBeforeLedgerCommit": "Native force-stop with the ledger temporary path blocked. The final board checkpoint survives.",
+    "afterCommitBeforeAcknowledgement": "Injected post-write acknowledgement loss in the durable-driver test.",
+    "afterCommit": "Native force-stop and ledger read-back, including new-session replay without a second award."
+  },
+  "simulatedDuplicateRecords": 0,
+  "simulatedDuplicateXp": 0,
+  "simulatedDuplicateAchievements": 0,
+  "simulatedAccountingMismatches": 0,
+  "observedLostFinalizedRecordsInExecutedCases": 0,
+  "native": {
+    "personal": {
+      "edition": "personal",
+      "applicationId": "com.smvmsoftware.ludoarena",
+      "installedSha256": "457afee234e04b5c0eb59758324fbe56ea23285eab8024e7ef97357c913fc905",
+      "airplaneMode": true,
+      "checkpointBeforeLedger": true,
+      "restartAfterBlockedLedgerWrite": true,
+      "restartAfterLedgerCommit": true,
+      "automaticMoves": 1,
+      "rolls": 1,
+      "xp": 70,
+      "duplicateRecords": 0,
+      "duplicateRewards": 0,
+      "replayCreatedNewSession": true,
+      "traditionalReplay": true,
+      "profileHistoryUi": true
+    },
+    "commercial": {
+      "edition": "commercial",
+      "applicationId": "com.smvmsoftware.ludoarena.commercial",
+      "installedSha256": "995959a3ba13de8c6faa2f5d68ef570637fe1b815f038499c57e2615ecc7e5eb",
+      "airplaneMode": true,
+      "checkpointBeforeLedger": true,
+      "restartAfterBlockedLedgerWrite": true,
+      "restartAfterLedgerCommit": true,
+      "automaticMoves": 1,
+      "rolls": 1,
+      "xp": 70,
+      "duplicateRecords": 0,
+      "duplicateRewards": 0,
+      "replayCreatedNewSession": true,
+      "traditionalReplay": true,
+      "profileHistoryUi": true
+    }
+  },
+  "browser": {
+    "personal": {
+      "edition": "personal",
+      "browser": "158.0.8127.37",
+      "testedViewport": [
+        390,
+        844
+      ],
+      "profileSetup": true,
+      "authoritativeRolls": 1,
+      "automaticMoves": 1,
+      "xp": 70,
+      "simultaneousCompletionTabs": true,
+      "duplicateRecords": 0,
+      "duplicateRewards": 0,
+      "replayNewIdentity": true,
+      "offlineServiceWorkerCareer": true,
+      "historyDetails": true,
+      "editionSpecificDatabase": true,
+      "deletionRedactedRecord": true,
+      "pageErrors": []
+    },
+    "commercial": {
+      "edition": "commercial",
+      "browser": "158.0.8127.37",
+      "testedViewport": [
+        390,
+        844
+      ],
+      "profileSetup": true,
+      "authoritativeRolls": 1,
+      "automaticMoves": 1,
+      "xp": 70,
+      "simultaneousCompletionTabs": true,
+      "duplicateRecords": 0,
+      "duplicateRewards": 0,
+      "replayNewIdentity": true,
+      "offlineServiceWorkerCareer": true,
+      "historyDetails": true,
+      "editionSpecificDatabase": true,
+      "deletionRedactedRecord": true,
+      "refusedTaggedAndUntaggedAsymmetricSave": true,
+      "pageErrors": []
+    }
+  },
+  "uninterruptedScopedEmulatorInvocations": {
+    "personal": "evidence/android/personal-complete.json",
+    "commercial": "evidence/android/commercial-complete.json"
+  },
+  "guaranteeScope": "Process restart with storage intact. Device storage removal and power loss were outside the test coverage."
+}

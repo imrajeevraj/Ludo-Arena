@@ -1,0 +1,16 @@
+{
+  "visibleWindow": "Application Not Responding: com.android.systemui",
+  "androidMessage": "System UI isn't responding",
+  "verifiedBy": [
+    "Chrome MP4 playback at 0.4 seconds and within 0.15 seconds of the end",
+    "Android WindowManager state on both dedicated emulators"
+  ],
+  "obstructedPlayback": [
+    { "edition": "personal", "players": 6, "start": true, "end": true },
+    { "edition": "personal", "players": 8, "start": true, "end": true },
+    { "edition": "commercial", "players": 6, "start": true, "end": true },
+    { "edition": "commercial", "players": 8, "start": true, "end": true }
+  ],
+  "archiveInventory": "obscured-recording-playback.json",
+  "recovery": "Dismissed the pre-existing System UI dialog with Wait on the Commercial emulator and relaunched the Personal emulator with host graphics. Replacement runs check window state before the first roll, every persisted progress poll, and after completion."
+}

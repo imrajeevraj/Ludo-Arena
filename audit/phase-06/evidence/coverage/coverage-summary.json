@@ -1,0 +1,2062 @@
+{
+  "total": {
+    "lines": {
+      "total": 6081,
+      "covered": 5836,
+      "skipped": 0,
+      "pct": 95.97
+    },
+    "statements": {
+      "total": 7107,
+      "covered": 6742,
+      "skipped": 0,
+      "pct": 94.86
+    },
+    "functions": {
+      "total": 942,
+      "covered": 893,
+      "skipped": 0,
+      "pct": 94.79
+    },
+    "branches": {
+      "total": 4670,
+      "covered": 4223,
+      "skipped": 0,
+      "pct": 90.42
+    },
+    "branchesTrue": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "D:\\Ludo\\src\\app\\app.html": {
+    "lines": {
+      "total": 422,
+      "covered": 414,
+      "skipped": 0,
+      "pct": 98.1
+    },
+    "functions": {
+      "total": 76,
+      "covered": 63,
+      "skipped": 0,
+      "pct": 82.89
+    },
+    "statements": {
+      "total": 861,
+      "covered": 823,
+      "skipped": 0,
+      "pct": 95.58
+    },
+    "branches": {
+      "total": 96,
+      "covered": 91,
+      "skipped": 0,
+      "pct": 94.79
+    }
+  },
+  "D:\\Ludo\\src\\app\\app.ts": {
+    "lines": {
+      "total": 711,
+      "covered": 683,
+      "skipped": 0,
+      "pct": 96.06
+    },
+    "functions": {
+      "total": 133,
+      "covered": 129,
+      "skipped": 0,
+      "pct": 96.99
+    },
+    "statements": {
+      "total": 733,
+      "covered": 699,
+      "skipped": 0,
+      "pct": 95.36
+    },
+    "branches": {
+      "total": 410,
+      "covered": 355,
+      "skipped": 0,
+      "pct": 86.58
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\ai\\engine\\ai-decision-engine.ts": {
+    "lines": {
+      "total": 49,
+      "covered": 45,
+      "skipped": 0,
+      "pct": 91.83
+    },
+    "functions": {
+      "total": 5,
+      "covered": 5,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 49,
+      "covered": 45,
+      "skipped": 0,
+      "pct": 91.83
+    },
+    "branches": {
+      "total": 62,
+      "covered": 54,
+      "skipped": 0,
+      "pct": 87.09
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\ai\\engine\\ai-state-snapshot.ts": {
+    "lines": {
+      "total": 60,
+      "covered": 58,
+      "skipped": 0,
+      "pct": 96.66
+    },
+    "functions": {
+      "total": 11,
+      "covered": 11,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 64,
+      "covered": 62,
+      "skipped": 0,
+      "pct": 96.87
+    },
+    "branches": {
+      "total": 74,
+      "covered": 66,
+      "skipped": 0,
+      "pct": 89.18
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\ai\\engine\\board-analyzer.ts": {
+    "lines": {
+      "total": 142,
+      "covered": 140,
+      "skipped": 0,
+      "pct": 98.59
+    },
+    "functions": {
+      "total": 12,
+      "covered": 12,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 165,
+      "covered": 157,
+      "skipped": 0,
+      "pct": 95.15
+    },
+    "branches": {
+      "total": 141,
+      "covered": 129,
+      "skipped": 0,
+      "pct": 91.48
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\ai\\engine\\lookahead-registry.ts": {
+    "lines": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\ai\\engine\\move-evaluator.ts": {
+    "lines": {
+      "total": 125,
+      "covered": 124,
+      "skipped": 0,
+      "pct": 99.2
+    },
+    "functions": {
+      "total": 5,
+      "covered": 5,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 131,
+      "covered": 128,
+      "skipped": 0,
+      "pct": 97.7
+    },
+    "branches": {
+      "total": 124,
+      "covered": 117,
+      "skipped": 0,
+      "pct": 94.35
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\ai\\engine\\move-generator.ts": {
+    "lines": {
+      "total": 8,
+      "covered": 8,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 10,
+      "covered": 8,
+      "skipped": 0,
+      "pct": 80
+    },
+    "branches": {
+      "total": 7,
+      "covered": 5,
+      "skipped": 0,
+      "pct": 71.42
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\ai\\engine\\probability-analyzer.ts": {
+    "lines": {
+      "total": 48,
+      "covered": 45,
+      "skipped": 0,
+      "pct": 93.75
+    },
+    "functions": {
+      "total": 7,
+      "covered": 7,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 48,
+      "covered": 45,
+      "skipped": 0,
+      "pct": 93.75
+    },
+    "branches": {
+      "total": 34,
+      "covered": 30,
+      "skipped": 0,
+      "pct": 88.23
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\ai\\engine\\threat-analyzer.ts": {
+    "lines": {
+      "total": 99,
+      "covered": 98,
+      "skipped": 0,
+      "pct": 98.98
+    },
+    "functions": {
+      "total": 8,
+      "covered": 8,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 110,
+      "covered": 108,
+      "skipped": 0,
+      "pct": 98.18
+    },
+    "branches": {
+      "total": 82,
+      "covered": 78,
+      "skipped": 0,
+      "pct": 95.12
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\ai\\models\\ai-configuration.models.ts": {
+    "lines": {
+      "total": 5,
+      "covered": 5,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 5,
+      "covered": 5,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\ai\\models\\ai.models.ts": {
+    "lines": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 4,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\ai\\services\\ai-decision.service.ts": {
+    "lines": {
+      "total": 137,
+      "covered": 124,
+      "skipped": 0,
+      "pct": 90.51
+    },
+    "functions": {
+      "total": 26,
+      "covered": 25,
+      "skipped": 0,
+      "pct": 96.15
+    },
+    "statements": {
+      "total": 156,
+      "covered": 141,
+      "skipped": 0,
+      "pct": 90.38
+    },
+    "branches": {
+      "total": 114,
+      "covered": 98,
+      "skipped": 0,
+      "pct": 85.96
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\ai\\simulation\\expectimax-engine.ts": {
+    "lines": {
+      "total": 39,
+      "covered": 39,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 40,
+      "covered": 40,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 28,
+      "covered": 24,
+      "skipped": 0,
+      "pct": 85.71
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\ai\\simulation\\monte-carlo-engine.ts": {
+    "lines": {
+      "total": 34,
+      "covered": 34,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 36,
+      "covered": 36,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 18,
+      "covered": 17,
+      "skipped": 0,
+      "pct": 94.44
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\ai\\simulation\\rollout-policy.ts": {
+    "lines": {
+      "total": 166,
+      "covered": 164,
+      "skipped": 0,
+      "pct": 98.79
+    },
+    "functions": {
+      "total": 6,
+      "covered": 6,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 186,
+      "covered": 180,
+      "skipped": 0,
+      "pct": 96.77
+    },
+    "branches": {
+      "total": 161,
+      "covered": 147,
+      "skipped": 0,
+      "pct": 91.3
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\ai\\simulation\\simulation-engine.ts": {
+    "lines": {
+      "total": 97,
+      "covered": 96,
+      "skipped": 0,
+      "pct": 98.96
+    },
+    "functions": {
+      "total": 13,
+      "covered": 13,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 103,
+      "covered": 102,
+      "skipped": 0,
+      "pct": 99.02
+    },
+    "branches": {
+      "total": 110,
+      "covered": 108,
+      "skipped": 0,
+      "pct": 98.18
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\ai\\strategies\\easy.strategy.ts": {
+    "lines": {
+      "total": 10,
+      "covered": 10,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 10,
+      "covered": 10,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 4,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\ai\\strategies\\expert.strategy.ts": {
+    "lines": {
+      "total": 53,
+      "covered": 51,
+      "skipped": 0,
+      "pct": 96.22
+    },
+    "functions": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 55,
+      "covered": 53,
+      "skipped": 0,
+      "pct": 96.36
+    },
+    "branches": {
+      "total": 40,
+      "covered": 34,
+      "skipped": 0,
+      "pct": 85
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\ai\\strategies\\hard.strategy.ts": {
+    "lines": {
+      "total": 46,
+      "covered": 44,
+      "skipped": 0,
+      "pct": 95.65
+    },
+    "functions": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 48,
+      "covered": 46,
+      "skipped": 0,
+      "pct": 95.83
+    },
+    "branches": {
+      "total": 30,
+      "covered": 27,
+      "skipped": 0,
+      "pct": 90
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\ai\\strategies\\medium.strategy.ts": {
+    "lines": {
+      "total": 20,
+      "covered": 20,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 21,
+      "covered": 21,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 8,
+      "covered": 8,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\ai\\workers\\ai-search.worker.ts": {
+    "lines": {
+      "total": 22,
+      "covered": 22,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 5,
+      "covered": 5,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 23,
+      "covered": 23,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 20,
+      "covered": 19,
+      "skipped": 0,
+      "pct": 95
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\animation\\animation-clock.ts": {
+    "lines": {
+      "total": 57,
+      "covered": 57,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 14,
+      "covered": 14,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 59,
+      "covered": 58,
+      "skipped": 0,
+      "pct": 98.3
+    },
+    "branches": {
+      "total": 29,
+      "covered": 25,
+      "skipped": 0,
+      "pct": 86.2
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\animation\\animation-quality.service.ts": {
+    "lines": {
+      "total": 63,
+      "covered": 54,
+      "skipped": 0,
+      "pct": 85.71
+    },
+    "functions": {
+      "total": 12,
+      "covered": 11,
+      "skipped": 0,
+      "pct": 91.66
+    },
+    "statements": {
+      "total": 74,
+      "covered": 65,
+      "skipped": 0,
+      "pct": 87.83
+    },
+    "branches": {
+      "total": 57,
+      "covered": 51,
+      "skipped": 0,
+      "pct": 89.47
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\animation\\animation-scheduler.ts": {
+    "lines": {
+      "total": 159,
+      "covered": 159,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 28,
+      "covered": 28,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 174,
+      "covered": 171,
+      "skipped": 0,
+      "pct": 98.27
+    },
+    "branches": {
+      "total": 85,
+      "covered": 75,
+      "skipped": 0,
+      "pct": 88.23
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\animation\\easing.ts": {
+    "lines": {
+      "total": 81,
+      "covered": 81,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 14,
+      "covered": 14,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 85,
+      "covered": 85,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 24,
+      "covered": 22,
+      "skipped": 0,
+      "pct": 91.66
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\engine\\board-geometry.ts": {
+    "lines": {
+      "total": 65,
+      "covered": 65,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 16,
+      "covered": 16,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 68,
+      "covered": 68,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 69,
+      "covered": 67,
+      "skipped": 0,
+      "pct": 97.1
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\engine\\game-engine.ts": {
+    "lines": {
+      "total": 245,
+      "covered": 235,
+      "skipped": 0,
+      "pct": 95.91
+    },
+    "functions": {
+      "total": 30,
+      "covered": 30,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 272,
+      "covered": 257,
+      "skipped": 0,
+      "pct": 94.48
+    },
+    "branches": {
+      "total": 254,
+      "covered": 231,
+      "skipped": 0,
+      "pct": 90.94
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\engine\\game-save-validator.ts": {
+    "lines": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\engine\\ring-buffer.ts": {
+    "lines": {
+      "total": 40,
+      "covered": 40,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 6,
+      "covered": 6,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 43,
+      "covered": 43,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 14,
+      "covered": 14,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\models\\game.models.ts": {
+    "lines": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\models\\persistence.models.ts": {
+    "lines": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\models\\preferences.models.ts": {
+    "lines": {
+      "total": 4,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 4,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\models\\storage.models.ts": {
+    "lines": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\persistence\\browser-storage.adapter.ts": {
+    "lines": {
+      "total": 42,
+      "covered": 42,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 8,
+      "covered": 8,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 44,
+      "covered": 44,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 39,
+      "covered": 36,
+      "skipped": 0,
+      "pct": 92.3
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\persistence\\game-save-migrator.ts": {
+    "lines": {
+      "total": 58,
+      "covered": 58,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 7,
+      "covered": 7,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 61,
+      "covered": 61,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 60,
+      "covered": 60,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\persistence\\game-save-validator.ts": {
+    "lines": {
+      "total": 241,
+      "covered": 229,
+      "skipped": 0,
+      "pct": 95.02
+    },
+    "functions": {
+      "total": 11,
+      "covered": 11,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 249,
+      "covered": 236,
+      "skipped": 0,
+      "pct": 94.77
+    },
+    "branches": {
+      "total": 374,
+      "covered": 358,
+      "skipped": 0,
+      "pct": 95.72
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\persistence\\memory-storage.adapter.ts": {
+    "lines": {
+      "total": 24,
+      "covered": 24,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 7,
+      "covered": 7,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 26,
+      "covered": 26,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 23,
+      "covered": 21,
+      "skipped": 0,
+      "pct": 91.3
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\persistence\\preferences-validator.ts": {
+    "lines": {
+      "total": 8,
+      "covered": 8,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 10,
+      "covered": 8,
+      "skipped": 0,
+      "pct": 80
+    },
+    "branches": {
+      "total": 30,
+      "covered": 27,
+      "skipped": 0,
+      "pct": 90
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\persistence\\resilient-storage.adapter.ts": {
+    "lines": {
+      "total": 100,
+      "covered": 95,
+      "skipped": 0,
+      "pct": 95
+    },
+    "functions": {
+      "total": 12,
+      "covered": 10,
+      "skipped": 0,
+      "pct": 83.33
+    },
+    "statements": {
+      "total": 104,
+      "covered": 99,
+      "skipped": 0,
+      "pct": 95.19
+    },
+    "branches": {
+      "total": 73,
+      "covered": 64,
+      "skipped": 0,
+      "pct": 87.67
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\persistence\\storage-adapter.ts": {
+    "lines": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\platform\\platform-bootstrap.service.ts": {
+    "lines": {
+      "total": 27,
+      "covered": 25,
+      "skipped": 0,
+      "pct": 92.59
+    },
+    "functions": {
+      "total": 5,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 80
+    },
+    "statements": {
+      "total": 30,
+      "covered": 28,
+      "skipped": 0,
+      "pct": 93.33
+    },
+    "branches": {
+      "total": 9,
+      "covered": 8,
+      "skipped": 0,
+      "pct": 88.88
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\platform\\platform.models.ts": {
+    "lines": {
+      "total": 6,
+      "covered": 6,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 6,
+      "covered": 6,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\platform\\platform.service.ts": {
+    "lines": {
+      "total": 47,
+      "covered": 44,
+      "skipped": 0,
+      "pct": 93.61
+    },
+    "functions": {
+      "total": 16,
+      "covered": 16,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 53,
+      "covered": 49,
+      "skipped": 0,
+      "pct": 92.45
+    },
+    "branches": {
+      "total": 32,
+      "covered": 31,
+      "skipped": 0,
+      "pct": 96.87
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\platform\\feedback\\haptic-feedback.service.ts": {
+    "lines": {
+      "total": 44,
+      "covered": 40,
+      "skipped": 0,
+      "pct": 90.9
+    },
+    "functions": {
+      "total": 13,
+      "covered": 10,
+      "skipped": 0,
+      "pct": 76.92
+    },
+    "statements": {
+      "total": 51,
+      "covered": 45,
+      "skipped": 0,
+      "pct": 88.23
+    },
+    "branches": {
+      "total": 31,
+      "covered": 29,
+      "skipped": 0,
+      "pct": 93.54
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\platform\\lifecycle\\android-lifecycle.service.ts": {
+    "lines": {
+      "total": 53,
+      "covered": 53,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 15,
+      "covered": 15,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 60,
+      "covered": 60,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 25,
+      "covered": 24,
+      "skipped": 0,
+      "pct": 96
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\platform\\navigation\\android-back-navigation.service.ts": {
+    "lines": {
+      "total": 75,
+      "covered": 71,
+      "skipped": 0,
+      "pct": 94.66
+    },
+    "functions": {
+      "total": 9,
+      "covered": 9,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 80,
+      "covered": 74,
+      "skipped": 0,
+      "pct": 92.5
+    },
+    "branches": {
+      "total": 43,
+      "covered": 39,
+      "skipped": 0,
+      "pct": 90.69
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\platform\\pwa\\platform-pwa-isolation.service.ts": {
+    "lines": {
+      "total": 15,
+      "covered": 14,
+      "skipped": 0,
+      "pct": 93.33
+    },
+    "functions": {
+      "total": 4,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 20,
+      "covered": 19,
+      "skipped": 0,
+      "pct": 95
+    },
+    "branches": {
+      "total": 18,
+      "covered": 17,
+      "skipped": 0,
+      "pct": 94.44
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\platform\\security\\android-security-policy.ts": {
+    "lines": {
+      "total": 31,
+      "covered": 31,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 31,
+      "covered": 31,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 26,
+      "covered": 26,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\platform\\storage\\capacitor-kv.driver.ts": {
+    "lines": {
+      "total": 19,
+      "covered": 17,
+      "skipped": 0,
+      "pct": 89.47
+    },
+    "functions": {
+      "total": 8,
+      "covered": 8,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 19,
+      "covered": 17,
+      "skipped": 0,
+      "pct": 89.47
+    },
+    "branches": {
+      "total": 8,
+      "covered": 6,
+      "skipped": 0,
+      "pct": 75
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\platform\\storage\\native-storage.adapter.ts": {
+    "lines": {
+      "total": 206,
+      "covered": 205,
+      "skipped": 0,
+      "pct": 99.51
+    },
+    "functions": {
+      "total": 24,
+      "covered": 23,
+      "skipped": 0,
+      "pct": 95.83
+    },
+    "statements": {
+      "total": 219,
+      "covered": 218,
+      "skipped": 0,
+      "pct": 99.54
+    },
+    "branches": {
+      "total": 168,
+      "covered": 161,
+      "skipped": 0,
+      "pct": 95.83
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\platform\\system-ui\\system-ui.service.ts": {
+    "lines": {
+      "total": 84,
+      "covered": 78,
+      "skipped": 0,
+      "pct": 92.85
+    },
+    "functions": {
+      "total": 15,
+      "covered": 15,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 91,
+      "covered": 83,
+      "skipped": 0,
+      "pct": 91.2
+    },
+    "branches": {
+      "total": 51,
+      "covered": 47,
+      "skipped": 0,
+      "pct": 92.15
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\services\\animation-coordinator.service.ts": {
+    "lines": {
+      "total": 62,
+      "covered": 62,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 19,
+      "covered": 19,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 73,
+      "covered": 73,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 35,
+      "covered": 35,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\services\\bot-player.service.ts": {
+    "lines": {
+      "total": 10,
+      "covered": 10,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 16,
+      "covered": 13,
+      "skipped": 0,
+      "pct": 81.25
+    },
+    "branches": {
+      "total": 19,
+      "covered": 14,
+      "skipped": 0,
+      "pct": 73.68
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\services\\dice-animation.service.ts": {
+    "lines": {
+      "total": 140,
+      "covered": 129,
+      "skipped": 0,
+      "pct": 92.14
+    },
+    "functions": {
+      "total": 27,
+      "covered": 26,
+      "skipped": 0,
+      "pct": 96.29
+    },
+    "statements": {
+      "total": 152,
+      "covered": 139,
+      "skipped": 0,
+      "pct": 91.44
+    },
+    "branches": {
+      "total": 79,
+      "covered": 63,
+      "skipped": 0,
+      "pct": 79.74
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\services\\dice.service.ts": {
+    "lines": {
+      "total": 77,
+      "covered": 74,
+      "skipped": 0,
+      "pct": 96.1
+    },
+    "functions": {
+      "total": 19,
+      "covered": 19,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 88,
+      "covered": 84,
+      "skipped": 0,
+      "pct": 95.45
+    },
+    "branches": {
+      "total": 78,
+      "covered": 70,
+      "skipped": 0,
+      "pct": 89.74
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\services\\game-audio.service.ts": {
+    "lines": {
+      "total": 101,
+      "covered": 96,
+      "skipped": 0,
+      "pct": 95.04
+    },
+    "functions": {
+      "total": 11,
+      "covered": 10,
+      "skipped": 0,
+      "pct": 90.9
+    },
+    "statements": {
+      "total": 114,
+      "covered": 104,
+      "skipped": 0,
+      "pct": 91.22
+    },
+    "branches": {
+      "total": 67,
+      "covered": 56,
+      "skipped": 0,
+      "pct": 83.58
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\services\\game-engine.service.ts": {
+    "lines": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 5,
+      "covered": 5,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 5,
+      "covered": 5,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\services\\game-persistence.service.ts": {
+    "lines": {
+      "total": 101,
+      "covered": 88,
+      "skipped": 0,
+      "pct": 87.12
+    },
+    "functions": {
+      "total": 12,
+      "covered": 12,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 105,
+      "covered": 91,
+      "skipped": 0,
+      "pct": 86.66
+    },
+    "branches": {
+      "total": 111,
+      "covered": 93,
+      "skipped": 0,
+      "pct": 83.78
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\services\\preferences.service.ts": {
+    "lines": {
+      "total": 93,
+      "covered": 92,
+      "skipped": 0,
+      "pct": 98.92
+    },
+    "functions": {
+      "total": 24,
+      "covered": 24,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 108,
+      "covered": 104,
+      "skipped": 0,
+      "pct": 96.29
+    },
+    "branches": {
+      "total": 82,
+      "covered": 77,
+      "skipped": 0,
+      "pct": 93.9
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\services\\pwa-install.service.ts": {
+    "lines": {
+      "total": 91,
+      "covered": 91,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 14,
+      "covered": 14,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 101,
+      "covered": 99,
+      "skipped": 0,
+      "pct": 98.01
+    },
+    "branches": {
+      "total": 60,
+      "covered": 51,
+      "skipped": 0,
+      "pct": 85
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\services\\token-animation.service.ts": {
+    "lines": {
+      "total": 228,
+      "covered": 193,
+      "skipped": 0,
+      "pct": 84.64
+    },
+    "functions": {
+      "total": 32,
+      "covered": 26,
+      "skipped": 0,
+      "pct": 81.25
+    },
+    "statements": {
+      "total": 242,
+      "covered": 202,
+      "skipped": 0,
+      "pct": 83.47
+    },
+    "branches": {
+      "total": 121,
+      "covered": 93,
+      "skipped": 0,
+      "pct": 76.85
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\services\\turn-manager.service.ts": {
+    "lines": {
+      "total": 25,
+      "covered": 24,
+      "skipped": 0,
+      "pct": 96
+    },
+    "functions": {
+      "total": 5,
+      "covered": 5,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 29,
+      "covered": 27,
+      "skipped": 0,
+      "pct": 93.1
+    },
+    "branches": {
+      "total": 19,
+      "covered": 17,
+      "skipped": 0,
+      "pct": 89.47
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\services\\visual-effects.service.ts": {
+    "lines": {
+      "total": 48,
+      "covered": 48,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 21,
+      "covered": 21,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 61,
+      "covered": 59,
+      "skipped": 0,
+      "pct": 96.72
+    },
+    "branches": {
+      "total": 41,
+      "covered": 33,
+      "skipped": 0,
+      "pct": 80.48
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\state\\game-session.facade.ts": {
+    "lines": {
+      "total": 197,
+      "covered": 176,
+      "skipped": 0,
+      "pct": 89.34
+    },
+    "functions": {
+      "total": 34,
+      "covered": 31,
+      "skipped": 0,
+      "pct": 91.17
+    },
+    "statements": {
+      "total": 211,
+      "covered": 188,
+      "skipped": 0,
+      "pct": 89.09
+    },
+    "branches": {
+      "total": 167,
+      "covered": 134,
+      "skipped": 0,
+      "pct": 80.23
+    }
+  },
+  "D:\\Ludo\\src\\app\\core\\state\\game-session.store.ts": {
+    "lines": {
+      "total": 88,
+      "covered": 88,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 17,
+      "covered": 17,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 95,
+      "covered": 94,
+      "skipped": 0,
+      "pct": 98.94
+    },
+    "branches": {
+      "total": 60,
+      "covered": 58,
+      "skipped": 0,
+      "pct": 96.66
+    }
+  },
+  "D:\\Ludo\\src\\app\\features\\game\\active-motion-overlay.component.ts": {
+    "lines": {
+      "total": 25,
+      "covered": 25,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 4,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 35,
+      "covered": 34,
+      "skipped": 0,
+      "pct": 97.14
+    },
+    "branches": {
+      "total": 25,
+      "covered": 24,
+      "skipped": 0,
+      "pct": 96
+    }
+  },
+  "D:\\Ludo\\src\\app\\features\\game\\board-cell.component.ts": {
+    "lines": {
+      "total": 27,
+      "covered": 27,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 2,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 50
+    },
+    "statements": {
+      "total": 33,
+      "covered": 32,
+      "skipped": 0,
+      "pct": 96.96
+    },
+    "branches": {
+      "total": 22,
+      "covered": 22,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "D:\\Ludo\\src\\app\\features\\game\\capture-effects.component.ts": {
+    "lines": {
+      "total": 20,
+      "covered": 20,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 27,
+      "covered": 27,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 12,
+      "covered": 12,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "D:\\Ludo\\src\\app\\features\\game\\dice-3d.component.ts": {
+    "lines": {
+      "total": 35,
+      "covered": 35,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 4,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 75
+    },
+    "statements": {
+      "total": 43,
+      "covered": 42,
+      "skipped": 0,
+      "pct": 97.67
+    },
+    "branches": {
+      "total": 26,
+      "covered": 23,
+      "skipped": 0,
+      "pct": 88.46
+    }
+  },
+  "D:\\Ludo\\src\\app\\features\\game\\ludo-board.component.ts": {
+    "lines": {
+      "total": 300,
+      "covered": 279,
+      "skipped": 0,
+      "pct": 93
+    },
+    "functions": {
+      "total": 45,
+      "covered": 38,
+      "skipped": 0,
+      "pct": 84.44
+    },
+    "statements": {
+      "total": 361,
+      "covered": 328,
+      "skipped": 0,
+      "pct": 90.85
+    },
+    "branches": {
+      "total": 265,
+      "covered": 239,
+      "skipped": 0,
+      "pct": 90.18
+    }
+  },
+  "D:\\Ludo\\src\\app\\features\\game\\movement-effects.component.ts": {
+    "lines": {
+      "total": 26,
+      "covered": 23,
+      "skipped": 0,
+      "pct": 88.46
+    },
+    "functions": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 34,
+      "covered": 31,
+      "skipped": 0,
+      "pct": 91.17
+    },
+    "branches": {
+      "total": 20,
+      "covered": 19,
+      "skipped": 0,
+      "pct": 95
+    }
+  },
+  "D:\\Ludo\\src\\app\\features\\game\\player-panel.component.ts": {
+    "lines": {
+      "total": 89,
+      "covered": 89,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 14,
+      "covered": 13,
+      "skipped": 0,
+      "pct": 92.85
+    },
+    "statements": {
+      "total": 115,
+      "covered": 114,
+      "skipped": 0,
+      "pct": 99.13
+    },
+    "branches": {
+      "total": 100,
+      "covered": 98,
+      "skipped": 0,
+      "pct": 98
+    }
+  },
+  "D:\\Ludo\\src\\app\\features\\game\\token-highlight.component.ts": {
+    "lines": {
+      "total": 7,
+      "covered": 7,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 12,
+      "covered": 12,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 14,
+      "covered": 14,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "D:\\Ludo\\src\\app\\features\\game\\token.component.ts": {
+    "lines": {
+      "total": 35,
+      "covered": 35,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 4,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 45,
+      "covered": 45,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 34,
+      "covered": 34,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "D:\\Ludo\\src\\app\\features\\game\\turn-indicator.component.ts": {
+    "lines": {
+      "total": 15,
+      "covered": 15,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 19,
+      "covered": 19,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 16,
+      "covered": 16,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "D:\\Ludo\\src\\app\\features\\game\\winner-celebration.component.ts": {
+    "lines": {
+      "total": 65,
+      "covered": 65,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 14,
+      "covered": 12,
+      "skipped": 0,
+      "pct": 85.71
+    },
+    "statements": {
+      "total": 104,
+      "covered": 102,
+      "skipped": 0,
+      "pct": 98.07
+    },
+    "branches": {
+      "total": 26,
+      "covered": 22,
+      "skipped": 0,
+      "pct": 84.61
+    }
+  },
+  "D:\\Ludo\\src\\app\\shared\\directives\\accessible-dialog.directive.ts": {
+    "lines": {
+      "total": 74,
+      "covered": 71,
+      "skipped": 0,
+      "pct": 95.94
+    },
+    "functions": {
+      "total": 9,
+      "covered": 9,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 79,
+      "covered": 74,
+      "skipped": 0,
+      "pct": 93.67
+    },
+    "branches": {
+      "total": 55,
+      "covered": 45,
+      "skipped": 0,
+      "pct": 81.81
+    }
+  }
+}

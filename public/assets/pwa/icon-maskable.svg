@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="maskBg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1A2943"/>
+      <stop offset="100%" stop-color="#0C1528"/>
+    </linearGradient>
+    <linearGradient id="maskGold" x1="96" y1="96" x2="416" y2="416" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="52%" stop-color="#F3C56C"/>
+      <stop offset="100%" stop-color="#C88D2A"/>
+    </linearGradient>
+  </defs>
+  <!-- Full-bleed background for W3C maskable adaptive icon cropping -->
+  <rect width="512" height="512" fill="url(#maskBg)"/>
+  <!-- All essential artwork kept strictly within central 80% safe circle (x/y: 96..416, diameter 320px < 409.6px) -->
+  <rect x="96" y="96" width="320" height="320" rx="68" fill="#0C1528" stroke="url(#maskGold)" stroke-width="12"/>
+  <rect x="122" y="122" width="114" height="114" rx="26" fill="#38AE76" stroke="#0C1528" stroke-width="7"/>
+  <circle cx="179" cy="179" r="28" fill="#EDF2FA" stroke="#0C1528" stroke-width="6"/>
+  <rect x="276" y="122" width="114" height="114" rx="26" fill="#E2B949" stroke="#0C1528" stroke-width="7"/>
+  <circle cx="333" cy="179" r="28" fill="#EDF2FA" stroke="#0C1528" stroke-width="6"/>
+  <rect x="122" y="276" width="114" height="114" rx="26" fill="#E15555" stroke="#0C1528" stroke-width="7"/>
+  <circle cx="179" cy="333" r="28" fill="#EDF2FA" stroke="#0C1528" stroke-width="6"/>
+  <rect x="276" y="276" width="114" height="114" rx="26" fill="#408BE5" stroke="#0C1528" stroke-width="7"/>
+  <circle cx="333" cy="333" r="28" fill="#EDF2FA" stroke="#0C1528" stroke-width="6"/>
+  <circle cx="256" cy="256" r="50" fill="#0C1528" stroke="url(#maskGold)" stroke-width="9"/>
+  <polygon points="256,218 266,242 292,244 272,262 278,287 256,274 234,287 240,262 220,244 246,242" fill="url(#maskGold)"/>
+</svg>

@@ -1,0 +1,47 @@
+{
+  "status": "FAIL",
+  "applicationOptimization": "Implemented at the artifact checkout",
+  "before": {
+    "frameP95Ms": 233.39999999999964,
+    "schedulerP95Ms": 13.100000001490116,
+    "estimatedDropRatio": 0.7659574468085106
+  },
+  "after": {
+    "frameP95Ms": 550,
+    "schedulerP95Ms": 12.600000000093132,
+    "estimatedDropRatio": 0.8481012658227848
+  },
+  "worstCandidateFrameStage": {
+    "board": 8,
+    "case": "home",
+    "speed": "relaxed",
+    "stage": "forward",
+    "frame": {
+      "samples": 7,
+      "p50Ms": 33.30000000000018,
+      "p95Ms": 550,
+      "p99Ms": 550,
+      "maximumMs": 550
+    },
+    "scheduler": {
+      "samples": 7,
+      "p50Ms": 0.19999999995343387,
+      "p95Ms": 6.300000000046566,
+      "p99Ms": 6.300000000046566,
+      "maximumMs": 6.300000000046566
+    },
+    "estimatedDropRatio": 0.8372093023255814,
+    "durationMs": 727.0999999998603,
+    "idleCallbacks": 0
+  },
+  "candidateFixtureCount": 24,
+  "candidateApkSha256": "dd5133b5f7e7c963f9b5fe12aa86571270be63b95bda1424a770a34994c9cd4b",
+  "candidateExecution": "PASS",
+  "candidateArtifactMatched": true,
+  "limitations": [
+    "QA WebView build",
+    "Controlled dice values",
+    "No physical device telemetry",
+    "Host performance varies between runs"
+  ]
+}

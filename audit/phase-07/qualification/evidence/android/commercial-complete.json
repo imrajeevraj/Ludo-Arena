@@ -1,0 +1,8 @@
+{
+  "edition": "commercial",
+  "careerAndScopedGameplayPassedInOneInvocation": true,
+  "applicationId": "com.smvmsoftware.ludoarena.commercial",
+  "nativeEditionStorageVerified": true,
+  "scope": "Career, profiled terminal gameplay, isolation and in-place upgrade",
+  "debugSha256": "58d3458efc0731b0c323db3e9ce5b1b8b818bce9671ccb54203cd63e25e1bc6c"
+}

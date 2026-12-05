@@ -1,0 +1,82 @@
+﻿[
+    {
+        "RelativePath":  "dist\\ludo-arena\\prerendered-routes.json",
+        "Length":  18
+    },
+    {
+        "RelativePath":  "dist\\ludo-arena\\browser\\app.css.map",
+        "Length":  17836
+    },
+    {
+        "RelativePath":  "dist\\ludo-arena\\browser\\board-cell.component.css.map",
+        "Length":  3021
+    },
+    {
+        "RelativePath":  "dist\\ludo-arena\\browser\\capture-effects.component.css.map",
+        "Length":  2228
+    },
+    {
+        "RelativePath":  "dist\\ludo-arena\\browser\\dice-3d.component.css.map",
+        "Length":  4874
+    },
+    {
+        "RelativePath":  "dist\\ludo-arena\\browser\\index.html",
+        "Length":  791
+    },
+    {
+        "RelativePath":  "dist\\ludo-arena\\browser\\ludo-board.component.css.map",
+        "Length":  8745
+    },
+    {
+        "RelativePath":  "dist\\ludo-arena\\browser\\main.js",
+        "Length":  1738923
+    },
+    {
+        "RelativePath":  "dist\\ludo-arena\\browser\\main.js.map",
+        "Length":  2892384
+    },
+    {
+        "RelativePath":  "dist\\ludo-arena\\browser\\manifest.webmanifest",
+        "Length":  310
+    },
+    {
+        "RelativePath":  "dist\\ludo-arena\\browser\\movement-effects.component.css.map",
+        "Length":  4085
+    },
+    {
+        "RelativePath":  "dist\\ludo-arena\\browser\\player-panel.component.css.map",
+        "Length":  6815
+    },
+    {
+        "RelativePath":  "dist\\ludo-arena\\browser\\styles.css",
+        "Length":  23159
+    },
+    {
+        "RelativePath":  "dist\\ludo-arena\\browser\\styles.css.map",
+        "Length":  50231
+    },
+    {
+        "RelativePath":  "dist\\ludo-arena\\browser\\token-highlight.component.css.map",
+        "Length":  2310
+    },
+    {
+        "RelativePath":  "dist\\ludo-arena\\browser\\token.component.css.map",
+        "Length":  5110
+    },
+    {
+        "RelativePath":  "dist\\ludo-arena\\browser\\turn-indicator.component.css.map",
+        "Length":  2197
+    },
+    {
+        "RelativePath":  "dist\\ludo-arena\\browser\\winner-celebration.component.css.map",
+        "Length":  5142
+    },
+    {
+        "RelativePath":  "dist\\ludo-arena\\browser\\icons\\ludo-arena.svg",
+        "Length":  828
+    },
+    {
+        "RelativePath":  "dist\\ludo-arena\\browser\\icons\\ludo-pattern.svg",
+        "Length":  1957
+    }
+]

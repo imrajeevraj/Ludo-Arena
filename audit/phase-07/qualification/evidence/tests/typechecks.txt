@@ -1,0 +1,1 @@
+Application and spec TypeScript checks passed.

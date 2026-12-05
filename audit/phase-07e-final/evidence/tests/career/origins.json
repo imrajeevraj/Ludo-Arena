@@ -1,0 +1,16 @@
+{
+  "browser": "158.0.8127.89",
+  "oneBrowserContext": true,
+  "separateServiceWorkerScopes": [
+    "http://127.0.0.1:49267/",
+    "http://127.0.0.1:49268/"
+  ],
+  "exclusiveCareerDatabases": true,
+  "commercialDidNotReadPersonalCheckpoint": true,
+  "offlineCommercialClassicUi": true,
+  "copiedSave": {
+    "personalConsentRequired": true,
+    "taggedRefused": true,
+    "legacyUntaggedRefused": true
+  }
+}

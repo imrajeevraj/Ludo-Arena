@@ -1,0 +1,10 @@
+﻿{
+    "status":  "INTERRUPTED",
+    "time":  "2026-12-05T02:06:02.3421591+05:30",
+    "reason":  "QA emulator severe slowdown after extended uptime",
+    "testPid":  4980,
+    "count":  2,
+    "rolls":  15,
+    "moves":  12,
+    "phase":  "SELECTING_TOKEN"
+}

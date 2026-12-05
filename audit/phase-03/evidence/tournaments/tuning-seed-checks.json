@@ -1,0 +1,26 @@
+{
+  "medium_vs_easy": {
+    "seed": 2001,
+    "matches": 1000,
+    "winRatePct": 88.2,
+    "ms": 889
+  },
+  "hard_vs_medium": {
+    "seed": 2002,
+    "matches": 1000,
+    "winRatePct": 64.7,
+    "ms": 1598
+  },
+  "hard_vs_orig_hard": {
+    "seed": 2003,
+    "matches": 1000,
+    "winRatePct": 83.1,
+    "ms": 804
+  },
+  "expert_vs_hard": {
+    "seed": 2004,
+    "matches": 1000,
+    "winRatePct": 50.3,
+    "ms": 4706
+  }
+}

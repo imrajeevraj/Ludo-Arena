@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.0.0",
+  "workloadsExecuted": {
+    "diceAnimations": 1000,
+    "tokenMovementAnimations": 2000,
+    "captureAnimations": 500,
+    "homeCelebrations": 500,
+    "matchRestartCycles": 250,
+    "cancellationCycles": 200,
+    "cancellationsClean": 200,
+    "boardResizeCycles": 100,
+    "resizeChecksPassed": 100
+  },
+  "retainedResourcesAfterCleanup": {
+    "activeSchedulerTracks": 0,
+    "activeFrameLoopRunning": false,
+    "pendingClockCallbacks": 0,
+    "activeFinishPopHandles": 0,
+    "activeVisualEffectHandles": 0,
+    "trailsRemaining": 0,
+    "pulsesRemaining": 0,
+    "burstsRemaining": 0
+  },
+  "heapMetrics": {
+    "heapBeforeBytes": 11268928,
+    "heapAfterBytes": 11508480,
+    "heapDeltaKiB": 233.94,
+    "samples": [
+      {
+        "stage": "initial",
+        "heapUsedBytes": 11268928
+      },
+      {
+        "stage": "dice-warmup",
+        "heapUsedBytes": 11287448
+      },
+      {
+        "stage": "after-cleanup",
+        "heapUsedBytes": 11508480
+      }
+    ],
+    "gcMethodologyNote": "V8 heapUsed after explicit GC at each sample. The first 100 dice cycles warm the scheduler."
+  },
+  "executionDurationMs": 439.21
+}

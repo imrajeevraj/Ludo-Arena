@@ -1,0 +1,52 @@
+{
+  "boardId": "hexagonal-arena",
+  "count": 6,
+  "seed": 20261206,
+  "requestedMatches": 240,
+  "completedMatches": 240,
+  "mixedDifficultyMatches": 240,
+  "totalRolls": 340940,
+  "totalMoves": 296010,
+  "captures": 18382,
+  "maxRolls": 2123,
+  "exactHomeMoves": 5201,
+  "rankedSeats": 1440,
+  "finishedPlayerSkips": 37241,
+  "persistenceMatches": 0,
+  "roundTrips": 0,
+  "aiDifferentialStates": 0,
+  "aiDiceChecks": 0,
+  "pathCases": 0,
+  "routeTransitions": 0,
+  "reverseCoordinates": 0,
+  "status": "passed",
+  "elapsedMs": 12762.1728,
+  "probability": [],
+  "ai": {
+    "easy": {
+      "seats": 480,
+      "wins": 7,
+      "ranks": 2509,
+      "fallbacks": 0,
+      "decisions": 113386,
+      "p95Ms": 0.018799999999828287
+    },
+    "medium": {
+      "seats": 480,
+      "wins": 80,
+      "ranks": 1415,
+      "fallbacks": 0,
+      "decisions": 93764,
+      "p95Ms": 0.06090000000040163
+    },
+    "hard": {
+      "seats": 480,
+      "wins": 153,
+      "ranks": 1116,
+      "fallbacks": 0,
+      "decisions": 88860,
+      "p95Ms": 0.10610000000087894
+    }
+  },
+  "scope": "Mixed games use all three shipped strategies and registered Hard lookahead. Remaining games use seeded legal selection and the same authoritative engine."
+}

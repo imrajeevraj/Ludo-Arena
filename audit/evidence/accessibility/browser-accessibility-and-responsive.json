@@ -1,0 +1,592 @@
+{
+  "browserExecutable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "browserVersion": "158.0.8127.37",
+  "testedUrl": "http://127.0.0.1:4310",
+  "setupSmallMobileOverflow": {
+    "viewportWidth": 320,
+    "viewportHeight": 568,
+    "scrollWidth": 320,
+    "scrollHeight": 927,
+    "horizontalOverflow": false
+  },
+  "viewportMatrix": [
+    {
+      "category": "Small mobile",
+      "viewport": "320x568",
+      "screenshotFile": "audit/evidence/screenshots/07-vp-320x568-game.png",
+      "viewportWidth": 320,
+      "viewportHeight": 568,
+      "docScrollWidth": 320,
+      "docScrollHeight": 568,
+      "hasHorizontalOverflow": false,
+      "hasVerticalOverflow": false,
+      "verticalOverflowPx": 0,
+      "board": {
+        "width": 320,
+        "height": 320,
+        "top": 127.5,
+        "bottom": 447.5,
+        "left": 0,
+        "right": 320
+      },
+      "singleCellPx": 21.33,
+      "topPods": {
+        "width": 320,
+        "height": 64,
+        "top": 52.1,
+        "bottom": 116.1,
+        "left": 0,
+        "right": 320
+      },
+      "bottomPods": {
+        "width": 320,
+        "height": 64,
+        "top": 458.9,
+        "bottom": 522.9,
+        "left": 0,
+        "right": 320
+      },
+      "footer": {
+        "width": 320,
+        "height": 28,
+        "top": 534,
+        "bottom": 562,
+        "left": 0,
+        "right": 320
+      },
+      "footerClippedBelowViewport": false,
+      "touchTargets": {
+        "topbarIconBtnPx": "32x32",
+        "fullscreenBtnPx": "30x30",
+        "diceBoxPx": "64x64",
+        "yardSlotBtnPx": "31.9x31.7"
+      }
+    },
+    {
+      "category": "Standard mobile",
+      "viewport": "360x800",
+      "screenshotFile": "audit/evidence/screenshots/08-vp-360x800-game.png",
+      "viewportWidth": 360,
+      "viewportHeight": 800,
+      "docScrollWidth": 360,
+      "docScrollHeight": 800,
+      "hasHorizontalOverflow": false,
+      "hasVerticalOverflow": false,
+      "verticalOverflowPx": 0,
+      "board": {
+        "width": 360,
+        "height": 360,
+        "top": 223.5,
+        "bottom": 583.5,
+        "left": 0,
+        "right": 360
+      },
+      "singleCellPx": 24,
+      "topPods": {
+        "width": 360,
+        "height": 64,
+        "top": 143.5,
+        "bottom": 207.5,
+        "left": 0,
+        "right": 360
+      },
+      "bottomPods": {
+        "width": 360,
+        "height": 64,
+        "top": 599.5,
+        "bottom": 663.5,
+        "left": 0,
+        "right": 360
+      },
+      "footer": {
+        "width": 360,
+        "height": 28,
+        "top": 766,
+        "bottom": 794,
+        "left": 0,
+        "right": 360
+      },
+      "footerClippedBelowViewport": false,
+      "touchTargets": {
+        "topbarIconBtnPx": "32x32",
+        "fullscreenBtnPx": "30x30",
+        "diceBoxPx": "64x64",
+        "yardSlotBtnPx": "36.1x35.8"
+      }
+    },
+    {
+      "category": "Modern mobile",
+      "viewport": "390x844",
+      "screenshotFile": "audit/evidence/screenshots/09-vp-390x844-game.png",
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "docScrollWidth": 390,
+      "docScrollHeight": 844,
+      "hasHorizontalOverflow": false,
+      "hasVerticalOverflow": false,
+      "verticalOverflowPx": 0,
+      "board": {
+        "width": 390,
+        "height": 390,
+        "top": 230,
+        "bottom": 620,
+        "left": 0,
+        "right": 390
+      },
+      "singleCellPx": 26,
+      "topPods": {
+        "width": 390,
+        "height": 64.3,
+        "top": 149.7,
+        "bottom": 214,
+        "left": 0,
+        "right": 390
+      },
+      "bottomPods": {
+        "width": 390,
+        "height": 64.3,
+        "top": 636,
+        "bottom": 700.3,
+        "left": 0,
+        "right": 390
+      },
+      "footer": {
+        "width": 390,
+        "height": 28,
+        "top": 810,
+        "bottom": 838,
+        "left": 0,
+        "right": 390
+      },
+      "footerClippedBelowViewport": false,
+      "touchTargets": {
+        "topbarIconBtnPx": "32x32",
+        "fullscreenBtnPx": "30x30",
+        "diceBoxPx": "64.3x64.3",
+        "yardSlotBtnPx": "39.2x39"
+      }
+    },
+    {
+      "category": "Large mobile",
+      "viewport": "430x932",
+      "screenshotFile": "audit/evidence/screenshots/10-vp-430x932-game.png",
+      "viewportWidth": 430,
+      "viewportHeight": 932,
+      "docScrollWidth": 430,
+      "docScrollHeight": 932,
+      "hasHorizontalOverflow": false,
+      "hasVerticalOverflow": false,
+      "verticalOverflowPx": 0,
+      "board": {
+        "width": 430,
+        "height": 430,
+        "top": 254,
+        "bottom": 684,
+        "left": 0,
+        "right": 430
+      },
+      "singleCellPx": 28.67,
+      "topPods": {
+        "width": 430,
+        "height": 70.9,
+        "top": 167.1,
+        "bottom": 238,
+        "left": 0,
+        "right": 430
+      },
+      "bottomPods": {
+        "width": 430,
+        "height": 70.9,
+        "top": 700,
+        "bottom": 770.9,
+        "left": 0,
+        "right": 430
+      },
+      "footer": {
+        "width": 430,
+        "height": 28,
+        "top": 898,
+        "bottom": 926,
+        "left": 0,
+        "right": 430
+      },
+      "footerClippedBelowViewport": false,
+      "touchTargets": {
+        "topbarIconBtnPx": "32x32",
+        "fullscreenBtnPx": "30x30",
+        "diceBoxPx": "70.9x70.9",
+        "yardSlotBtnPx": "43.4x43.2"
+      }
+    },
+    {
+      "category": "Mobile landscape",
+      "viewport": "844x390",
+      "screenshotFile": "audit/evidence/screenshots/11-vp-844x390-game-landscape.png",
+      "viewportWidth": 844,
+      "viewportHeight": 390,
+      "docScrollWidth": 844,
+      "docScrollHeight": 478,
+      "hasHorizontalOverflow": false,
+      "hasVerticalOverflow": true,
+      "verticalOverflowPx": 88,
+      "board": {
+        "width": 240,
+        "height": 240,
+        "top": 120,
+        "bottom": 360,
+        "left": 302,
+        "right": 542
+      },
+      "singleCellPx": 16,
+      "topPods": {
+        "width": 240,
+        "height": 84,
+        "top": 32,
+        "bottom": 116,
+        "left": 302,
+        "right": 542
+      },
+      "bottomPods": {
+        "width": 240,
+        "height": 84,
+        "top": 364,
+        "bottom": 448,
+        "left": 302,
+        "right": 542
+      },
+      "footer": {
+        "width": 560,
+        "height": 28,
+        "top": 448,
+        "bottom": 476,
+        "left": 142,
+        "right": 702
+      },
+      "footerClippedBelowViewport": true,
+      "touchTargets": {
+        "topbarIconBtnPx": "28x28",
+        "fullscreenBtnPx": "30x30",
+        "diceBoxPx": "84x84",
+        "yardSlotBtnPx": "23.4x23.4"
+      }
+    },
+    {
+      "category": "Tablet portrait",
+      "viewport": "768x1024",
+      "screenshotFile": "audit/evidence/screenshots/12-vp-768x1024-game.png",
+      "viewportWidth": 768,
+      "viewportHeight": 1024,
+      "docScrollWidth": 768,
+      "docScrollHeight": 1024,
+      "hasHorizontalOverflow": false,
+      "hasVerticalOverflow": false,
+      "verticalOverflowPx": 0,
+      "board": {
+        "width": 560,
+        "height": 560,
+        "top": 236,
+        "bottom": 796,
+        "left": 104,
+        "right": 664
+      },
+      "singleCellPx": 37.33,
+      "topPods": {
+        "width": 560,
+        "height": 84,
+        "top": 136,
+        "bottom": 220,
+        "left": 104,
+        "right": 664
+      },
+      "bottomPods": {
+        "width": 560,
+        "height": 84,
+        "top": 812,
+        "bottom": 896,
+        "left": 104,
+        "right": 664
+      },
+      "footer": {
+        "width": 560,
+        "height": 28,
+        "top": 988,
+        "bottom": 1016,
+        "left": 104,
+        "right": 664
+      },
+      "footerClippedBelowViewport": false,
+      "touchTargets": {
+        "topbarIconBtnPx": "34x34",
+        "fullscreenBtnPx": "30x30",
+        "diceBoxPx": "84x84",
+        "yardSlotBtnPx": "56.8x56.8"
+      }
+    },
+    {
+      "category": "Tablet landscape",
+      "viewport": "1024x768",
+      "screenshotFile": "audit/evidence/screenshots/13-vp-1024x768-game.png",
+      "viewportWidth": 1024,
+      "viewportHeight": 768,
+      "docScrollWidth": 1024,
+      "docScrollHeight": 812,
+      "hasHorizontalOverflow": false,
+      "hasVerticalOverflow": true,
+      "verticalOverflowPx": 44,
+      "board": {
+        "width": 533,
+        "height": 533,
+        "top": 143.4,
+        "bottom": 676.4,
+        "left": 245.5,
+        "right": 778.5
+      },
+      "singleCellPx": 35.53,
+      "topPods": {
+        "width": 533,
+        "height": 84,
+        "top": 44,
+        "bottom": 128,
+        "left": 245.5,
+        "right": 778.5
+      },
+      "bottomPods": {
+        "width": 533,
+        "height": 84,
+        "top": 691.7,
+        "bottom": 775.7,
+        "left": 245.5,
+        "right": 778.5
+      },
+      "footer": {
+        "width": 560,
+        "height": 28,
+        "top": 775.7,
+        "bottom": 803.7,
+        "left": 232,
+        "right": 792
+      },
+      "footerClippedBelowViewport": true,
+      "touchTargets": {
+        "topbarIconBtnPx": "34x34",
+        "fullscreenBtnPx": "30x30",
+        "diceBoxPx": "84x84",
+        "yardSlotBtnPx": "54x54"
+      }
+    },
+    {
+      "category": "Laptop",
+      "viewport": "1366x768",
+      "screenshotFile": "audit/evidence/screenshots/14-vp-1366x768-game.png",
+      "viewportWidth": 1366,
+      "viewportHeight": 768,
+      "docScrollWidth": 1366,
+      "docScrollHeight": 812,
+      "hasHorizontalOverflow": false,
+      "hasVerticalOverflow": true,
+      "verticalOverflowPx": 44,
+      "board": {
+        "width": 533,
+        "height": 533,
+        "top": 143.4,
+        "bottom": 676.4,
+        "left": 416.5,
+        "right": 949.5
+      },
+      "singleCellPx": 35.53,
+      "topPods": {
+        "width": 533,
+        "height": 84,
+        "top": 44,
+        "bottom": 128,
+        "left": 416.5,
+        "right": 949.5
+      },
+      "bottomPods": {
+        "width": 533,
+        "height": 84,
+        "top": 691.7,
+        "bottom": 775.7,
+        "left": 416.5,
+        "right": 949.5
+      },
+      "footer": {
+        "width": 560,
+        "height": 28,
+        "top": 775.7,
+        "bottom": 803.7,
+        "left": 403,
+        "right": 963
+      },
+      "footerClippedBelowViewport": true,
+      "touchTargets": {
+        "topbarIconBtnPx": "34x34",
+        "fullscreenBtnPx": "30x30",
+        "diceBoxPx": "84x84",
+        "yardSlotBtnPx": "54x54"
+      }
+    },
+    {
+      "category": "Full HD desktop",
+      "viewport": "1920x1080",
+      "screenshotFile": "audit/evidence/screenshots/15-vp-1920x1080-game.png",
+      "viewportWidth": 1920,
+      "viewportHeight": 1080,
+      "docScrollWidth": 1920,
+      "docScrollHeight": 1080,
+      "hasHorizontalOverflow": false,
+      "hasVerticalOverflow": false,
+      "verticalOverflowPx": 0,
+      "board": {
+        "width": 560,
+        "height": 560,
+        "top": 264,
+        "bottom": 824,
+        "left": 680,
+        "right": 1240
+      },
+      "singleCellPx": 37.33,
+      "topPods": {
+        "width": 560,
+        "height": 84,
+        "top": 164,
+        "bottom": 248,
+        "left": 680,
+        "right": 1240
+      },
+      "bottomPods": {
+        "width": 560,
+        "height": 84,
+        "top": 840,
+        "bottom": 924,
+        "left": 680,
+        "right": 1240
+      },
+      "footer": {
+        "width": 560,
+        "height": 28,
+        "top": 1044,
+        "bottom": 1072,
+        "left": 680,
+        "right": 1240
+      },
+      "footerClippedBelowViewport": false,
+      "touchTargets": {
+        "topbarIconBtnPx": "34x34",
+        "fullscreenBtnPx": "30x30",
+        "diceBoxPx": "84x84",
+        "yardSlotBtnPx": "56.8x56.8"
+      }
+    },
+    {
+      "category": "Large desktop",
+      "viewport": "2560x1440",
+      "screenshotFile": "audit/evidence/screenshots/16-vp-2560x1440-game.png",
+      "viewportWidth": 2560,
+      "viewportHeight": 1440,
+      "docScrollWidth": 2560,
+      "docScrollHeight": 1440,
+      "hasHorizontalOverflow": false,
+      "hasVerticalOverflow": false,
+      "verticalOverflowPx": 0,
+      "board": {
+        "width": 560,
+        "height": 560,
+        "top": 444,
+        "bottom": 1004,
+        "left": 1000,
+        "right": 1560
+      },
+      "singleCellPx": 37.33,
+      "topPods": {
+        "width": 560,
+        "height": 84,
+        "top": 344,
+        "bottom": 428,
+        "left": 1000,
+        "right": 1560
+      },
+      "bottomPods": {
+        "width": 560,
+        "height": 84,
+        "top": 1020,
+        "bottom": 1104,
+        "left": 1000,
+        "right": 1560
+      },
+      "footer": {
+        "width": 560,
+        "height": 28,
+        "top": 1404,
+        "bottom": 1432,
+        "left": 1000,
+        "right": 1560
+      },
+      "footerClippedBelowViewport": false,
+      "touchTargets": {
+        "topbarIconBtnPx": "34x34",
+        "fullscreenBtnPx": "30x30",
+        "diceBoxPx": "84x84",
+        "yardSlotBtnPx": "56.8x56.8"
+      }
+    }
+  ],
+  "modalAccessibility": {
+    "initialFocusMovedInsideModal": false,
+    "initialActiveElementTag": "BUTTON",
+    "rulesModalClosesOnEscape": false,
+    "focusTrappedInsideModal": false,
+    "winnerModalClosesOnEscape": false,
+    "focusOutlineOnPrimaryBtn": "rgb(16, 16, 16) auto 1px"
+  },
+  "contrastAudit": {
+    "homeLightEyebrow": {
+      "text": "ROLL • RACE • REUNITE",
+      "color": "rgb(100, 116, 139)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "11px",
+      "contrastRatio": 4.5,
+      "wcagAANormalText4_5": true
+    },
+    "homeLightSubtitle": {
+      "text": "Your table is waiting. Bring everyone to",
+      "color": "rgb(100, 116, 139)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "17px",
+      "contrastRatio": 4.27,
+      "wcagAANormalText4_5": false
+    },
+    "homePrimaryButton": {
+      "color": "rgb(255, 255, 255)",
+      "backgroundColor": "rgb(38, 114, 232)",
+      "contrastRatio": 4.51,
+      "wcagAANormalText4_5": true
+    },
+    "homeDarkEyebrow": {
+      "color": "rgb(169, 184, 203)",
+      "backgroundColor": "rgb(20, 31, 52)",
+      "contrastRatio": 8.16,
+      "wcagAANormalText4_5": true
+    },
+    "setupAdvantageNotice": {
+      "color": "rgb(85, 59, 19)",
+      "backgroundColor": "rgb(255, 247, 231)",
+      "contrastRatio": 9.75,
+      "wcagAANormalText4_5": true
+    }
+  },
+  "saveAndExitFlow": {
+    "savedDataExistsInLocalStorage": true,
+    "visibleButtonsOnHome": [
+      "♪",
+      "⚙",
+      "♟ Play Offline",
+      "♧ Play With Friends Local multiplayer",
+      "✦ Play vs Computer",
+      "How to Play",
+      "Game Settings"
+    ],
+    "hasContinueOrResumeButton": false,
+    "restoredDirectToGameOnReload": true
+  }
+}

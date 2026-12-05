@@ -1,0 +1,114 @@
+[
+  {
+    "edition": "personal",
+    "signing": "DEBUG_SIGNED",
+    "requested": [
+      "android.permission.VIBRATE",
+      "com.smvmsoftware.ludoarena.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+    ],
+    "components": [
+      {
+        "type": "activity",
+        "name": "com.smvmsoftware.ludoarena.MainActivity",
+        "exported": true,
+        "permission": null
+      },
+      {
+        "type": "provider",
+        "name": "androidx.startup.InitializationProvider",
+        "exported": false,
+        "permission": null
+      },
+      {
+        "type": "receiver",
+        "name": "androidx.profileinstaller.ProfileInstallReceiver",
+        "exported": true,
+        "permission": "android.permission.DUMP"
+      }
+    ]
+  },
+  {
+    "edition": "personal",
+    "signing": "UNSIGNED",
+    "requested": [
+      "android.permission.VIBRATE",
+      "com.smvmsoftware.ludoarena.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+    ],
+    "components": [
+      {
+        "type": "activity",
+        "name": "com.smvmsoftware.ludoarena.MainActivity",
+        "exported": true,
+        "permission": null
+      },
+      {
+        "type": "provider",
+        "name": "androidx.startup.InitializationProvider",
+        "exported": false,
+        "permission": null
+      },
+      {
+        "type": "receiver",
+        "name": "androidx.profileinstaller.ProfileInstallReceiver",
+        "exported": true,
+        "permission": "android.permission.DUMP"
+      }
+    ]
+  },
+  {
+    "edition": "commercial",
+    "signing": "DEBUG_SIGNED",
+    "requested": [
+      "android.permission.VIBRATE",
+      "com.smvmsoftware.ludoarena.commercial.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+    ],
+    "components": [
+      {
+        "type": "activity",
+        "name": "com.smvmsoftware.ludoarena.MainActivity",
+        "exported": true,
+        "permission": null
+      },
+      {
+        "type": "provider",
+        "name": "androidx.startup.InitializationProvider",
+        "exported": false,
+        "permission": null
+      },
+      {
+        "type": "receiver",
+        "name": "androidx.profileinstaller.ProfileInstallReceiver",
+        "exported": true,
+        "permission": "android.permission.DUMP"
+      }
+    ]
+  },
+  {
+    "edition": "commercial",
+    "signing": "UNSIGNED",
+    "requested": [
+      "android.permission.VIBRATE",
+      "com.smvmsoftware.ludoarena.commercial.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+    ],
+    "components": [
+      {
+        "type": "activity",
+        "name": "com.smvmsoftware.ludoarena.MainActivity",
+        "exported": true,
+        "permission": null
+      },
+      {
+        "type": "provider",
+        "name": "androidx.startup.InitializationProvider",
+        "exported": false,
+        "permission": null
+      },
+      {
+        "type": "receiver",
+        "name": "androidx.profileinstaller.ProfileInstallReceiver",
+        "exported": true,
+        "permission": "android.permission.DUMP"
+      }
+    ]
+  }
+]

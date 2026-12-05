@@ -1,0 +1,7 @@
+﻿{
+    "edition":  "commercial",
+    "manifestEntry":  "base/manifest/AndroidManifest.xml",
+    "applicationId":  "com.smvmsoftware.ludoarena.commercial",
+    "unsigned":  true,
+    "sha256":  "80642cf1b384a7f32369173d3ef582640ec9e934b60d21a6f2a756089cc19518"
+}

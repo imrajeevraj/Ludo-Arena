@@ -1,0 +1,28 @@
+[
+  {
+    "phase": "computer decision",
+    "method": "decideSync",
+    "diskPhase": "SELECTING_TOKEN",
+    "recoveredPhase": "WAITING_FOR_ROLL",
+    "sameSession": true,
+    "stats": {
+      "totalRolls": 1,
+      "totalMoves": 1,
+      "totalCaptures": 0,
+      "totalSixes": 0
+    }
+  },
+  {
+    "phase": "save and exit",
+    "method": "backHome",
+    "diskPhase": "SELECTING_TOKEN",
+    "recoveredPhase": "SELECTING_TOKEN",
+    "sameSession": true,
+    "stats": {
+      "totalRolls": 0,
+      "totalMoves": 0,
+      "totalCaptures": 0,
+      "totalSixes": 0
+    }
+  }
+]

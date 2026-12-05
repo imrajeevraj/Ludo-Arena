@@ -1,0 +1,3751 @@
+{
+  "status": "FAIL",
+  "baseline": [
+    {
+      "board": 4,
+      "case": "idle-board",
+      "speed": null,
+      "stage": "window",
+      "frame": {
+        "samples": 31,
+        "p50Ms": 33.30000000000018,
+        "p95Ms": 50.100000000000364,
+        "p99Ms": 50.100000000000364,
+        "maximumMs": 50.100000000000364
+      },
+      "scheduler": {
+        "samples": 0,
+        "p50Ms": null,
+        "p95Ms": null,
+        "p99Ms": null,
+        "maximumMs": null
+      },
+      "estimatedDropRatio": 0.515625,
+      "durationMs": null,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 4,
+      "case": "six-step",
+      "speed": "relaxed",
+      "stage": "dice",
+      "frame": {
+        "samples": 41,
+        "p50Ms": 33.30000000000018,
+        "p95Ms": 66.59999999999945,
+        "p99Ms": 83.40000000000055,
+        "maximumMs": 83.40000000000055
+      },
+      "scheduler": {
+        "samples": 35,
+        "p50Ms": 0.3999999985098839,
+        "p95Ms": 8.699999999254942,
+        "p99Ms": 24.5,
+        "maximumMs": 24.5
+      },
+      "estimatedDropRatio": 0.5287356321839081,
+      "durationMs": 1469,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 4,
+      "case": "six-step",
+      "speed": "relaxed",
+      "stage": "forward",
+      "frame": {
+        "samples": 39,
+        "p50Ms": 33.399999999999636,
+        "p95Ms": 66.69999999999982,
+        "p99Ms": 66.70000000000073,
+        "maximumMs": 66.70000000000073
+      },
+      "scheduler": {
+        "samples": 39,
+        "p50Ms": 0.29999999701976776,
+        "p95Ms": 6,
+        "p99Ms": 8.899999998509884,
+        "maximumMs": 8.899999998509884
+      },
+      "estimatedDropRatio": 0.5568181818181818,
+      "durationMs": 1394.699999999255,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 4,
+      "case": "six-step",
+      "speed": "relaxed",
+      "stage": "window",
+      "frame": {
+        "samples": 89,
+        "p50Ms": 33.399999999999636,
+        "p95Ms": 66.69999999999982,
+        "p99Ms": 83.40000000000055,
+        "maximumMs": 83.40000000000055
+      },
+      "scheduler": {
+        "samples": 78,
+        "p50Ms": 0.30000000074505806,
+        "p95Ms": 6.699999999254942,
+        "p99Ms": 24.5,
+        "maximumMs": 24.5
+      },
+      "estimatedDropRatio": 0.555,
+      "durationMs": null,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 4,
+      "case": "reverse",
+      "speed": "relaxed",
+      "stage": "dice",
+      "frame": {
+        "samples": 38,
+        "p50Ms": 33.30000000000018,
+        "p95Ms": 66.69999999999982,
+        "p99Ms": 66.70000000000027,
+        "maximumMs": 66.70000000000027
+      },
+      "scheduler": {
+        "samples": 35,
+        "p50Ms": 0.30000000074505806,
+        "p95Ms": 2.800000000745058,
+        "p99Ms": 4.199999999254942,
+        "maximumMs": 4.199999999254942
+      },
+      "estimatedDropRatio": 0.5421686746987951,
+      "durationMs": 1366.2000000029802,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 4,
+      "case": "reverse",
+      "speed": "relaxed",
+      "stage": "forward",
+      "frame": {
+        "samples": 34,
+        "p50Ms": 33.30000000000018,
+        "p95Ms": 66.80000000000018,
+        "p99Ms": 83.29999999999927,
+        "maximumMs": 83.29999999999927
+      },
+      "scheduler": {
+        "samples": 34,
+        "p50Ms": 0.19999999925494194,
+        "p95Ms": 2,
+        "p99Ms": 4.900000002235174,
+        "maximumMs": 4.900000002235174
+      },
+      "estimatedDropRatio": 0.5466666666666666,
+      "durationMs": 1222,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 4,
+      "case": "reverse",
+      "speed": "relaxed",
+      "stage": "reverse",
+      "frame": {
+        "samples": 16,
+        "p50Ms": 33.30000000000018,
+        "p95Ms": 66.80000000000018,
+        "p99Ms": 66.80000000000018,
+        "maximumMs": 66.80000000000018
+      },
+      "scheduler": {
+        "samples": 16,
+        "p50Ms": 0.19999999925494194,
+        "p95Ms": 0.6999999992549419,
+        "p99Ms": 0.6999999992549419,
+        "maximumMs": 0.6999999992549419
+      },
+      "estimatedDropRatio": 0.5555555555555556,
+      "durationMs": 555.5,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 4,
+      "case": "reverse",
+      "speed": "relaxed",
+      "stage": "window",
+      "frame": {
+        "samples": 96,
+        "p50Ms": 33.30000000000018,
+        "p95Ms": 66.69999999999982,
+        "p99Ms": 83.29999999999927,
+        "maximumMs": 83.29999999999927
+      },
+      "scheduler": {
+        "samples": 86,
+        "p50Ms": 0.20000000298023224,
+        "p95Ms": 2,
+        "p99Ms": 4.900000002235174,
+        "maximumMs": 4.900000002235174
+      },
+      "estimatedDropRatio": 0.5471698113207547,
+      "durationMs": null,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 4,
+      "case": "reverse",
+      "speed": "relaxed",
+      "stage": "dice",
+      "frame": {
+        "samples": 38,
+        "p50Ms": 33.40000000000009,
+        "p95Ms": 66.59999999999991,
+        "p99Ms": 100,
+        "maximumMs": 100
+      },
+      "scheduler": {
+        "samples": 35,
+        "p50Ms": 0.29999999701976776,
+        "p95Ms": 1.699999999254942,
+        "p99Ms": 2.5,
+        "maximumMs": 2.5
+      },
+      "estimatedDropRatio": 0.5581395348837209,
+      "durationMs": 1404.5,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 4,
+      "case": "reverse",
+      "speed": "relaxed",
+      "stage": "forward",
+      "frame": {
+        "samples": 33,
+        "p50Ms": 33.399999999999636,
+        "p95Ms": 66.69999999999982,
+        "p99Ms": 66.69999999999982,
+        "maximumMs": 66.69999999999982
+      },
+      "scheduler": {
+        "samples": 33,
+        "p50Ms": 0.20000000298023224,
+        "p95Ms": 2,
+        "p99Ms": 5.400000002235174,
+        "maximumMs": 5.400000002235174
+      },
+      "estimatedDropRatio": 0.5352112676056338,
+      "durationMs": 1201.5,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 4,
+      "case": "reverse",
+      "speed": "relaxed",
+      "stage": "reverse",
+      "frame": {
+        "samples": 59,
+        "p50Ms": 33.400000000000546,
+        "p95Ms": 66.60000000000036,
+        "p99Ms": 66.69999999999982,
+        "maximumMs": 66.69999999999982
+      },
+      "scheduler": {
+        "samples": 59,
+        "p50Ms": 0.10000000149011612,
+        "p95Ms": 1.199999999254942,
+        "p99Ms": 2.300000000745058,
+        "maximumMs": 2.300000000745058
+      },
+      "estimatedDropRatio": 0.562962962962963,
+      "durationMs": 2225.89999999851,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 4,
+      "case": "reverse",
+      "speed": "relaxed",
+      "stage": "simultaneousReverse",
+      "frame": {
+        "samples": 59,
+        "p50Ms": 33.400000000000546,
+        "p95Ms": 66.60000000000036,
+        "p99Ms": 66.69999999999982,
+        "maximumMs": 66.69999999999982
+      },
+      "scheduler": {
+        "samples": 59,
+        "p50Ms": 0.10000000149011612,
+        "p95Ms": 1.199999999254942,
+        "p99Ms": 2.300000000745058,
+        "maximumMs": 2.300000000745058
+      },
+      "estimatedDropRatio": 0.562962962962963,
+      "durationMs": 2225.89999999851,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 4,
+      "case": "reverse",
+      "speed": "relaxed",
+      "stage": "window",
+      "frame": {
+        "samples": 134,
+        "p50Ms": 33.399999999999636,
+        "p95Ms": 66.59999999999991,
+        "p99Ms": 66.69999999999982,
+        "maximumMs": 100
+      },
+      "scheduler": {
+        "samples": 128,
+        "p50Ms": 0.19999999925494194,
+        "p95Ms": 1.199999999254942,
+        "p99Ms": 2.5,
+        "maximumMs": 5.400000002235174
+      },
+      "estimatedDropRatio": 0.5562913907284768,
+      "durationMs": null,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 4,
+      "case": "home",
+      "speed": "relaxed",
+      "stage": "dice",
+      "frame": {
+        "samples": 42,
+        "p50Ms": 33.399999999999636,
+        "p95Ms": 66.69999999999982,
+        "p99Ms": 66.69999999999982,
+        "maximumMs": 66.69999999999982
+      },
+      "scheduler": {
+        "samples": 34,
+        "p50Ms": 0.19999999925494194,
+        "p95Ms": 1.300000000745058,
+        "p99Ms": 1.300000000745058,
+        "maximumMs": 1.300000000745058
+      },
+      "estimatedDropRatio": 0.5434782608695652,
+      "durationMs": 1510.300000000745,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 4,
+      "case": "home",
+      "speed": "relaxed",
+      "stage": "forward",
+      "frame": {
+        "samples": 10,
+        "p50Ms": 33.30000000000018,
+        "p95Ms": 100,
+        "p99Ms": 100,
+        "maximumMs": 100
+      },
+      "scheduler": {
+        "samples": 10,
+        "p50Ms": 0.4000000022351742,
+        "p95Ms": 6.400000002235174,
+        "p99Ms": 6.400000002235174,
+        "maximumMs": 6.400000002235174
+      },
+      "estimatedDropRatio": 0.6,
+      "durationMs": 420.19999999925494,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 4,
+      "case": "home",
+      "speed": "relaxed",
+      "stage": "home",
+      "frame": {
+        "samples": 20,
+        "p50Ms": 33.30000000000018,
+        "p95Ms": 83.30000000000018,
+        "p99Ms": 99.90000000000055,
+        "maximumMs": 99.90000000000055
+      },
+      "scheduler": {
+        "samples": 20,
+        "p50Ms": 0.10000000149011612,
+        "p95Ms": 0.6999999992549419,
+        "p99Ms": 6.400000002235174,
+        "maximumMs": 6.400000002235174
+      },
+      "estimatedDropRatio": 0.5652173913043478,
+      "durationMs": 785.5999999977648,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 4,
+      "case": "home",
+      "speed": "relaxed",
+      "stage": "window",
+      "frame": {
+        "samples": 75,
+        "p50Ms": 33.399999999999636,
+        "p95Ms": 66.69999999999982,
+        "p99Ms": 100,
+        "maximumMs": 100
+      },
+      "scheduler": {
+        "samples": 61,
+        "p50Ms": 0.19999999925494194,
+        "p95Ms": 1.300000000745058,
+        "p99Ms": 6.400000002235174,
+        "maximumMs": 6.400000002235174
+      },
+      "estimatedDropRatio": 0.5664739884393064,
+      "durationMs": null,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 4,
+      "case": "rank",
+      "speed": "relaxed",
+      "stage": "dice",
+      "frame": {
+        "samples": 35,
+        "p50Ms": 33.399999999999636,
+        "p95Ms": 83.30000000000018,
+        "p99Ms": 83.30000000000018,
+        "maximumMs": 83.30000000000018
+      },
+      "scheduler": {
+        "samples": 33,
+        "p50Ms": 0.30000000074505806,
+        "p95Ms": 1.800000000745058,
+        "p99Ms": 2,
+        "maximumMs": 2
+      },
+      "estimatedDropRatio": 0.573170731707317,
+      "durationMs": 1316.699999999255,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 4,
+      "case": "rank",
+      "speed": "relaxed",
+      "stage": "forward",
+      "frame": {
+        "samples": 9,
+        "p50Ms": 49.900000000000546,
+        "p95Ms": 66.69999999999982,
+        "p99Ms": 66.69999999999982,
+        "maximumMs": 66.69999999999982
+      },
+      "scheduler": {
+        "samples": 9,
+        "p50Ms": 0.6999999992549419,
+        "p95Ms": 13.100000001490116,
+        "p99Ms": 13.100000001490116,
+        "maximumMs": 13.100000001490116
+      },
+      "estimatedDropRatio": 0.6086956521739131,
+      "durationMs": 385.80000000074506,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 4,
+      "case": "rank",
+      "speed": "relaxed",
+      "stage": "home",
+      "frame": {
+        "samples": 12,
+        "p50Ms": 50,
+        "p95Ms": 233.39999999999964,
+        "p99Ms": 233.39999999999964,
+        "maximumMs": 233.39999999999964
+      },
+      "scheduler": {
+        "samples": 12,
+        "p50Ms": 0.19999999925494194,
+        "p95Ms": 8.900000002235174,
+        "p99Ms": 8.900000002235174,
+        "maximumMs": 8.900000002235174
+      },
+      "estimatedDropRatio": 0.75,
+      "durationMs": 774.6000000014901,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 4,
+      "case": "rank",
+      "speed": "relaxed",
+      "stage": "rank",
+      "frame": {
+        "samples": 39,
+        "p50Ms": 33.399999999999636,
+        "p95Ms": 83.30000000000018,
+        "p99Ms": 233.39999999999964,
+        "maximumMs": 233.39999999999964
+      },
+      "scheduler": {
+        "samples": 39,
+        "p50Ms": 0.10000000149011612,
+        "p95Ms": 0.8999999985098839,
+        "p99Ms": 8.900000002235174,
+        "maximumMs": 8.900000002235174
+      },
+      "estimatedDropRatio": 0.6285714285714286,
+      "durationMs": 1757,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 4,
+      "case": "rank",
+      "speed": "relaxed",
+      "stage": "window",
+      "frame": {
+        "samples": 87,
+        "p50Ms": 33.399999999999636,
+        "p95Ms": 66.80000000000018,
+        "p99Ms": 233.39999999999964,
+        "maximumMs": 233.39999999999964
+      },
+      "scheduler": {
+        "samples": 81,
+        "p50Ms": 0.10000000149011612,
+        "p95Ms": 1.800000000745058,
+        "p99Ms": 13.100000001490116,
+        "maximumMs": 13.100000001490116
+      },
+      "estimatedDropRatio": 0.6027397260273972,
+      "durationMs": null,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "idle-board",
+      "speed": null,
+      "stage": "window",
+      "frame": {
+        "samples": 33,
+        "p50Ms": 33.29999999999973,
+        "p95Ms": 66.69999999999982,
+        "p99Ms": 66.70000000000027,
+        "maximumMs": 66.70000000000027
+      },
+      "scheduler": {
+        "samples": 0,
+        "p50Ms": null,
+        "p95Ms": null,
+        "p99Ms": null,
+        "maximumMs": null
+      },
+      "estimatedDropRatio": 0.5,
+      "durationMs": null,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "six-step",
+      "speed": "fast",
+      "stage": "dice",
+      "frame": {
+        "samples": 22,
+        "p50Ms": 33.40000000000009,
+        "p95Ms": 66.70000000000027,
+        "p99Ms": 66.70000000000027,
+        "maximumMs": 66.70000000000027
+      },
+      "scheduler": {
+        "samples": 18,
+        "p50Ms": 0.20000000298023224,
+        "p95Ms": 1.699999999254942,
+        "p99Ms": 1.699999999254942,
+        "maximumMs": 1.699999999254942
+      },
+      "estimatedDropRatio": 0.56,
+      "durationMs": 847.5,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "six-step",
+      "speed": "fast",
+      "stage": "forward",
+      "frame": {
+        "samples": 20,
+        "p50Ms": 33.399999999999636,
+        "p95Ms": 66.59999999999945,
+        "p99Ms": 66.59999999999991,
+        "maximumMs": 66.59999999999991
+      },
+      "scheduler": {
+        "samples": 20,
+        "p50Ms": 0.5999999977648258,
+        "p95Ms": 3.800000000745058,
+        "p99Ms": 8.399999998509884,
+        "maximumMs": 8.399999998509884
+      },
+      "estimatedDropRatio": 0.5833333333333334,
+      "durationMs": 758.1999999992549,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "six-step",
+      "speed": "fast",
+      "stage": "window",
+      "frame": {
+        "samples": 55,
+        "p50Ms": 33.30000000000018,
+        "p95Ms": 66.69999999999982,
+        "p99Ms": 66.70000000000027,
+        "maximumMs": 66.70000000000027
+      },
+      "scheduler": {
+        "samples": 44,
+        "p50Ms": 0.20000000298023224,
+        "p95Ms": 3,
+        "p99Ms": 8.399999998509884,
+        "maximumMs": 8.399999998509884
+      },
+      "estimatedDropRatio": 0.5564516129032258,
+      "durationMs": null,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "six-step",
+      "speed": "normal",
+      "stage": "dice",
+      "frame": {
+        "samples": 29,
+        "p50Ms": 33.30000000000018,
+        "p95Ms": 66.69999999999982,
+        "p99Ms": 66.70000000000027,
+        "maximumMs": 66.70000000000027
+      },
+      "scheduler": {
+        "samples": 26,
+        "p50Ms": 0.29999999701976776,
+        "p95Ms": 2.5,
+        "p99Ms": 4.399999998509884,
+        "maximumMs": 4.399999998509884
+      },
+      "estimatedDropRatio": 0.532258064516129,
+      "durationMs": 972.5999999977648,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "six-step",
+      "speed": "normal",
+      "stage": "forward",
+      "frame": {
+        "samples": 24,
+        "p50Ms": 33.30000000000018,
+        "p95Ms": 66.69999999999982,
+        "p99Ms": 150,
+        "maximumMs": 150
+      },
+      "scheduler": {
+        "samples": 24,
+        "p50Ms": 0.30000000074505806,
+        "p95Ms": 1.699999999254942,
+        "p99Ms": 3.2000000029802322,
+        "maximumMs": 3.2000000029802322
+      },
+      "estimatedDropRatio": 0.6,
+      "durationMs": 966.8999999985099,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "six-step",
+      "speed": "normal",
+      "stage": "window",
+      "frame": {
+        "samples": 66,
+        "p50Ms": 33.30000000000018,
+        "p95Ms": 66.69999999999982,
+        "p99Ms": 150,
+        "maximumMs": 150
+      },
+      "scheduler": {
+        "samples": 56,
+        "p50Ms": 0.20000000298023224,
+        "p95Ms": 2.5,
+        "p99Ms": 4.399999998509884,
+        "maximumMs": 4.399999998509884
+      },
+      "estimatedDropRatio": 0.5540540540540541,
+      "durationMs": null,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "six-step",
+      "speed": "relaxed",
+      "stage": "dice",
+      "frame": {
+        "samples": 37,
+        "p50Ms": 33.30000000000018,
+        "p95Ms": 66.69999999999982,
+        "p99Ms": 66.69999999999982,
+        "maximumMs": 66.69999999999982
+      },
+      "scheduler": {
+        "samples": 35,
+        "p50Ms": 0.19999999925494194,
+        "p95Ms": 1.5,
+        "p99Ms": 2.600000001490116,
+        "maximumMs": 2.600000001490116
+      },
+      "estimatedDropRatio": 0.5375,
+      "durationMs": 1356.800000000745,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "six-step",
+      "speed": "relaxed",
+      "stage": "forward",
+      "frame": {
+        "samples": 39,
+        "p50Ms": 33.399999999999636,
+        "p95Ms": 83.30000000000018,
+        "p99Ms": 116.60000000000036,
+        "maximumMs": 116.60000000000036
+      },
+      "scheduler": {
+        "samples": 39,
+        "p50Ms": 0.19999999925494194,
+        "p95Ms": 2,
+        "p99Ms": 6.300000000745058,
+        "maximumMs": 6.300000000745058
+      },
+      "estimatedDropRatio": 0.5666666666666667,
+      "durationMs": 1420.1000000014901,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "six-step",
+      "speed": "relaxed",
+      "stage": "window",
+      "frame": {
+        "samples": 85,
+        "p50Ms": 33.399999999999636,
+        "p95Ms": 66.69999999999982,
+        "p99Ms": 116.60000000000036,
+        "maximumMs": 116.60000000000036
+      },
+      "scheduler": {
+        "samples": 78,
+        "p50Ms": 0.19999999925494194,
+        "p95Ms": 1.800000000745058,
+        "p99Ms": 6.300000000745058,
+        "maximumMs": 6.300000000745058
+      },
+      "estimatedDropRatio": 0.5572916666666666,
+      "durationMs": null,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "six-step",
+      "speed": "cinematic",
+      "stage": "dice",
+      "frame": {
+        "samples": 51,
+        "p50Ms": 33.30000000000018,
+        "p95Ms": 66.59999999999991,
+        "p99Ms": 66.70000000000027,
+        "maximumMs": 66.70000000000027
+      },
+      "scheduler": {
+        "samples": 46,
+        "p50Ms": 0.20000000298023224,
+        "p95Ms": 2.2999999970197678,
+        "p99Ms": 4.599999997764826,
+        "maximumMs": 4.599999997764826
+      },
+      "estimatedDropRatio": 0.5233644859813084,
+      "durationMs": 1786.5,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "six-step",
+      "speed": "cinematic",
+      "stage": "forward",
+      "frame": {
+        "samples": 52,
+        "p50Ms": 33.399999999999636,
+        "p95Ms": 66.69999999999982,
+        "p99Ms": 150,
+        "maximumMs": 150
+      },
+      "scheduler": {
+        "samples": 52,
+        "p50Ms": 0.20000000298023224,
+        "p95Ms": 1.5,
+        "p99Ms": 4.699999999254942,
+        "maximumMs": 4.699999999254942
+      },
+      "estimatedDropRatio": 0.5666666666666667,
+      "durationMs": 1842.5,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "six-step",
+      "speed": "cinematic",
+      "stage": "window",
+      "frame": {
+        "samples": 113,
+        "p50Ms": 33.30000000000018,
+        "p95Ms": 66.69999999999982,
+        "p99Ms": 66.80000000000018,
+        "maximumMs": 150
+      },
+      "scheduler": {
+        "samples": 101,
+        "p50Ms": 0.20000000298023224,
+        "p95Ms": 2.2999999970197678,
+        "p99Ms": 4.599999997764826,
+        "maximumMs": 4.699999999254942
+      },
+      "estimatedDropRatio": 0.5425101214574899,
+      "durationMs": null,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "six-step",
+      "speed": "reduced",
+      "stage": "dice",
+      "frame": {
+        "samples": 3,
+        "p50Ms": 33.29999999999973,
+        "p95Ms": 66.69999999999982,
+        "p99Ms": 66.69999999999982,
+        "maximumMs": 66.69999999999982
+      },
+      "scheduler": {
+        "samples": 0,
+        "p50Ms": null,
+        "p95Ms": null,
+        "p99Ms": null,
+        "maximumMs": null
+      },
+      "estimatedDropRatio": 0.5714285714285714,
+      "durationMs": 182.80000000074506,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "six-step",
+      "speed": "reduced",
+      "stage": "window",
+      "frame": {
+        "samples": 10,
+        "p50Ms": 33.40000000000009,
+        "p95Ms": 166.69999999999982,
+        "p99Ms": 166.69999999999982,
+        "maximumMs": 166.69999999999982
+      },
+      "scheduler": {
+        "samples": 0,
+        "p50Ms": null,
+        "p95Ms": null,
+        "p99Ms": null,
+        "maximumMs": null
+      },
+      "estimatedDropRatio": 0.7142857142857143,
+      "durationMs": null,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "reverse",
+      "speed": "relaxed",
+      "stage": "dice",
+      "frame": {
+        "samples": 39,
+        "p50Ms": 33.399999999999636,
+        "p95Ms": 66.69999999999982,
+        "p99Ms": 66.69999999999982,
+        "maximumMs": 66.69999999999982
+      },
+      "scheduler": {
+        "samples": 35,
+        "p50Ms": 0.30000000074505806,
+        "p95Ms": 4.699999999254942,
+        "p99Ms": 6.100000001490116,
+        "maximumMs": 6.100000001490116
+      },
+      "estimatedDropRatio": 0.5357142857142857,
+      "durationMs": 1363.0999999977648,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "reverse",
+      "speed": "relaxed",
+      "stage": "forward",
+      "frame": {
+        "samples": 10,
+        "p50Ms": 33.40000000000009,
+        "p95Ms": 66.69999999999982,
+        "p99Ms": 66.69999999999982,
+        "maximumMs": 66.69999999999982
+      },
+      "scheduler": {
+        "samples": 10,
+        "p50Ms": 0.3999999985098839,
+        "p95Ms": 2.800000000745058,
+        "p99Ms": 2.800000000745058,
+        "maximumMs": 2.800000000745058
+      },
+      "estimatedDropRatio": 0.6153846153846154,
+      "durationMs": 416.30000000074506,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "reverse",
+      "speed": "relaxed",
+      "stage": "reverse",
+      "frame": {
+        "samples": 74,
+        "p50Ms": 33.30000000000018,
+        "p95Ms": 66.69999999999982,
+        "p99Ms": 66.69999999999982,
+        "maximumMs": 66.69999999999982
+      },
+      "scheduler": {
+        "samples": 74,
+        "p50Ms": 0.19999999925494194,
+        "p95Ms": 1.2999999970197678,
+        "p99Ms": 2.5,
+        "maximumMs": 2.5
+      },
+      "estimatedDropRatio": 0.5131578947368421,
+      "durationMs": 2486.60000000149,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "reverse",
+      "speed": "relaxed",
+      "stage": "window",
+      "frame": {
+        "samples": 131,
+        "p50Ms": 33.30000000000018,
+        "p95Ms": 66.69999999999982,
+        "p99Ms": 66.69999999999982,
+        "maximumMs": 66.69999999999982
+      },
+      "scheduler": {
+        "samples": 121,
+        "p50Ms": 0.19999999925494194,
+        "p95Ms": 1.8999999985098839,
+        "p99Ms": 4.699999999254942,
+        "maximumMs": 6.100000001490116
+      },
+      "estimatedDropRatio": 0.5253623188405797,
+      "durationMs": null,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "reverse",
+      "speed": "relaxed",
+      "stage": "dice",
+      "frame": {
+        "samples": 34,
+        "p50Ms": 33.40000000000009,
+        "p95Ms": 66.70000000000027,
+        "p99Ms": 116.69999999999982,
+        "maximumMs": 116.69999999999982
+      },
+      "scheduler": {
+        "samples": 31,
+        "p50Ms": 0.20000000298023224,
+        "p95Ms": 5.899999998509884,
+        "p99Ms": 14.800000000745058,
+        "maximumMs": 14.800000000745058
+      },
+      "estimatedDropRatio": 0.6091954022988506,
+      "durationMs": 1428.2999999970198,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "reverse",
+      "speed": "relaxed",
+      "stage": "forward",
+      "frame": {
+        "samples": 8,
+        "p50Ms": 50,
+        "p95Ms": 66.69999999999982,
+        "p99Ms": 66.69999999999982,
+        "maximumMs": 66.69999999999982
+      },
+      "scheduler": {
+        "samples": 8,
+        "p50Ms": 0.20000000298023224,
+        "p95Ms": 5.199999999254942,
+        "p99Ms": 5.199999999254942,
+        "maximumMs": 5.199999999254942
+      },
+      "estimatedDropRatio": 0.6521739130434783,
+      "durationMs": 380.4000000022352,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "reverse",
+      "speed": "relaxed",
+      "stage": "reverse",
+      "frame": {
+        "samples": 66,
+        "p50Ms": 33.399999999999636,
+        "p95Ms": 66.69999999999982,
+        "p99Ms": 83.39999999999964,
+        "maximumMs": 83.39999999999964
+      },
+      "scheduler": {
+        "samples": 66,
+        "p50Ms": 0.19999999925494194,
+        "p95Ms": 0.8000000007450581,
+        "p99Ms": 1,
+        "maximumMs": 1
+      },
+      "estimatedDropRatio": 0.56,
+      "durationMs": 2490.60000000149,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "reverse",
+      "speed": "relaxed",
+      "stage": "simultaneousReverse",
+      "frame": {
+        "samples": 66,
+        "p50Ms": 33.399999999999636,
+        "p95Ms": 66.69999999999982,
+        "p99Ms": 83.39999999999964,
+        "maximumMs": 83.39999999999964
+      },
+      "scheduler": {
+        "samples": 66,
+        "p50Ms": 0.19999999925494194,
+        "p95Ms": 0.8000000007450581,
+        "p99Ms": 1,
+        "maximumMs": 1
+      },
+      "estimatedDropRatio": 0.56,
+      "durationMs": 2490.60000000149,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "reverse",
+      "speed": "relaxed",
+      "stage": "window",
+      "frame": {
+        "samples": 116,
+        "p50Ms": 33.399999999999636,
+        "p95Ms": 66.69999999999982,
+        "p99Ms": 83.39999999999964,
+        "maximumMs": 116.69999999999982
+      },
+      "scheduler": {
+        "samples": 109,
+        "p50Ms": 0.19999999925494194,
+        "p95Ms": 2.099999997764826,
+        "p99Ms": 5.899999998509884,
+        "maximumMs": 14.800000000745058
+      },
+      "estimatedDropRatio": 0.5812274368231047,
+      "durationMs": null,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "reverse",
+      "speed": "normal",
+      "stage": "dice",
+      "frame": {
+        "samples": 26,
+        "p50Ms": 33.400000000000546,
+        "p95Ms": 99.90000000000009,
+        "p99Ms": 100.09999999999991,
+        "maximumMs": 100.09999999999991
+      },
+      "scheduler": {
+        "samples": 21,
+        "p50Ms": 0.30000000074505806,
+        "p95Ms": 5.800000000745058,
+        "p99Ms": 7.099999997764826,
+        "maximumMs": 7.099999997764826
+      },
+      "estimatedDropRatio": 0.6285714285714286,
+      "durationMs": 1097.9000000022352,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "reverse",
+      "speed": "normal",
+      "stage": "forward",
+      "frame": {
+        "samples": 7,
+        "p50Ms": 50,
+        "p95Ms": 66.59999999999945,
+        "p99Ms": 66.59999999999945,
+        "maximumMs": 66.59999999999945
+      },
+      "scheduler": {
+        "samples": 7,
+        "p50Ms": 0.5,
+        "p95Ms": 4.5,
+        "p99Ms": 4.5,
+        "maximumMs": 4.5
+      },
+      "estimatedDropRatio": 0.5882352941176471,
+      "durationMs": 286.5,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "reverse",
+      "speed": "normal",
+      "stage": "reverse",
+      "frame": {
+        "samples": 49,
+        "p50Ms": 33.399999999999636,
+        "p95Ms": 66.59999999999945,
+        "p99Ms": 66.69999999999982,
+        "maximumMs": 66.69999999999982
+      },
+      "scheduler": {
+        "samples": 49,
+        "p50Ms": 0.19999999925494194,
+        "p95Ms": 1.5,
+        "p99Ms": 2.099999997764826,
+        "maximumMs": 2.099999997764826
+      },
+      "estimatedDropRatio": 0.5333333333333333,
+      "durationMs": 1680.5,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "reverse",
+      "speed": "normal",
+      "stage": "window",
+      "frame": {
+        "samples": 85,
+        "p50Ms": 33.400000000000546,
+        "p95Ms": 66.69999999999982,
+        "p99Ms": 100.09999999999991,
+        "maximumMs": 100.09999999999991
+      },
+      "scheduler": {
+        "samples": 78,
+        "p50Ms": 0.19999999925494194,
+        "p95Ms": 4,
+        "p99Ms": 7.099999997764826,
+        "maximumMs": 7.099999997764826
+      },
+      "estimatedDropRatio": 0.5707070707070707,
+      "durationMs": null,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "home",
+      "speed": "relaxed",
+      "stage": "dice",
+      "frame": {
+        "samples": 33,
+        "p50Ms": 33.40000000000009,
+        "p95Ms": 66.69999999999982,
+        "p99Ms": 66.69999999999982,
+        "maximumMs": 66.69999999999982
+      },
+      "scheduler": {
+        "samples": 31,
+        "p50Ms": 0.20000000298023224,
+        "p95Ms": 3.100000001490116,
+        "p99Ms": 5.5,
+        "maximumMs": 5.5
+      },
+      "estimatedDropRatio": 0.547945205479452,
+      "durationMs": 1208.6000000014901,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "home",
+      "speed": "relaxed",
+      "stage": "forward",
+      "frame": {
+        "samples": 9,
+        "p50Ms": 49.900000000000546,
+        "p95Ms": 66.69999999999982,
+        "p99Ms": 66.69999999999982,
+        "maximumMs": 66.69999999999982
+      },
+      "scheduler": {
+        "samples": 9,
+        "p50Ms": 0.5,
+        "p95Ms": 3.900000002235174,
+        "p99Ms": 3.900000002235174,
+        "maximumMs": 3.900000002235174
+      },
+      "estimatedDropRatio": 0.625,
+      "durationMs": 385.5,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "home",
+      "speed": "relaxed",
+      "stage": "home",
+      "frame": {
+        "samples": 20,
+        "p50Ms": 33.399999999999636,
+        "p95Ms": 66.70000000000073,
+        "p99Ms": 83.39999999999964,
+        "maximumMs": 83.39999999999964
+      },
+      "scheduler": {
+        "samples": 20,
+        "p50Ms": 0.10000000149011612,
+        "p95Ms": 0.8999999985098839,
+        "p99Ms": 1,
+        "maximumMs": 1
+      },
+      "estimatedDropRatio": 0.5652173913043478,
+      "durationMs": 778.5999999977648,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "home",
+      "speed": "relaxed",
+      "stage": "window",
+      "frame": {
+        "samples": 64,
+        "p50Ms": 33.40000000000009,
+        "p95Ms": 66.69999999999982,
+        "p99Ms": 83.39999999999964,
+        "maximumMs": 83.39999999999964
+      },
+      "scheduler": {
+        "samples": 57,
+        "p50Ms": 0.20000000298023224,
+        "p95Ms": 3.400000002235174,
+        "p99Ms": 5.5,
+        "maximumMs": 5.5
+      },
+      "estimatedDropRatio": 0.564625850340136,
+      "durationMs": null,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "rank",
+      "speed": "relaxed",
+      "stage": "dice",
+      "frame": {
+        "samples": 31,
+        "p50Ms": 49.899999999999636,
+        "p95Ms": 83.30000000000018,
+        "p99Ms": 83.30000000000018,
+        "maximumMs": 83.30000000000018
+      },
+      "scheduler": {
+        "samples": 30,
+        "p50Ms": 0.20000000298023224,
+        "p95Ms": 3,
+        "p99Ms": 3.400000002235174,
+        "maximumMs": 3.400000002235174
+      },
+      "estimatedDropRatio": 0.6025641025641025,
+      "durationMs": 1239.5,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "rank",
+      "speed": "relaxed",
+      "stage": "forward",
+      "frame": {
+        "samples": 9,
+        "p50Ms": 50,
+        "p95Ms": 83.29999999999927,
+        "p99Ms": 83.29999999999927,
+        "maximumMs": 83.29999999999927
+      },
+      "scheduler": {
+        "samples": 9,
+        "p50Ms": 0.8999999985098839,
+        "p95Ms": 4.800000000745058,
+        "p99Ms": 4.800000000745058,
+        "maximumMs": 4.800000000745058
+      },
+      "estimatedDropRatio": 0.6086956521739131,
+      "durationMs": 390.69999999925494,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "rank",
+      "speed": "relaxed",
+      "stage": "home",
+      "frame": {
+        "samples": 11,
+        "p50Ms": 50.100000000000364,
+        "p95Ms": 199.90000000000055,
+        "p99Ms": 199.90000000000055,
+        "maximumMs": 199.90000000000055
+      },
+      "scheduler": {
+        "samples": 11,
+        "p50Ms": 0.10000000149011612,
+        "p95Ms": 1,
+        "p99Ms": 1,
+        "maximumMs": 1
+      },
+      "estimatedDropRatio": 0.7659574468085106,
+      "durationMs": 767.6999999992549,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "rank",
+      "speed": "relaxed",
+      "stage": "rank",
+      "frame": {
+        "samples": 40,
+        "p50Ms": 33.399999999999636,
+        "p95Ms": 83.30000000000018,
+        "p99Ms": 199.90000000000055,
+        "maximumMs": 199.90000000000055
+      },
+      "scheduler": {
+        "samples": 40,
+        "p50Ms": 0.10000000149011612,
+        "p95Ms": 1.1000000014901161,
+        "p99Ms": 1.800000000745058,
+        "maximumMs": 1.800000000745058
+      },
+      "estimatedDropRatio": 0.6190476190476191,
+      "durationMs": 1747,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "rank",
+      "speed": "relaxed",
+      "stage": "window",
+      "frame": {
+        "samples": 85,
+        "p50Ms": 33.400000000000546,
+        "p95Ms": 83.30000000000018,
+        "p99Ms": 199.90000000000055,
+        "maximumMs": 199.90000000000055
+      },
+      "scheduler": {
+        "samples": 79,
+        "p50Ms": 0.19999999925494194,
+        "p95Ms": 2.699999999254942,
+        "p99Ms": 4.800000000745058,
+        "maximumMs": 4.800000000745058
+      },
+      "estimatedDropRatio": 0.6100917431192661,
+      "durationMs": null,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 8,
+      "case": "idle-board",
+      "speed": null,
+      "stage": "window",
+      "frame": {
+        "samples": 30,
+        "p50Ms": 33.30000000000018,
+        "p95Ms": 66.70000000000027,
+        "p99Ms": 83.30000000000018,
+        "maximumMs": 83.30000000000018
+      },
+      "scheduler": {
+        "samples": 0,
+        "p50Ms": null,
+        "p95Ms": null,
+        "p99Ms": null,
+        "maximumMs": null
+      },
+      "estimatedDropRatio": 0.5522388059701493,
+      "durationMs": null,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 8,
+      "case": "six-step",
+      "speed": "relaxed",
+      "stage": "dice",
+      "frame": {
+        "samples": 36,
+        "p50Ms": 33.399999999999636,
+        "p95Ms": 66.70000000000027,
+        "p99Ms": 83.39999999999964,
+        "maximumMs": 83.39999999999964
+      },
+      "scheduler": {
+        "samples": 33,
+        "p50Ms": 0.19999999925494194,
+        "p95Ms": 1.2999999970197678,
+        "p99Ms": 1.800000000745058,
+        "maximumMs": 1.800000000745058
+      },
+      "estimatedDropRatio": 0.5764705882352941,
+      "durationMs": 1358.199999999255,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 8,
+      "case": "six-step",
+      "speed": "relaxed",
+      "stage": "forward",
+      "frame": {
+        "samples": 35,
+        "p50Ms": 49.899999999999636,
+        "p95Ms": 66.69999999999982,
+        "p99Ms": 99.89999999999964,
+        "maximumMs": 99.89999999999964
+      },
+      "scheduler": {
+        "samples": 36,
+        "p50Ms": 0.30000000074505806,
+        "p95Ms": 8,
+        "p99Ms": 11.799999997019768,
+        "maximumMs": 11.799999997019768
+      },
+      "estimatedDropRatio": 0.5882352941176471,
+      "durationMs": 1405.8999999985099,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 8,
+      "case": "six-step",
+      "speed": "relaxed",
+      "stage": "window",
+      "frame": {
+        "samples": 82,
+        "p50Ms": 33.400000000000546,
+        "p95Ms": 66.70000000000027,
+        "p99Ms": 116.60000000000036,
+        "maximumMs": 116.60000000000036
+      },
+      "scheduler": {
+        "samples": 72,
+        "p50Ms": 0.20000000298023224,
+        "p95Ms": 2.399999998509884,
+        "p99Ms": 11.799999997019768,
+        "maximumMs": 11.799999997019768
+      },
+      "estimatedDropRatio": 0.5879396984924623,
+      "durationMs": null,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 8,
+      "case": "reverse",
+      "speed": "relaxed",
+      "stage": "dice",
+      "frame": {
+        "samples": 38,
+        "p50Ms": 33.40000000000009,
+        "p95Ms": 116.69999999999982,
+        "p99Ms": 133.30000000000018,
+        "maximumMs": 133.30000000000018
+      },
+      "scheduler": {
+        "samples": 34,
+        "p50Ms": 0.30000000074505806,
+        "p95Ms": 4.599999997764826,
+        "p99Ms": 7.100000001490116,
+        "maximumMs": 7.100000001490116
+      },
+      "estimatedDropRatio": 0.5913978494623656,
+      "durationMs": 1491.3999999985099,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 8,
+      "case": "reverse",
+      "speed": "relaxed",
+      "stage": "forward",
+      "frame": {
+        "samples": 10,
+        "p50Ms": 33.30000000000018,
+        "p95Ms": 66.70000000000073,
+        "p99Ms": 66.70000000000073,
+        "maximumMs": 66.70000000000073
+      },
+      "scheduler": {
+        "samples": 10,
+        "p50Ms": 0.19999999925494194,
+        "p95Ms": 5.699999999254942,
+        "p99Ms": 5.699999999254942,
+        "maximumMs": 5.699999999254942
+      },
+      "estimatedDropRatio": 0.5833333333333334,
+      "durationMs": 396,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 8,
+      "case": "reverse",
+      "speed": "relaxed",
+      "stage": "reverse",
+      "frame": {
+        "samples": 69,
+        "p50Ms": 33.399999999999636,
+        "p95Ms": 66.69999999999982,
+        "p99Ms": 66.69999999999982,
+        "maximumMs": 66.69999999999982
+      },
+      "scheduler": {
+        "samples": 69,
+        "p50Ms": 0.19999999925494194,
+        "p95Ms": 1,
+        "p99Ms": 2.399999998509884,
+        "maximumMs": 2.399999998509884
+      },
+      "estimatedDropRatio": 0.543046357615894,
+      "durationMs": 2521,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 8,
+      "case": "reverse",
+      "speed": "relaxed",
+      "stage": "window",
+      "frame": {
+        "samples": 122,
+        "p50Ms": 33.399999999999636,
+        "p95Ms": 66.69999999999982,
+        "p99Ms": 116.69999999999982,
+        "maximumMs": 133.30000000000018
+      },
+      "scheduler": {
+        "samples": 116,
+        "p50Ms": 0.19999999925494194,
+        "p95Ms": 2.300000000745058,
+        "p99Ms": 5.699999999254942,
+        "maximumMs": 7.100000001490116
+      },
+      "estimatedDropRatio": 0.5627240143369175,
+      "durationMs": null,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 8,
+      "case": "reverse",
+      "speed": "relaxed",
+      "stage": "dice",
+      "frame": {
+        "samples": 33,
+        "p50Ms": 33.399999999999636,
+        "p95Ms": 83.39999999999964,
+        "p99Ms": 100,
+        "maximumMs": 100
+      },
+      "scheduler": {
+        "samples": 30,
+        "p50Ms": 0.4000000022351742,
+        "p95Ms": 2.300000000745058,
+        "p99Ms": 4.700000002980232,
+        "maximumMs": 4.700000002980232
+      },
+      "estimatedDropRatio": 0.6206896551724138,
+      "durationMs": 1435.699999999255,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 8,
+      "case": "reverse",
+      "speed": "relaxed",
+      "stage": "forward",
+      "frame": {
+        "samples": 10,
+        "p50Ms": 33.30000000000018,
+        "p95Ms": 83.30000000000018,
+        "p99Ms": 83.30000000000018,
+        "maximumMs": 83.30000000000018
+      },
+      "scheduler": {
+        "samples": 10,
+        "p50Ms": 0.3999999985098839,
+        "p95Ms": 2.399999998509884,
+        "p99Ms": 2.399999998509884,
+        "maximumMs": 2.399999998509884
+      },
+      "estimatedDropRatio": 0.6,
+      "durationMs": 400.9000000022352,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 8,
+      "case": "reverse",
+      "speed": "relaxed",
+      "stage": "reverse",
+      "frame": {
+        "samples": 69,
+        "p50Ms": 33.30000000000018,
+        "p95Ms": 66.69999999999982,
+        "p99Ms": 66.79999999999927,
+        "maximumMs": 66.79999999999927
+      },
+      "scheduler": {
+        "samples": 69,
+        "p50Ms": 0.10000000149011612,
+        "p95Ms": 0.5,
+        "p99Ms": 2.400000002235174,
+        "maximumMs": 2.400000002235174
+      },
+      "estimatedDropRatio": 0.5490196078431373,
+      "durationMs": 2504.39999999851,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 8,
+      "case": "reverse",
+      "speed": "relaxed",
+      "stage": "simultaneousReverse",
+      "frame": {
+        "samples": 69,
+        "p50Ms": 33.30000000000018,
+        "p95Ms": 66.69999999999982,
+        "p99Ms": 66.79999999999927,
+        "maximumMs": 66.79999999999927
+      },
+      "scheduler": {
+        "samples": 69,
+        "p50Ms": 0.10000000149011612,
+        "p95Ms": 0.5,
+        "p99Ms": 2.400000002235174,
+        "maximumMs": 2.400000002235174
+      },
+      "estimatedDropRatio": 0.5490196078431373,
+      "durationMs": 2504.39999999851,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 8,
+      "case": "reverse",
+      "speed": "relaxed",
+      "stage": "window",
+      "frame": {
+        "samples": 120,
+        "p50Ms": 33.30000000000018,
+        "p95Ms": 66.69999999999982,
+        "p99Ms": 83.39999999999964,
+        "maximumMs": 100
+      },
+      "scheduler": {
+        "samples": 110,
+        "p50Ms": 0.19999999925494194,
+        "p95Ms": 2.199999999254942,
+        "p99Ms": 2.400000002235174,
+        "maximumMs": 4.700000002980232
+      },
+      "estimatedDropRatio": 0.5714285714285714,
+      "durationMs": null,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 8,
+      "case": "home",
+      "speed": "relaxed",
+      "stage": "dice",
+      "frame": {
+        "samples": 36,
+        "p50Ms": 33.40000000000009,
+        "p95Ms": 66.69999999999982,
+        "p99Ms": 66.79999999999973,
+        "maximumMs": 66.79999999999973
+      },
+      "scheduler": {
+        "samples": 33,
+        "p50Ms": 0.19999999925494194,
+        "p95Ms": 5.800000000745058,
+        "p99Ms": 8.400000002235174,
+        "maximumMs": 8.400000002235174
+      },
+      "estimatedDropRatio": 0.5555555555555556,
+      "durationMs": 1306.8999999985099,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 8,
+      "case": "home",
+      "speed": "relaxed",
+      "stage": "forward",
+      "frame": {
+        "samples": 9,
+        "p50Ms": 50.100000000000364,
+        "p95Ms": 66.69999999999982,
+        "p99Ms": 66.69999999999982,
+        "maximumMs": 66.69999999999982
+      },
+      "scheduler": {
+        "samples": 9,
+        "p50Ms": 0.19999999925494194,
+        "p95Ms": 3.399999998509884,
+        "p99Ms": 3.399999998509884,
+        "maximumMs": 3.399999998509884
+      },
+      "estimatedDropRatio": 0.625,
+      "durationMs": 405.80000000074506,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 8,
+      "case": "home",
+      "speed": "relaxed",
+      "stage": "home",
+      "frame": {
+        "samples": 20,
+        "p50Ms": 33.399999999999636,
+        "p95Ms": 66.69999999999982,
+        "p99Ms": 83.30000000000018,
+        "maximumMs": 83.30000000000018
+      },
+      "scheduler": {
+        "samples": 20,
+        "p50Ms": 0.10000000149011612,
+        "p95Ms": 0.4000000022351742,
+        "p99Ms": 0.4000000022351742,
+        "maximumMs": 0.4000000022351742
+      },
+      "estimatedDropRatio": 0.574468085106383,
+      "durationMs": 770.8999999985099,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 8,
+      "case": "home",
+      "speed": "relaxed",
+      "stage": "window",
+      "frame": {
+        "samples": 67,
+        "p50Ms": 33.399999999999636,
+        "p95Ms": 66.69999999999982,
+        "p99Ms": 83.30000000000018,
+        "maximumMs": 83.30000000000018
+      },
+      "scheduler": {
+        "samples": 59,
+        "p50Ms": 0.19999999925494194,
+        "p95Ms": 3.399999998509884,
+        "p99Ms": 8.400000002235174,
+        "maximumMs": 8.400000002235174
+      },
+      "estimatedDropRatio": 0.564935064935065,
+      "durationMs": null,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 8,
+      "case": "rank",
+      "speed": "relaxed",
+      "stage": "dice",
+      "frame": {
+        "samples": 36,
+        "p50Ms": 33.399999999999636,
+        "p95Ms": 66.70000000000073,
+        "p99Ms": 66.80000000000018,
+        "maximumMs": 66.80000000000018
+      },
+      "scheduler": {
+        "samples": 33,
+        "p50Ms": 0.19999999925494194,
+        "p95Ms": 2.800000000745058,
+        "p99Ms": 3.199999999254942,
+        "maximumMs": 3.199999999254942
+      },
+      "estimatedDropRatio": 0.5443037974683544,
+      "durationMs": 1313.5,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 8,
+      "case": "rank",
+      "speed": "relaxed",
+      "stage": "forward",
+      "frame": {
+        "samples": 9,
+        "p50Ms": 49.899999999999636,
+        "p95Ms": 66.69999999999982,
+        "p99Ms": 66.69999999999982,
+        "maximumMs": 66.69999999999982
+      },
+      "scheduler": {
+        "samples": 9,
+        "p50Ms": 0.4000000022351742,
+        "p95Ms": 4.799999997019768,
+        "p99Ms": 4.799999997019768,
+        "maximumMs": 4.799999997019768
+      },
+      "estimatedDropRatio": 0.6086956521739131,
+      "durationMs": 381.6000000014901,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 8,
+      "case": "rank",
+      "speed": "relaxed",
+      "stage": "home",
+      "frame": {
+        "samples": 15,
+        "p50Ms": 50,
+        "p95Ms": 133.39999999999964,
+        "p99Ms": 133.39999999999964,
+        "maximumMs": 133.39999999999964
+      },
+      "scheduler": {
+        "samples": 15,
+        "p50Ms": 0.19999999925494194,
+        "p95Ms": 2.800000000745058,
+        "p99Ms": 2.800000000745058,
+        "maximumMs": 2.800000000745058
+      },
+      "estimatedDropRatio": 0.6875,
+      "durationMs": 781.4000000022352,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 8,
+      "case": "rank",
+      "speed": "relaxed",
+      "stage": "rank",
+      "frame": {
+        "samples": 44,
+        "p50Ms": 33.30000000000018,
+        "p95Ms": 66.79999999999927,
+        "p99Ms": 133.39999999999964,
+        "maximumMs": 133.39999999999964
+      },
+      "scheduler": {
+        "samples": 44,
+        "p50Ms": 0.10000000149011612,
+        "p95Ms": 0.6999999992549419,
+        "p99Ms": 1,
+        "maximumMs": 1
+      },
+      "estimatedDropRatio": 0.5769230769230769,
+      "durationMs": 1718.8999999985099,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 8,
+      "case": "rank",
+      "speed": "relaxed",
+      "stage": "window",
+      "frame": {
+        "samples": 93,
+        "p50Ms": 33.399999999999636,
+        "p95Ms": 66.70000000000073,
+        "p99Ms": 133.39999999999964,
+        "maximumMs": 133.39999999999964
+      },
+      "scheduler": {
+        "samples": 86,
+        "p50Ms": 0.19999999925494194,
+        "p95Ms": 2.800000000745058,
+        "p99Ms": 4.799999997019768,
+        "maximumMs": 4.799999997019768
+      },
+      "estimatedDropRatio": 0.5674418604651162,
+      "durationMs": null,
+      "idleCallbacks": 0
+    }
+  ],
+  "candidate": [
+    {
+      "board": 4,
+      "case": "idle-board",
+      "speed": null,
+      "stage": "window",
+      "frame": {
+        "samples": 61,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 33.30000000000018,
+        "p99Ms": 66.70000000000027,
+        "maximumMs": 66.70000000000027
+      },
+      "scheduler": {
+        "samples": 0,
+        "p50Ms": null,
+        "p95Ms": null,
+        "p99Ms": null,
+        "maximumMs": null
+      },
+      "estimatedDropRatio": 0.11594202898550725,
+      "durationMs": null,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 4,
+      "case": "six-step",
+      "speed": "relaxed",
+      "stage": "dice",
+      "frame": {
+        "samples": 72,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 33.40000000000009,
+        "p99Ms": 49.99999999999977,
+        "maximumMs": 49.99999999999977
+      },
+      "scheduler": {
+        "samples": 61,
+        "p50Ms": 0.19999999995343387,
+        "p95Ms": 1.6000000000931323,
+        "p99Ms": 4.099999999860302,
+        "maximumMs": 4.099999999860302
+      },
+      "estimatedDropRatio": 0.12195121951219512,
+      "durationMs": 1369.1000000000931,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 4,
+      "case": "six-step",
+      "speed": "relaxed",
+      "stage": "forward",
+      "frame": {
+        "samples": 65,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 33.40000000000009,
+        "p99Ms": 149.9000000000001,
+        "maximumMs": 149.9000000000001
+      },
+      "scheduler": {
+        "samples": 65,
+        "p50Ms": 0.19999999995343387,
+        "p95Ms": 1.2000000001862645,
+        "p99Ms": 5.600000000093132,
+        "maximumMs": 5.600000000093132
+      },
+      "estimatedDropRatio": 0.23529411764705882,
+      "durationMs": 1402.6000000000931,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 4,
+      "case": "six-step",
+      "speed": "relaxed",
+      "stage": "window",
+      "frame": {
+        "samples": 156,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 33.40000000000009,
+        "p99Ms": 50,
+        "maximumMs": 149.9000000000001
+      },
+      "scheduler": {
+        "samples": 132,
+        "p50Ms": 0.19999999995343387,
+        "p95Ms": 1.3000000000465661,
+        "p99Ms": 4.099999999860302,
+        "maximumMs": 5.600000000093132
+      },
+      "estimatedDropRatio": 0.17894736842105263,
+      "durationMs": null,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 4,
+      "case": "reverse",
+      "speed": "relaxed",
+      "stage": "dice",
+      "frame": {
+        "samples": 41,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 33.30000000000018,
+        "p99Ms": 499.9000000000001,
+        "maximumMs": 499.9000000000001
+      },
+      "scheduler": {
+        "samples": 37,
+        "p50Ms": 0.19999999995343387,
+        "p95Ms": 4,
+        "p99Ms": 9.099999999860302,
+        "maximumMs": 9.099999999860302
+      },
+      "estimatedDropRatio": 0.4533333333333333,
+      "durationMs": 1262.6999999999534,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 4,
+      "case": "reverse",
+      "speed": "relaxed",
+      "stage": "forward",
+      "frame": {
+        "samples": 56,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 50,
+        "p99Ms": 533.3000000000002,
+        "maximumMs": 533.3000000000002
+      },
+      "scheduler": {
+        "samples": 56,
+        "p50Ms": 0.19999999995343387,
+        "p95Ms": 3.199999999953434,
+        "p99Ms": 4.100000000093132,
+        "maximumMs": 4.100000000093132
+      },
+      "estimatedDropRatio": 0.44554455445544555,
+      "durationMs": 1656.2000000001863,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 4,
+      "case": "reverse",
+      "speed": "relaxed",
+      "stage": "reverse",
+      "frame": {
+        "samples": 29,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 33.30000000000018,
+        "p99Ms": 33.399999999999636,
+        "maximumMs": 33.399999999999636
+      },
+      "scheduler": {
+        "samples": 30,
+        "p50Ms": 0.19999999995343387,
+        "p95Ms": 0.8999999999068677,
+        "p99Ms": 1.0999999998603016,
+        "maximumMs": 1.0999999998603016
+      },
+      "estimatedDropRatio": 0.12121212121212122,
+      "durationMs": 543.5,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 4,
+      "case": "reverse",
+      "speed": "relaxed",
+      "stage": "window",
+      "frame": {
+        "samples": 138,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 33.399999999999636,
+        "p99Ms": 499.9000000000001,
+        "maximumMs": 533.3000000000002
+      },
+      "scheduler": {
+        "samples": 123,
+        "p50Ms": 0.19999999995343387,
+        "p95Ms": 2.199999999953434,
+        "p99Ms": 4.100000000093132,
+        "maximumMs": 9.099999999860302
+      },
+      "estimatedDropRatio": 0.38392857142857145,
+      "durationMs": null,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 4,
+      "case": "reverse",
+      "speed": "relaxed",
+      "stage": "dice",
+      "frame": {
+        "samples": 72,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 33.30000000000018,
+        "p99Ms": 33.40000000000009,
+        "maximumMs": 33.40000000000009
+      },
+      "scheduler": {
+        "samples": 67,
+        "p50Ms": 0.19999999995343387,
+        "p95Ms": 1.5999999998603016,
+        "p99Ms": 3,
+        "maximumMs": 3
+      },
+      "estimatedDropRatio": 0.05263157894736842,
+      "durationMs": 1281,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 4,
+      "case": "reverse",
+      "speed": "relaxed",
+      "stage": "forward",
+      "frame": {
+        "samples": 66,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 33.30000000000018,
+        "p99Ms": 50,
+        "maximumMs": 50
+      },
+      "scheduler": {
+        "samples": 66,
+        "p50Ms": 0.19999999995343387,
+        "p95Ms": 1.4000000001396984,
+        "p99Ms": 2.800000000046566,
+        "maximumMs": 2.800000000046566
+      },
+      "estimatedDropRatio": 0.08333333333333333,
+      "durationMs": 1203,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 4,
+      "case": "reverse",
+      "speed": "relaxed",
+      "stage": "reverse",
+      "frame": {
+        "samples": 129,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 16.799999999999272,
+        "p99Ms": 33.30000000000018,
+        "maximumMs": 33.399999999999636
+      },
+      "scheduler": {
+        "samples": 129,
+        "p50Ms": 0.10000000009313226,
+        "p95Ms": 0.6999999999534339,
+        "p99Ms": 1.1000000000931323,
+        "maximumMs": 2.300000000046566
+      },
+      "estimatedDropRatio": 0.022727272727272728,
+      "durationMs": 2184,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 4,
+      "case": "reverse",
+      "speed": "relaxed",
+      "stage": "simultaneousReverse",
+      "frame": {
+        "samples": 129,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 16.799999999999272,
+        "p99Ms": 33.30000000000018,
+        "maximumMs": 33.399999999999636
+      },
+      "scheduler": {
+        "samples": 129,
+        "p50Ms": 0.10000000009313226,
+        "p95Ms": 0.6999999999534339,
+        "p99Ms": 1.1000000000931323,
+        "maximumMs": 2.300000000046566
+      },
+      "estimatedDropRatio": 0.022727272727272728,
+      "durationMs": 2184,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 4,
+      "case": "reverse",
+      "speed": "relaxed",
+      "stage": "window",
+      "frame": {
+        "samples": 274,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 33.19999999999982,
+        "p99Ms": 33.40000000000009,
+        "maximumMs": 50
+      },
+      "scheduler": {
+        "samples": 265,
+        "p50Ms": 0.19999999995343387,
+        "p95Ms": 0.8999999999068677,
+        "p99Ms": 2.800000000046566,
+        "maximumMs": 3
+      },
+      "estimatedDropRatio": 0.05190311418685121,
+      "durationMs": null,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 4,
+      "case": "home",
+      "speed": "relaxed",
+      "stage": "dice",
+      "frame": {
+        "samples": 67,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 33.30000000000018,
+        "p99Ms": 33.5,
+        "maximumMs": 33.5
+      },
+      "scheduler": {
+        "samples": 62,
+        "p50Ms": 0.20000000018626451,
+        "p95Ms": 1.4000000001396984,
+        "p99Ms": 2.2000000001862645,
+        "maximumMs": 2.2000000001862645
+      },
+      "estimatedDropRatio": 0.0945945945945946,
+      "durationMs": 1280.2999999998137,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 4,
+      "case": "home",
+      "speed": "relaxed",
+      "stage": "forward",
+      "frame": {
+        "samples": 14,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 66.79999999999927,
+        "p99Ms": 66.79999999999927,
+        "maximumMs": 66.79999999999927
+      },
+      "scheduler": {
+        "samples": 14,
+        "p50Ms": 0.20000000018626451,
+        "p95Ms": 2.2999999998137355,
+        "p99Ms": 2.2999999998137355,
+        "maximumMs": 2.2999999998137355
+      },
+      "estimatedDropRatio": 0.44,
+      "durationMs": 388.60000000009313,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 4,
+      "case": "home",
+      "speed": "relaxed",
+      "stage": "home",
+      "frame": {
+        "samples": 35,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 50,
+        "p99Ms": 66.79999999999927,
+        "maximumMs": 66.79999999999927
+      },
+      "scheduler": {
+        "samples": 35,
+        "p50Ms": 0.10000000009313226,
+        "p95Ms": 0.6999999999534339,
+        "p99Ms": 4.599999999860302,
+        "maximumMs": 4.599999999860302
+      },
+      "estimatedDropRatio": 0.2391304347826087,
+      "durationMs": 762.5999999998603,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 4,
+      "case": "home",
+      "speed": "relaxed",
+      "stage": "window",
+      "frame": {
+        "samples": 120,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 33.399999999999636,
+        "p99Ms": 50,
+        "maximumMs": 66.79999999999927
+      },
+      "scheduler": {
+        "samples": 107,
+        "p50Ms": 0.19999999995343387,
+        "p95Ms": 1.7999999998137355,
+        "p99Ms": 2.2999999998137355,
+        "maximumMs": 4.599999999860302
+      },
+      "estimatedDropRatio": 0.1780821917808219,
+      "durationMs": null,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 4,
+      "case": "rank",
+      "speed": "relaxed",
+      "stage": "dice",
+      "frame": {
+        "samples": 12,
+        "p50Ms": 33.29999999999973,
+        "p95Ms": 533.2999999999997,
+        "p99Ms": 533.2999999999997,
+        "maximumMs": 533.2999999999997
+      },
+      "scheduler": {
+        "samples": 6,
+        "p50Ms": 0.5999999998603016,
+        "p95Ms": 1,
+        "p99Ms": 1,
+        "maximumMs": 1
+      },
+      "estimatedDropRatio": 0.8481012658227848,
+      "durationMs": 1326.3000000000466,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 4,
+      "case": "rank",
+      "speed": "relaxed",
+      "stage": "forward",
+      "frame": {
+        "samples": 18,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 33.40000000000009,
+        "p99Ms": 33.40000000000009,
+        "maximumMs": 33.40000000000009
+      },
+      "scheduler": {
+        "samples": 18,
+        "p50Ms": 0.30000000004656613,
+        "p95Ms": 3.6000000000931323,
+        "p99Ms": 3.6000000000931323,
+        "maximumMs": 3.6000000000931323
+      },
+      "estimatedDropRatio": 0.25,
+      "durationMs": 413.39999999990687,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 4,
+      "case": "rank",
+      "speed": "relaxed",
+      "stage": "home",
+      "frame": {
+        "samples": 18,
+        "p50Ms": 33.30000000000018,
+        "p95Ms": 183.30000000000018,
+        "p99Ms": 183.30000000000018,
+        "maximumMs": 183.30000000000018
+      },
+      "scheduler": {
+        "samples": 18,
+        "p50Ms": 0.09999999986030161,
+        "p95Ms": 0.8000000000465661,
+        "p99Ms": 0.8000000000465661,
+        "maximumMs": 0.8000000000465661
+      },
+      "estimatedDropRatio": 0.6086956521739131,
+      "durationMs": 764.4000000001397,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 4,
+      "case": "rank",
+      "speed": "relaxed",
+      "stage": "rank",
+      "frame": {
+        "samples": 77,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 33.399999999999636,
+        "p99Ms": 183.30000000000018,
+        "maximumMs": 183.30000000000018
+      },
+      "scheduler": {
+        "samples": 77,
+        "p50Ms": 0.09999999986030161,
+        "p95Ms": 0.19999999995343387,
+        "p99Ms": 1,
+        "maximumMs": 1
+      },
+      "estimatedDropRatio": 0.27358490566037735,
+      "durationMs": 1741,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 4,
+      "case": "rank",
+      "speed": "relaxed",
+      "stage": "window",
+      "frame": {
+        "samples": 116,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 50,
+        "p99Ms": 516.7000000000003,
+        "maximumMs": 533.2999999999997
+      },
+      "scheduler": {
+        "samples": 101,
+        "p50Ms": 0.09999999986030161,
+        "p95Ms": 0.8999999999068677,
+        "p99Ms": 2.3999999999068677,
+        "maximumMs": 3.6000000000931323
+      },
+      "estimatedDropRatio": 0.4751131221719457,
+      "durationMs": null,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "idle-board",
+      "speed": null,
+      "stage": "window",
+      "frame": {
+        "samples": 66,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 16.800000000000182,
+        "p99Ms": 33.40000000000009,
+        "maximumMs": 33.40000000000009
+      },
+      "scheduler": {
+        "samples": 0,
+        "p50Ms": null,
+        "p95Ms": null,
+        "p99Ms": null,
+        "maximumMs": null
+      },
+      "estimatedDropRatio": 0.029411764705882353,
+      "durationMs": null,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "six-step",
+      "speed": "fast",
+      "stage": "dice",
+      "frame": {
+        "samples": 37,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 33.40000000000009,
+        "p99Ms": 33.40000000000009,
+        "maximumMs": 33.40000000000009
+      },
+      "scheduler": {
+        "samples": 32,
+        "p50Ms": 0.19999999995343387,
+        "p95Ms": 1.5999999998603016,
+        "p99Ms": 2.699999999953434,
+        "maximumMs": 2.699999999953434
+      },
+      "estimatedDropRatio": 0.17777777777777778,
+      "durationMs": 768.1999999999534,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "six-step",
+      "speed": "fast",
+      "stage": "forward",
+      "frame": {
+        "samples": 39,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 33.40000000000009,
+        "p99Ms": 33.40000000000009,
+        "maximumMs": 33.40000000000009
+      },
+      "scheduler": {
+        "samples": 39,
+        "p50Ms": 0.19999999995343387,
+        "p95Ms": 1.6000000000931323,
+        "p99Ms": 3.6000000000931323,
+        "maximumMs": 3.6000000000931323
+      },
+      "estimatedDropRatio": 0.1702127659574468,
+      "durationMs": 766.6999999999534,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "six-step",
+      "speed": "fast",
+      "stage": "window",
+      "frame": {
+        "samples": 95,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 33.40000000000009,
+        "p99Ms": 33.40000000000009,
+        "maximumMs": 33.40000000000009
+      },
+      "scheduler": {
+        "samples": 83,
+        "p50Ms": 0.19999999995343387,
+        "p95Ms": 1.5,
+        "p99Ms": 3.6000000000931323,
+        "maximumMs": 3.6000000000931323
+      },
+      "estimatedDropRatio": 0.17391304347826086,
+      "durationMs": null,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "six-step",
+      "speed": "normal",
+      "stage": "dice",
+      "frame": {
+        "samples": 54,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 33.29999999999973,
+        "p99Ms": 33.40000000000009,
+        "maximumMs": 33.40000000000009
+      },
+      "scheduler": {
+        "samples": 45,
+        "p50Ms": 0.19999999995343387,
+        "p95Ms": 1.5999999998603016,
+        "p99Ms": 1.8999999999068677,
+        "maximumMs": 1.8999999999068677
+      },
+      "estimatedDropRatio": 0.05263157894736842,
+      "durationMs": 932.5,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "six-step",
+      "speed": "normal",
+      "stage": "forward",
+      "frame": {
+        "samples": 46,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 33.400000000000546,
+        "p99Ms": 66.59999999999991,
+        "maximumMs": 66.59999999999991
+      },
+      "scheduler": {
+        "samples": 46,
+        "p50Ms": 0.19999999995343387,
+        "p95Ms": 0.9000000001396984,
+        "p99Ms": 3.800000000046566,
+        "maximumMs": 3.800000000046566
+      },
+      "estimatedDropRatio": 0.19298245614035087,
+      "durationMs": 946.9000000001397,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "six-step",
+      "speed": "normal",
+      "stage": "window",
+      "frame": {
+        "samples": 117,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 33.40000000000009,
+        "p99Ms": 50,
+        "maximumMs": 66.59999999999991
+      },
+      "scheduler": {
+        "samples": 100,
+        "p50Ms": 0.19999999995343387,
+        "p95Ms": 0.9000000001396984,
+        "p99Ms": 2.5,
+        "maximumMs": 3.800000000046566
+      },
+      "estimatedDropRatio": 0.145985401459854,
+      "durationMs": null,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "six-step",
+      "speed": "relaxed",
+      "stage": "dice",
+      "frame": {
+        "samples": 71,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 33.40000000000009,
+        "p99Ms": 500,
+        "maximumMs": 500
+      },
+      "scheduler": {
+        "samples": 63,
+        "p50Ms": 0.19999999995343387,
+        "p95Ms": 1.0999999998603016,
+        "p99Ms": 3.800000000046566,
+        "maximumMs": 3.800000000046566
+      },
+      "estimatedDropRatio": 0.35454545454545455,
+      "durationMs": 1837.5999999998603,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "six-step",
+      "speed": "relaxed",
+      "stage": "forward",
+      "frame": {
+        "samples": 68,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 33.399999999999636,
+        "p99Ms": 33.400000000000546,
+        "maximumMs": 33.400000000000546
+      },
+      "scheduler": {
+        "samples": 69,
+        "p50Ms": 0.19999999995343387,
+        "p95Ms": 1.1999999999534339,
+        "p99Ms": 1.3999999999068677,
+        "maximumMs": 1.3999999999068677
+      },
+      "estimatedDropRatio": 0.19047619047619047,
+      "durationMs": 1399.5,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "six-step",
+      "speed": "relaxed",
+      "stage": "window",
+      "frame": {
+        "samples": 163,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 33.40000000000009,
+        "p99Ms": 50,
+        "maximumMs": 500
+      },
+      "scheduler": {
+        "samples": 140,
+        "p50Ms": 0.19999999995343387,
+        "p95Ms": 1.1999999999534339,
+        "p99Ms": 2.0999999998603016,
+        "maximumMs": 3.800000000046566
+      },
+      "estimatedDropRatio": 0.28193832599118945,
+      "durationMs": null,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "six-step",
+      "speed": "cinematic",
+      "stage": "dice",
+      "frame": {
+        "samples": 94,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 33.40000000000009,
+        "p99Ms": 33.40000000000009,
+        "maximumMs": 33.40000000000009
+      },
+      "scheduler": {
+        "samples": 84,
+        "p50Ms": 0.19999999995343387,
+        "p95Ms": 1.8000000000465661,
+        "p99Ms": 2.3999999999068677,
+        "maximumMs": 2.3999999999068677
+      },
+      "estimatedDropRatio": 0.13761467889908258,
+      "durationMs": 1777,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "six-step",
+      "speed": "cinematic",
+      "stage": "forward",
+      "frame": {
+        "samples": 88,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 33.400000000000546,
+        "p99Ms": 49.899999999999636,
+        "maximumMs": 49.899999999999636
+      },
+      "scheduler": {
+        "samples": 88,
+        "p50Ms": 0.19999999995343387,
+        "p95Ms": 1.1000000000931323,
+        "p99Ms": 5.800000000046566,
+        "maximumMs": 5.800000000046566
+      },
+      "estimatedDropRatio": 0.2072072072072072,
+      "durationMs": 1853.8000000000466,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "six-step",
+      "speed": "cinematic",
+      "stage": "window",
+      "frame": {
+        "samples": 190,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 33.40000000000009,
+        "p99Ms": 33.5,
+        "maximumMs": 49.899999999999636
+      },
+      "scheduler": {
+        "samples": 177,
+        "p50Ms": 0.19999999995343387,
+        "p95Ms": 1.5999999998603016,
+        "p99Ms": 2.3999999999068677,
+        "maximumMs": 5.800000000046566
+      },
+      "estimatedDropRatio": 0.1810344827586207,
+      "durationMs": null,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "six-step",
+      "speed": "reduced",
+      "stage": "dice",
+      "frame": {
+        "samples": 4,
+        "p50Ms": 33.30000000000018,
+        "p95Ms": 33.399999999999636,
+        "p99Ms": 33.399999999999636,
+        "maximumMs": 33.399999999999636
+      },
+      "scheduler": {
+        "samples": 0,
+        "p50Ms": null,
+        "p95Ms": null,
+        "p99Ms": null,
+        "maximumMs": null
+      },
+      "estimatedDropRatio": 0.42857142857142855,
+      "durationMs": 138,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "six-step",
+      "speed": "reduced",
+      "stage": "window",
+      "frame": {
+        "samples": 18,
+        "p50Ms": 33.30000000000018,
+        "p95Ms": 516.7000000000003,
+        "p99Ms": 516.7000000000003,
+        "maximumMs": 516.7000000000003
+      },
+      "scheduler": {
+        "samples": 0,
+        "p50Ms": null,
+        "p95Ms": null,
+        "p99Ms": null,
+        "maximumMs": null
+      },
+      "estimatedDropRatio": 0.7428571428571429,
+      "durationMs": null,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "reverse",
+      "speed": "relaxed",
+      "stage": "dice",
+      "frame": {
+        "samples": 64,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 33.40000000000009,
+        "p99Ms": 33.40000000000009,
+        "maximumMs": 33.40000000000009
+      },
+      "scheduler": {
+        "samples": 58,
+        "p50Ms": 0.19999999995343387,
+        "p95Ms": 1.8000000000465661,
+        "p99Ms": 2.8999999999068677,
+        "maximumMs": 2.8999999999068677
+      },
+      "estimatedDropRatio": 0.189873417721519,
+      "durationMs": 1308.6999999999534,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "reverse",
+      "speed": "relaxed",
+      "stage": "forward",
+      "frame": {
+        "samples": 15,
+        "p50Ms": 16.700000000000273,
+        "p95Ms": 50.09999999999991,
+        "p99Ms": 50.09999999999991,
+        "maximumMs": 50.09999999999991
+      },
+      "scheduler": {
+        "samples": 15,
+        "p50Ms": 0.30000000004656613,
+        "p95Ms": 4.400000000139698,
+        "p99Ms": 4.400000000139698,
+        "maximumMs": 4.400000000139698
+      },
+      "estimatedDropRatio": 0.375,
+      "durationMs": 384,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "reverse",
+      "speed": "relaxed",
+      "stage": "reverse",
+      "frame": {
+        "samples": 142,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 33.29999999999927,
+        "p99Ms": 33.400000000000546,
+        "maximumMs": 50
+      },
+      "scheduler": {
+        "samples": 142,
+        "p50Ms": 0.10000000009313226,
+        "p95Ms": 0.6999999999534339,
+        "p99Ms": 1.5999999998603016,
+        "maximumMs": 1.5999999998603016
+      },
+      "estimatedDropRatio": 0.059602649006622516,
+      "durationMs": 2484.3000000000466,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "reverse",
+      "speed": "relaxed",
+      "stage": "window",
+      "frame": {
+        "samples": 229,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 33.40000000000009,
+        "p99Ms": 50,
+        "maximumMs": 50.09999999999991
+      },
+      "scheduler": {
+        "samples": 217,
+        "p50Ms": 0.10000000009313226,
+        "p95Ms": 1,
+        "p99Ms": 2.8999999999068677,
+        "maximumMs": 4.400000000139698
+      },
+      "estimatedDropRatio": 0.13257575757575757,
+      "durationMs": null,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "reverse",
+      "speed": "relaxed",
+      "stage": "dice",
+      "frame": {
+        "samples": 62,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 33.40000000000009,
+        "p99Ms": 50.09999999999991,
+        "maximumMs": 50.09999999999991
+      },
+      "scheduler": {
+        "samples": 54,
+        "p50Ms": 0.19999999995343387,
+        "p95Ms": 1,
+        "p99Ms": 4.7999999998137355,
+        "maximumMs": 4.7999999998137355
+      },
+      "estimatedDropRatio": 0.27906976744186046,
+      "durationMs": 1431.8999999999069,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "reverse",
+      "speed": "relaxed",
+      "stage": "forward",
+      "frame": {
+        "samples": 17,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 50,
+        "p99Ms": 50,
+        "maximumMs": 50
+      },
+      "scheduler": {
+        "samples": 17,
+        "p50Ms": 0.19999999995343387,
+        "p95Ms": 7.800000000046566,
+        "p99Ms": 7.800000000046566,
+        "maximumMs": 7.800000000046566
+      },
+      "estimatedDropRatio": 0.32,
+      "durationMs": 407.10000000009313,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "reverse",
+      "speed": "relaxed",
+      "stage": "reverse",
+      "frame": {
+        "samples": 147,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 16.799999999999272,
+        "p99Ms": 33.30000000000018,
+        "maximumMs": 33.399999999999636
+      },
+      "scheduler": {
+        "samples": 147,
+        "p50Ms": 0.10000000009313226,
+        "p95Ms": 1.0999999998603016,
+        "p99Ms": 3.5,
+        "maximumMs": 5.7000000001862645
+      },
+      "estimatedDropRatio": 0.013422818791946308,
+      "durationMs": 2487.5,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "reverse",
+      "speed": "relaxed",
+      "stage": "simultaneousReverse",
+      "frame": {
+        "samples": 147,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 16.799999999999272,
+        "p99Ms": 33.30000000000018,
+        "maximumMs": 33.399999999999636
+      },
+      "scheduler": {
+        "samples": 147,
+        "p50Ms": 0.10000000009313226,
+        "p95Ms": 1.0999999998603016,
+        "p99Ms": 3.5,
+        "maximumMs": 5.7000000001862645
+      },
+      "estimatedDropRatio": 0.013422818791946308,
+      "durationMs": 2487.5,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "reverse",
+      "speed": "relaxed",
+      "stage": "window",
+      "frame": {
+        "samples": 233,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 33.40000000000009,
+        "p99Ms": 50,
+        "maximumMs": 50.09999999999991
+      },
+      "scheduler": {
+        "samples": 221,
+        "p50Ms": 0.10000000009313226,
+        "p95Ms": 1,
+        "p99Ms": 4.7999999998137355,
+        "maximumMs": 7.800000000046566
+      },
+      "estimatedDropRatio": 0.13382899628252787,
+      "durationMs": null,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "reverse",
+      "speed": "normal",
+      "stage": "dice",
+      "frame": {
+        "samples": 34,
+        "p50Ms": 16.700000000000273,
+        "p95Ms": 66.59999999999991,
+        "p99Ms": 516.6999999999998,
+        "maximumMs": 516.6999999999998
+      },
+      "scheduler": {
+        "samples": 26,
+        "p50Ms": 0.30000000004656613,
+        "p95Ms": 1.5,
+        "p99Ms": 2.0999999998603016,
+        "maximumMs": 2.0999999998603016
+      },
+      "estimatedDropRatio": 0.5802469135802469,
+      "durationMs": 1317.1000000000931,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "reverse",
+      "speed": "normal",
+      "stage": "forward",
+      "frame": {
+        "samples": 8,
+        "p50Ms": 33.30000000000018,
+        "p95Ms": 50,
+        "p99Ms": 50,
+        "maximumMs": 50
+      },
+      "scheduler": {
+        "samples": 8,
+        "p50Ms": 0.30000000004656613,
+        "p95Ms": 4.199999999953434,
+        "p99Ms": 4.199999999953434,
+        "maximumMs": 4.199999999953434
+      },
+      "estimatedDropRatio": 0.5,
+      "durationMs": 244.29999999981374,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "reverse",
+      "speed": "normal",
+      "stage": "reverse",
+      "frame": {
+        "samples": 96,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 16.800000000000182,
+        "p99Ms": 33.399999999999636,
+        "maximumMs": 33.399999999999636
+      },
+      "scheduler": {
+        "samples": 96,
+        "p50Ms": 0.10000000009313226,
+        "p95Ms": 0.30000000004656613,
+        "p99Ms": 1.4000000001396984,
+        "maximumMs": 1.4000000001396984
+      },
+      "estimatedDropRatio": 0.04,
+      "durationMs": 1654.1000000000931,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "reverse",
+      "speed": "normal",
+      "stage": "window",
+      "frame": {
+        "samples": 150,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 33.399999999999636,
+        "p99Ms": 66.59999999999991,
+        "maximumMs": 516.6999999999998
+      },
+      "scheduler": {
+        "samples": 133,
+        "p50Ms": 0.10000000009313226,
+        "p95Ms": 1.3000000000465661,
+        "p99Ms": 3.9000000001396984,
+        "maximumMs": 4.199999999953434
+      },
+      "estimatedDropRatio": 0.2857142857142857,
+      "durationMs": null,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "home",
+      "speed": "relaxed",
+      "stage": "dice",
+      "frame": {
+        "samples": 64,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 33.40000000000009,
+        "p99Ms": 50,
+        "maximumMs": 50
+      },
+      "scheduler": {
+        "samples": 57,
+        "p50Ms": 0.19999999995343387,
+        "p95Ms": 1.3000000000465661,
+        "p99Ms": 2.9000000001396984,
+        "maximumMs": 2.9000000001396984
+      },
+      "estimatedDropRatio": 0.21951219512195122,
+      "durationMs": 1374.7000000001863,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "home",
+      "speed": "relaxed",
+      "stage": "forward",
+      "frame": {
+        "samples": 16,
+        "p50Ms": 16.700000000000273,
+        "p95Ms": 50,
+        "p99Ms": 50,
+        "maximumMs": 50
+      },
+      "scheduler": {
+        "samples": 16,
+        "p50Ms": 0.19999999995343387,
+        "p95Ms": 2.5,
+        "p99Ms": 2.5,
+        "maximumMs": 2.5
+      },
+      "estimatedDropRatio": 0.30434782608695654,
+      "durationMs": 384.79999999981374,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "home",
+      "speed": "relaxed",
+      "stage": "home",
+      "frame": {
+        "samples": 38,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 33.40000000000009,
+        "p99Ms": 50,
+        "maximumMs": 50
+      },
+      "scheduler": {
+        "samples": 38,
+        "p50Ms": 0.09999999986030161,
+        "p95Ms": 1.3000000000465661,
+        "p99Ms": 2.5,
+        "maximumMs": 2.5
+      },
+      "estimatedDropRatio": 0.17391304347826086,
+      "durationMs": 752.6000000000931,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "home",
+      "speed": "relaxed",
+      "stage": "window",
+      "frame": {
+        "samples": 125,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 33.40000000000009,
+        "p99Ms": 50,
+        "maximumMs": 50
+      },
+      "scheduler": {
+        "samples": 107,
+        "p50Ms": 0.10000000009313226,
+        "p95Ms": 1.3000000000465661,
+        "p99Ms": 2.5,
+        "maximumMs": 2.9000000001396984
+      },
+      "estimatedDropRatio": 0.20382165605095542,
+      "durationMs": null,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "rank",
+      "speed": "relaxed",
+      "stage": "dice",
+      "frame": {
+        "samples": 54,
+        "p50Ms": 33.29999999999973,
+        "p95Ms": 33.40000000000009,
+        "p99Ms": 66.69999999999982,
+        "maximumMs": 66.69999999999982
+      },
+      "scheduler": {
+        "samples": 44,
+        "p50Ms": 0.19999999995343387,
+        "p95Ms": 1.7000000001862645,
+        "p99Ms": 6.400000000139698,
+        "maximumMs": 6.400000000139698
+      },
+      "estimatedDropRatio": 0.38636363636363635,
+      "durationMs": 1499.3999999999069,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "rank",
+      "speed": "relaxed",
+      "stage": "forward",
+      "frame": {
+        "samples": 10,
+        "p50Ms": 33.30000000000018,
+        "p95Ms": 66.70000000000027,
+        "p99Ms": 66.70000000000027,
+        "maximumMs": 66.70000000000027
+      },
+      "scheduler": {
+        "samples": 10,
+        "p50Ms": 0.2999999998137355,
+        "p95Ms": 1.4000000001396984,
+        "p99Ms": 1.4000000001396984,
+        "maximumMs": 1.4000000001396984
+      },
+      "estimatedDropRatio": 0.5652173913043478,
+      "durationMs": 365.5,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "rank",
+      "speed": "relaxed",
+      "stage": "home",
+      "frame": {
+        "samples": 25,
+        "p50Ms": 33.29999999999927,
+        "p95Ms": 83.29999999999927,
+        "p99Ms": 83.40000000000055,
+        "maximumMs": 83.40000000000055
+      },
+      "scheduler": {
+        "samples": 25,
+        "p50Ms": 0.09999999986030161,
+        "p95Ms": 0.6999999999534339,
+        "p99Ms": 2,
+        "maximumMs": 2
+      },
+      "estimatedDropRatio": 0.46808510638297873,
+      "durationMs": 765.5,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "rank",
+      "speed": "relaxed",
+      "stage": "rank",
+      "frame": {
+        "samples": 73,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 33.5,
+        "p99Ms": 83.40000000000055,
+        "maximumMs": 83.40000000000055
+      },
+      "scheduler": {
+        "samples": 73,
+        "p50Ms": 0.09999999986030161,
+        "p95Ms": 0.39999999990686774,
+        "p99Ms": 2.4000000001396984,
+        "maximumMs": 2.4000000001396984
+      },
+      "estimatedDropRatio": 0.2980769230769231,
+      "durationMs": 1737.5,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 6,
+      "case": "rank",
+      "speed": "relaxed",
+      "stage": "window",
+      "frame": {
+        "samples": 142,
+        "p50Ms": 16.800000000000182,
+        "p95Ms": 50,
+        "p99Ms": 83.29999999999927,
+        "maximumMs": 83.40000000000055
+      },
+      "scheduler": {
+        "samples": 127,
+        "p50Ms": 0.10000000009313226,
+        "p95Ms": 1.6999999999534339,
+        "p99Ms": 2.4000000001396984,
+        "maximumMs": 6.400000000139698
+      },
+      "estimatedDropRatio": 0.36607142857142855,
+      "durationMs": null,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 8,
+      "case": "idle-board",
+      "speed": null,
+      "stage": "window",
+      "frame": {
+        "samples": 41,
+        "p50Ms": 33.30000000000018,
+        "p95Ms": 33.400000000000546,
+        "p99Ms": 50.09999999999991,
+        "maximumMs": 50.09999999999991
+      },
+      "scheduler": {
+        "samples": 0,
+        "p50Ms": null,
+        "p95Ms": null,
+        "p99Ms": null,
+        "maximumMs": null
+      },
+      "estimatedDropRatio": 0.39705882352941174,
+      "durationMs": null,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 8,
+      "case": "six-step",
+      "speed": "relaxed",
+      "stage": "dice",
+      "frame": {
+        "samples": 46,
+        "p50Ms": 33.30000000000018,
+        "p95Ms": 50.09999999999991,
+        "p99Ms": 50.09999999999991,
+        "maximumMs": 50.09999999999991
+      },
+      "scheduler": {
+        "samples": 38,
+        "p50Ms": 0.19999999995343387,
+        "p95Ms": 1.5999999998603016,
+        "p99Ms": 2.2999999998137355,
+        "maximumMs": 2.2999999998137355
+      },
+      "estimatedDropRatio": 0.4888888888888889,
+      "durationMs": 1493.0999999998603,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 8,
+      "case": "six-step",
+      "speed": "relaxed",
+      "stage": "forward",
+      "frame": {
+        "samples": 42,
+        "p50Ms": 33.30000000000018,
+        "p95Ms": 50,
+        "p99Ms": 100.09999999999991,
+        "maximumMs": 100.09999999999991
+      },
+      "scheduler": {
+        "samples": 43,
+        "p50Ms": 0.19999999995343387,
+        "p95Ms": 0.7999999998137355,
+        "p99Ms": 1.3000000000465661,
+        "maximumMs": 1.3000000000465661
+      },
+      "estimatedDropRatio": 0.5,
+      "durationMs": 1398.8000000000466,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 8,
+      "case": "six-step",
+      "speed": "relaxed",
+      "stage": "window",
+      "frame": {
+        "samples": 104,
+        "p50Ms": 33.30000000000018,
+        "p95Ms": 50,
+        "p99Ms": 50.09999999999991,
+        "maximumMs": 100.09999999999991
+      },
+      "scheduler": {
+        "samples": 86,
+        "p50Ms": 0.19999999995343387,
+        "p95Ms": 1.1999999999534339,
+        "p99Ms": 2.2999999998137355,
+        "maximumMs": 2.2999999998137355
+      },
+      "estimatedDropRatio": 0.49514563106796117,
+      "durationMs": null,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 8,
+      "case": "reverse",
+      "speed": "relaxed",
+      "stage": "dice",
+      "frame": {
+        "samples": 57,
+        "p50Ms": 16.800000000000182,
+        "p95Ms": 33.5,
+        "p99Ms": 50,
+        "maximumMs": 50
+      },
+      "scheduler": {
+        "samples": 49,
+        "p50Ms": 0.19999999995343387,
+        "p95Ms": 1.6000000000931323,
+        "p99Ms": 1.6999999999534339,
+        "maximumMs": 1.6999999999534339
+      },
+      "estimatedDropRatio": 0.3372093023255814,
+      "durationMs": 1407.0999999998603,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 8,
+      "case": "reverse",
+      "speed": "relaxed",
+      "stage": "forward",
+      "frame": {
+        "samples": 16,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 33.400000000000546,
+        "p99Ms": 33.400000000000546,
+        "maximumMs": 33.400000000000546
+      },
+      "scheduler": {
+        "samples": 16,
+        "p50Ms": 0.19999999995343387,
+        "p95Ms": 3.199999999953434,
+        "p99Ms": 3.199999999953434,
+        "maximumMs": 3.199999999953434
+      },
+      "estimatedDropRatio": 0.2727272727272727,
+      "durationMs": 393.10000000009313,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 8,
+      "case": "reverse",
+      "speed": "relaxed",
+      "stage": "reverse",
+      "frame": {
+        "samples": 125,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 33.399999999999636,
+        "p99Ms": 33.400000000000546,
+        "maximumMs": 33.400000000000546
+      },
+      "scheduler": {
+        "samples": 125,
+        "p50Ms": 0.10000000009313226,
+        "p95Ms": 0.9000000001396984,
+        "p99Ms": 2,
+        "maximumMs": 2.4000000001396984
+      },
+      "estimatedDropRatio": 0.16666666666666666,
+      "durationMs": 2486.6999999999534,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 8,
+      "case": "reverse",
+      "speed": "relaxed",
+      "stage": "window",
+      "frame": {
+        "samples": 210,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 33.40000000000009,
+        "p99Ms": 33.5,
+        "maximumMs": 50
+      },
+      "scheduler": {
+        "samples": 193,
+        "p50Ms": 0.10000000009313226,
+        "p95Ms": 1.5,
+        "p99Ms": 2.4000000001396984,
+        "maximumMs": 3.199999999953434
+      },
+      "estimatedDropRatio": 0.2391304347826087,
+      "durationMs": null,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 8,
+      "case": "reverse",
+      "speed": "relaxed",
+      "stage": "dice",
+      "frame": {
+        "samples": 56,
+        "p50Ms": 16.700000000000273,
+        "p95Ms": 33.40000000000009,
+        "p99Ms": 50,
+        "maximumMs": 50
+      },
+      "scheduler": {
+        "samples": 50,
+        "p50Ms": 0.20000000018626451,
+        "p95Ms": 2.300000000046566,
+        "p99Ms": 3.8999999999068677,
+        "maximumMs": 3.8999999999068677
+      },
+      "estimatedDropRatio": 0.3170731707317073,
+      "durationMs": 1391.6000000000931,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 8,
+      "case": "reverse",
+      "speed": "relaxed",
+      "stage": "forward",
+      "frame": {
+        "samples": 13,
+        "p50Ms": 33.30000000000018,
+        "p95Ms": 50,
+        "p99Ms": 50,
+        "maximumMs": 50
+      },
+      "scheduler": {
+        "samples": 13,
+        "p50Ms": 0.5,
+        "p95Ms": 1.8999999999068677,
+        "p99Ms": 1.8999999999068677,
+        "maximumMs": 1.8999999999068677
+      },
+      "estimatedDropRatio": 0.4583333333333333,
+      "durationMs": 372.39999999990687,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 8,
+      "case": "reverse",
+      "speed": "relaxed",
+      "stage": "reverse",
+      "frame": {
+        "samples": 120,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 33.399999999999636,
+        "p99Ms": 33.400000000000546,
+        "maximumMs": 50
+      },
+      "scheduler": {
+        "samples": 120,
+        "p50Ms": 0.19999999995343387,
+        "p95Ms": 1.1999999999534339,
+        "p99Ms": 3.5,
+        "maximumMs": 3.7999999998137355
+      },
+      "estimatedDropRatio": 0.19463087248322147,
+      "durationMs": 2484,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 8,
+      "case": "reverse",
+      "speed": "relaxed",
+      "stage": "simultaneousReverse",
+      "frame": {
+        "samples": 120,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 33.399999999999636,
+        "p99Ms": 33.400000000000546,
+        "maximumMs": 50
+      },
+      "scheduler": {
+        "samples": 120,
+        "p50Ms": 0.19999999995343387,
+        "p95Ms": 1.1999999999534339,
+        "p99Ms": 3.5,
+        "maximumMs": 3.7999999998137355
+      },
+      "estimatedDropRatio": 0.19463087248322147,
+      "durationMs": 2484,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 8,
+      "case": "reverse",
+      "speed": "relaxed",
+      "stage": "window",
+      "frame": {
+        "samples": 199,
+        "p50Ms": 16.700000000000273,
+        "p95Ms": 33.40000000000009,
+        "p99Ms": 50,
+        "maximumMs": 50
+      },
+      "scheduler": {
+        "samples": 186,
+        "p50Ms": 0.19999999995343387,
+        "p95Ms": 1.3000000000465661,
+        "p99Ms": 3.7999999998137355,
+        "maximumMs": 3.8999999999068677
+      },
+      "estimatedDropRatio": 0.26296296296296295,
+      "durationMs": null,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 8,
+      "case": "home",
+      "speed": "relaxed",
+      "stage": "dice",
+      "frame": {
+        "samples": 33,
+        "p50Ms": 16.700000000000273,
+        "p95Ms": 50,
+        "p99Ms": 516.5999999999999,
+        "maximumMs": 516.5999999999999
+      },
+      "scheduler": {
+        "samples": 28,
+        "p50Ms": 0.19999999995343387,
+        "p95Ms": 0.6999999999534339,
+        "p99Ms": 1.1000000000931323,
+        "maximumMs": 1.1000000000931323
+      },
+      "estimatedDropRatio": 0.5769230769230769,
+      "durationMs": 1297.1999999999534,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 8,
+      "case": "home",
+      "speed": "relaxed",
+      "stage": "forward",
+      "frame": {
+        "samples": 7,
+        "p50Ms": 33.30000000000018,
+        "p95Ms": 550,
+        "p99Ms": 550,
+        "maximumMs": 550
+      },
+      "scheduler": {
+        "samples": 7,
+        "p50Ms": 0.19999999995343387,
+        "p95Ms": 6.300000000046566,
+        "p99Ms": 6.300000000046566,
+        "maximumMs": 6.300000000046566
+      },
+      "estimatedDropRatio": 0.8372093023255814,
+      "durationMs": 727.0999999998603,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 8,
+      "case": "home",
+      "speed": "relaxed",
+      "stage": "home",
+      "frame": {
+        "samples": 34,
+        "p50Ms": 16.699999999999818,
+        "p95Ms": 50,
+        "p99Ms": 66.69999999999982,
+        "maximumMs": 66.69999999999982
+      },
+      "scheduler": {
+        "samples": 34,
+        "p50Ms": 0.09999999986030161,
+        "p95Ms": 0.20000000018626451,
+        "p99Ms": 0.6999999999534339,
+        "maximumMs": 0.6999999999534339
+      },
+      "estimatedDropRatio": 0.24444444444444444,
+      "durationMs": 744.7000000001863,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 8,
+      "case": "home",
+      "speed": "relaxed",
+      "stage": "window",
+      "frame": {
+        "samples": 84,
+        "p50Ms": 16.700000000000273,
+        "p95Ms": 50,
+        "p99Ms": 550,
+        "maximumMs": 550
+      },
+      "scheduler": {
+        "samples": 69,
+        "p50Ms": 0.10000000009313226,
+        "p95Ms": 1.1000000000931323,
+        "p99Ms": 6.300000000046566,
+        "maximumMs": 6.300000000046566
+      },
+      "estimatedDropRatio": 0.5980861244019139,
+      "durationMs": null,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 8,
+      "case": "rank",
+      "speed": "relaxed",
+      "stage": "dice",
+      "frame": {
+        "samples": 56,
+        "p50Ms": 33.19999999999982,
+        "p95Ms": 49.90000000000009,
+        "p99Ms": 50,
+        "maximumMs": 50
+      },
+      "scheduler": {
+        "samples": 47,
+        "p50Ms": 0.19999999995343387,
+        "p95Ms": 1.4000000001396984,
+        "p99Ms": 3.6000000000931323,
+        "maximumMs": 3.6000000000931323
+      },
+      "estimatedDropRatio": 0.36363636363636365,
+      "durationMs": 1470.1000000000931,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 8,
+      "case": "rank",
+      "speed": "relaxed",
+      "stage": "forward",
+      "frame": {
+        "samples": 13,
+        "p50Ms": 33.29999999999927,
+        "p95Ms": 50,
+        "p99Ms": 50,
+        "maximumMs": 50
+      },
+      "scheduler": {
+        "samples": 13,
+        "p50Ms": 0.19999999995343387,
+        "p95Ms": 12.600000000093132,
+        "p99Ms": 12.600000000093132,
+        "maximumMs": 12.600000000093132
+      },
+      "estimatedDropRatio": 0.43478260869565216,
+      "durationMs": 385.29999999981374,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 8,
+      "case": "rank",
+      "speed": "relaxed",
+      "stage": "home",
+      "frame": {
+        "samples": 19,
+        "p50Ms": 33.30000000000018,
+        "p95Ms": 133.29999999999927,
+        "p99Ms": 133.29999999999927,
+        "maximumMs": 133.29999999999927
+      },
+      "scheduler": {
+        "samples": 19,
+        "p50Ms": 0.10000000009313226,
+        "p95Ms": 0.9000000001396984,
+        "p99Ms": 0.9000000001396984,
+        "maximumMs": 0.9000000001396984
+      },
+      "estimatedDropRatio": 0.6122448979591837,
+      "durationMs": 789.3000000000466,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 8,
+      "case": "rank",
+      "speed": "relaxed",
+      "stage": "rank",
+      "frame": {
+        "samples": 67,
+        "p50Ms": 16.700000000000728,
+        "p95Ms": 50,
+        "p99Ms": 133.29999999999927,
+        "maximumMs": 133.29999999999927
+      },
+      "scheduler": {
+        "samples": 67,
+        "p50Ms": 0.10000000009313226,
+        "p95Ms": 0.6999999999534339,
+        "p99Ms": 0.9000000001396984,
+        "maximumMs": 0.9000000001396984
+      },
+      "estimatedDropRatio": 0.3557692307692308,
+      "durationMs": 1734.1000000000931,
+      "idleCallbacks": 0
+    },
+    {
+      "board": 8,
+      "case": "rank",
+      "speed": "relaxed",
+      "stage": "window",
+      "frame": {
+        "samples": 142,
+        "p50Ms": 16.700000000000728,
+        "p95Ms": 50,
+        "p99Ms": 116.70000000000073,
+        "maximumMs": 133.29999999999927
+      },
+      "scheduler": {
+        "samples": 127,
+        "p50Ms": 0.10000000009313226,
+        "p95Ms": 0.9000000001396984,
+        "p99Ms": 3.6000000000931323,
+        "maximumMs": 12.600000000093132
+      },
+      "estimatedDropRatio": 0.36607142857142855,
+      "durationMs": null,
+      "idleCallbacks": 0
+    }
+  ],
+  "definition": "Intervals between observed requestAnimationFrame timestamps at each animation stage. Estimated dropped refresh slots use the 60 Hz nominal period and are not independent compositor frame metrics.",
+  "rawSamples": [
+    {
+      "evidence": "evidence/performance/phase09-baseline-trace-cpu-1.json",
+      "feedbackPlaySamples": 33,
+      "totalCpuSamples": 1260
+    },
+    {
+      "evidence": "evidence/performance/phase09-baseline-trace-cpu-2.json",
+      "feedbackPlaySamples": 39,
+      "totalCpuSamples": 1198
+    },
+    {
+      "evidence": "evidence/performance/phase09-baseline-trace-cpu-3.json",
+      "feedbackPlaySamples": 34,
+      "totalCpuSamples": 1255
+    }
+  ]
+}

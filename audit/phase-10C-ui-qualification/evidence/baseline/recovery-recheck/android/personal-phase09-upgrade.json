@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "edition": "personal",
+  "applicationId": "com.smvmsoftware.ludoarena",
+  "fromSha256": "0e3ffc285e7515ab48f0ba01541b2770fe8a94f3869be2091cf9a27a645806d2",
+  "toSha256": "0e3ffc285e7515ab48f0ba01541b2770fe8a94f3869be2091cf9a27a645806d2",
+  "checkpointPreserved": true,
+  "careerPreserved": true,
+  "nativeForegroundCycles": 0,
+  "pendingRollForceStop": {
+    "face": 6,
+    "unexposedBeforeAcknowledgment": true,
+    "committedRolls": 1,
+    "committedMoves": 1,
+    "screenshot": "audit\\phase-10C-ui-qualification\\evidence\\baseline\\recovery-recheck\\android\\personal-pending-roll-preview.png"
+  },
+  "elapsedMs": 14475
+}

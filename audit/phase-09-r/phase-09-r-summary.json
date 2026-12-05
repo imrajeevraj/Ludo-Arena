@@ -1,0 +1,226 @@
+{
+  "baselineCommit": "57ce6f9db0a9221bc1320d4799d36853f6882f71",
+  "verificationCommit": "eba8e8a940a0e266a745e4f2f02392f9c518d605",
+  "artifactSourceCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
+  "originalArtifactSourceCommit": "dd0686d920fae75064a126aecfb6975325a7c0f4",
+  "runtimeSourceChanged": true,
+  "applicationTestsPassed": 274,
+  "coverage": {
+    "measured": {
+      "statements": 94.89520647437227,
+      "branches": 90.05227308728021,
+      "functions": 95.83941605839416,
+      "lines": 96.1621552929216
+    },
+    "thresholds": {
+      "historical": {
+        "statements": 92,
+        "branches": 88,
+        "functions": 90,
+        "lines": 94
+      },
+      "release": {
+        "statements": 94,
+        "branches": 90,
+        "functions": 94,
+        "lines": 95
+      }
+    },
+    "passed": {
+      "historical": true,
+      "release": true
+    }
+  },
+  "bundleBytes": {
+    "personal": 493230,
+    "commercial": 491500
+  },
+  "priorCompletedSoakModes": 5,
+  "finalCommercialOfflineSoak": {
+    "status": "FAIL",
+    "invocation": {
+      "edition": "commercial",
+      "mode": "offline",
+      "durationSeconds": 28800,
+      "startedAt": "2026-12-04T11:01:46.1244013+05:30",
+      "pid": 18600,
+      "archiveSha256": "dcabc8d1344c57e1952eda65a080fd45a4465a44e2f62e1db5558da239b789b9",
+      "manifestSha256": "3de8b8c7d0c29e4be905ea9ed00b92120fa1db51445a6beb94a8beac5c141483",
+      "sourceCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
+      "log": "dist/phase09r-commercial-offline-retry/soak.ndjson",
+      "launchMethod": "One-time Windows scheduled task with a temporary system-awake request"
+    },
+    "lastObservation": {
+      "edition": "commercial",
+      "mode": "offline",
+      "status": "FAIL",
+      "requiredMs": 28800000,
+      "elapsedMs": 11207376,
+      "timestamp": "2026-12-04T08:38:47.924Z",
+      "totals": {
+        "completedMatches": 10,
+        "restarts": 10,
+        "savedAndResumed": 167,
+        "foregrounds": 0,
+        "rolls": 12531,
+        "moves": 10356,
+        "captures": 485
+      },
+      "error": "locator.click: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Save and exit', exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" class=\"game-icon-btn\" aria-label=\"Save and exit\" _ngcontent-ng-c3707511677=\"\">←</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n"
+    },
+    "maximumHeartbeatGapMs": 101666,
+    "launcherResult": null,
+    "hostContinuity": null,
+    "activeGuard": {
+      "observedAt": "2026-12-04T12:06:32.8713564+05:30",
+      "pid": 18600,
+      "sourceCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
+      "archiveSha256": "dcabc8d1344c57e1952eda65a080fd45a4465a44e2f62e1db5558da239b789b9",
+      "temporaryWakeRequestAcquired": true
+    },
+    "earliestCompletion": "2026-12-04T19:01:46.124401+05:30",
+    "heartbeatsAndTerminalRecords": 185,
+    "evidence": "evidence/soak-tests/commercial-offline-retry.ndjson",
+    "interruptedAttempt": {
+      "observedAt": "2026-12-04T11:01:07.0467585+05:30",
+      "status": "FAIL",
+      "classification": "Interrupted host run",
+      "processPresent": false,
+      "terminalReceiptPresent": false,
+      "lastHeartbeat": {
+        "edition": "commercial",
+        "mode": "offline",
+        "status": "RUNNING",
+        "requiredMs": 28800000,
+        "elapsedMs": 26320314,
+        "timestamp": "2026-12-04T03:34:21.460Z",
+        "totals": {
+          "completedMatches": 26,
+          "restarts": 26,
+          "savedAndResumed": 390,
+          "foregrounds": 0,
+          "rolls": 34976,
+          "captures": 1477
+        },
+        "currentRolls": 142,
+        "browserVersion": "159.0.8154.6"
+      },
+      "hostPowerEvent": {
+        "provider": "Microsoft-Windows-Power-Troubleshooter",
+        "eventId": 1,
+        "observedAt": "2026-12-04T09:05:34.2466568+05:30",
+        "times": {
+          "SleepTime": "2026-12-04T03:35:06.3319947Z",
+          "WakeTime": "2026-12-04T03:35:34.0293676Z"
+        }
+      },
+      "archiveSha256": "dcabc8d1344c57e1952eda65a080fd45a4465a44e2f62e1db5558da239b789b9",
+      "sourceCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
+      "requiredAction": "Fresh continuous run of 28800 seconds",
+      "evidence": "evidence/soak-tests/final-commercial-offline.ndjson"
+    },
+    "interruptionReceipt": "evidence/soak-tests/commercial-offline-interruption.json"
+  },
+  "androidFrameGate": "FAIL",
+  "aiQualification": "PASS",
+  "scorePercent": 96.3,
+  "remainingDefects": {
+    "RESOLVED": 3,
+    "BLOCKED": 3,
+    "OPEN": 1
+  },
+  "decisions": [
+    {
+      "channel": "Internal Web testing",
+      "verdict": "GO",
+      "remainingApplicableGates": []
+    },
+    {
+      "channel": "Internal PWA testing",
+      "verdict": "GO",
+      "remainingApplicableGates": []
+    },
+    {
+      "channel": "Internal Android testing",
+      "verdict": "CONDITIONAL",
+      "remainingApplicableGates": [
+        "G12"
+      ]
+    },
+    {
+      "channel": "Public Web beta",
+      "verdict": "NO-GO",
+      "remainingApplicableGates": [
+        "G21"
+      ]
+    },
+    {
+      "channel": "Public Web production",
+      "verdict": "NO-GO",
+      "remainingApplicableGates": [
+        "G13",
+        "G21"
+      ]
+    },
+    {
+      "channel": "Private Personal Android distribution",
+      "verdict": "NO-GO",
+      "remainingApplicableGates": [
+        "G12",
+        "G14",
+        "G15",
+        "G16",
+        "G19"
+      ]
+    },
+    {
+      "channel": "Public Commercial Android distribution",
+      "verdict": "NO-GO",
+      "remainingApplicableGates": [
+        "G12",
+        "G14",
+        "G15",
+        "G16",
+        "G19",
+        "G21"
+      ]
+    },
+    {
+      "channel": "Google Play distribution",
+      "verdict": "NO-GO",
+      "remainingApplicableGates": [
+        "G12",
+        "G14",
+        "G15",
+        "G16",
+        "G19",
+        "G21"
+      ]
+    },
+    {
+      "channel": "Combined production release",
+      "verdict": "NO-GO",
+      "remainingApplicableGates": [
+        "G12",
+        "G13",
+        "G14",
+        "G15",
+        "G16",
+        "G19",
+        "G21"
+      ]
+    }
+  ],
+  "publicDistributionAuthorized": false,
+  "platformQualification": {
+    "webBrowser": "PASS",
+    "pwaInstallAndUpdate": "PASS",
+    "androidFrameTiming": "FAIL",
+    "elapsedCandidateSoak": "FAIL"
+  },
+  "gateCounts": {
+    "PASS": 14,
+    "FAIL": 2,
+    "BLOCKED": 5
+  }
+}

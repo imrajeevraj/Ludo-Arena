@@ -1,0 +1,21 @@
+{
+  "edition": "commercial",
+  "count": 2,
+  "installedSha256": "84b6befedead357e3a63870602b63327e21d5b6b28b3f08932c0745d616766f4",
+  "visualQuality": "REDUCED_MOTION",
+  "offline": true,
+  "status": "PASS",
+  "pageErrors": [],
+  "board": "classic-square",
+  "stats": {
+    "totalRolls": 149,
+    "totalMoves": 128,
+    "totalCaptures": 0,
+    "totalSixes": 34
+  },
+  "ranking": [
+    1,
+    2
+  ],
+  "durationMs": 19306
+}

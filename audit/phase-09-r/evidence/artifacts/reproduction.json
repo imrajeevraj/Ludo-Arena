@@ -1,0 +1,83 @@
+{
+  "status": "PASS",
+  "editions": {
+    "personal": {
+      "web": {
+        "status": "PASS",
+        "initialBytes": 493230,
+        "precacheAssets": 77,
+        "archive": "dist/phase09r-web/LudoArena-1.0.0-beta.1-personal-web-pwa.zip",
+        "sha256": "9278ea9d8cc9a07bce04498fb37de147b8791c7968fc80881be7b570c3092c81"
+      },
+      "debug": {
+        "path": "dist/phase09r-android-reproduction/personal/LudoArena-1.0.0-beta.1-debug.apk",
+        "sha256": "7d90b065327f4c9bb1096656cb93d068d7dc3d2fda5fed73dc0031d7d7569937",
+        "sizeBytes": 4377207,
+        "matchingEntries": 481,
+        "onlyOriginal": [],
+        "onlyReproduced": [],
+        "changedEntries": []
+      },
+      "release-apk": {
+        "path": "dist/phase09r-android-reproduction/personal/LudoArena-1.0.0-beta.1-release-unsigned.apk",
+        "sha256": "60716cd11614dc4dcb2d9ed222e6d28cad5e5e70e9e3fd502014b37163d7b3d7",
+        "sizeBytes": 3417901,
+        "matchingEntries": 476,
+        "onlyOriginal": [],
+        "onlyReproduced": [],
+        "changedEntries": []
+      },
+      "release-aab": {
+        "path": "dist/phase09r-android-reproduction/personal/LudoArena-1.0.0-beta.1-release.aab",
+        "sha256": "50015c0ccbdd10170f860dd0ae54748d9e4afeeed9f730197646e318720e9188",
+        "sizeBytes": 3291381,
+        "matchingEntries": 514,
+        "onlyOriginal": [],
+        "onlyReproduced": [],
+        "changedEntries": []
+      }
+    },
+    "commercial": {
+      "web": {
+        "status": "PASS",
+        "initialBytes": 492800,
+        "precacheAssets": 77,
+        "archive": "dist/phase09r-web/LudoArena-1.0.0-beta.1-commercial-web-pwa.zip",
+        "sha256": "2dc9ae45efaa098d2f273178bbcc877f3eb795f2df27821b51fc74e52e11cdb5"
+      },
+      "debug": {
+        "path": "dist/phase09r-android-reproduction/commercial/LudoArena-1.0.0-beta.1-debug.apk",
+        "sha256": "9e2893a8a59cf7ffe69fc0fc57f3a68168fca6784abd4b8afbb8cb7279f85e09",
+        "sizeBytes": 4377091,
+        "matchingEntries": 481,
+        "onlyOriginal": [],
+        "onlyReproduced": [],
+        "changedEntries": []
+      },
+      "release-apk": {
+        "path": "dist/phase09r-android-reproduction/commercial/LudoArena-1.0.0-beta.1-release-unsigned.apk",
+        "sha256": "18cd5e61e33aedc58c9d5ed0ad68ceca5a2f083bced8888134d8a561e0280741",
+        "sizeBytes": 3417789,
+        "matchingEntries": 476,
+        "onlyOriginal": [],
+        "onlyReproduced": [],
+        "changedEntries": []
+      },
+      "release-aab": {
+        "path": "dist/phase09r-android-reproduction/commercial/LudoArena-1.0.0-beta.1-release.aab",
+        "sha256": "a3a83328da130e4bb77eaa3da37431c951ff3f8a39118378c4484589b5e7e065",
+        "sizeBytes": 3291274,
+        "matchingEntries": 514,
+        "onlyOriginal": [],
+        "onlyReproduced": [],
+        "changedEntries": []
+      }
+    }
+  },
+  "excludedAndroidMetadata": [
+    "META-INF/",
+    "BUNDLE-METADATA/",
+    "ngsw timestamp"
+  ],
+  "node": "v22.23.5"
+}

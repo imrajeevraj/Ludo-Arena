@@ -1,0 +1,47 @@
+{
+  "physicalDevicesTested": 0,
+  "emulators": [
+    {
+      "avdName": "LudoArena_API36_Phone",
+      "deviceModel": "sdk_gphone64_x86_64",
+      "apkSha256": "47d4bea70b1bb12e11833f00d1a2e2f9461d3e596106edb3ec104ed04b3d5a99",
+      "displayMode": "DisplayDeviceInfo{\"Built-in Screen\": uniqueId=\"local:4619827259835644672\", 1080 x 2400, modeId 1, renderFrameRate 60.000004, hasArrSupport false, frameRateCategoryRate FrameRateCategoryRate {normal=60.0, high=90.0}, supportedRefreshRates [60.000004], defaultModeId 1, userPreferredModeId -1, supportedModes [{id=1, parentModeId=-1, flags=, width=1080, height=2400, fps=60.000004, vsync=60.000004, alternativeRefreshRates=[], supportedHdrTypes=[]}], colorMode 0, supportedColorModes [0], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[], mMaxLuminance=500.0, mMaxAverageLuminance=500.0, mMinLuminance=0.0}, isForceSdr false, allmSupported false, gameContentTypeSupported false, density 420, 420.0 x 420.0 dpi, appVsyncOff 1000000, presDeadline 16666666, cutout DisplayCutout{insets=Rect(0, 132 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(479, 0 - 601, 132), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=1080 displayHeight=2400 physicalDisplayWidth=1080 physicalDisplayHeight=2400 density={2.625} cutoutSpec={m 576,65.75 a 36.25,36.25 0 0 0 -72.5,0 36.25,36.25 0 0 0 72.5,0 z @left} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}} sideOverrides={}}, touch INTERNAL, rotation 0, type INTERNAL, address {port=0, model=0x401cec6a7a2b7b}, deviceProductInfo DeviceProductInfo{name=EMU_display_0, manufacturerPnpId=GGL, productId=1, modelYear=null, manufactureDate=ManufactureDate{week=27, year=2006}, connectionToSinkType=1, edidStructureMetadata=EdidStructureMetadata{version=0, revision=0}, videoInputType=0}, state ON, committedState ON, frameRateOverride , brightnessMinimum 0.035433073, brightnessMaximum 1.0, brightnessDefault 0.39763778, brightnessDim 0.05, hdrSdrRatio NaN, roundedCorners RoundedCorners{[RoundedCorner{position=TopLeft, radius=104, center=Point(104, 104)}, RoundedCorner{position=TopRight, radius=104, center=Point(976, 104)}, RoundedCorner{position=BottomRight, radius=102, center=Point(978, 2298)}, RoundedCorner{position=BottomLeft, radius=102, center=Point(102, 2298)}]}, FLAG_ALLOWED_TO_BE_DEFAULT_DISPLAY, FLAG_ROTATES_WITH_CONTENT, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, installOrientation 0, displayShape DisplayShape{ spec=-1893857183 displayWidth=1080 displayHeight=2400 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}}",
+      "androidVersion": "16",
+      "apiLevel": "36.1",
+      "cpuAbi": "x86_64",
+      "kernelPageSizeBytes": 4096,
+      "webviewVersion": "Chrome/134.0.6998.135",
+      "formFactorsTested": [
+        "Phone Portrait 1080x2400 @ 420dpi",
+        "Phone Landscape 2400x1080 @ 420dpi",
+        "Compact Phone 720x1600 @ 320dpi",
+        "Large-Screen Tablet 2560x1600 @ 320dpi"
+      ],
+      "physicalAndroidHandsetStatus": "UNVERIFIED_NO_PHYSICAL_DEVICE_ATTACHED"
+    }
+  ],
+  "displayHz": 60,
+  "displayProfiles": {
+    "tabletCheck": {
+      "w": 1280,
+      "h": 800,
+      "overflowX": 0,
+      "overflowY": 0,
+      "boardW": 582
+    },
+    "compactCheck": {
+      "w": 360,
+      "h": 800,
+      "overflowX": 0,
+      "overflowY": 0
+    }
+  },
+  "untested": [
+    "Physical handset",
+    "API 26 runtime",
+    "16 KB page-size runtime",
+    "120 Hz hardware",
+    "foldable posture",
+    "multi-window interaction"
+  ]
+}

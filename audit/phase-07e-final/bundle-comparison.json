@@ -1,0 +1,29 @@
+{
+  "sourceCommit": "48deeac9bd199c54074f0e5acbb7ff7311c12a07",
+  "priorPhase07": {
+    "personalKb": 496.23,
+    "commercialKb": 495.82
+  },
+  "budgetKb": 500,
+  "preferredKb": 480,
+  "current": [
+    {
+      "edition": "personal",
+      "initialKb": 491.69,
+      "transferKb": 130.36,
+      "classicRendererKb": 33.13,
+      "expandedRendererKb": 19.66,
+      "careerKb": 22,
+      "serviceWorker": true
+    },
+    {
+      "edition": "commercial",
+      "initialKb": 491.26,
+      "transferKb": 130.38,
+      "classicRendererKb": 33.13,
+      "expandedRendererKb": 19.66,
+      "careerKb": 22,
+      "serviceWorker": true
+    }
+  ]
+}

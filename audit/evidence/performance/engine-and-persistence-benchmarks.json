@@ -1,0 +1,85 @@
+{
+  "environment": {
+    "nodeVersion": "v20.20.0",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "diceRollBenchmark10k": {
+    "operations": 10000,
+    "p50Ms": 0.0001,
+    "p95Ms": 0.0002,
+    "p99Ms": 0.0003,
+    "maxMs": 0.4917,
+    "targetP95Ms": 1,
+    "meetsTarget": true
+  },
+  "legalMoveAndCapturePreviewBenchmark10k": {
+    "operations": 10000,
+    "p50Ms": 0.0009,
+    "p95Ms": 0.0029,
+    "p99Ms": 0.0035,
+    "maxMs": 0.3303,
+    "targetP95Ms": 10,
+    "meetsTarget": true
+  },
+  "matchLifecycleStress500Cycles": {
+    "cycles": 500,
+    "turnsPerCycle": 50,
+    "p50CycleMs": 0.0185,
+    "p95CycleMs": 0.0341,
+    "heapBeforeBytes": 40948608,
+    "heapAfterBytes": 38228384,
+    "heapDeltaKiB": -2656.47,
+    "unboundedDiceHistoryLengthAfter500Cycles": 25000
+  },
+  "persistenceSerializationScaling": [
+    {
+      "historyEntries": 0,
+      "serializedBytes": 729,
+      "serializedKiB": 0.71,
+      "roundTripP50Ms": 0.0064,
+      "roundTripP95Ms": 0.0069,
+      "roundTripMaxMs": 0.0295
+    },
+    {
+      "historyEntries": 100,
+      "serializedBytes": 7028,
+      "serializedKiB": 6.86,
+      "roundTripP50Ms": 0.0575,
+      "roundTripP95Ms": 0.1106,
+      "roundTripMaxMs": 0.4593
+    },
+    {
+      "historyEntries": 300,
+      "serializedBytes": 19628,
+      "serializedKiB": 19.17,
+      "roundTripP50Ms": 0.1559,
+      "roundTripP95Ms": 0.1617,
+      "roundTripMaxMs": 0.8059
+    },
+    {
+      "historyEntries": 1000,
+      "serializedBytes": 63728,
+      "serializedKiB": 62.23,
+      "roundTripP50Ms": 0.5024,
+      "roundTripP95Ms": 0.774,
+      "roundTripMaxMs": 1.0179
+    },
+    {
+      "historyEntries": 5000,
+      "serializedBytes": 315728,
+      "serializedKiB": 308.33,
+      "roundTripP50Ms": 2.6065,
+      "roundTripP95Ms": 4.0052,
+      "roundTripMaxMs": 4.8744
+    },
+    {
+      "historyEntries": 25000,
+      "serializedBytes": 1575728,
+      "serializedKiB": 1538.8,
+      "roundTripP50Ms": 13.2261,
+      "roundTripP95Ms": 20.5322,
+      "roundTripMaxMs": 62.0986
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+[
+  {
+    "file": "pwa-gain-commercial-gain-0.webm",
+    "gain": 0,
+    "peak": 0.0,
+    "sampleValues": 161280,
+    "rms": 0.0,
+    "fullScaleSamples": 0
+  },
+  {
+    "file": "pwa-gain-commercial-gain-100.webm",
+    "gain": 100,
+    "peak": 0.1539890319108963,
+    "sampleValues": 161280,
+    "rms": 0.011193375951795417,
+    "fullScaleSamples": 0
+  },
+  {
+    "file": "pwa-gain-commercial-gain-200.webm",
+    "gain": 200,
+    "peak": 0.30059418082237244,
+    "sampleValues": 161280,
+    "rms": 0.022219101994213918,
+    "fullScaleSamples": 0
+  },
+  {
+    "file": "pwa-gain-commercial-gain-250.webm",
+    "gain": 250,
+    "peak": 0.3861809968948364,
+    "sampleValues": 161280,
+    "rms": 0.027896537298513883,
+    "fullScaleSamples": 0
+  },
+  {
+    "file": "pwa-gain-commercial-gain-300.webm",
+    "gain": 300,
+    "peak": 0.45765936374664307,
+    "sampleValues": 161280,
+    "rms": 0.03362780525348204,
+    "fullScaleSamples": 0
+  },
+  {
+    "file": "pwa-gain-personal-gain-0.webm",
+    "gain": 0,
+    "status": "NO_AUDIO_PACKETS"
+  },
+  {
+    "file": "pwa-gain-personal-gain-100.webm",
+    "gain": 100,
+    "peak": 0.15667156875133514,
+    "sampleValues": 161280,
+    "rms": 0.011124445924299568,
+    "fullScaleSamples": 0
+  },
+  {
+    "file": "pwa-gain-personal-gain-200.webm",
+    "gain": 200,
+    "peak": 0.2708868682384491,
+    "sampleValues": 161280,
+    "rms": 0.021909226670122663,
+    "fullScaleSamples": 0
+  },
+  {
+    "file": "pwa-gain-personal-gain-250.webm",
+    "gain": 250,
+    "peak": 0.3861809968948364,
+    "sampleValues": 161280,
+    "rms": 0.027929828240863434,
+    "fullScaleSamples": 0
+  },
+  {
+    "file": "pwa-gain-personal-gain-300.webm",
+    "gain": 300,
+    "peak": 0.45765936374664307,
+    "sampleValues": 161280,
+    "rms": 0.033428224566563886,
+    "fullScaleSamples": 0
+  }
+]

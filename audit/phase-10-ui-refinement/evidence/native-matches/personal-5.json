@@ -1,0 +1,24 @@
+{
+  "edition": "personal",
+  "count": 5,
+  "installedSha256": "365f24a621d38d0abb36fcd633500d63b8e933c9fc48aaf1c02c269e718075fc",
+  "visualQuality": "REDUCED_MOTION",
+  "offline": true,
+  "status": "PASS",
+  "pageErrors": [],
+  "board": "hexagonal-arena",
+  "stats": {
+    "totalRolls": 902,
+    "totalMoves": 713,
+    "totalCaptures": 20,
+    "totalSixes": 180
+  },
+  "ranking": [
+    5,
+    4,
+    3,
+    1,
+    2
+  ],
+  "durationMs": 106081
+}

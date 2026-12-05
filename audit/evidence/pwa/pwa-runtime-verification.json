@@ -1,0 +1,64 @@
+{
+  "browserVersion": "158.0.8127.37",
+  "testedOrigin": "http://127.0.0.1:4310",
+  "registrations": [
+    {
+      "scope": "http://127.0.0.1:4310/",
+      "activeScriptURL": "http://127.0.0.1:4310/ngsw-worker.js",
+      "activeState": "activated"
+    }
+  ],
+  "cacheNames": [
+    "ngsw:/:db:control",
+    "ngsw:/:20765cbba66e0a1ecb10f906c2d1c4f4ec2661b9:assets:app:cache",
+    "ngsw:/:db:20765cbba66e0a1ecb10f906c2d1c4f4ec2661b9:assets:app:meta",
+    "ngsw:/:20765cbba66e0a1ecb10f906c2d1c4f4ec2661b9:assets:assets:cache",
+    "ngsw:/:db:20765cbba66e0a1ecb10f906c2d1c4f4ec2661b9:assets:assets:meta"
+  ],
+  "cacheEntries": {
+    "ngsw:/:db:control": [
+      "/manifests",
+      "/assignments",
+      "/latest"
+    ],
+    "ngsw:/:20765cbba66e0a1ecb10f906c2d1c4f4ec2661b9:assets:app:cache": [
+      "/index.html",
+      "/main-3U535OGN.js",
+      "/manifest.webmanifest",
+      "/styles-RF2LNZKS.css"
+    ],
+    "ngsw:/:db:20765cbba66e0a1ecb10f906c2d1c4f4ec2661b9:assets:app:meta": [],
+    "ngsw:/:20765cbba66e0a1ecb10f906c2d1c4f4ec2661b9:assets:assets:cache": [
+      "/icons/ludo-pattern.svg",
+      "/icons/ludo-arena.svg"
+    ],
+    "ngsw:/:db:20765cbba66e0a1ecb10f906c2d1c4f4ec2661b9:assets:assets:meta": []
+  },
+  "manifestJson": {
+    "name": "Ludo Arena",
+    "short_name": "Ludo Arena",
+    "display": "standalone",
+    "theme_color": "#172033",
+    "background_color": "#edf3fc",
+    "scope": "./",
+    "start_url": "./",
+    "icons": [
+      {
+        "src": "icons/ludo-arena.svg",
+        "sizes": "any",
+        "type": "image/svg+xml",
+        "purpose": "any"
+      }
+    ]
+  },
+  "offlineVerification": {
+    "offlineReloadSucceeded": true,
+    "offlineGameplaySucceeded": true,
+    "offlineError": null
+  },
+  "networkSummary": {
+    "totalRequests": 26,
+    "thirdPartyRequestsCount": 0,
+    "thirdPartyRequests": []
+  }
+}

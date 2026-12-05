@@ -1,0 +1,210 @@
+{
+  "status": "FAIL",
+  "qualifiedSource": "dd0686d920fae75064a126aecfb6975325a7c0f4",
+  "version": "1.0.0-beta.1",
+  "completed": [
+    {
+      "mode": "ai",
+      "status": "PASS",
+      "requiredMs": 28800000,
+      "elapsedMs": 28824502,
+      "timestamp": "2026-12-03T18:34:58.027Z",
+      "completedMatches": 308160,
+      "batches": 1284,
+      "estimatedStartUtc": "2026-12-03T10:34:33.525000+00:00",
+      "firstHeartbeatElapsedMs": 128286,
+      "heartbeats": 1284,
+      "sourceCommit": "dd0686d920fae75064a126aecfb6975325a7c0f4",
+      "version": "1.0.0-beta.1",
+      "evidence": "evidence/soak-tests/candidate-ai.ndjson",
+      "sha256": "166e6ecde2595bc40f99b369d8c2cee2d3f6e3f3f8f2bde24b2f15fd5f95994f"
+    },
+    {
+      "edition": "personal",
+      "mode": "lifecycle",
+      "status": "PASS",
+      "requiredMs": 14400000,
+      "elapsedMs": 14400074,
+      "timestamp": "2026-12-03T14:34:50.634Z",
+      "totals": {
+        "completedMatches": 6,
+        "restarts": 6,
+        "savedAndResumed": 193,
+        "foregrounds": 193,
+        "rolls": 17738,
+        "captures": 860
+      },
+      "estimatedStartUtc": "2026-12-03T10:34:50.561000+00:00",
+      "firstHeartbeatElapsedMs": 54869,
+      "heartbeats": 239,
+      "sourceCommit": "dd0686d920fae75064a126aecfb6975325a7c0f4",
+      "version": "1.0.0-beta.1",
+      "evidence": "evidence/soak-tests/candidate-lifecycle.ndjson",
+      "sha256": "1a632aa642f3bb0b072a3442f485e830ed164aafc85db8170d2a29c63cdfa124"
+    },
+    {
+      "edition": "commercial",
+      "mode": "offline",
+      "status": "PASS",
+      "requiredMs": 28800000,
+      "elapsedMs": 28800117,
+      "timestamp": "2026-12-03T19:18:13.597Z",
+      "totals": {
+        "completedMatches": 29,
+        "restarts": 29,
+        "savedAndResumed": 446,
+        "foregrounds": 0,
+        "rolls": 38610,
+        "captures": 1581
+      },
+      "estimatedStartUtc": "2026-12-03T11:18:13.480000+00:00",
+      "firstHeartbeatElapsedMs": 59687,
+      "heartbeats": 479,
+      "sourceCommit": "dd0686d920fae75064a126aecfb6975325a7c0f4",
+      "version": "1.0.0-beta.1",
+      "evidence": "evidence/soak-tests/candidate-offline-durable-retry.ndjson",
+      "sha256": "ae9f17f09b88c608e24aa05fb1e9a977f9669ff00792a81c07550d582559a159"
+    },
+    {
+      "edition": "personal",
+      "mode": "online",
+      "status": "PASS",
+      "requiredMs": 28800000,
+      "elapsedMs": 28800109,
+      "timestamp": "2026-12-03T18:34:50.965Z",
+      "totals": {
+        "completedMatches": 11,
+        "restarts": 11,
+        "savedAndResumed": 442,
+        "foregrounds": 0,
+        "rolls": 35214,
+        "captures": 1746
+      },
+      "estimatedStartUtc": "2026-12-03T10:34:50.855000+00:00",
+      "firstHeartbeatElapsedMs": 54570,
+      "heartbeats": 479,
+      "sourceCommit": "dd0686d920fae75064a126aecfb6975325a7c0f4",
+      "version": "1.0.0-beta.1",
+      "evidence": "evidence/soak-tests/candidate-online.ndjson",
+      "sha256": "9ab2148b6a7a3307606aba27ffdbf3e23b12b13b1877a6bf50ba2fa2cf17dc2f"
+    },
+    {
+      "mode": "android",
+      "edition": "personal",
+      "status": "PASS",
+      "requiredMs": 28800000,
+      "elapsedMs": 28801191,
+      "timestamp": "2026-12-03T19:17:14.688Z",
+      "totals": {
+        "completedMatches": 2,
+        "replays": 2,
+        "rolls": 5287,
+        "captures": 242,
+        "foregrounds": 0
+      },
+      "estimatedStartUtc": "2026-12-03T11:17:13.497000+00:00",
+      "firstHeartbeatElapsedMs": 52343,
+      "heartbeats": 456,
+      "sourceCommit": "dd0686d920fae75064a126aecfb6975325a7c0f4",
+      "version": "1.0.0-beta.1",
+      "evidence": "evidence/soak-tests/native-personal.ndjson",
+      "sha256": "386217e9d3b08b26cec9d5747b2330658f1ff011acd0da77cab667d2f3ba9270"
+    }
+  ],
+  "limitations": [
+    "Start markers are reconstructed from elapsed time and timestamp where separately available.",
+    "Existing soak receipts have no continuous memory sampling or complete move counters.",
+    "The native soak covered the Personal build on an emulator. Device qualification is separate."
+  ],
+  "newCommercialOffline": {
+    "status": "FAIL",
+    "invocation": {
+      "edition": "commercial",
+      "mode": "offline",
+      "durationSeconds": 28800,
+      "startedAt": "2026-12-04T11:01:46.1244013+05:30",
+      "pid": 18600,
+      "archiveSha256": "dcabc8d1344c57e1952eda65a080fd45a4465a44e2f62e1db5558da239b789b9",
+      "manifestSha256": "3de8b8c7d0c29e4be905ea9ed00b92120fa1db51445a6beb94a8beac5c141483",
+      "sourceCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
+      "log": "dist/phase09r-commercial-offline-retry/soak.ndjson",
+      "launchMethod": "One-time Windows scheduled task with a temporary system-awake request"
+    },
+    "lastObservation": {
+      "edition": "commercial",
+      "mode": "offline",
+      "status": "FAIL",
+      "requiredMs": 28800000,
+      "elapsedMs": 11207376,
+      "timestamp": "2026-12-04T08:38:47.924Z",
+      "totals": {
+        "completedMatches": 10,
+        "restarts": 10,
+        "savedAndResumed": 167,
+        "foregrounds": 0,
+        "rolls": 12531,
+        "moves": 10356,
+        "captures": 485
+      },
+      "error": "locator.click: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Save and exit', exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" class=\"game-icon-btn\" aria-label=\"Save and exit\" _ngcontent-ng-c3707511677=\"\">←</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n"
+    },
+    "maximumHeartbeatGapMs": 101666,
+    "launcherResult": null,
+    "hostContinuity": null,
+    "activeGuard": {
+      "observedAt": "2026-12-04T12:06:32.8713564+05:30",
+      "pid": 18600,
+      "sourceCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
+      "archiveSha256": "dcabc8d1344c57e1952eda65a080fd45a4465a44e2f62e1db5558da239b789b9",
+      "temporaryWakeRequestAcquired": true
+    },
+    "earliestCompletion": "2026-12-04T19:01:46.124401+05:30",
+    "heartbeatsAndTerminalRecords": 185,
+    "evidence": "evidence/soak-tests/commercial-offline-retry.ndjson",
+    "interruptedAttempt": {
+      "observedAt": "2026-12-04T11:01:07.0467585+05:30",
+      "status": "FAIL",
+      "classification": "Interrupted host run",
+      "processPresent": false,
+      "terminalReceiptPresent": false,
+      "lastHeartbeat": {
+        "edition": "commercial",
+        "mode": "offline",
+        "status": "RUNNING",
+        "requiredMs": 28800000,
+        "elapsedMs": 26320314,
+        "timestamp": "2026-12-04T03:34:21.460Z",
+        "totals": {
+          "completedMatches": 26,
+          "restarts": 26,
+          "savedAndResumed": 390,
+          "foregrounds": 0,
+          "rolls": 34976,
+          "captures": 1477
+        },
+        "currentRolls": 142,
+        "browserVersion": "159.0.8154.6"
+      },
+      "hostPowerEvent": {
+        "provider": "Microsoft-Windows-Power-Troubleshooter",
+        "eventId": 1,
+        "observedAt": "2026-12-04T09:05:34.2466568+05:30",
+        "times": {
+          "SleepTime": "2026-12-04T03:35:06.3319947Z",
+          "WakeTime": "2026-12-04T03:35:34.0293676Z"
+        }
+      },
+      "archiveSha256": "dcabc8d1344c57e1952eda65a080fd45a4465a44e2f62e1db5558da239b789b9",
+      "sourceCommit": "54e0c8317d774d6a9c164d7a39dc216540ce4cdb",
+      "requiredAction": "Fresh continuous run of 28800 seconds",
+      "evidence": "evidence/soak-tests/final-commercial-offline.ndjson"
+    },
+    "interruptionReceipt": "evidence/soak-tests/commercial-offline-interruption.json"
+  },
+  "finalCandidateStatus": "FAIL",
+  "priorCandidateStatus": "PASS",
+  "measurementLimits": [
+    "The original elapsed records contain progress and recovery counters. They do not contain aggregate movement counters or process-memory time series.",
+    "The first rebuilt Commercial attempt recorded rolls and captures. The retry also records aggregate completed-match moves."
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "totalAttemptedMatches": 70000,
+  "totalCompletedMatches": 70000,
+  "totalStalledMatches": 0,
+  "totalIllegalMoves": 0,
+  "totalPhantomTurns": 0,
+  "totalFalseSafeSquareAiChoices": 0,
+  "totalInvariantViolations": 0,
+  "maxTurnHistoryObserved": 250,
+  "configuredMaxTurnHistory": 250,
+  "configurations": [
+    {
+      "id": "4p_classic_medium",
+      "seed": 1001,
+      "attemptedMatches": 10000,
+      "completedMatches": 10000,
+      "stalledMatches": 0,
+      "invalidMoves": 0,
+      "phantomTurns": 0,
+      "falseSafeSquareChoices": 0,
+      "invariantViolations": 0,
+      "winRatesByDifficultySharePct": {
+        "easy": null,
+        "medium": 25,
+        "hard": null
+      }
+    },
+    {
+      "id": "4p_mild_medium",
+      "seed": 1002,
+      "attemptedMatches": 10000,
+      "completedMatches": 10000,
+      "stalledMatches": 0,
+      "invalidMoves": 0,
+      "phantomTurns": 0,
+      "falseSafeSquareChoices": 0,
+      "invariantViolations": 0,
+      "winRatesByDifficultySharePct": {
+        "easy": null,
+        "medium": 25,
+        "hard": null
+      }
+    },
+    {
+      "id": "4p_strong_medium",
+      "seed": 1003,
+      "attemptedMatches": 10000,
+      "completedMatches": 10000,
+      "stalledMatches": 0,
+      "invalidMoves": 0,
+      "phantomTurns": 0,
+      "falseSafeSquareChoices": 0,
+      "invariantViolations": 0,
+      "winRatesByDifficultySharePct": {
+        "easy": null,
+        "medium": 25,
+        "hard": null
+      }
+    },
+    {
+      "id": "4p_custom_40_05_medium",
+      "seed": 1004,
+      "attemptedMatches": 10000,
+      "completedMatches": 10000,
+      "stalledMatches": 0,
+      "invalidMoves": 0,
+      "phantomTurns": 0,
+      "falseSafeSquareChoices": 0,
+      "invariantViolations": 0,
+      "winRatesByDifficultySharePct": {
+        "easy": null,
+        "medium": 25,
+        "hard": null
+      }
+    },
+    {
+      "id": "2p_classic_medium",
+      "seed": 1005,
+      "attemptedMatches": 10000,
+      "completedMatches": 10000,
+      "stalledMatches": 0,
+      "invalidMoves": 0,
+      "phantomTurns": 0,
+      "falseSafeSquareChoices": 0,
+      "invariantViolations": 0,
+      "winRatesByDifficultySharePct": {
+        "easy": null,
+        "medium": 50,
+        "hard": null
+      }
+    },
+    {
+      "id": "3p_classic_medium",
+      "seed": 1006,
+      "attemptedMatches": 10000,
+      "completedMatches": 10000,
+      "stalledMatches": 0,
+      "invalidMoves": 0,
+      "phantomTurns": 0,
+      "falseSafeSquareChoices": 0,
+      "invariantViolations": 0,
+      "winRatesByDifficultySharePct": {
+        "easy": null,
+        "medium": 33.33,
+        "hard": null
+      }
+    },
+    {
+      "id": "4p_classic_ai_difficulty_matrix",
+      "seed": 1007,
+      "attemptedMatches": 10000,
+      "completedMatches": 10000,
+      "stalledMatches": 0,
+      "invalidMoves": 0,
+      "phantomTurns": 0,
+      "falseSafeSquareChoices": 0,
+      "invariantViolations": 0,
+      "winRatesByDifficultySharePct": {
+        "easy": 3.48,
+        "medium": 36.31,
+        "hard": 56.72
+      }
+    }
+  ]
+}

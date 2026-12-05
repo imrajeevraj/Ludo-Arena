@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "Ludo Arena",
+  "phase": "Phase 05 — Complete UI/UX Enhancement & Accessibility Remediation",
+  "budgetLimitRawKB": 500.0,
+  "stretchTargetRawKB": 480.0,
+  "anyComponentStyleWarningKB": 10.75,
+  "budgetModified": false,
+  "beforePhase04": {
+    "initialTotalRawKB": 476.07,
+    "initialTotalTransferKB": 119.79,
+    "initialJsRawKB": 454.39,
+    "initialCssRawKB": 21.68,
+    "lazyChunksCount": 4,
+    "lazyTotalRawKB": 13.88,
+    "totalJsCssPayloadRawKB": 489.95,
+    "warnings": 0,
+    "errors": 0,
+    "headroomUnder500KB": 23.93
+  },
+  "afterPhase05": {
+    "initialTotalRawKB": 439.26,
+    "initialTotalTransferKB": 110.04,
+    "initialJsRawKB": 411.37,
+    "initialCssRawKB": 27.89,
+    "lazyChunksCount": 4,
+    "lazyTotalRawKB": 13.88,
+    "totalJsCssPayloadRawKB": 453.14,
+    "staticSvgLibraryRawKB": 11.47,
+    "pwaIconsTotalRawKB": 218.55,
+    "firstVisitBrowserIconFetchRawKB": 2.11,
+    "warnings": 0,
+    "errors": 0,
+    "headroomUnder500KB": 60.74,
+    "meetsMandatory500KB": true,
+    "meetsStretch480KB": true
+  },
+  "deltas": {
+    "initialRawKB": -36.81,
+    "initialTransferKB": -9.75,
+    "totalJsCssPayloadRawKB": -36.81,
+    "primaryOptimizations": [
+      "Removed unused @angular/router (provideRouter / app.routes.ts) per REC-029 (~43 kB JS saved).",
+      "Centralized shared design tokens, button primitives, and modal rules in src/styles.css to prevent duplicate component CSS.",
+      "Used lightweight geometric SVG vectors (~11.5 kB total across 13 files) with zero icon/UI framework dependencies."
+    ]
+  }
+}

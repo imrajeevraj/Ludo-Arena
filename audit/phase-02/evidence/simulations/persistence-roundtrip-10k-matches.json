@@ -1,0 +1,26 @@
+{
+  "seed": 20260202,
+  "matchesAttempted": 10000,
+  "matchesCompleted": 10000,
+  "roundTripsAttempted": 164462,
+  "roundTripsPassed": 164462,
+  "roundTripsFailed": 0,
+  "checkpointsByPhase": {
+    "WAITING_FOR_ROLL": 56370,
+    "SELECTING_TOKEN": 41406,
+    "PENDING_ROLL": 56686,
+    "GAME_OVER": 10000
+  },
+  "checkpointsByPlayerCount": {
+    "2": 31133,
+    "3": 53777,
+    "4": 79552
+  },
+  "checkpointsByMode": {
+    "classic": 44032,
+    "mild": 41451,
+    "strong": 42269,
+    "custom": 36710
+  },
+  "executionDurationMs": 85562.8
+}

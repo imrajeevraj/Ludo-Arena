@@ -1,0 +1,62 @@
+[
+  {
+    "edition": "personal",
+    "count": 6,
+    "diceMs": 1338.1000000000931,
+    "sixStepMs": 1412,
+    "forwardRecording": "personal-six-step-forward.mp4",
+    "reverseMs": 1935.1000000000931,
+    "captureRecovery": true,
+    "reverseRecording": "personal-reverse-capture-and-recovery.mp4",
+    "podiumAnnouncements": [
+      {
+        "rank": 1,
+        "label": "Arena QA, 1st place winner, all 4 tokens home",
+        "stoppedDuringRankBanner": true,
+        "recording": "personal-rank-1.mp4"
+      },
+      {
+        "rank": 2,
+        "label": "Arena QA, 2nd place silver medalist, all 4 tokens home",
+        "stoppedDuringRankBanner": true,
+        "recording": "personal-rank-2.mp4"
+      },
+      {
+        "rank": 3,
+        "label": "Arena QA, 3rd place bronze medalist, all 4 tokens home",
+        "stoppedDuringRankBanner": true,
+        "recording": "personal-rank-3.mp4"
+      }
+    ]
+  },
+  {
+    "edition": "commercial",
+    "count": 6,
+    "diceMs": 1294.5,
+    "sixStepMs": 1443.1000000000931,
+    "forwardRecording": "commercial-six-step-forward.mp4",
+    "reverseMs": 1950.6000000000931,
+    "captureRecovery": true,
+    "reverseRecording": "commercial-reverse-capture-and-recovery.mp4",
+    "podiumAnnouncements": [
+      {
+        "rank": 1,
+        "label": "Arena QA, 1st place winner, all 4 tokens home",
+        "stoppedDuringRankBanner": true,
+        "recording": "commercial-rank-1.mp4"
+      },
+      {
+        "rank": 2,
+        "label": "Arena QA, 2nd place silver medalist, all 4 tokens home",
+        "stoppedDuringRankBanner": true,
+        "recording": "commercial-rank-2.mp4"
+      },
+      {
+        "rank": 3,
+        "label": "Arena QA, 3rd place bronze medalist, all 4 tokens home",
+        "stoppedDuringRankBanner": true,
+        "recording": "commercial-rank-3.mp4"
+      }
+    ]
+  }
+]

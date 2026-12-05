@@ -1,0 +1,10 @@
+﻿{
+    "capturedAt":  "2026-12-04T01:54:18.4327948+05:30",
+    "scope":  "One native process memory sample on the dedicated API 36 emulator",
+    "assembly":  "com.smvmsoftware.ludoarena.commercial",
+    "entries":  [
+                    "Native Heap:        0                           1228",
+                    "Graphics:        0                              0",
+                    "TOTAL PSS:    28029            TOTAL RSS:    98932       TOTAL SWAP PSS:    23271"
+                ]
+}

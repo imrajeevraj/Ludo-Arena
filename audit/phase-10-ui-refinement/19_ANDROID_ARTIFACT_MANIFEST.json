@@ -1,0 +1,42 @@
+{
+  "verifiedAt": "2026-12-04T20:39:19.866144+00:00",
+  "sourceCommit": "eba8e8a940a0e266a745e4f2f02392f9c518d605",
+  "artifacts": [
+    {
+      "edition": "personal",
+      "applicationId": "com.smvmsoftware.ludoarena",
+      "path": "dist/android/Ludo-Arena-Personal-UI-Refined.apk",
+      "bytes": 4528331,
+      "sha256": "365f24a621d38d0abb36fcd633500d63b8e933c9fc48aaf1c02c269e718075fc",
+      "web": "dist/web/personal/browser",
+      "precacheEntries": 81,
+      "ngswSha256": "98048bafd82137d033594bbe13450017b2a9c589fd5b896b831c10ced883214c",
+      "signerSha256": "d396edb73f7ca71049a8feceab77dbbb748347120c4b56539a50185aa491ab77",
+      "debugSigned": true,
+      "packagedBrandResources": [
+        "ic_launcher",
+        "ic_launcher_round",
+        "ic_launcher_foreground",
+        "splash_brand_icon"
+      ]
+    },
+    {
+      "edition": "commercial",
+      "applicationId": "com.smvmsoftware.ludoarena.commercial",
+      "path": "dist/android/Ludo-Arena-Commercial-UI-Refined.apk",
+      "bytes": 4527835,
+      "sha256": "84b6befedead357e3a63870602b63327e21d5b6b28b3f08932c0745d616766f4",
+      "web": "dist/web/commercial/browser",
+      "precacheEntries": 81,
+      "ngswSha256": "275905786833d1de41009a8d250e2e7827be81d33edeb5fca47752edb0690b37",
+      "signerSha256": "d396edb73f7ca71049a8feceab77dbbb748347120c4b56539a50185aa491ab77",
+      "debugSigned": true,
+      "packagedBrandResources": [
+        "ic_launcher",
+        "ic_launcher_round",
+        "ic_launcher_foreground",
+        "splash_brand_icon"
+      ]
+    }
+  ]
+}

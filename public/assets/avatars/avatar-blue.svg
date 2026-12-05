@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <circle cx="32" cy="32" r="29" fill="#0E2038" stroke="#F3C56C" stroke-width="2.5"/>
+  <circle cx="32" cy="32" r="24" fill="#408BE5"/>
+  <!-- Compass Star (color-independent shape: 4-Point Compass for Blue) -->
+  <circle cx="32" cy="32" r="16" fill="#EFF6FF" stroke="#1E293B" stroke-width="2"/>
+  <polygon points="32,18 35.8,28.2 46,32 35.8,35.8 32,46 28.2,35.8 18,32 28.2,28.2" fill="#1D4ED8"/>
+</svg>

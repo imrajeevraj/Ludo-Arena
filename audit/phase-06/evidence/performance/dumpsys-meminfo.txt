@@ -1,0 +1,55 @@
+Applications Memory Usage (in Kilobytes):
+Uptime: 20656157 Realtime: 20656157
+
+** MEMINFO in pid 11480 [com.smvmsoftware.ludoarena] **
+                   Pss  Private  Private  SwapPss      Rss     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------   ------
+  Native Heap    10305    10208       48    14073    11060    39168    29337     5667
+  Dalvik Heap     5734     5660       24      186     6264     8036     4018     4018
+ Dalvik Other     8068     2124       12      152    14236
+        Stack     1108     1080       28      648     1116
+       Ashmem      919        0        0        0     1956
+    Other dev       13        0        8        0      296
+     .so mmap     5852      168     2544      339    34204
+    .jar mmap     4464        0     1288        0    34236
+    .apk mmap    23019      108    10216      368    40540
+    .dex mmap       91        0       72        0      888
+    .oat mmap      118        0        0        0     1432
+    .art mmap     6636     3456     2328     5098    19216
+   Other mmap     4281      136      376        0     8768
+      Unknown    18283    17996      240     8482    18712
+        TOTAL   118237    40936    17184    29346   192924    47204    33355     9685
+
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    11444                          25480
+         Native Heap:    10208                          11060
+                Code:    14424                         123184
+               Stack:     1080                           1116
+            Graphics:        0                              0
+       Private Other:    20964
+              System:    60117
+             Unknown:                                   32084
+
+           TOTAL PSS:   118237            TOTAL RSS:   192924       TOTAL SWAP PSS:    29346
+
+ Objects
+               Views:       11         ViewRootImpl:        1
+         AppContexts:        6           Activities:        1
+              Assets:       22        AssetManagers:        0
+       Local Binders:       45        Proxy Binders:       67
+       Parcel memory:       16         Parcel count:       66
+    Death Recipients:        3             WebViews:        1
+
+ Native Allocations
+                         Count                       Total(kB)
+                        ------                         ------
+    Other (malloced):      366                             33
+ Other (nonmalloced):      128                             86
+   Bitmap (malloced):        2                              4
+
+ SQL
+         MEMORY_USED:        0
+  PAGECACHE_OVERFLOW:        0          MALLOC_SIZE:        0

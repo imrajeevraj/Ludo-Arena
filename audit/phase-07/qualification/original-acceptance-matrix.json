@@ -1,0 +1,1112 @@
+{
+  "status": "COMPLETE",
+  "passed": 106,
+  "mandatoryOutstanding": 0,
+  "criteria": [
+    {
+      "id": "P07-R.0.1",
+      "requirement": "Source and evidence provenance",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "00_BASELINE_RECONCILIATION.md",
+        "../evidence/android-artifacts/artifacts.json"
+      ]
+    },
+    {
+      "id": "P07-R.0.2",
+      "requirement": "Compatible lockfile install",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "00_BASELINE_RECONCILIATION.md",
+        "../evidence/android-artifacts/artifacts.json"
+      ]
+    },
+    {
+      "id": "P07-R.0.3",
+      "requirement": "Historical baseline count and coverage",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "00_BASELINE_RECONCILIATION.md",
+        "../evidence/android-artifacts/artifacts.json"
+      ]
+    },
+    {
+      "id": "P07-R.0.4",
+      "requirement": "Baseline production size and Android artifacts",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "00_BASELINE_RECONCILIATION.md",
+        "../evidence/android-artifacts/artifacts.json"
+      ]
+    },
+    {
+      "id": "P07-R.1.1",
+      "requirement": "Create persistent profile",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "evidence/browser/personal.json",
+        "evidence/browser/commercial.json"
+      ]
+    },
+    {
+      "id": "P07-R.1.2",
+      "requirement": "Edit name and choose original local avatar",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "evidence/browser/personal.json",
+        "evidence/browser/commercial.json"
+      ]
+    },
+    {
+      "id": "P07-R.1.3",
+      "requirement": "Select existing profile in setup",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "evidence/browser/personal.json",
+        "evidence/browser/commercial.json"
+      ]
+    },
+    {
+      "id": "P07-R.1.4",
+      "requirement": "Preserve stable association on save, restore and replay",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "evidence/browser/personal.json",
+        "evidence/browser/commercial.json"
+      ]
+    },
+    {
+      "id": "P07-R.1.5",
+      "requirement": "View participants, rankings, date and match configuration",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "evidence/browser/personal.json",
+        "evidence/browser/commercial.json"
+      ]
+    },
+    {
+      "id": "P07-R.1.6",
+      "requirement": "View and filter history by profile, outcome, player count, probability, opponent and rules",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "evidence/browser/personal.json",
+        "evidence/browser/commercial.json"
+      ]
+    },
+    {
+      "id": "P07-R.1.7",
+      "requirement": "Lifetime totals, rate and average rank",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "evidence/browser/personal.json",
+        "evidence/browser/commercial.json"
+      ]
+    },
+    {
+      "id": "P07-R.1.8",
+      "requirement": "Progression titles, levels and next level",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "evidence/browser/personal.json",
+        "evidence/browser/commercial.json"
+      ]
+    },
+    {
+      "id": "P07-R.1.9",
+      "requirement": "Winner reward summary",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "evidence/browser/personal.json",
+        "evidence/browser/commercial.json"
+      ]
+    },
+    {
+      "id": "P07-R.1B.1",
+      "requirement": "Guest play",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "evidence/bulk-statistics.json",
+        "evidence/tests/final-tests.txt"
+      ]
+    },
+    {
+      "id": "P07-R.1B.2",
+      "requirement": "Unique profile per seat",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "evidence/bulk-statistics.json",
+        "evidence/tests/final-tests.txt"
+      ]
+    },
+    {
+      "id": "P07-R.1B.3",
+      "requirement": "Confirmed profile deletion",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "evidence/bulk-statistics.json",
+        "evidence/tests/final-tests.txt"
+      ]
+    },
+    {
+      "id": "P07-R.1B.4",
+      "requirement": "Four rank buckets and actual finishes",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "evidence/bulk-statistics.json",
+        "evidence/tests/final-tests.txt"
+      ]
+    },
+    {
+      "id": "P07-R.1B.5",
+      "requirement": "Current and best streaks",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "evidence/bulk-statistics.json",
+        "evidence/tests/final-tests.txt"
+      ]
+    },
+    {
+      "id": "P07-R.1B.6",
+      "requirement": "Persistent achievement records",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "evidence/bulk-statistics.json",
+        "evidence/tests/final-tests.txt"
+      ]
+    },
+    {
+      "id": "P07-R.2.1",
+      "requirement": "Accepted dice roll once",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "statistical-verification.json",
+        "evidence/tests/final-tests.txt"
+      ]
+    },
+    {
+      "id": "P07-R.2.2",
+      "requirement": "Automatic move once",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "statistical-verification.json",
+        "evidence/tests/final-tests.txt"
+      ]
+    },
+    {
+      "id": "P07-R.2.3",
+      "requirement": "Manual move once",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "statistical-verification.json",
+        "evidence/tests/final-tests.txt"
+      ]
+    },
+    {
+      "id": "P07-R.2.4",
+      "requirement": "Computer move once",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "statistical-verification.json",
+        "evidence/tests/final-tests.txt"
+      ]
+    },
+    {
+      "id": "P07-R.2.5",
+      "requirement": "Each captured token counted once",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "statistical-verification.json",
+        "evidence/tests/final-tests.txt"
+      ]
+    },
+    {
+      "id": "P07-R.2.6",
+      "requirement": "Reverse capture adds no move",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "statistical-verification.json",
+        "evidence/tests/final-tests.txt"
+      ]
+    },
+    {
+      "id": "P07-R.2.7",
+      "requirement": "Exact home adds one finish",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "statistical-verification.json",
+        "evidence/tests/final-tests.txt"
+      ]
+    },
+    {
+      "id": "P07-R.2.8",
+      "requirement": "Bonus opportunity distinguished from roll used",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "statistical-verification.json",
+        "evidence/tests/final-tests.txt"
+      ]
+    },
+    {
+      "id": "P07-R.2.9",
+      "requirement": "Actual final finishes and declared ruleset partitions",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "statistical-verification.json",
+        "evidence/tests/final-tests.txt"
+      ]
+    },
+    {
+      "id": "P07-R.2.10",
+      "requirement": "No abandoned matches recorded",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "statistical-verification.json",
+        "evidence/tests/final-tests.txt"
+      ]
+    },
+    {
+      "id": "P07-R.2.11",
+      "requirement": "Safe integer, rank distribution and streak invariants",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "statistical-verification.json",
+        "evidence/tests/final-tests.txt"
+      ]
+    },
+    {
+      "id": "P07-R.3.1",
+      "requirement": "One record, one aggregate and one XP award per eligible profile",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "match-idempotency-results.json",
+        "evidence/tests/final-tests.txt"
+      ]
+    },
+    {
+      "id": "P07-R.3.2",
+      "requirement": "Only unique achievement unlocks",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "match-idempotency-results.json",
+        "evidence/tests/final-tests.txt"
+      ]
+    },
+    {
+      "id": "P07-R.3.3",
+      "requirement": "Fault injection at all applicable logical and persistence boundaries",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "match-idempotency-results.json",
+        "evidence/tests/final-tests.txt"
+      ]
+    },
+    {
+      "id": "P07-R.3.4",
+      "requirement": "Repeated and stale callback prevention",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "match-idempotency-results.json",
+        "evidence/tests/final-tests.txt"
+      ]
+    },
+    {
+      "id": "P07-R.3.5",
+      "requirement": "Checkpoint protection through replay and discard",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "match-idempotency-results.json",
+        "evidence/tests/final-tests.txt"
+      ]
+    },
+    {
+      "id": "P07-R.3.6",
+      "requirement": "No lost finalized records within tested durability guarantees",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "match-idempotency-results.json",
+        "evidence/tests/final-tests.txt"
+      ]
+    },
+    {
+      "id": "P07-R.3B.1",
+      "requirement": "Concurrent browser tabs",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "evidence/browser/personal.json",
+        "evidence/browser/commercial.json"
+      ]
+    },
+    {
+      "id": "P07-R.3B.2",
+      "requirement": "Repeated winner rendering and reload",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "evidence/browser/personal.json",
+        "evidence/browser/commercial.json"
+      ]
+    },
+    {
+      "id": "P07-R.3B.3",
+      "requirement": "Recovery after browser storage restriction",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "evidence/browser/personal.json",
+        "evidence/browser/commercial.json"
+      ]
+    },
+    {
+      "id": "P07-R.3N.1",
+      "requirement": "Native lifecycle restoration",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "android-qualification-status.json"
+      ]
+    },
+    {
+      "id": "P07-R.3N.2",
+      "requirement": "Native force-stop recovery and acknowledgement",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "android-qualification-status.json"
+      ]
+    },
+    {
+      "id": "P07-R.3N.3",
+      "requirement": "Native idempotent replay",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "android-qualification-status.json"
+      ]
+    },
+    {
+      "id": "P07-R.4.1",
+      "requirement": "Existing XP values and reward policy version",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "progression-verification.json",
+        "evidence/tests/final-tests.txt"
+      ]
+    },
+    {
+      "id": "P07-R.4.2",
+      "requirement": "Exact level boundaries and XP caps",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "progression-verification.json",
+        "evidence/tests/final-tests.txt"
+      ]
+    },
+    {
+      "id": "P07-R.4.3",
+      "requirement": "Preserve prior awards",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "progression-verification.json",
+        "evidence/tests/final-tests.txt"
+      ]
+    },
+    {
+      "id": "P07-R.4.4",
+      "requirement": "First completion, victory, milestones, streak, local multiplayer, AI achievements",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "progression-verification.json",
+        "evidence/tests/final-tests.txt"
+      ]
+    },
+    {
+      "id": "P07-R.4.5",
+      "requirement": "Competitive rules and sustained Hard",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "progression-verification.json",
+        "evidence/tests/final-tests.txt"
+      ]
+    },
+    {
+      "id": "P07-R.4.6",
+      "requirement": "Progression isolated from probability and gameplay",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "progression-verification.json",
+        "evidence/tests/final-tests.txt"
+      ]
+    },
+    {
+      "id": "P07-R.5.1",
+      "requirement": "Detailed archive bound and 250-entry diagnostic limits",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "retention-verification.json"
+      ]
+    },
+    {
+      "id": "P07-R.5.2",
+      "requirement": "Retention preserves lifetime statistics, XP, achievements, rules and streaks",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "retention-verification.json"
+      ]
+    },
+    {
+      "id": "P07-R.5.3",
+      "requirement": "Evicted completion remains deduplicated",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "retention-verification.json"
+      ]
+    },
+    {
+      "id": "P07-R.5.4",
+      "requirement": "Interrupted compaction and quota failure",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "retention-verification.json"
+      ]
+    },
+    {
+      "id": "P07-R.5.5",
+      "requirement": "Document and test receipt capacity",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "retention-verification.json"
+      ]
+    },
+    {
+      "id": "P07-R.6.1",
+      "requirement": "Board V1 and legacy V2 restore",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "07_SCHEMA_AND_EDITION_COMPATIBILITY.md",
+        "evidence/tests/final-tests.txt"
+      ]
+    },
+    {
+      "id": "P07-R.6.2",
+      "requirement": "Traditional saves and old completed checkpoints",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "07_SCHEMA_AND_EDITION_COMPATIBILITY.md",
+        "evidence/tests/final-tests.txt"
+      ]
+    },
+    {
+      "id": "P07-R.6.3",
+      "requirement": "Profile-associated and guest saves",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "07_SCHEMA_AND_EDITION_COMPATIBILITY.md",
+        "evidence/tests/final-tests.txt"
+      ]
+    },
+    {
+      "id": "P07-R.6.4",
+      "requirement": "Future and malformed schemas",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "07_SCHEMA_AND_EDITION_COMPATIBILITY.md",
+        "evidence/tests/final-tests.txt"
+      ]
+    },
+    {
+      "id": "P07-R.6.5",
+      "requirement": "Interrupted and native migration",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "07_SCHEMA_AND_EDITION_COMPATIBILITY.md",
+        "evidence/tests/final-tests.txt"
+      ]
+    },
+    {
+      "id": "P07-R.6.6",
+      "requirement": "Memory-only recovery",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "07_SCHEMA_AND_EDITION_COMPATIBILITY.md",
+        "evidence/tests/final-tests.txt"
+      ]
+    },
+    {
+      "id": "P07-R.6.7",
+      "requirement": "Legacy route retained and replay uses traditional",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "07_SCHEMA_AND_EDITION_COMPATIBILITY.md",
+        "evidence/tests/final-tests.txt"
+      ]
+    },
+    {
+      "id": "P07-R.6E.1",
+      "requirement": "Native editions have distinct application IDs and storage",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "edition-isolation-verification.json"
+      ]
+    },
+    {
+      "id": "P07-R.6E.2",
+      "requirement": "Commercial authoritative odds and configuration boundaries",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "edition-isolation-verification.json"
+      ]
+    },
+    {
+      "id": "P07-R.6E.3",
+      "requirement": "Personal explicit informed consent",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "edition-isolation-verification.json"
+      ]
+    },
+    {
+      "id": "P07-R.6E.4",
+      "requirement": "Personal and Commercial history and Legacy, Traditional, Classic and three Advantage partitions",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "edition-isolation-verification.json"
+      ]
+    },
+    {
+      "id": "P07-R.6W.1",
+      "requirement": "Same-browser separate Web origins and service-worker scope",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "edition-isolation-verification.json",
+        "evidence/browser/origins.json"
+      ]
+    },
+    {
+      "id": "P07-R.6W.2",
+      "requirement": "Reject foreign and asymmetric saves without rewriting",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "edition-isolation-verification.json",
+        "evidence/browser/origins.json"
+      ]
+    },
+    {
+      "id": "P07-R.6W.3",
+      "requirement": "Statistics isolated across Web/PWA deployments",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "edition-isolation-verification.json",
+        "evidence/browser/origins.json"
+      ]
+    },
+    {
+      "id": "P07-R.6X.1",
+      "requirement": "Concurrent deployment of both editions at one origin",
+      "status": "NOT_APPLICABLE",
+      "mandatory": false,
+      "evidence": [
+        "The supported deployment policy uses separate origins. See 07_SCHEMA_AND_EDITION_COMPATIBILITY.md."
+      ]
+    },
+    {
+      "id": "P07-R.7.1",
+      "requirement": "Local-only data and packaged assets",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "08_PRIVACY_AND_DATA_MANAGEMENT.md",
+        "evidence/tests/final-tests.txt"
+      ]
+    },
+    {
+      "id": "P07-R.7.2",
+      "requirement": "Separate history, progression, total reset and profile deletion scopes",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "08_PRIVACY_AND_DATA_MANAGEMENT.md",
+        "evidence/tests/final-tests.txt"
+      ]
+    },
+    {
+      "id": "P07-R.7.3",
+      "requirement": "Clear Career data while receipts remain",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "08_PRIVACY_AND_DATA_MANAGEMENT.md",
+        "evidence/tests/final-tests.txt"
+      ]
+    },
+    {
+      "id": "P07-R.7.4",
+      "requirement": "No stale resurrection after privacy actions",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "08_PRIVACY_AND_DATA_MANAGEMENT.md",
+        "evidence/tests/final-tests.txt"
+      ]
+    },
+    {
+      "id": "P07-R.7.5",
+      "requirement": "Historical name redaction",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "08_PRIVACY_AND_DATA_MANAGEMENT.md",
+        "evidence/tests/final-tests.txt"
+      ]
+    },
+    {
+      "id": "P07-R.7U.1",
+      "requirement": "Destructive confirmation",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "evidence/browser/personal.json",
+        "evidence/browser/commercial.json",
+        "android-qualification-status.json"
+      ]
+    },
+    {
+      "id": "P07-R.7U.2",
+      "requirement": "Active board survives Career reset",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "evidence/browser/personal.json",
+        "evidence/browser/commercial.json",
+        "android-qualification-status.json"
+      ]
+    },
+    {
+      "id": "P07-R.7A.1",
+      "requirement": "Archive profiles separately from deletion",
+      "status": "NOT_APPLICABLE",
+      "mandatory": false,
+      "evidence": [
+        "Confirmed deletion implements the supported profile lifecycle."
+      ]
+    },
+    {
+      "id": "P07-R.8.1",
+      "requirement": "Career screens, empty and storage states",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "09_CAREER_ACCESSIBILITY_REPORT.md",
+        "evidence/browser/personal.json",
+        "evidence/browser/commercial.json"
+      ]
+    },
+    {
+      "id": "P07-R.8.2",
+      "requirement": "Both themes and four viewport sizes",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "09_CAREER_ACCESSIBILITY_REPORT.md",
+        "evidence/browser/personal.json",
+        "evidence/browser/commercial.json"
+      ]
+    },
+    {
+      "id": "P07-R.8.3",
+      "requirement": "Keyboard and modal focus",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "09_CAREER_ACCESSIBILITY_REPORT.md",
+        "evidence/browser/personal.json",
+        "evidence/browser/commercial.json"
+      ]
+    },
+    {
+      "id": "P07-R.8.4",
+      "requirement": "Accessible names, text alternatives and color-independent information",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "09_CAREER_ACCESSIBILITY_REPORT.md",
+        "evidence/browser/personal.json",
+        "evidence/browser/commercial.json"
+      ]
+    },
+    {
+      "id": "P07-R.8.5",
+      "requirement": "Touch target measurement",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "09_CAREER_ACCESSIBILITY_REPORT.md",
+        "evidence/browser/personal.json",
+        "evidence/browser/commercial.json"
+      ]
+    },
+    {
+      "id": "P07-R.8.6",
+      "requirement": "200% text, offline and reduced motion",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "09_CAREER_ACCESSIBILITY_REPORT.md",
+        "evidence/browser/personal.json",
+        "evidence/browser/commercial.json"
+      ]
+    },
+    {
+      "id": "P07-R.8T.1",
+      "requirement": "Human TalkBack walkthrough and physical handset qualification",
+      "status": "BLOCKED",
+      "mandatory": false,
+      "evidence": [
+        "No representative human assistive-technology or handset trial was available. See android-qualification-status.json."
+      ]
+    },
+    {
+      "id": "P07-R.9.1",
+      "requirement": "Initial size below the existing 500 kB budget",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "bundle-comparison.json"
+      ]
+    },
+    {
+      "id": "P07-R.9.2",
+      "requirement": "Initial, lazy and total payload measurement plus first-use offline",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "bundle-comparison.json"
+      ]
+    },
+    {
+      "id": "P07-R.9P.1",
+      "requirement": "Preferred 480 kB and stretch 470 kB budgets",
+      "status": "PARTIAL",
+      "mandatory": false,
+      "evidence": [
+        "Existing mandatory budget met. No shared budget or exclusion changes. See bundle-comparison.json."
+      ]
+    },
+    {
+      "id": "P07-R.9M.1",
+      "requirement": "Host reducer, lookup, retrieval and filter timings",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "bundle-comparison.json"
+      ]
+    },
+    {
+      "id": "P07-R.9M.2",
+      "requirement": "Sampled heap retention and separate durable latency",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "bundle-comparison.json"
+      ]
+    },
+    {
+      "id": "P07-R.9N.1",
+      "requirement": "Representative Android frame performance",
+      "status": "BLOCKED",
+      "mandatory": false,
+      "evidence": [
+        "P06-PERF-01 stays open. Software emulator reported 83.3 ms p95 against 20 ms."
+      ]
+    },
+    {
+      "id": "P07-R.9T.1",
+      "requirement": "Proposed 250 ms p95 Career rendering",
+      "status": "PARTIAL",
+      "mandatory": false,
+      "evidence": [
+        "The measured browser first-use samples do not establish p95. See bundle-comparison.json."
+      ]
+    },
+    {
+      "id": "P07-R.10.1",
+      "requirement": "100,000 accounting fixtures",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "statistical-verification.json"
+      ]
+    },
+    {
+      "id": "P07-R.10.2",
+      "requirement": "10,000 duplicate submissions",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "statistical-verification.json"
+      ]
+    },
+    {
+      "id": "P07-R.10.3",
+      "requirement": "10,000 interrupted completions",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "statistical-verification.json"
+      ]
+    },
+    {
+      "id": "P07-R.10.4",
+      "requirement": "1,000 retention and compaction scenarios",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "statistical-verification.json"
+      ]
+    },
+    {
+      "id": "P07-R.10.5",
+      "requirement": "10,000 progression boundary evaluations",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "statistical-verification.json"
+      ]
+    },
+    {
+      "id": "P07-R.10.6",
+      "requirement": "Zero integrity mismatches",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "statistical-verification.json"
+      ]
+    },
+    {
+      "id": "P07-R.11.1",
+      "requirement": "27 established browser workflows",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "evidence/tests/historical-browser.txt"
+      ]
+    },
+    {
+      "id": "P07-R.11B.1",
+      "requirement": "17 Career browser workflows per edition",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "evidence/browser/personal.json",
+        "evidence/browser/commercial.json"
+      ]
+    },
+    {
+      "id": "P07-R.11N.1",
+      "requirement": "Offline native profile and completion",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "android-qualification-status.json"
+      ]
+    },
+    {
+      "id": "P07-R.11N.2",
+      "requirement": "Persist and force-stop recovery with XP and unlocks",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "android-qualification-status.json"
+      ]
+    },
+    {
+      "id": "P07-R.11N.3",
+      "requirement": "Replay without duplicate rewards",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "android-qualification-status.json"
+      ]
+    },
+    {
+      "id": "P07-R.11N.4",
+      "requirement": "Career rotation and profile recovery",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "android-qualification-status.json"
+      ]
+    },
+    {
+      "id": "P07-R.11N.5",
+      "requirement": "Profile/privacy actions and active checkpoint",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "android-qualification-status.json"
+      ]
+    },
+    {
+      "id": "P07-R.11N.6",
+      "requirement": "In-place upgrade retains statistics",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "android-qualification-status.json"
+      ]
+    },
+    {
+      "id": "P07-R.11P.1",
+      "requirement": "Fresh Personal and Commercial web, debug APK, unsigned release APK and AAB with checksums",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "bundle-comparison.json",
+        "evidence/android-artifacts/artifacts.json"
+      ]
+    },
+    {
+      "id": "P07-R.12.1",
+      "requirement": "All previous 228 tests and new regressions",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "statistical-verification.json",
+        "../evidence/simulations/ai-tournament-results.json",
+        "evidence/tests/final-tests.txt"
+      ]
+    },
+    {
+      "id": "P07-R.12.2",
+      "requirement": "Historical workload targets and integrity outcomes",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "statistical-verification.json",
+        "../evidence/simulations/ai-tournament-results.json",
+        "evidence/tests/final-tests.txt"
+      ]
+    },
+    {
+      "id": "P07-R.12.3",
+      "requirement": "Three shipped difficulty strength gates and Expert excluded",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "statistical-verification.json",
+        "../evidence/simulations/ai-tournament-results.json",
+        "evidence/tests/final-tests.txt"
+      ]
+    },
+    {
+      "id": "P07-R.12C.1",
+      "requirement": "Proposed overall and Career-domain coverage targets",
+      "status": "PARTIAL",
+      "mandatory": false,
+      "evidence": [
+        "Measured coverage and lower branches are recorded separately. See before-after-metrics.json."
+      ]
+    },
+    {
+      "id": "P07-R.13.1",
+      "requirement": "Recalculate existing weighted methodology",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "before-after-metrics.json",
+        "15_PHASE_08_AUTHORIZATION_HANDOFF.md"
+      ]
+    },
+    {
+      "id": "P07-R.13.2",
+      "requirement": "Keep release and feature decisions separate",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "before-after-metrics.json",
+        "15_PHASE_08_AUTHORIZATION_HANDOFF.md"
+      ]
+    },
+    {
+      "id": "P07-R.13.3",
+      "requirement": "Preserve outstanding tracked issues",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "before-after-metrics.json",
+        "15_PHASE_08_AUTHORIZATION_HANDOFF.md"
+      ]
+    },
+    {
+      "id": "P07-R.13.4",
+      "requirement": "Handoff without starting Phase 08",
+      "status": "PASS",
+      "mandatory": true,
+      "evidence": [
+        "before-after-metrics.json",
+        "15_PHASE_08_AUTHORIZATION_HANDOFF.md"
+      ]
+    }
+  ]
+}

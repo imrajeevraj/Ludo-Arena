@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "Ludo Arena",
+  "organization": "SMVM Software",
+  "phase": "Phase 03 — Computer AI 2.0",
+  "branch": "feature/phase-03-computer-ai-2",
+  "baselineCommit": "05d63bb63090411b81225ce9782077940213462e",
+  "masterDefectRegisterSummary": {
+    "totalEntries": 32,
+    "criticalBefore": 0,
+    "criticalAfter": 0,
+    "activeDefectsBefore": 11,
+    "activeDefectsAfter": 11,
+    "resolvedCumulative": 20,
+    "designDecisionRequired": 1,
+    "newRegressionsIntroduced": 0
+  },
+  "phase03AIUpgradesAndLimitationsClosed": [
+    {
+      "id": "REC-008",
+      "scope": "Master Register AI 2.0 Full Tactical Upgrade (building on P01.3 safe-square hotfix)",
+      "status": "UPGRADED_AND_VERIFIED",
+      "workPackages": ["P03.1", "P03.2", "P03.3", "P03.4", "P03.5", "P03.6", "P03.8", "P03.9", "P03.10", "P03.11", "P03.12"],
+      "beforeMetric": "33-line greedy heuristic (next + finish + capture); 0 threat/safe-square/release/lookahead intelligence",
+      "afterMetric": "Modular 21-file AI 2.0 engine; New Hard beats Original Hard 82.99% (10,000 matches, seed 3003); 0 false safe-square choices across 70,000 regression matches",
+      "evidence": [
+        "audit/phase-03/ai-tournament-results.json",
+        "audit/phase-03/ai-differential-verification.json",
+        "audit/phase-03/evidence/simulations/match-simulations-70k.json"
+      ]
+    },
+    {
+      "id": "AI-LIM-01",
+      "title": "Multi-factor & multi-stack capture valuation",
+      "status": "RESOLVED",
+      "workPackage": "P03.4",
+      "evidence": ["src/app/core/ai/engine/move-evaluator.spec.ts", "src/app/core/ai/strategies/hard-strategy.spec.ts"]
+    },
+    {
+      "id": "AI-LIM-02",
+      "title": "Incoming capture threat prediction (1..6 squares behind) & danger escape valuation",
+      "status": "RESOLVED",
+      "workPackage": "P03.5",
+      "evidence": ["src/app/core/ai/engine/threat-analyzer.spec.ts", "audit/phase-03/evidence/tests/browser-e2e-verification.json"]
+    },
+    {
+      "id": "AI-LIM-03",
+      "title": "Safe-square protection valuation & invincible home-lane (52..56) entry priority",
+      "status": "RESOLVED",
+      "workPackage": "P03.3 & P03.4",
+      "evidence": ["src/app/core/ai/engine/board-analyzer.spec.ts", "src/app/core/ai/engine/move-evaluator.spec.ts"]
+    },
+    {
+      "id": "AI-LIM-04",
+      "title": "Calibrated yard release on 6 & active-token mobility balancing",
+      "status": "RESOLVED",
+      "workPackage": "P03.4 & P03.6",
+      "evidence": ["src/app/core/ai/engine/move-evaluator.spec.ts", "audit/phase-03/ai-tournament-results.json"]
+    },
+    {
+      "id": "AI-LIM-05",
+      "title": "Deterministic seeded PRNG & tie-breaking without Math.random() in AI logic",
+      "status": "RESOLVED",
+      "workPackage": "P03.2 & P03.6",
+      "evidence": ["src/app/core/ai/engine/ai-state-snapshot.spec.ts", "src/app/core/ai/strategies/easy-strategy.spec.ts"]
+    },
+    {
+      "id": "AI-LIM-06",
+      "title": "Mode-aware probability weighting & stochastic lookahead for shipped tiers",
+      "status": "RESOLVED",
+      "workPackage": "P03.5, P03.6 & P03.11",
+      "notes": "Shipped Easy/Medium/Hard meet all targets; optional unshipped ExpertStrategy deferred from UI rollout after scoring 48.27% vs Hard on held-out seed 3004.",
+      "evidence": ["src/app/core/ai/engine/probability-analyzer.spec.ts", "audit/phase-03/ai-tournament-results.json"]
+    }
+  ],
+  "optionalScopeDisposition": {
+    "expertStrategy": {
+      "shippedInUI": false,
+      "persistedInSchemaV2": false,
+      "lazyLoadedChunkBytes": 4010,
+      "latencyP95Ms": 2.4428,
+      "strengthVsHardPct": 48.27,
+      "targetStrengthPct": 53.0,
+      "status": "DEFERRED_EXPERIMENTAL"
+    }
+  },
+  "deferredMasterDefects": [
+    { "id": "REC-020", "severity": "Medium", "assignedPhase": "Phase 04" },
+    { "id": "REC-026", "severity": "Medium", "assignedPhase": "Phase 04" },
+    { "id": "REC-021", "severity": "High", "assignedPhase": "Phase 05" },
+    { "id": "REC-019", "severity": "Medium", "assignedPhase": "Phase 05" },
+    { "id": "REC-025", "severity": "Medium", "assignedPhase": "Phase 05" },
+    { "id": "REC-027", "severity": "Medium", "assignedPhase": "Phase 05" },
+    { "id": "REC-017", "severity": "Low", "assignedPhase": "Phase 05" },
+    { "id": "REC-029", "severity": "Low", "assignedPhase": "Phase 05" },
+    { "id": "REC-032", "severity": "High", "assignedPhase": "Phase 06" },
+    { "id": "REC-028", "severity": "Medium", "assignedPhase": "Phase 08" },
+    { "id": "REC-031", "severity": "Medium", "assignedPhase": "Phase 09" }
+  ]
+}

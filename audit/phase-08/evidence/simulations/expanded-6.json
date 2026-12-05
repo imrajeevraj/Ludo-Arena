@@ -1,0 +1,125 @@
+{
+  "boardId": "hexagonal-arena",
+  "count": 6,
+  "seed": 20261206,
+  "requestedMatches": 20000,
+  "completedMatches": 20000,
+  "mixedDifficultyMatches": 48,
+  "totalRolls": 19139317,
+  "totalMoves": 15795651,
+  "captures": 421858,
+  "maxRolls": 1852,
+  "exactHomeMoves": 452318,
+  "rankedSeats": 120000,
+  "finishedPlayerSkips": 1544098,
+  "persistenceMatches": 5000,
+  "roundTrips": 55000,
+  "aiDifferentialStates": 30000,
+  "aiDiceChecks": 180000,
+  "pathCases": 30000,
+  "routeTransitions": 131500,
+  "reverseCoordinates": 1092367,
+  "status": "passed",
+  "elapsedMs": 437539.23949999997,
+  "probability": [
+    {
+      "color": "red",
+      "faces": [
+        16582,
+        16581,
+        16836,
+        16631,
+        16526,
+        16844
+      ],
+      "chiSquare": 5.7412399999999995
+    },
+    {
+      "color": "green",
+      "faces": [
+        16618,
+        16624,
+        16738,
+        16559,
+        16903,
+        16558
+      ],
+      "chiSquare": 5.31188
+    },
+    {
+      "color": "yellow",
+      "faces": [
+        16516,
+        16689,
+        16643,
+        16792,
+        16676,
+        16684
+      ],
+      "chiSquare": 2.3913199999999994
+    },
+    {
+      "color": "blue",
+      "faces": [
+        16683,
+        16644,
+        16776,
+        16571,
+        16645,
+        16681
+      ],
+      "chiSquare": 1.3536799999999998
+    },
+    {
+      "color": "purple",
+      "faces": [
+        16758,
+        16833,
+        16535,
+        16439,
+        16694,
+        16741
+      ],
+      "chiSquare": 6.686959999999999
+    },
+    {
+      "color": "orange",
+      "faces": [
+        16698,
+        16571,
+        16726,
+        16802,
+        16731,
+        16472
+      ],
+      "chiSquare": 4.4402
+    }
+  ],
+  "ai": {
+    "easy": {
+      "seats": 96,
+      "wins": 0,
+      "ranks": 503,
+      "fallbacks": 0,
+      "decisions": 23343,
+      "p95Ms": 0.12250000000040018
+    },
+    "medium": {
+      "seats": 96,
+      "wins": 17,
+      "ranks": 273,
+      "fallbacks": 0,
+      "decisions": 18961,
+      "p95Ms": 0.43399999999746797
+    },
+    "hard": {
+      "seats": 96,
+      "wins": 31,
+      "ranks": 232,
+      "fallbacks": 11,
+      "decisions": 18282,
+      "p95Ms": 0.7819999999992433
+    }
+  },
+  "scope": "Mixed games use all three shipped strategies and registered Hard lookahead. Remaining games use seeded legal selection and the same authoritative engine."
+}

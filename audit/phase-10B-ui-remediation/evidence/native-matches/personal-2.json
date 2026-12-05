@@ -1,0 +1,21 @@
+{
+  "edition": "personal",
+  "count": 2,
+  "installedSha256": "0e3ffc285e7515ab48f0ba01541b2770fe8a94f3869be2091cf9a27a645806d2",
+  "visualQuality": "REDUCED_MOTION",
+  "offline": true,
+  "status": "PASS",
+  "pageErrors": [],
+  "board": "classic-square",
+  "stats": {
+    "totalRolls": 144,
+    "totalMoves": 108,
+    "totalCaptures": 0,
+    "totalSixes": 20
+  },
+  "ranking": [
+    2,
+    1
+  ],
+  "durationMs": 34024
+}

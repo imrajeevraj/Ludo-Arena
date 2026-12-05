@@ -1,38 +1,46 @@
-import { Injectable } from '@angular/core';
-import { GameEngine } from '../engine/game-engine';
-import { Difficulty } from '../models/game.models';
+import { Injectable, Optional } from '@angular/core';
+import { AIDecision, AIDifficulty } from '../ai/models/ai.models';
+import { AIDecisionService } from '../ai/services/ai-decision.service';
+import { GameEngine, isValidDiceValue } from '../engine/game-engine';
+import { DiceConfiguration } from '../models/game.models';
+
+export interface ChooseMoveOptions {
+  readonly diceConfig?: Readonly<DiceConfiguration>;
+  readonly simulationSeed?: number;
+  readonly sessionId?: string;
+  readonly turnId?: number;
+  readonly expectedRevision?: number;
+  readonly sessionEpoch?: number;
+}
 
 @Injectable({ providedIn: 'root' })
 export class BotPlayerService {
-  chooseMove(engine: GameEngine, difficulty: Difficulty): number {
-    const dice = engine.dice;
-    const moves = engine.legalMoves(dice ?? 1);
-    if (!moves.length) return -1;
-    if (difficulty === 'easy') return moves[Math.floor(Math.random() * moves.length)];
+  readonly aiDecisionService: AIDecisionService;
 
-    let bestMove = moves[0];
-    let bestScore = -Infinity;
-    for (const tokenIndex of moves) {
-      const position = engine.currentPlayer.tokens[tokenIndex];
-      const next = position < 0 ? 0 : position + (dice ?? 0);
-      let score = next + (next === 57 ? 100 : 0);
-      if (difficulty === 'hard' && next < 52) {
-        const destination = engine.getCoordinate(engine.currentPlayer.color, next);
-        if (!destination) continue;
-        for (const opponent of engine.players) {
-          if (opponent.id === engine.currentPlayer.id) continue;
-          if (opponent.tokens.some(opponentPosition => {
-            if (opponentPosition < 0 || opponentPosition >= 52) return false;
-            const opponentCell = engine.getCoordinate(opponent.color, opponentPosition);
-            return !!opponentCell && opponentCell[0] === destination[0] && opponentCell[1] === destination[1];
-          })) score += 60;
-        }
-      }
-      if (score > bestScore) {
-        bestScore = score;
-        bestMove = tokenIndex;
-      }
-    }
-    return bestMove;
+  constructor(@Optional() aiDecisionService?: AIDecisionService) {
+    this.aiDecisionService = aiDecisionService ?? new AIDecisionService();
+  }
+
+  chooseMove(
+    engine: GameEngine,
+    difficulty: AIDifficulty,
+    options?: ChooseMoveOptions
+  ): number {
+    const decision = this.decideMove(engine, difficulty, options);
+    return decision ? decision.tokenIndex : -1;
+  }
+
+  decideMove(
+    engine: GameEngine,
+    difficulty: AIDifficulty,
+    options?: ChooseMoveOptions
+  ): AIDecision | null {
+    if (!engine) return null;
+    const dice = engine.dice;
+    if (!isValidDiceValue(dice) || !engine.currentPlayer) return null;
+    if (!engine.legalMoves(dice, engine.currentPlayer).length) return null;
+
+    const context = this.aiDecisionService.createDecisionContext(engine, difficulty, options);
+    return context ? this.aiDecisionService.decideSync(context) : null;
   }
 }

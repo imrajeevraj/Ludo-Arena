@@ -1,0 +1,40 @@
+{
+  "status": "BLOCKED",
+  "localWorkflowLint": {
+    "status": "PASS",
+    "tool": "actionlint",
+    "version": "1.7.11",
+    "checks": [
+      "ci.yml",
+      "android-ci.yml",
+      "extended-qualification.yml",
+      "release-candidate.yml"
+    ],
+    "remoteExecution": "NOT VERIFIED"
+  },
+  "remoteExecution": "NOT VERIFIED",
+  "branchProtectionAndReleaseEnvironment": "BLOCKED",
+  "localAndroidBuilds": "PASS",
+  "localWebBuilds": "PASS",
+  "node22WebReproduction": {
+    "status": "PASS",
+    "node": "v22.23.5",
+    "editions": {
+      "personal": {
+        "precacheHashesMatched": 77,
+        "appData": {
+          "edition": "personal",
+          "version": "1.0.0-beta.1"
+        }
+      },
+      "commercial": {
+        "precacheHashesMatched": 77,
+        "appData": {
+          "edition": "commercial",
+          "version": "1.0.0-beta.1"
+        }
+      }
+    }
+  },
+  "coverageGate": "Enforced by reusable CI workflow"
+}

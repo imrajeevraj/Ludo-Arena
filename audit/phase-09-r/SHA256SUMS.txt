@@ -1,0 +1,8 @@
+6266ef523cef3dbae3f1be1acabf28857759137bb9c0322b560ab919ed231f6f  dist/phase09-web/LudoArena-1.0.0-beta.1-personal-web-pwa.zip
+80e0b7ec82f9e8a079095b2521f080c7007d3a4e902c7bb00ec041ac2c8b56ea  dist/phase09-android-artifacts/personal/LudoArena-1.0.0-beta.1-debug.apk
+c40ca3d0e86b62dca810ee609e751a7675b5ec5512dacfbf33b9dbfa26dd370a  dist/phase09-android-artifacts/personal/LudoArena-1.0.0-beta.1-release-unsigned.apk
+ba3a3cc9f6a7d1a2d5432a3575d8442cac908487e66a89b6a085c500baa341d1  dist/phase09-android-artifacts/personal/LudoArena-1.0.0-beta.1-release.aab
+dcabc8d1344c57e1952eda65a080fd45a4465a44e2f62e1db5558da239b789b9  dist/phase09r-final-web/LudoArena-1.0.0-beta.1-commercial-web-pwa.zip
+bfca1f5fa40645cd44f04f3c39ef016a72127e41e3330be530e8674ccef229aa  dist/phase09r-final-android/commercial/LudoArena-1.0.0-beta.1-debug.apk
+0a01ae01a3f0d49c2df4ce6e67e7899a4cd1c56d8c7fee02ecbf1b91a47fdf08  dist/phase09r-final-android/commercial/LudoArena-1.0.0-beta.1-release-unsigned.apk
+3fd580a2d1e5a19032a49cf6cbd24a94aedee86d1706f9bbf9e6698a9e465f3a  dist/phase09r-final-android/commercial/LudoArena-1.0.0-beta.1-release.aab

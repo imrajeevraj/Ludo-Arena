@@ -1,0 +1,81 @@
+{
+  "browser": "158.0.8127.89",
+  "recordings": [
+    {
+      "file": "audit/phase-07e-final/evidence/recordings/commercial-6-release-uninterrupted.mp4",
+      "sha256": "224b2c944bcd79ad90b01e86da2c089f09c90bdc32aefc923c062ef5bf3216ae",
+      "durationSeconds": 283.255956,
+      "width": 540,
+      "height": 960,
+      "frames": [
+        {
+          "label": "opening",
+          "at": 0.4,
+          "sha256": "3b9816b87a66fdd6ab16e2771c0f5691a2643f4fb8c50fb50987733408fbc8b5"
+        },
+        {
+          "label": "terminal",
+          "at": 283.10595600000005,
+          "sha256": "f82c0bfb8d82e361d9bb9c2d6abed807d63d9a0a314afedf75ca548e828dd465"
+        }
+      ]
+    },
+    {
+      "file": "audit/phase-07e-final/evidence/recordings/commercial-8-release-uninterrupted.mp4",
+      "sha256": "a85817bf4bfca0d164d0efd09e800520525dff176fd3920560dda8ed042257dc",
+      "durationSeconds": 530.940644,
+      "width": 540,
+      "height": 960,
+      "frames": [
+        {
+          "label": "opening",
+          "at": 0.4,
+          "sha256": "f76b2b5c337650c482d481059f0dca026992259cc2d915aa196825a627fc04be"
+        },
+        {
+          "label": "terminal",
+          "at": 530.790644,
+          "sha256": "266c4342b378513ab18e776f7a42545b3d4da3f4cbf3905892411cb1af2b6496"
+        }
+      ]
+    },
+    {
+      "file": "audit/phase-07e-final/evidence/recordings/personal-6-release-uninterrupted.mp4",
+      "sha256": "c87d76b5c281c5f0ab895113d9c93c99af388e4ccfea8403fd506c7330fc5a54",
+      "durationSeconds": 178.610756,
+      "width": 540,
+      "height": 960,
+      "frames": [
+        {
+          "label": "opening",
+          "at": 0.4,
+          "sha256": "1e9ad826958e81f21df4311f1c950c58d9672fc5d5b16b3f41d2402f3c11e394"
+        },
+        {
+          "label": "terminal",
+          "at": 178.460756,
+          "sha256": "37b9e6bcacf4a67cf3ea0567ceedf9f00495d5631ba05bd368c445bb51458248"
+        }
+      ]
+    },
+    {
+      "file": "audit/phase-07e-final/evidence/recordings/personal-8-release-uninterrupted.mp4",
+      "sha256": "7fbdea62f8f6fc47cf251e2ad483e62be43ad29bda1c0fdfb1c3ac510bd7d56b",
+      "durationSeconds": 334.789356,
+      "width": 540,
+      "height": 960,
+      "frames": [
+        {
+          "label": "opening",
+          "at": 0.4,
+          "sha256": "a238d704115582aa7ee59737bd6afff236b8c7730f9669dfa025c9a5ebacce22"
+        },
+        {
+          "label": "terminal",
+          "at": 334.639356,
+          "sha256": "5c94f78e558a06d3bdb0ce87a77645d84d79cba532291155da233c5be669266e"
+        }
+      ]
+    }
+  ]
+}

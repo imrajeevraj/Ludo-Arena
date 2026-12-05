@@ -1,0 +1,18 @@
+node.exe : npm warn EBADENGINE Unsupported engine {
+At C:\nvm4w\nodejs\npm.ps1:16 char:5
++     & "$basedir/node$exe"  "$basedir/node_modules/npm/bin/npm-cli.js" ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm warn EBADENGINE Unsupported engine {:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+npm warn EBADENGINE   package: 'tar@8.1.0',
+npm warn EBADENGINE   required: { node: '>=22' },
+npm warn EBADENGINE   current: { node: 'v20.20.0', npm: '11.12.1' }
+npm warn EBADENGINE }
+
+added 565 packages, and audited 572 packages in 5m
+
+132 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities

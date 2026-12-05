@@ -1,0 +1,136 @@
+{
+  "schemaVersion": "1.0.0",
+  "methodology": {
+    "prng": "Mulberry32 (separate stream for dice vs bot tie-breaking)",
+    "tuningSeedsUsedDuringCalibration": [
+      2001,
+      2002,
+      2003,
+      2004
+    ],
+    "heldOutEvaluationSeeds": [
+      3001,
+      3002,
+      3003,
+      3004,
+      3005,
+      3006,
+      3007
+    ],
+    "seatAndColorRotation": "Full balanced cyclic rotation across all seats and color pairs",
+    "confidenceIntervalMethod": "95% Wilson score interval + one-sided z-test"
+  },
+  "totalTournamentMatchesAttempted": 10000,
+  "totalTournamentMatchesCompleted": 10000,
+  "totalStalledMatches": 0,
+  "totalInvalidMoves": 0,
+  "competitions": [
+    {
+      "id": "3p_classic_mixed_difficulty",
+      "title": "Mixed 3-Player Classic Tournament (New Easy vs New Medium vs New Hard)",
+      "heldOutSeed": 3005,
+      "playerCount": 3,
+      "mode": "classic",
+      "matchesAttempted": 10000,
+      "matchesCompleted": 10000,
+      "stalledMatches": 0,
+      "terminationRatePct": 100,
+      "invalidMoveCount": 0,
+      "averageTurnsPerMatch": 307.36,
+      "averageCapturesPerMatch": 10.01,
+      "focalCompetitor": "new_hard",
+      "focalWinRatePct": 59.73,
+      "focalWinRate95CI": {
+        "lowerPct": 58.77,
+        "upperPct": 60.69
+      },
+      "baselineCompetitor": "new_easy",
+      "baselineWinRatePct": 3.59,
+      "targetWinRatePct": null,
+      "meetsStrengthTarget": true,
+      "hypothesisTestVsNull": {
+        "zScore": 55.9958,
+        "pValueOneSided": 0
+      },
+      "competitors": {
+        "new_easy": {
+          "appearances": 10000,
+          "wins": 359,
+          "winRatePct": 3.59,
+          "winRate95ConfidenceIntervalPct": {
+            "lowerPct": 3.24,
+            "upperPct": 3.97
+          },
+          "rankDistribution": [
+            359,
+            1519,
+            8122
+          ],
+          "averageFinishingPosition": 2.776,
+          "averageCapturesPerAppearance": 1.23,
+          "averageTokensFinished": 1.86,
+          "averageTokensLostToCapture": 5.68,
+          "averageSafeSquareVisits": 19.19,
+          "averageUsefulReleases": 9.12,
+          "averageAvoidableExposureMoves": 11.85,
+          "tacticalDecisionAccuracyPct": 40.58,
+          "multiMoveDecisionsEvaluated": 594689,
+          "searchBudgetFallbackRatePct": 0,
+          "averageDecisionLatencyMs": 0.0051
+        },
+        "new_medium": {
+          "appearances": 10000,
+          "wins": 3668,
+          "winRatePct": 36.68,
+          "winRate95ConfidenceIntervalPct": {
+            "lowerPct": 35.74,
+            "upperPct": 37.63
+          },
+          "rankDistribution": [
+            3668,
+            5039,
+            1293
+          ],
+          "averageFinishingPosition": 1.762,
+          "averageCapturesPerAppearance": 3.95,
+          "averageTokensFinished": 3.81,
+          "averageTokensLostToCapture": 2.47,
+          "averageSafeSquareVisits": 18.15,
+          "averageUsefulReleases": 6.44,
+          "averageAvoidableExposureMoves": 8.88,
+          "tacticalDecisionAccuracyPct": 96.73,
+          "multiMoveDecisionsEvaluated": 527337,
+          "searchBudgetFallbackRatePct": 0,
+          "averageDecisionLatencyMs": 0.0188
+        },
+        "new_hard": {
+          "appearances": 10000,
+          "wins": 5973,
+          "winRatePct": 59.73,
+          "winRate95ConfidenceIntervalPct": {
+            "lowerPct": 58.77,
+            "upperPct": 60.69
+          },
+          "rankDistribution": [
+            5973,
+            3442,
+            585
+          ],
+          "averageFinishingPosition": 1.461,
+          "averageCapturesPerAppearance": 4.83,
+          "averageTokensFinished": 3.92,
+          "averageTokensLostToCapture": 1.85,
+          "averageSafeSquareVisits": 17.86,
+          "averageUsefulReleases": 5.85,
+          "averageAvoidableExposureMoves": 10.87,
+          "tacticalDecisionAccuracyPct": 96.85,
+          "multiMoveDecisionsEvaluated": 600441,
+          "searchBudgetFallbackRatePct": 0,
+          "averageDecisionLatencyMs": 0.0293
+        }
+      },
+      "executionDurationMs": 46360.7
+    }
+  ],
+  "totalExecutionDurationMs": 46361.6
+}

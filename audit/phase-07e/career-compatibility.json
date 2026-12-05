@@ -1,0 +1,325 @@
+{
+  "policyVersion": "existing Phase 07-R XP and achievements",
+  "distinctOrigins": {
+    "browser": "158.0.8127.89",
+    "oneBrowserContext": true,
+    "separateServiceWorkerScopes": [
+      "http://127.0.0.1:34195/",
+      "http://127.0.0.1:34196/"
+    ],
+    "exclusiveCareerDatabases": true,
+    "commercialDidNotReadPersonalCheckpoint": true,
+    "offlineCommercialClassicUi": true
+  },
+  "browser": [
+    {
+      "edition": "personal",
+      "count": 4,
+      "arena": "classic-square",
+      "keyboardRelease": false,
+      "offlineFirstBoard": true,
+      "offlineReload": true,
+      "finalRanks": [
+        2,
+        3,
+        1,
+        4
+      ],
+      "scenario": "Actual setup plus prepared final exact-home roll",
+      "replay": true,
+      "exactlyOnceCareer": true
+    },
+    {
+      "edition": "personal",
+      "count": 6,
+      "arena": "hexagonal-arena",
+      "keyboardRelease": true,
+      "offlineFirstBoard": true,
+      "offlineReload": true,
+      "finalRanks": [
+        2,
+        3,
+        4,
+        5,
+        1,
+        6
+      ],
+      "scenario": "Actual setup plus prepared final exact-home roll",
+      "replay": true,
+      "exactlyOnceCareer": true
+    },
+    {
+      "edition": "personal",
+      "count": 8,
+      "arena": "octagonal-arena",
+      "keyboardRelease": true,
+      "offlineFirstBoard": true,
+      "offlineReload": true,
+      "finalRanks": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        1,
+        8
+      ],
+      "scenario": "Actual setup plus prepared final exact-home roll",
+      "replay": true,
+      "exactlyOnceCareer": true
+    },
+    {
+      "edition": "commercial",
+      "count": 4,
+      "arena": "classic-square",
+      "keyboardRelease": false,
+      "offlineFirstBoard": true,
+      "offlineReload": true,
+      "finalRanks": [
+        2,
+        3,
+        1,
+        4
+      ],
+      "scenario": "Actual setup plus prepared final exact-home roll",
+      "replay": true,
+      "exactlyOnceCareer": true
+    },
+    {
+      "edition": "commercial",
+      "count": 6,
+      "arena": "hexagonal-arena",
+      "keyboardRelease": true,
+      "offlineFirstBoard": true,
+      "offlineReload": true,
+      "finalRanks": [
+        2,
+        3,
+        4,
+        5,
+        1,
+        6
+      ],
+      "scenario": "Actual setup plus prepared final exact-home roll",
+      "replay": true,
+      "exactlyOnceCareer": true
+    },
+    {
+      "edition": "commercial",
+      "count": 8,
+      "arena": "octagonal-arena",
+      "keyboardRelease": true,
+      "offlineFirstBoard": true,
+      "offlineReload": true,
+      "finalRanks": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        1,
+        8
+      ],
+      "scenario": "Actual setup plus prepared final exact-home roll",
+      "replay": true,
+      "exactlyOnceCareer": true
+    }
+  ],
+  "android": [
+    {
+      "edition": "personal",
+      "count": 4,
+      "board": "classic-square",
+      "offlineLaunch": true,
+      "portrait": true,
+      "landscape": true,
+      "nativeRestore": true,
+      "observedHomeCelebration": true,
+      "replay": true,
+      "careerExactlyOnce": true,
+      "samples": {},
+      "ranking": [
+        2,
+        3,
+        1,
+        4
+      ],
+      "scenario": "Game set up in UI and completed from a prepared final checkpoint",
+      "recording": "personal-4-finish.mp4"
+    },
+    {
+      "edition": "personal",
+      "count": 6,
+      "board": "hexagonal-arena",
+      "offlineLaunch": true,
+      "portrait": true,
+      "landscape": true,
+      "nativeRestore": true,
+      "observedHomeCelebration": true,
+      "replay": true,
+      "careerExactlyOnce": true,
+      "samples": {
+        "diceMs": 1338.1000000000931,
+        "sixStepMs": 1412,
+        "forwardRecording": "personal-six-step-forward.mp4",
+        "reverseMs": 1935.1000000000931,
+        "captureRecovery": true,
+        "reverseRecording": "personal-reverse-capture-and-recovery.mp4",
+        "podiumAnnouncements": [
+          {
+            "rank": 1,
+            "label": "Arena QA, 1st place winner, all 4 tokens home",
+            "stoppedDuringRankBanner": true,
+            "recording": "personal-rank-1.mp4"
+          },
+          {
+            "rank": 2,
+            "label": "Arena QA, 2nd place silver medalist, all 4 tokens home",
+            "stoppedDuringRankBanner": true,
+            "recording": "personal-rank-2.mp4"
+          },
+          {
+            "rank": 3,
+            "label": "Arena QA, 3rd place bronze medalist, all 4 tokens home",
+            "stoppedDuringRankBanner": true,
+            "recording": "personal-rank-3.mp4"
+          }
+        ]
+      },
+      "ranking": [
+        2,
+        3,
+        4,
+        5,
+        1,
+        6
+      ],
+      "scenario": "Game set up in UI and completed from a prepared final checkpoint",
+      "recording": "personal-6-finish.mp4"
+    },
+    {
+      "edition": "personal",
+      "count": 8,
+      "board": "octagonal-arena",
+      "offlineLaunch": true,
+      "portrait": true,
+      "landscape": true,
+      "nativeRestore": true,
+      "observedHomeCelebration": true,
+      "replay": true,
+      "careerExactlyOnce": true,
+      "samples": {},
+      "ranking": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        1,
+        8
+      ],
+      "scenario": "Game set up in UI and completed from a prepared final checkpoint",
+      "recording": "personal-8-finish.mp4"
+    },
+    {
+      "edition": "commercial",
+      "count": 4,
+      "board": "classic-square",
+      "offlineLaunch": true,
+      "portrait": true,
+      "landscape": true,
+      "nativeRestore": true,
+      "observedHomeCelebration": true,
+      "replay": true,
+      "careerExactlyOnce": true,
+      "samples": {},
+      "ranking": [
+        2,
+        3,
+        1,
+        4
+      ],
+      "scenario": "Game set up in UI and completed from a prepared final checkpoint",
+      "recording": "commercial-4-finish.mp4"
+    },
+    {
+      "edition": "commercial",
+      "count": 6,
+      "board": "hexagonal-arena",
+      "offlineLaunch": true,
+      "portrait": true,
+      "landscape": true,
+      "nativeRestore": true,
+      "observedHomeCelebration": true,
+      "replay": true,
+      "careerExactlyOnce": true,
+      "samples": {
+        "diceMs": 1294.5,
+        "sixStepMs": 1443.1000000000931,
+        "forwardRecording": "commercial-six-step-forward.mp4",
+        "reverseMs": 1950.6000000000931,
+        "captureRecovery": true,
+        "reverseRecording": "commercial-reverse-capture-and-recovery.mp4",
+        "podiumAnnouncements": [
+          {
+            "rank": 1,
+            "label": "Arena QA, 1st place winner, all 4 tokens home",
+            "stoppedDuringRankBanner": true,
+            "recording": "commercial-rank-1.mp4"
+          },
+          {
+            "rank": 2,
+            "label": "Arena QA, 2nd place silver medalist, all 4 tokens home",
+            "stoppedDuringRankBanner": true,
+            "recording": "commercial-rank-2.mp4"
+          },
+          {
+            "rank": 3,
+            "label": "Arena QA, 3rd place bronze medalist, all 4 tokens home",
+            "stoppedDuringRankBanner": true,
+            "recording": "commercial-rank-3.mp4"
+          }
+        ]
+      },
+      "ranking": [
+        2,
+        3,
+        4,
+        5,
+        1,
+        6
+      ],
+      "scenario": "Game set up in UI and completed from a prepared final checkpoint",
+      "recording": "commercial-6-finish.mp4"
+    },
+    {
+      "edition": "commercial",
+      "count": 8,
+      "board": "octagonal-arena",
+      "offlineLaunch": true,
+      "portrait": true,
+      "landscape": true,
+      "nativeRestore": true,
+      "observedHomeCelebration": true,
+      "replay": true,
+      "careerExactlyOnce": true,
+      "samples": {},
+      "ranking": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        1,
+        8
+      ],
+      "scenario": "Game set up in UI and completed from a prepared final checkpoint",
+      "recording": "commercial-8-finish.mp4"
+    }
+  ],
+  "evidence": "Existing Career suite and browser IndexedDB/native ledger receipt readbacks"
+}

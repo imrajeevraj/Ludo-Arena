@@ -1,0 +1,286 @@
+{
+  "scannedFiles": 111,
+  "summary": {
+    "innerHTML": 0,
+    "outerHTML": 0,
+    "insertAdjacentHTML": 0,
+    "document.write": 0,
+    "eval": 0,
+    "new_Function": 0,
+    "bypassSecurityTrust": 0,
+    "postMessage": 5,
+    "location_href": 0,
+    "window_open": 0,
+    "createElement": 0,
+    "setAttribute": 3,
+    "style_attr_html": 0,
+    "ng_style_binding": 24,
+    "console_calls": 7,
+    "network_apis": 0,
+    "storage_apis": 9
+  },
+  "hits": {
+    "innerHTML": [],
+    "outerHTML": [],
+    "insertAdjacentHTML": [],
+    "document.write": [],
+    "eval": [],
+    "new_Function": [],
+    "bypassSecurityTrust": [],
+    "postMessage": [
+      {
+        "file": "src/app/core/ai/services/ai-decision.service.ts",
+        "line": 36,
+        "code": "postMessage(message: AISearchWorkerRequest): void;"
+      },
+      {
+        "file": "src/app/core/ai/services/ai-decision.service.ts",
+        "line": 108,
+        "code": "this.activeWorker.postMessage({"
+      },
+      {
+        "file": "src/app/core/ai/services/ai-decision.service.ts",
+        "line": 359,
+        "code": "worker.postMessage({"
+      },
+      {
+        "file": "src/app/core/ai/workers/ai-search.worker.ts",
+        "line": 75,
+        "code": "scope.postMessage(response);"
+      },
+      {
+        "file": "src/app/core/state/game-session.facade.ts",
+        "line": 754,
+        "code": "this.broadcastChannel.postMessage(message);"
+      }
+    ],
+    "location_href": [],
+    "window_open": [],
+    "createElement": [],
+    "setAttribute": [
+      {
+        "file": "src/app/shared/directives/accessible-dialog.directive.ts",
+        "line": 90,
+        "code": "dialogEl.setAttribute('tabindex', '-1');"
+      },
+      {
+        "file": "src/app/shared/directives/accessible-dialog.directive.ts",
+        "line": 139,
+        "code": "child.setAttribute('aria-hidden', 'true');"
+      },
+      {
+        "file": "src/app/shared/directives/accessible-dialog.directive.ts",
+        "line": 148,
+        "code": "el.setAttribute('aria-hidden', prevAriaHidden);"
+      }
+    ],
+    "style_attr_html": [],
+    "ng_style_binding": [
+      {
+        "file": "src/app/features/game/active-motion-overlay.component.ts",
+        "line": 44,
+        "code": "[style.transform]=\"motionTransform(motion)\""
+      },
+      {
+        "file": "src/app/features/game/capture-effects.component.ts",
+        "line": 15,
+        "code": "[style.transform]=\"cellTransform(burst.row, burst.col)\">"
+      },
+      {
+        "file": "src/app/features/game/capture-effects.component.ts",
+        "line": 31,
+        "code": "[style.transform]=\"capturedTransform(captured)\">"
+      },
+      {
+        "file": "src/app/features/game/dice-3d.component.ts",
+        "line": 29,
+        "code": "[style.transform]=\"'translateX(-50%) scale(' + shadowScale() + ')'\""
+      },
+      {
+        "file": "src/app/features/game/dice-3d.component.ts",
+        "line": 30,
+        "code": "[style.opacity]=\"shadowOpacity()\""
+      },
+      {
+        "file": "src/app/features/game/dice-3d.component.ts",
+        "line": 31,
+        "code": "[style.filter]=\"'blur(' + shadowBlurPx() + 'px)'\"></span>"
+      },
+      {
+        "file": "src/app/features/game/dice-3d.component.ts",
+        "line": 36,
+        "code": "[style.transform]=\"'translate3d(0, ' + liftPx() + 'px, 0) scale(' + scale() + ')'\">"
+      },
+      {
+        "file": "src/app/features/game/dice-3d.component.ts",
+        "line": 39,
+        "code": "[style.transform]=\"cubeTransform()\">"
+      },
+      {
+        "file": "src/app/features/game/movement-effects.component.ts",
+        "line": 18,
+        "code": "[style.transform]=\"cellTransform(trail.row, trail.col)\">"
+      },
+      {
+        "file": "src/app/features/game/movement-effects.component.ts",
+        "line": 26,
+        "code": "[style.transform]=\"cellTransform(glow.row, glow.col)\""
+      },
+      {
+        "file": "src/app/features/game/movement-effects.component.ts",
+        "line": 27,
+        "code": "[style.opacity]=\"glow.intensity\">"
+      },
+      {
+        "file": "src/app/features/game/movement-effects.component.ts",
+        "line": 35,
+        "code": "[style.transform]=\"cellTransform(pulse.row, pulse.col)\">"
+      },
+      {
+        "file": "src/app/features/game/movement-effects.component.ts",
+        "line": 52,
+        "code": "[style.transform]=\"cellTransform(homeFx.row, homeFx.col)\""
+      },
+      {
+        "file": "src/app/features/game/movement-effects.component.ts",
+        "line": 53,
+        "code": "[style.--home-fx-ms.ms]=\"homeFx.durationMs\">"
+      },
+      {
+        "file": "src/app/features/game/radial-board.component.html",
+        "line": 91,
+        "code": "[style.left.%]=\"token.point.x / 10\" [style.top.%]=\"token.point.y / 10\""
+      },
+      {
+        "file": "src/app/features/game/radial-board.component.html",
+        "line": 92,
+        "code": "[style.--pitch]=\"geometry.cellPitch / 10 + '%'\" (click)=\"tokenSelect.emit(token.number - 1)\">"
+      },
+      {
+        "file": "src/app/features/game/radial-board.component.html",
+        "line": 100,
+        "code": "<div class=\"yard-rank-emblem\" [style.left.%]=\"entry.seat.yardCenter.x / 10\" [style.top.%]=\"entry.seat.yardCenter.y / 10\""
+      },
+      {
+        "file": "src/app/features/game/token.component.ts",
+        "line": 17,
+        "code": "[style.--stack-x]=\"stackLayout().offsetX\""
+      },
+      {
+        "file": "src/app/features/game/token.component.ts",
+        "line": 18,
+        "code": "[style.--stack-y]=\"stackLayout().offsetY\""
+      },
+      {
+        "file": "src/app/features/game/token.component.ts",
+        "line": 19,
+        "code": "[style.--stack-scale]=\"stackLayout().scale\""
+      },
+      {
+        "file": "src/app/features/game/token.component.ts",
+        "line": 20,
+        "code": "[style.--lift-pct]=\"liftPercent()\""
+      },
+      {
+        "file": "src/app/features/game/token.component.ts",
+        "line": 21,
+        "code": "[style.--scale-x]=\"scaleX()\""
+      },
+      {
+        "file": "src/app/features/game/token.component.ts",
+        "line": 22,
+        "code": "[style.--scale-y]=\"scaleY()\""
+      },
+      {
+        "file": "src/app/features/game/token.component.ts",
+        "line": 23,
+        "code": "[style.z-index]=\"zIndex()\""
+      }
+    ],
+    "console_calls": [
+      {
+        "file": "src/app/app.ts",
+        "line": 356,
+        "code": "console.warn(`Saved Ludo game rejected (${loadRes.reason}); discarding corrupt snapshot.`);"
+      },
+      {
+        "file": "src/app/app.ts",
+        "line": 923,
+        "code": "console.warn('Dice animation failed; settling visual die face with authoritative roll.', error);"
+      },
+      {
+        "file": "src/app/app.ts",
+        "line": 1120,
+        "code": "console.warn("
+      },
+      {
+        "file": "src/app/app.ts",
+        "line": 1173,
+        "code": "console.warn("
+      },
+      {
+        "file": "src/app/app.ts",
+        "line": 1800,
+        "code": "console.warn('Audio playback error ignored to preserve turn integrity.', error);"
+      },
+      {
+        "file": "src/app/core/services/game-audio.service.ts",
+        "line": 161,
+        "code": "console.warn('Game sound could not be played.', error);"
+      },
+      {
+        "file": "src/main.ts",
+        "line": 6,
+        "code": ".catch((err) => console.error(err));"
+      }
+    ],
+    "network_apis": [],
+    "storage_apis": [
+      {
+        "file": "src/app/core/career/career-storage.ts",
+        "line": 15,
+        "code": "const request = indexedDB.open('ludo-arena-career-' + edition, 1);"
+      },
+      {
+        "file": "src/app/core/career/career.service.ts",
+        "line": 24,
+        "code": "readonly supported = Boolean(this.override || this.native || typeof indexedDB !== 'undefined');"
+      },
+      {
+        "file": "src/app/core/persistence/browser-storage.adapter.ts",
+        "line": 29,
+        "code": "* Guards property lookup (`globalThis.localStorage`), `getItem`, `setItem`, and `removeItem`"
+      },
+      {
+        "file": "src/app/core/persistence/browser-storage.adapter.ts",
+        "line": 42,
+        "code": "(() => (typeof globalThis !== 'undefined' ? globalThis.localStorage : undefined));"
+      },
+      {
+        "file": "src/app/core/persistence/resilient-storage.adapter.ts",
+        "line": 27,
+        "code": "*    can NEVER cause an older or deleted `localStorage` entry to resurrect on subsequent reads!"
+      },
+      {
+        "file": "src/app/core/platform/platform-bootstrap.service.ts",
+        "line": 60,
+        "code": "return typeof globalThis !== 'undefined' ? globalThis.localStorage : null;"
+      },
+      {
+        "file": "src/app/core/platform/storage/native-storage.adapter.ts",
+        "line": 78,
+        "code": "*    Android WebView's `localStorage` into native storage, verifying read-back durability BEFORE"
+      },
+      {
+        "file": "src/app/core/platform/storage/native-storage.adapter.ts",
+        "line": 373,
+        "code": "// One-time WebView localStorage -> Native Storage migration when legacy data exists in WebView (`P06.3 §4`)"
+      },
+      {
+        "file": "src/app/core/services/game-persistence.service.ts",
+        "line": 196,
+        "code": "// P02.7 §6: Durable write failed (e.g. QuotaExceeded), so original V1 remains intact in localStorage"
+      }
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "browserVersion": "158.0.8127.37",
+  "testedOrigin": "http://127.0.0.1:4313",
+  "pageErrorsCount": 0,
+  "pageErrors": [],
+  "workflow1_humanVsEasyMediumHardReducedMotion": {
+    "passed": true,
+    "details": {
+      "easy": {
+        "passed": true,
+        "tokensAfterBotTurn": [
+          5,
+          28,
+          46,
+          -1
+        ],
+        "configuredDifficulty": "easy",
+        "elapsedMs": 1262
+      },
+      "medium": {
+        "passed": true,
+        "tokensAfterBotTurn": [
+          5,
+          22,
+          52,
+          -1
+        ],
+        "configuredDifficulty": "medium",
+        "elapsedMs": 1259
+      },
+      "hard": {
+        "passed": true,
+        "tokensAfterBotTurn": [
+          5,
+          22,
+          52,
+          -1
+        ],
+        "configuredDifficulty": "hard",
+        "elapsedMs": 1264
+      }
+    }
+  },
+  "workflow2_saveExitResumeAndReplayDuringComputerTurn": {
+    "passed": true,
+    "resumedBotMoved": true,
+    "replayedDifficulty": "hard"
+  },
+  "workflow3_allComputer4POfflineAndRestartCancellation": {
+    "passed": true,
+    "offlineRollsExecuted": 3,
+    "setupVisibleAfterRestart": true
+  }
+}

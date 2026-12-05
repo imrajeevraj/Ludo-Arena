@@ -1,0 +1,1104 @@
+{
+  "edition": "commercial",
+  "renderer": "GLES: Google (NVIDIA Corporation), Android Emulator OpenGL ES Translator (NVIDIA GeForce RTX 3050 6GB Laptop GPU/PCIe/SSE2), OpenGL ES 3.1 (4.5.0 NVIDIA 621.40)",
+  "installedSha256": "84b6befedead357e3a63870602b63327e21d5b6b28b3f08932c0745d616766f4",
+  "results": [
+    {
+      "count": 6,
+      "name": "idle-board",
+      "idleSchedulerCallbacks": 0,
+      "stages": {
+        "window": {
+          "durationMs": null,
+          "frame": {
+            "samples": 2,
+            "p50Ms": 650.2000000000044,
+            "p95Ms": 683.1999999999971,
+            "p99Ms": 683.1999999999971,
+            "maximumMs": 683.1999999999971
+          },
+          "scheduler": {
+            "samples": 0,
+            "p50Ms": null,
+            "p95Ms": null,
+            "p99Ms": null,
+            "maximumMs": null
+          },
+          "schedulerSpanMs": null,
+          "visibleBeforeSchedulerMs": null,
+          "estimatedDroppedFrameRatio": 0.975,
+          "maximumSimultaneousElements": 0
+        }
+      }
+    },
+    {
+      "count": 6,
+      "name": "six-step",
+      "speed": "relaxed",
+      "controlledFace": 6,
+      "displayedFace": 6,
+      "expectedFinalState": true,
+      "idleSchedulerCallbacks": 0,
+      "stages": {
+        "dice": {
+          "durationMs": 13868.60000000149,
+          "frame": {
+            "samples": 12,
+            "p50Ms": 733.4000000000015,
+            "p95Ms": 3333.2999999999956,
+            "p99Ms": 3333.2999999999956,
+            "maximumMs": 3333.2999999999956
+          },
+          "scheduler": {
+            "samples": 2,
+            "p50Ms": 28.299999997019768,
+            "p95Ms": 313.29999999701977,
+            "p99Ms": 313.29999999701977,
+            "maximumMs": 313.29999999701977
+          },
+          "schedulerSpanMs": 3405.5,
+          "visibleBeforeSchedulerMs": 8975.70000000298,
+          "estimatedDroppedFrameRatio": 0.9841269841269841,
+          "maximumSimultaneousElements": 1,
+          "frameIntervalsMs": [
+            1049.9000000000015,
+            683.2999999999993,
+            1016.7999999999993,
+            1366.5999999999985,
+            800,
+            1000,
+            633.3000000000029,
+            666.6999999999971,
+            733.4000000000015,
+            649.9000000000015,
+            666.8000000000029,
+            3333.2999999999956
+          ],
+          "schedulerWorkMs": [
+            28.299999997019768,
+            313.29999999701977
+          ]
+        },
+        "forward": {
+          "durationMs": 2648.89999999851,
+          "frame": {
+            "samples": 1,
+            "p50Ms": 1566.699999999997,
+            "p95Ms": 1566.699999999997,
+            "p99Ms": 1566.699999999997,
+            "maximumMs": 1566.699999999997
+          },
+          "scheduler": {
+            "samples": 2,
+            "p50Ms": 5.199999995529652,
+            "p95Ms": 165.30000000447035,
+            "p99Ms": 165.30000000447035,
+            "maximumMs": 165.30000000447035
+          },
+          "schedulerSpanMs": 1495.5999999940395,
+          "visibleBeforeSchedulerMs": 0.6000000014901161,
+          "estimatedDroppedFrameRatio": 0.9893617021276596,
+          "maximumSimultaneousElements": 1,
+          "frameIntervalsMs": [
+            1566.699999999997
+          ],
+          "schedulerWorkMs": [
+            5.199999995529652,
+            165.30000000447035
+          ]
+        },
+        "window": {
+          "durationMs": null,
+          "frame": {
+            "samples": 19,
+            "p50Ms": 1000,
+            "p95Ms": 5133.300000000003,
+            "p99Ms": 5133.300000000003,
+            "maximumMs": 5133.300000000003
+          },
+          "scheduler": {
+            "samples": 5,
+            "p50Ms": 28.299999997019768,
+            "p95Ms": 313.29999999701977,
+            "p99Ms": 313.29999999701977,
+            "maximumMs": 313.29999999701977
+          },
+          "schedulerSpanMs": 13392.29999999702,
+          "visibleBeforeSchedulerMs": 10703.5,
+          "estimatedDroppedFrameRatio": 0.9875409836065574,
+          "maximumSimultaneousElements": 0,
+          "frameIntervalsMs": [
+            850.1000000000022,
+            766.6999999999971,
+            1049.9000000000015,
+            683.2999999999993,
+            1016.7999999999993,
+            1366.5999999999985,
+            800,
+            1000,
+            633.3000000000029,
+            666.6999999999971,
+            733.4000000000015,
+            649.9000000000015,
+            666.8000000000029,
+            3333.2999999999956,
+            2383.2000000000044,
+            1000.0999999999985,
+            1566.699999999997,
+            5133.300000000003,
+            1116.5999999999985
+          ],
+          "schedulerWorkMs": [
+            28.299999997019768,
+            313.29999999701977,
+            5.199999995529652,
+            165.30000000447035,
+            8.799999997019768
+          ]
+        }
+      },
+      "feedback": {
+        "audio": [
+          {
+            "ms": 39571.39999999851,
+            "when": 18.256,
+            "contextTime": 18.256,
+            "frequency": 440,
+            "wave": "triangle"
+          },
+          {
+            "ms": 43203.70000000298,
+            "when": 20.709333333333333,
+            "contextTime": 20.8,
+            "frequency": 440,
+            "wave": "triangle"
+          },
+          {
+            "ms": 43267.60000000149,
+            "when": 20.8,
+            "contextTime": 20.8,
+            "frequency": 440,
+            "wave": "triangle"
+          },
+          {
+            "ms": 47997.39999999851,
+            "when": 24.736,
+            "contextTime": 24.746666666666666,
+            "frequency": 440,
+            "wave": "sine"
+          },
+          {
+            "ms": 48067.10000000149,
+            "when": 24.762666666666668,
+            "contextTime": 24.776,
+            "frequency": 440,
+            "wave": "sine"
+          },
+          {
+            "ms": 48067.60000000149,
+            "when": 24.776,
+            "contextTime": 24.776,
+            "frequency": 440,
+            "wave": "sine"
+          },
+          {
+            "ms": 48068.5,
+            "when": 24.778666666666666,
+            "contextTime": 24.778666666666666,
+            "frequency": 440,
+            "wave": "sine"
+          },
+          {
+            "ms": 48095.39999999851,
+            "when": 24.781333333333333,
+            "contextTime": 24.781333333333333,
+            "frequency": 440,
+            "wave": "sine"
+          },
+          {
+            "ms": 48112.60000000149,
+            "when": 24.781333333333333,
+            "contextTime": 24.786666666666665,
+            "frequency": 440,
+            "wave": "sine"
+          },
+          {
+            "ms": 48121.60000000149,
+            "when": 24.786666666666665,
+            "contextTime": 24.786666666666665,
+            "frequency": 440,
+            "wave": "sine"
+          },
+          {
+            "ms": 48138.30000000447,
+            "when": 24.792,
+            "contextTime": 24.792,
+            "frequency": 440,
+            "wave": "sine"
+          }
+        ],
+        "haptics": [
+          {
+            "ms": 39956.80000000447,
+            "method": "impact",
+            "options": {
+              "style": "LIGHT"
+            }
+          },
+          {
+            "ms": 44794.5,
+            "method": "impact",
+            "options": {
+              "style": "MEDIUM"
+            }
+          },
+          {
+            "ms": 49218.10000000149,
+            "method": "impact",
+            "options": {
+              "style": "LIGHT"
+            }
+          },
+          {
+            "ms": 49238.60000000149,
+            "method": "impact",
+            "options": {
+              "style": "LIGHT"
+            }
+          }
+        ],
+        "homeCelebrations": [],
+        "stageBoundariesMs": {
+          "dice": [
+            30628.10000000149,
+            44496.70000000298
+          ],
+          "forward": [
+            46485.20000000298,
+            49134.10000000149
+          ],
+          "window": [
+            28900.30000000447,
+            null
+          ]
+        }
+      },
+      "longTasks": [
+        {
+          "ms": 29612.89999999851,
+          "durationMs": 85
+        },
+        {
+          "ms": 30319.39999999851,
+          "durationMs": 66
+        },
+        {
+          "ms": 30386.20000000298,
+          "durationMs": 97
+        },
+        {
+          "ms": 30483.60000000149,
+          "durationMs": 175
+        },
+        {
+          "ms": 31367,
+          "durationMs": 151
+        },
+        {
+          "ms": 37525.70000000298,
+          "durationMs": 84
+        },
+        {
+          "ms": 38286,
+          "durationMs": 67
+        },
+        {
+          "ms": 39593.70000000298,
+          "durationMs": 51
+        },
+        {
+          "ms": 42968.5,
+          "durationMs": 583
+        },
+        {
+          "ms": 43552.39999999851,
+          "durationMs": 1179
+        },
+        {
+          "ms": 45287.89999999851,
+          "durationMs": 407
+        },
+        {
+          "ms": 45696.10000000149,
+          "durationMs": 85
+        },
+        {
+          "ms": 46253.60000000149,
+          "durationMs": 133
+        },
+        {
+          "ms": 46410.20000000298,
+          "durationMs": 285
+        },
+        {
+          "ms": 47944.20000000298,
+          "durationMs": 311
+        },
+        {
+          "ms": 48866.30000000447,
+          "durationMs": 268
+        },
+        {
+          "ms": 49233.70000000298,
+          "durationMs": 84
+        },
+        {
+          "ms": 52990.60000000149,
+          "durationMs": 86
+        },
+        {
+          "ms": 53090.70000000298,
+          "durationMs": 61
+        },
+        {
+          "ms": 53221.80000000447,
+          "durationMs": 58
+        },
+        {
+          "ms": 54141.5,
+          "durationMs": 78
+        }
+      ],
+      "systemTrace": {
+        "file": "dist/phase09r-traces/phase10-commercial-frame-1.perfetto-trace",
+        "bytes": 496768,
+        "sha256": "9cca5f3024a853c4ab391efcea0ceeea6471b4b7336e0981d2d5d5c9758d1c4a",
+        "diagnostics": "Warning: No PTY. CTRL+C won't gracefully stop the trace. If you are running perfetto via adb shell, use the -tt arg (adb shell -t perfetto ...) or consider using the helper script tools/record_android_trace from the Perfetto repository.\r\n\r\n[633.661]    perfetto_cmd.cc:1048 Connected to the Perfetto traced service, TTL: 7s\r\n[640.650]    perfetto_cmd.cc:1211 Wrote 496768 bytes into /data/misc/perfetto-traces/ludo-frame-phase10-commercial-frame-1.perfetto-trace"
+      }
+    },
+    {
+      "count": 6,
+      "name": "six-step",
+      "speed": "relaxed",
+      "controlledFace": 6,
+      "displayedFace": 6,
+      "expectedFinalState": true,
+      "idleSchedulerCallbacks": 0,
+      "stages": {
+        "dice": {
+          "durationMs": 13008.80000000447,
+          "frame": {
+            "samples": 12,
+            "p50Ms": 899.9000000000015,
+            "p95Ms": 1783.4000000000015,
+            "p99Ms": 1783.4000000000015,
+            "maximumMs": 1783.4000000000015
+          },
+          "scheduler": {
+            "samples": 3,
+            "p50Ms": 5.300000004470348,
+            "p95Ms": 88.79999999701977,
+            "p99Ms": 88.79999999701977,
+            "maximumMs": 88.79999999701977
+          },
+          "schedulerSpanMs": 2247.39999999851,
+          "visibleBeforeSchedulerMs": 10206.30000000447,
+          "estimatedDroppedFrameRatio": 0.9844961240310077,
+          "maximumSimultaneousElements": 1,
+          "frameIntervalsMs": [
+            1483.2999999999956,
+            1299.9000000000015,
+            1783.4000000000015,
+            1483.4000000000015,
+            899.9000000000015,
+            833.3999999999942,
+            683.3000000000029,
+            800,
+            766.5999999999985,
+            566.7000000000044,
+            933.2999999999956,
+            1366.800000000003
+          ],
+          "schedulerWorkMs": [
+            3.5,
+            5.300000004470348,
+            88.79999999701977
+          ]
+        },
+        "forward": {
+          "durationMs": 5020.10000000149,
+          "frame": {
+            "samples": 2,
+            "p50Ms": 1050,
+            "p95Ms": 3666.699999999997,
+            "p99Ms": 3666.699999999997,
+            "maximumMs": 3666.699999999997
+          },
+          "scheduler": {
+            "samples": 2,
+            "p50Ms": 159.60000000149012,
+            "p95Ms": 437.5,
+            "p99Ms": 437.5,
+            "maximumMs": 437.5
+          },
+          "schedulerSpanMs": 3640.0999999940395,
+          "visibleBeforeSchedulerMs": 743.9000000059605,
+          "estimatedDroppedFrameRatio": 0.9929328621908127,
+          "maximumSimultaneousElements": 1,
+          "frameIntervalsMs": [
+            1050,
+            3666.699999999997
+          ],
+          "schedulerWorkMs": [
+            437.5,
+            159.60000000149012
+          ]
+        },
+        "window": {
+          "durationMs": null,
+          "frame": {
+            "samples": 20,
+            "p50Ms": 1233.4000000000015,
+            "p95Ms": 2100,
+            "p99Ms": 3666.699999999997,
+            "maximumMs": 3666.699999999997
+          },
+          "scheduler": {
+            "samples": 6,
+            "p50Ms": 5.300000004470348,
+            "p95Ms": 437.5,
+            "p99Ms": 437.5,
+            "maximumMs": 437.5
+          },
+          "schedulerSpanMs": 11380.89999999851,
+          "visibleBeforeSchedulerMs": 13708.80000000447,
+          "estimatedDroppedFrameRatio": 0.987460815047022,
+          "maximumSimultaneousElements": 0,
+          "frameIntervalsMs": [
+            1233.4000000000015,
+            1816.7000000000007,
+            1483.2999999999956,
+            1299.9000000000015,
+            1783.4000000000015,
+            1483.4000000000015,
+            899.9000000000015,
+            833.3999999999942,
+            683.3000000000029,
+            800,
+            766.5999999999985,
+            566.7000000000044,
+            933.2999999999956,
+            1366.800000000003,
+            1016.5999999999985,
+            1250,
+            1050,
+            3666.699999999997,
+            2100,
+            1550
+          ],
+          "schedulerWorkMs": [
+            3.5,
+            5.300000004470348,
+            88.79999999701977,
+            437.5,
+            159.60000000149012,
+            0.3999999985098839
+          ]
+        }
+      },
+      "feedback": {
+        "audio": [
+          {
+            "ms": 44486.60000000149,
+            "when": 21.525333333333332,
+            "contextTime": 21.541333333333334,
+            "frequency": 440,
+            "wave": "triangle"
+          },
+          {
+            "ms": 45367.19999999553,
+            "when": 22.434666666666665,
+            "contextTime": 22.434666666666665,
+            "frequency": 440,
+            "wave": "triangle"
+          },
+          {
+            "ms": 46866.79999999702,
+            "when": 23.706666666666667,
+            "contextTime": 23.706666666666667,
+            "frequency": 440,
+            "wave": "triangle"
+          },
+          {
+            "ms": 50079.29999999702,
+            "when": 26.794666666666668,
+            "contextTime": 26.794666666666668,
+            "frequency": 440,
+            "wave": "sine"
+          },
+          {
+            "ms": 50351.39999999851,
+            "when": 27.021333333333335,
+            "contextTime": 27.021333333333335,
+            "frequency": 440,
+            "wave": "sine"
+          },
+          {
+            "ms": 50351.60000000149,
+            "when": 27.021333333333335,
+            "contextTime": 27.021333333333335,
+            "frequency": 440,
+            "wave": "sine"
+          },
+          {
+            "ms": 50405,
+            "when": 27.066666666666666,
+            "contextTime": 27.066666666666666,
+            "frequency": 440,
+            "wave": "sine"
+          },
+          {
+            "ms": 50466.69999999553,
+            "when": 27.082666666666668,
+            "contextTime": 27.093333333333334,
+            "frequency": 440,
+            "wave": "sine"
+          },
+          {
+            "ms": 50467.60000000149,
+            "when": 27.093333333333334,
+            "contextTime": 27.093333333333334,
+            "frequency": 440,
+            "wave": "sine"
+          },
+          {
+            "ms": 50481.89999999851,
+            "when": 27.096,
+            "contextTime": 27.096,
+            "frequency": 440,
+            "wave": "sine"
+          },
+          {
+            "ms": 53722.5,
+            "when": 30.245333333333335,
+            "contextTime": 30.245333333333335,
+            "frequency": 440,
+            "wave": "sine"
+          },
+          {
+            "ms": 53724.5,
+            "when": 30.245333333333335,
+            "contextTime": 30.245333333333335,
+            "frequency": 440,
+            "wave": "sine"
+          },
+          {
+            "ms": 53993.60000000149,
+            "when": 30.416,
+            "contextTime": 30.416,
+            "frequency": 440,
+            "wave": "triangle"
+          },
+          {
+            "ms": 53993.89999999851,
+            "when": 30.496,
+            "contextTime": 30.416,
+            "frequency": 440,
+            "wave": "triangle"
+          }
+        ],
+        "haptics": [
+          {
+            "ms": 44781.19999999553,
+            "method": "impact",
+            "options": {
+              "style": "LIGHT"
+            }
+          },
+          {
+            "ms": 47384.89999999851,
+            "method": "impact",
+            "options": {
+              "style": "MEDIUM"
+            }
+          },
+          {
+            "ms": 50733.5,
+            "method": "impact",
+            "options": {
+              "style": "LIGHT"
+            }
+          },
+          {
+            "ms": 50749.10000000149,
+            "method": "impact",
+            "options": {
+              "style": "LIGHT"
+            }
+          },
+          {
+            "ms": 54432.29999999702,
+            "method": "impact",
+            "options": {
+              "style": "LIGHT"
+            }
+          }
+        ],
+        "homeCelebrations": [],
+        "stageBoundariesMs": {
+          "dice": [
+            34327.79999999702,
+            47336.60000000149
+          ],
+          "forward": [
+            49312.19999999553,
+            54332.29999999702
+          ],
+          "window": [
+            30825.29999999702,
+            null
+          ]
+        }
+      },
+      "longTasks": [
+        {
+          "ms": 31019,
+          "durationMs": 116
+        },
+        {
+          "ms": 32052.5,
+          "durationMs": 89
+        },
+        {
+          "ms": 33801.60000000149,
+          "durationMs": 358
+        },
+        {
+          "ms": 34160.69999999553,
+          "durationMs": 325
+        },
+        {
+          "ms": 35376.29999999702,
+          "durationMs": 61
+        },
+        {
+          "ms": 36668.60000000149,
+          "durationMs": 110
+        },
+        {
+          "ms": 38419.10000000149,
+          "durationMs": 330
+        },
+        {
+          "ms": 42317.60000000149,
+          "durationMs": 65
+        },
+        {
+          "ms": 45335.19999999553,
+          "durationMs": 150
+        },
+        {
+          "ms": 46748.89999999851,
+          "durationMs": 481
+        },
+        {
+          "ms": 47251.5,
+          "durationMs": 95
+        },
+        {
+          "ms": 47741.89999999851,
+          "durationMs": 190
+        },
+        {
+          "ms": 49002.39999999851,
+          "durationMs": 79
+        },
+        {
+          "ms": 49082.29999999702,
+          "durationMs": 230
+        },
+        {
+          "ms": 50017.69999999553,
+          "durationMs": 596
+        },
+        {
+          "ms": 53682.69999999553,
+          "durationMs": 604
+        },
+        {
+          "ms": 54424.69999999553,
+          "durationMs": 62
+        },
+        {
+          "ms": 55855.69999999553,
+          "durationMs": 142
+        },
+        {
+          "ms": 57344.89999999851,
+          "durationMs": 99
+        }
+      ],
+      "systemTrace": {
+        "file": "dist/phase09r-traces/phase10-commercial-frame-2.perfetto-trace",
+        "bytes": 594047,
+        "sha256": "a4789b260f09976d9c5da78c53f00fffce6d492f0730ac1695805b40790a66f9",
+        "diagnostics": "Warning: No PTY. CTRL+C won't gracefully stop the trace. If you are running perfetto via adb shell, use the -tt arg (adb shell -t perfetto ...) or consider using the helper script tools/record_android_trace from the Perfetto repository.\r\n\r\n[705.084]    perfetto_cmd.cc:1048 Connected to the Perfetto traced service, TTL: 7s\r\n[711.983]    perfetto_cmd.cc:1211 Wrote 594047 bytes into /data/misc/perfetto-traces/ludo-frame-phase10-commercial-frame-2.perfetto-trace"
+      }
+    },
+    {
+      "count": 6,
+      "name": "six-step",
+      "speed": "relaxed",
+      "controlledFace": 6,
+      "displayedFace": 6,
+      "expectedFinalState": true,
+      "idleSchedulerCallbacks": 0,
+      "stages": {
+        "dice": {
+          "durationMs": 10661.79999999702,
+          "frame": {
+            "samples": 12,
+            "p50Ms": 716.7000000000044,
+            "p95Ms": 1650.0999999999985,
+            "p99Ms": 1650.0999999999985,
+            "maximumMs": 1650.0999999999985
+          },
+          "scheduler": {
+            "samples": 2,
+            "p50Ms": 13.699999995529652,
+            "p95Ms": 19.399999998509884,
+            "p99Ms": 19.399999998509884,
+            "maximumMs": 19.399999998509884
+          },
+          "schedulerSpanMs": 500.6000000014901,
+          "visibleBeforeSchedulerMs": 10022.10000000149,
+          "estimatedDroppedFrameRatio": 0.9813084112149533,
+          "maximumSimultaneousElements": 1,
+          "frameIntervalsMs": [
+            1650.0999999999985,
+            966.5999999999985,
+            1266.5999999999985,
+            1166.7000000000044,
+            783.2999999999956,
+            716.7000000000044,
+            516.6999999999971,
+            683.4000000000015,
+            633.2999999999956,
+            700,
+            1016.7000000000044,
+            599.9000000000015
+          ],
+          "schedulerWorkMs": [
+            13.699999995529652,
+            19.399999998509884
+          ]
+        },
+        "forward": {
+          "durationMs": 6097.89999999851,
+          "frame": {
+            "samples": 2,
+            "p50Ms": 1216.7000000000044,
+            "p95Ms": 4799.9000000000015,
+            "p99Ms": 4799.9000000000015,
+            "maximumMs": 4799.9000000000015
+          },
+          "scheduler": {
+            "samples": 3,
+            "p50Ms": 28.399999998509884,
+            "p95Ms": 34.100000001490116,
+            "p99Ms": 34.100000001490116,
+            "maximumMs": 34.100000001490116
+          },
+          "schedulerSpanMs": 5662.70000000298,
+          "visibleBeforeSchedulerMs": 3.0999999940395355,
+          "estimatedDroppedFrameRatio": 0.9944598337950139,
+          "maximumSimultaneousElements": 1,
+          "frameIntervalsMs": [
+            1216.7000000000044,
+            4799.9000000000015
+          ],
+          "schedulerWorkMs": [
+            0.5,
+            28.399999998509884,
+            34.100000001490116
+          ]
+        },
+        "window": {
+          "durationMs": null,
+          "frame": {
+            "samples": 20,
+            "p50Ms": 916.6999999999971,
+            "p95Ms": 1883.3999999999942,
+            "p99Ms": 4799.9000000000015,
+            "maximumMs": 4799.9000000000015
+          },
+          "scheduler": {
+            "samples": 6,
+            "p50Ms": 13.699999995529652,
+            "p95Ms": 34.100000001490116,
+            "p99Ms": 34.100000001490116,
+            "maximumMs": 34.100000001490116
+          },
+          "schedulerSpanMs": 9914.69999999553,
+          "visibleBeforeSchedulerMs": 12174.5,
+          "estimatedDroppedFrameRatio": 0.9858156028368794,
+          "maximumSimultaneousElements": 0,
+          "frameIntervalsMs": [
+            733.2999999999956,
+            1166.6000000000058,
+            1650.0999999999985,
+            966.5999999999985,
+            1266.5999999999985,
+            1166.7000000000044,
+            783.2999999999956,
+            716.7000000000044,
+            516.6999999999971,
+            683.4000000000015,
+            633.2999999999956,
+            700,
+            1016.7000000000044,
+            599.9000000000015,
+            916.6999999999971,
+            666.6999999999971,
+            1216.7000000000044,
+            4799.9000000000015,
+            1883.3999999999942,
+            1416.6000000000058
+          ],
+          "schedulerWorkMs": [
+            13.699999995529652,
+            19.399999998509884,
+            0.5,
+            28.399999998509884,
+            34.100000001490116,
+            0.5
+          ]
+        }
+      },
+      "feedback": {
+        "audio": [
+          {
+            "ms": 44303.10000000149,
+            "when": 17.893333333333334,
+            "contextTime": 17.893333333333334,
+            "frequency": 440,
+            "wave": "triangle"
+          },
+          {
+            "ms": 45411.10000000149,
+            "when": 18.82133333333333,
+            "contextTime": 18.82133333333333,
+            "frequency": 440,
+            "wave": "triangle"
+          },
+          {
+            "ms": 45911.70000000298,
+            "when": 19.346666666666668,
+            "contextTime": 19.346666666666668,
+            "frequency": 440,
+            "wave": "triangle"
+          },
+          {
+            "ms": 48841.60000000149,
+            "when": 21.941333333333333,
+            "contextTime": 21.941333333333333,
+            "frequency": 440,
+            "wave": "sine"
+          },
+          {
+            "ms": 48853.30000000447,
+            "when": 21.941333333333333,
+            "contextTime": 21.941333333333333,
+            "frequency": 440,
+            "wave": "sine"
+          },
+          {
+            "ms": 53431.30000000447,
+            "when": 25.704,
+            "contextTime": 25.704,
+            "frequency": 440,
+            "wave": "sine"
+          },
+          {
+            "ms": 53431.60000000149,
+            "when": 25.704,
+            "contextTime": 25.704,
+            "frequency": 440,
+            "wave": "sine"
+          },
+          {
+            "ms": 53482.80000000447,
+            "when": 25.717333333333332,
+            "contextTime": 25.717333333333332,
+            "frequency": 440,
+            "wave": "triangle"
+          },
+          {
+            "ms": 53486.30000000447,
+            "when": 25.79733333333333,
+            "contextTime": 25.72,
+            "frequency": 440,
+            "wave": "triangle"
+          }
+        ],
+        "haptics": [
+          {
+            "ms": 44783.10000000149,
+            "method": "impact",
+            "options": {
+              "style": "LIGHT"
+            }
+          },
+          {
+            "ms": 46131.39999999851,
+            "method": "impact",
+            "options": {
+              "style": "MEDIUM"
+            }
+          },
+          {
+            "ms": 48945.80000000447,
+            "method": "impact",
+            "options": {
+              "style": "LIGHT"
+            }
+          },
+          {
+            "ms": 53953.30000000447,
+            "method": "impact",
+            "options": {
+              "style": "LIGHT"
+            }
+          }
+        ],
+        "homeCelebrations": [],
+        "stageBoundariesMs": {
+          "dice": [
+            35377.60000000149,
+            46039.39999999851
+          ],
+          "forward": [
+            47751.30000000447,
+            53849.20000000298
+          ],
+          "window": [
+            33225.20000000298,
+            null
+          ]
+        }
+      },
+      "longTasks": [
+        {
+          "ms": 33942.30000000447,
+          "durationMs": 79
+        },
+        {
+          "ms": 35219.39999999851,
+          "durationMs": 142
+        },
+        {
+          "ms": 36850.30000000447,
+          "durationMs": 139
+        },
+        {
+          "ms": 37818.20000000298,
+          "durationMs": 51
+        },
+        {
+          "ms": 39033.30000000447,
+          "durationMs": 64
+        },
+        {
+          "ms": 40174.20000000298,
+          "durationMs": 82
+        },
+        {
+          "ms": 43582.5,
+          "durationMs": 52
+        },
+        {
+          "ms": 45893.60000000149,
+          "durationMs": 92
+        },
+        {
+          "ms": 45987.20000000298,
+          "durationMs": 56
+        },
+        {
+          "ms": 46055.39999999851,
+          "durationMs": 117
+        },
+        {
+          "ms": 46733,
+          "durationMs": 241
+        },
+        {
+          "ms": 47337.60000000149,
+          "durationMs": 334
+        },
+        {
+          "ms": 47676.5,
+          "durationMs": 148
+        },
+        {
+          "ms": 48820.20000000298,
+          "durationMs": 78
+        },
+        {
+          "ms": 53415.39999999851,
+          "durationMs": 350
+        },
+        {
+          "ms": 55298.70000000298,
+          "durationMs": 229
+        },
+        {
+          "ms": 56719.80000000447,
+          "durationMs": 264
+        }
+      ],
+      "systemTrace": {
+        "file": "dist/phase09r-traces/phase10-commercial-frame-3.perfetto-trace",
+        "bytes": 534766,
+        "sha256": "5160d92a4b638dd8ae05982d920b5a3ae667f42989e855d35b12fc92cf961329",
+        "diagnostics": "Warning: No PTY. CTRL+C won't gracefully stop the trace. If you are running perfetto via adb shell, use the -tt arg (adb shell -t perfetto ...) or consider using the helper script tools/record_android_trace from the Perfetto repository.\r\n\r\n[788.602]    perfetto_cmd.cc:1048 Connected to the Perfetto traced service, TTL: 7s\r\n[795.417]    perfetto_cmd.cc:1211 Wrote 534766 bytes into /data/misc/perfetto-traces/ludo-frame-phase10-commercial-frame-3.perfetto-trace"
+      }
+    },
+    {
+      "name": "career",
+      "navigationMsIncludingCdp": 1480,
+      "stages": {
+        "window": {
+          "durationMs": null,
+          "frame": {
+            "samples": 28,
+            "p50Ms": 66.69999999999709,
+            "p95Ms": 300,
+            "p99Ms": 316.70000000000437,
+            "maximumMs": 316.70000000000437
+          },
+          "scheduler": {
+            "samples": 0,
+            "p50Ms": null,
+            "p95Ms": null,
+            "p99Ms": null,
+            "maximumMs": null
+          },
+          "schedulerSpanMs": null,
+          "visibleBeforeSchedulerMs": null,
+          "estimatedDroppedFrameRatio": 0.8014184397163121,
+          "maximumSimultaneousElements": 0
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "scope": "Targeted native fixtures at real frame cadence. Controlled dice draws only in this profile.",
+  "expectedFrameRateHz": 60,
+  "observeFeedback": true,
+  "measureBrowserWork": false,
+  "focusedTrace": true,
+  "browserDiagnosticsErrors": [],
+  "unobstructedWindowChecks": 0,
+  "status": "PASS"
+}

@@ -1,0 +1,32 @@
+Automatically searching for and using Vitest configuration file.
+> Building...
+√ Building...
+Initial chunk files                         | Names                                    |  Raw size
+chunk-CMRGKKO6.js                           | -                                        |  64.31 kB |
+styles.css                                  | styles                                   |  30.75 kB |
+chunk-ROVPRPQK.js                           | -                                        |  27.07 kB |
+spec-app-core-ai-services-ai-performance.js | spec-app-core-ai-services-ai-performance |  25.32 kB |
+chunk-X232VRFV.js                           | -                                        |  20.93 kB |
+chunk-RSTWSNOR.js                           | -                                        |   4.75 kB |
+init-testbed.js                             | init-testbed                             |   1.21 kB |
+vitest-mock-patch.js                        | vitest-mock-patch                        | 974 bytes |
+
+                                            | Initial total                            | 175.31 kB
+
+Lazy chunk files                            | Names                                    |  Raw size
+chunk-RQAT7DYI.js                           | -                                        |  23.14 kB |
+chunk-65JKXRF6.js                           | expert-strategy                          |   8.30 kB |
+chunk-D6ANSHLS.js                           | ai-search-worker                         |   2.11 kB |
+chunk-BVWDXA75.js                           | expectimax-engine                        | 192 bytes |
+
+Application bundle generation complete. [6.666 seconds] - 2026-12-03T20:04:30.670Z
+
+
+ RUN  v4.1.12 D:/Ludo
+
+AI_LATENCY_MEASUREMENTS {"easy":{"samples":60,"p50Ms":0.023899999999912325,"p95Ms":0.06590000000005602,"p99Ms":0.21260000000006585,"maxMs":0.21260000000006585},"medium":{"samples":60,"p50Ms":0.1753000000001066,"p95Ms":0.3914999999999509,"p99Ms":2.092300000000023,"maxMs":2.092300000000023},"hard":{"samples":60,"p50Ms":0.27330000000006294,"p95Ms":0.6996999999998934,"p99Ms":1.4502999999999702,"maxMs":1.4502999999999702},"expert":{"samples":20,"p50Ms":0.643100000000004,"p95Ms":1.2322999999998956,"p99Ms":1.4872000000000298,"maxMs":1.4872000000000298}}
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  01:34:31
+   Duration  2.04s (transform 152ms, setup 440ms, import 237ms, tests 147ms, environment 987ms)

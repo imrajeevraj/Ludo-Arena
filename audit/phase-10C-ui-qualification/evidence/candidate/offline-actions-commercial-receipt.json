@@ -1,0 +1,14 @@
+{
+  "sourceCommit": "8dfe70307d2ca5a34fa8658caf26c950535a73e9",
+  "artifactSha256": "c44fd911e80fbc27ef22d9eb4772f440bd7b0b8082bdb40c6fb5cad6b60fd0aa",
+  "cases": 13,
+  "checks": {
+    "exactArtifact": true,
+    "singleRollAndPips": true,
+    "forward": true,
+    "reverse": true,
+    "homeAndRank": true,
+    "invalidAndStack": true
+  },
+  "status": "PASS"
+}

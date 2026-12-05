@@ -1,0 +1,366 @@
+{
+  "totalSimulatedMatches": 70000,
+  "configurations": [
+    {
+      "id": "4p_classic_medium",
+      "description": "4-player Classic (fair) mode, all Medium bots, rotating color seat order",
+      "seed": 1001,
+      "playerCount": 4,
+      "mode": "classic",
+      "attemptedMatches": 10000,
+      "completedMatches": 10000,
+      "stalledMatches": 0,
+      "terminationRatePct": 100,
+      "winRatesByColorPct": {
+        "red": 25.39,
+        "green": 25.42,
+        "yellow": 24.4,
+        "blue": 24.79
+      },
+      "winsByColor": {
+        "red": 2539,
+        "green": 2542,
+        "yellow": 2440,
+        "blue": 2479
+      },
+      "appearancesByColor": {
+        "red": 10000,
+        "green": 10000,
+        "yellow": 10000,
+        "blue": 10000
+      },
+      "winRatesBySeatPct": [
+        25.11,
+        25.11,
+        25.42,
+        24.36
+      ],
+      "winRatesByDifficultySharePct": {
+        "easy": null,
+        "medium": 25,
+        "hard": null
+      },
+      "averageRollsPerMatch": 423.71,
+      "medianRollsPerMatch": 421,
+      "p95RollsPerMatch": 500,
+      "maxRollsObserved": 681,
+      "averageCapturesPerMatch": 5.63,
+      "observedSixFrequencyPct": 16.648,
+      "averageWinnerFinishTurns": 350.02,
+      "invalidMoveCount": 0,
+      "invariantViolations": 0,
+      "rec005FinishedPlayerPhantomTurns": 1622,
+      "rec008FalseSafeSquareCapturesChosen": 0,
+      "executionDurationMs": 2428.9
+    },
+    {
+      "id": "4p_mild_medium",
+      "description": "4-player Mild Advantage (BG 25% / RY 10% six), all Medium bots, rotating seat order",
+      "seed": 1002,
+      "playerCount": 4,
+      "mode": "mild",
+      "attemptedMatches": 10000,
+      "completedMatches": 10000,
+      "stalledMatches": 0,
+      "terminationRatePct": 100,
+      "winRatesByColorPct": {
+        "red": 1.09,
+        "green": 48.98,
+        "yellow": 1.16,
+        "blue": 48.77
+      },
+      "winsByColor": {
+        "red": 109,
+        "green": 4898,
+        "yellow": 116,
+        "blue": 4877
+      },
+      "appearancesByColor": {
+        "red": 10000,
+        "green": 10000,
+        "yellow": 10000,
+        "blue": 10000
+      },
+      "winRatesBySeatPct": [
+        25.38,
+        25.92,
+        24.81,
+        23.89
+      ],
+      "winRatesByDifficultySharePct": {
+        "easy": null,
+        "medium": 25,
+        "hard": null
+      },
+      "averageRollsPerMatch": 423.24,
+      "medianRollsPerMatch": 421,
+      "p95RollsPerMatch": 502,
+      "maxRollsObserved": 645,
+      "averageCapturesPerMatch": 4.88,
+      "observedSixFrequencyPct": 16.746,
+      "averageWinnerFinishTurns": 308.62,
+      "invalidMoveCount": 0,
+      "invariantViolations": 0,
+      "rec005FinishedPlayerPhantomTurns": 1779,
+      "rec008FalseSafeSquareCapturesChosen": 0,
+      "executionDurationMs": 2262.9
+    },
+    {
+      "id": "4p_strong_medium",
+      "description": "4-player Strong Advantage (BG 35% / RY 8% six), all Medium bots, rotating seat order",
+      "seed": 1003,
+      "playerCount": 4,
+      "mode": "strong",
+      "attemptedMatches": 10000,
+      "completedMatches": 10000,
+      "stalledMatches": 0,
+      "terminationRatePct": 100,
+      "winRatesByColorPct": {
+        "red": 0.07,
+        "green": 50.31,
+        "yellow": 0.04,
+        "blue": 49.58
+      },
+      "winsByColor": {
+        "red": 7,
+        "green": 5031,
+        "yellow": 4,
+        "blue": 4958
+      },
+      "appearancesByColor": {
+        "red": 10000,
+        "green": 10000,
+        "yellow": 10000,
+        "blue": 10000
+      },
+      "winRatesBySeatPct": [
+        25.58,
+        25.89,
+        24.47,
+        24.06
+      ],
+      "winRatesByDifficultySharePct": {
+        "easy": null,
+        "medium": 25,
+        "hard": null
+      },
+      "averageRollsPerMatch": 421.65,
+      "medianRollsPerMatch": 418,
+      "p95RollsPerMatch": 507,
+      "maxRollsObserved": 641,
+      "averageCapturesPerMatch": 4.22,
+      "observedSixFrequencyPct": 19.021,
+      "averageWinnerFinishTurns": 264.31,
+      "invalidMoveCount": 0,
+      "invariantViolations": 0,
+      "rec005FinishedPlayerPhantomTurns": 2107,
+      "rec008FalseSafeSquareCapturesChosen": 0,
+      "executionDurationMs": 2187.2
+    },
+    {
+      "id": "4p_custom_40_05_medium",
+      "description": "4-player Custom Advantage (BG 40% / RY 5% six), all Medium bots, rotating seat order",
+      "seed": 1004,
+      "playerCount": 4,
+      "mode": "custom",
+      "attemptedMatches": 10000,
+      "completedMatches": 10000,
+      "stalledMatches": 0,
+      "terminationRatePct": 100,
+      "winRatesByColorPct": {
+        "red": 0,
+        "green": 49.15,
+        "yellow": 0,
+        "blue": 50.85
+      },
+      "winsByColor": {
+        "red": 0,
+        "green": 4915,
+        "yellow": 0,
+        "blue": 5085
+      },
+      "appearancesByColor": {
+        "red": 10000,
+        "green": 10000,
+        "yellow": 10000,
+        "blue": 10000
+      },
+      "winRatesBySeatPct": [
+        26.09,
+        25.86,
+        23.91,
+        24.14
+      ],
+      "winRatesByDifficultySharePct": {
+        "easy": null,
+        "medium": 25,
+        "hard": null
+      },
+      "averageRollsPerMatch": 463.31,
+      "medianRollsPerMatch": 458,
+      "p95RollsPerMatch": 575,
+      "maxRollsObserved": 767,
+      "averageCapturesPerMatch": 3.29,
+      "observedSixFrequencyPct": 17.478,
+      "averageWinnerFinishTurns": 245.42,
+      "invalidMoveCount": 0,
+      "invariantViolations": 0,
+      "rec005FinishedPlayerPhantomTurns": 2149,
+      "rec008FalseSafeSquareCapturesChosen": 0,
+      "executionDurationMs": 2239.5
+    },
+    {
+      "id": "2p_classic_medium",
+      "description": "2-player Classic (fair) mode, Medium bots, rotating color pairs and starting seat",
+      "seed": 1005,
+      "playerCount": 2,
+      "mode": "classic",
+      "attemptedMatches": 10000,
+      "completedMatches": 10000,
+      "stalledMatches": 0,
+      "terminationRatePct": 100,
+      "winRatesByColorPct": {
+        "red": 50.46,
+        "green": 49.54,
+        "yellow": 49.82,
+        "blue": 50.18
+      },
+      "winsByColor": {
+        "red": 2523,
+        "green": 2477,
+        "yellow": 2491,
+        "blue": 2509
+      },
+      "appearancesByColor": {
+        "red": 5000,
+        "green": 5000,
+        "yellow": 5000,
+        "blue": 5000
+      },
+      "winRatesBySeatPct": [
+        51.1,
+        48.9
+      ],
+      "winRatesByDifficultySharePct": {
+        "easy": null,
+        "medium": 50,
+        "hard": null
+      },
+      "averageRollsPerMatch": 175.3,
+      "medianRollsPerMatch": 173,
+      "p95RollsPerMatch": 215,
+      "maxRollsObserved": 281,
+      "averageCapturesPerMatch": 0.85,
+      "observedSixFrequencyPct": 16.66,
+      "averageWinnerFinishTurns": 175.24,
+      "invalidMoveCount": 0,
+      "invariantViolations": 0,
+      "rec005FinishedPlayerPhantomTurns": 585,
+      "rec008FalseSafeSquareCapturesChosen": 0,
+      "executionDurationMs": 1019
+    },
+    {
+      "id": "3p_classic_medium",
+      "description": "3-player Classic (fair) mode, Medium bots, rotating 3-color subsets and starting seat",
+      "seed": 1006,
+      "playerCount": 3,
+      "mode": "classic",
+      "attemptedMatches": 10000,
+      "completedMatches": 10000,
+      "stalledMatches": 0,
+      "terminationRatePct": 100,
+      "winRatesByColorPct": {
+        "red": 33.76,
+        "green": 32.77,
+        "yellow": 33.35,
+        "blue": 33.45
+      },
+      "winsByColor": {
+        "red": 2532,
+        "green": 2458,
+        "yellow": 2501,
+        "blue": 2509
+      },
+      "appearancesByColor": {
+        "red": 7500,
+        "green": 7500,
+        "yellow": 7500,
+        "blue": 7500
+      },
+      "winRatesBySeatPct": [
+        33.72,
+        33.85,
+        32.43
+      ],
+      "winRatesByDifficultySharePct": {
+        "easy": null,
+        "medium": 33.33,
+        "hard": null
+      },
+      "averageRollsPerMatch": 293.15,
+      "medianRollsPerMatch": 290,
+      "p95RollsPerMatch": 350,
+      "maxRollsObserved": 459,
+      "averageCapturesPerMatch": 2.74,
+      "observedSixFrequencyPct": 16.673,
+      "averageWinnerFinishTurns": 260.96,
+      "invalidMoveCount": 0,
+      "invariantViolations": 0,
+      "rec005FinishedPlayerPhantomTurns": 1159,
+      "rec008FalseSafeSquareCapturesChosen": 0,
+      "executionDurationMs": 1892.7
+    },
+    {
+      "id": "4p_classic_ai_difficulty_matrix",
+      "description": "4-player Classic mode AI skill evaluation: Easy vs Medium vs Hard vs Easy (rotating seats)",
+      "seed": 1007,
+      "playerCount": 4,
+      "mode": "classic",
+      "attemptedMatches": 10000,
+      "completedMatches": 10000,
+      "stalledMatches": 0,
+      "terminationRatePct": 100,
+      "winRatesByColorPct": {
+        "red": 16.86,
+        "green": 31.89,
+        "yellow": 35.52,
+        "blue": 15.73
+      },
+      "winsByColor": {
+        "red": 1686,
+        "green": 3189,
+        "yellow": 3552,
+        "blue": 1573
+      },
+      "appearancesByColor": {
+        "red": 10000,
+        "green": 10000,
+        "yellow": 10000,
+        "blue": 10000
+      },
+      "winRatesBySeatPct": [
+        25.57,
+        24.9,
+        24.97,
+        24.56
+      ],
+      "winRatesByDifficultySharePct": {
+        "easy": 16.3,
+        "medium": 31.89,
+        "hard": 35.52
+      },
+      "averageRollsPerMatch": 461.42,
+      "medianRollsPerMatch": 457,
+      "p95RollsPerMatch": 555,
+      "maxRollsObserved": 718,
+      "averageCapturesPerMatch": 12.45,
+      "observedSixFrequencyPct": 16.634,
+      "averageWinnerFinishTurns": 373.91,
+      "invalidMoveCount": 0,
+      "invariantViolations": 0,
+      "rec005FinishedPlayerPhantomTurns": 1360,
+      "rec008FalseSafeSquareCapturesChosen": 5154,
+      "executionDurationMs": 3431.8
+    }
+  ]
+}

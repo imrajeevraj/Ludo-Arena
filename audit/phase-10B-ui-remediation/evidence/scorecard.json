@@ -1,0 +1,1399 @@
+{
+  "status": "PUBLIC_NO_GO",
+  "sourceCommit": "b15c7b547a49d8c9b6870643f38b1343ab53aa97",
+  "baseline": 71.6,
+  "target": 98,
+  "score": 77.6,
+  "coverage": 84,
+  "remainingGap": 22.4,
+  "failed": 6.4,
+  "unverified": 16,
+  "maximumWithoutSpeakerMeasurement": 96,
+  "platformScores": [
+    [
+      "Desktop Web",
+      93,
+      93,
+      "+0",
+      93,
+      7,
+      0,
+      7
+    ],
+    [
+      "Mobile Web",
+      93,
+      93,
+      "+0",
+      93,
+      7,
+      0,
+      7
+    ],
+    [
+      "PWA",
+      70,
+      83,
+      "+13",
+      86,
+      17,
+      3,
+      14
+    ],
+    [
+      "Android Personal",
+      52,
+      62,
+      "+10",
+      75,
+      38,
+      13,
+      25
+    ],
+    [
+      "Android Commercial",
+      50,
+      57,
+      "+7",
+      73,
+      43,
+      16,
+      27
+    ]
+  ],
+  "transitions": {
+    "P -> P": 71.59999999999998,
+    "U -> U": 16.0,
+    "U -> P": 5.3999999999999995,
+    "F -> F": 6.3999999999999995,
+    "F -> P": 0.6
+  },
+  "controlledRemediationPoints": 0.6,
+  "ledger": [
+    {
+      "platform": "Desktop Web",
+      "criterion": "paths",
+      "weight": 8,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Desktop Web",
+      "criterion": "captures",
+      "weight": 5,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Desktop Web",
+      "criterion": "home",
+      "weight": 4,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Desktop Web",
+      "criterion": "number",
+      "weight": 3,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Desktop Web",
+      "criterion": "p50",
+      "weight": 4,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Desktop Web",
+      "criterion": "p95",
+      "weight": 6,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Desktop Web",
+      "criterion": "p99",
+      "weight": 3,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Desktop Web",
+      "criterion": "input",
+      "weight": 3,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Desktop Web",
+      "criterion": "faces",
+      "weight": 7,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Desktop Web",
+      "criterion": "pips",
+      "weight": 4,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Desktop Web",
+      "criterion": "double",
+      "weight": 4,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Desktop Web",
+      "criterion": "schedule",
+      "weight": 5,
+      "transition": "P -> P",
+      "evidence": "desktop-trace/analysis.json",
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": false
+    },
+    {
+      "platform": "Desktop Web",
+      "criterion": "peak",
+      "weight": 2,
+      "transition": "P -> P",
+      "evidence": "desktop-trace/analysis.json",
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": false
+    },
+    {
+      "platform": "Desktop Web",
+      "criterion": "reduced",
+      "weight": 2,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Desktop Web",
+      "criterion": "background",
+      "weight": 2,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Desktop Web",
+      "criterion": "speaker",
+      "weight": 4,
+      "transition": "U -> U",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Desktop Web",
+      "criterion": "brand",
+      "weight": 3,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Desktop Web",
+      "criterion": "surfaces",
+      "weight": 3,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Desktop Web",
+      "criterion": "palettes",
+      "weight": 3,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Desktop Web",
+      "criterion": "focusContrast",
+      "weight": 3,
+      "transition": "U -> U",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Desktop Web",
+      "criterion": "haptics",
+      "weight": 3,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Desktop Web",
+      "criterion": "stack",
+      "weight": 3,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Desktop Web",
+      "criterion": "invalid",
+      "weight": 2,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Desktop Web",
+      "criterion": "layout",
+      "weight": 4,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Desktop Web",
+      "criterion": "visible",
+      "weight": 3,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Desktop Web",
+      "criterion": "reverse",
+      "weight": 2,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Desktop Web",
+      "criterion": "homeOnce",
+      "weight": 2,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Desktop Web",
+      "criterion": "medal",
+      "weight": 3,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Mobile Web",
+      "criterion": "paths",
+      "weight": 8,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Mobile Web",
+      "criterion": "captures",
+      "weight": 5,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Mobile Web",
+      "criterion": "home",
+      "weight": 4,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Mobile Web",
+      "criterion": "number",
+      "weight": 3,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Mobile Web",
+      "criterion": "p50",
+      "weight": 4,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Mobile Web",
+      "criterion": "p95",
+      "weight": 6,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Mobile Web",
+      "criterion": "p99",
+      "weight": 3,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Mobile Web",
+      "criterion": "input",
+      "weight": 3,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Mobile Web",
+      "criterion": "faces",
+      "weight": 7,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Mobile Web",
+      "criterion": "pips",
+      "weight": 4,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Mobile Web",
+      "criterion": "double",
+      "weight": 4,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Mobile Web",
+      "criterion": "schedule",
+      "weight": 5,
+      "transition": "P -> P",
+      "evidence": "mobile-trace/analysis.json",
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": false
+    },
+    {
+      "platform": "Mobile Web",
+      "criterion": "peak",
+      "weight": 2,
+      "transition": "P -> P",
+      "evidence": "mobile-trace/analysis.json",
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": false
+    },
+    {
+      "platform": "Mobile Web",
+      "criterion": "reduced",
+      "weight": 2,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Mobile Web",
+      "criterion": "background",
+      "weight": 2,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Mobile Web",
+      "criterion": "speaker",
+      "weight": 4,
+      "transition": "U -> U",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Mobile Web",
+      "criterion": "brand",
+      "weight": 3,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Mobile Web",
+      "criterion": "surfaces",
+      "weight": 3,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Mobile Web",
+      "criterion": "palettes",
+      "weight": 3,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Mobile Web",
+      "criterion": "focusContrast",
+      "weight": 3,
+      "transition": "U -> U",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Mobile Web",
+      "criterion": "haptics",
+      "weight": 3,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Mobile Web",
+      "criterion": "stack",
+      "weight": 3,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Mobile Web",
+      "criterion": "invalid",
+      "weight": 2,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Mobile Web",
+      "criterion": "layout",
+      "weight": 4,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Mobile Web",
+      "criterion": "visible",
+      "weight": 3,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Mobile Web",
+      "criterion": "reverse",
+      "weight": 2,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Mobile Web",
+      "criterion": "homeOnce",
+      "weight": 2,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Mobile Web",
+      "criterion": "medal",
+      "weight": 3,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "PWA",
+      "criterion": "paths",
+      "weight": 8,
+      "transition": "U -> P",
+      "evidence": [
+        "pwa-paths-personal.json",
+        "pwa-paths-commercial.json"
+      ],
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": false
+    },
+    {
+      "platform": "PWA",
+      "criterion": "captures",
+      "weight": 5,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "PWA",
+      "criterion": "home",
+      "weight": 4,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "PWA",
+      "criterion": "number",
+      "weight": 3,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "PWA",
+      "criterion": "p50",
+      "weight": 4,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "PWA",
+      "criterion": "p95",
+      "weight": 6,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "PWA",
+      "criterion": "p99",
+      "weight": 3,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "PWA",
+      "criterion": "input",
+      "weight": 3,
+      "transition": "F -> F",
+      "evidence": [
+        "pwa-final-personal.json",
+        "pwa-standalone-personal.json",
+        "pwa-gain-personal.json",
+        "pwa-final-commercial.json",
+        "pwa-standalone-commercial.json",
+        "pwa-gain-commercial.json"
+      ],
+      "controlledBaseline": "F",
+      "previousEvidenceInherited": false
+    },
+    {
+      "platform": "PWA",
+      "criterion": "faces",
+      "weight": 7,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "PWA",
+      "criterion": "pips",
+      "weight": 4,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "PWA",
+      "criterion": "double",
+      "weight": 4,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "PWA",
+      "criterion": "schedule",
+      "weight": 5,
+      "transition": "U -> U",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "PWA",
+      "criterion": "peak",
+      "weight": 2,
+      "transition": "U -> P",
+      "evidence": "pwa-gain-analysis.json",
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": false
+    },
+    {
+      "platform": "PWA",
+      "criterion": "reduced",
+      "weight": 2,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "PWA",
+      "criterion": "background",
+      "weight": 2,
+      "transition": "U -> U",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "PWA",
+      "criterion": "speaker",
+      "weight": 4,
+      "transition": "U -> U",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "PWA",
+      "criterion": "brand",
+      "weight": 3,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "PWA",
+      "criterion": "surfaces",
+      "weight": 3,
+      "transition": "U -> P",
+      "evidence": [
+        "pwa-gain-personal.json",
+        "pwa-gain-commercial.json"
+      ],
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": false
+    },
+    {
+      "platform": "PWA",
+      "criterion": "palettes",
+      "weight": 3,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "PWA",
+      "criterion": "focusContrast",
+      "weight": 3,
+      "transition": "U -> U",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "PWA",
+      "criterion": "haptics",
+      "weight": 3,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "PWA",
+      "criterion": "stack",
+      "weight": 3,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "PWA",
+      "criterion": "invalid",
+      "weight": 2,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "PWA",
+      "criterion": "layout",
+      "weight": 4,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "PWA",
+      "criterion": "visible",
+      "weight": 3,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "PWA",
+      "criterion": "reverse",
+      "weight": 2,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "PWA",
+      "criterion": "homeOnce",
+      "weight": 2,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "PWA",
+      "criterion": "medal",
+      "weight": 3,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Android Personal",
+      "criterion": "paths",
+      "weight": 8,
+      "transition": "U -> U",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Android Personal",
+      "criterion": "captures",
+      "weight": 5,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Android Personal",
+      "criterion": "home",
+      "weight": 4,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Android Personal",
+      "criterion": "number",
+      "weight": 3,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Android Personal",
+      "criterion": "p50",
+      "weight": 4,
+      "transition": "F -> F",
+      "evidence": [
+        "native-final/performance/personal-native-profile.json",
+        "native-quiet-repeat/performance/personal-final-native-profile.json"
+      ],
+      "controlledBaseline": "P",
+      "previousEvidenceInherited": false
+    },
+    {
+      "platform": "Android Personal",
+      "criterion": "p95",
+      "weight": 6,
+      "transition": "F -> F",
+      "evidence": [
+        "native-final/performance/personal-native-profile.json",
+        "native-quiet-repeat/performance/personal-final-native-profile.json"
+      ],
+      "controlledBaseline": "F",
+      "previousEvidenceInherited": false
+    },
+    {
+      "platform": "Android Personal",
+      "criterion": "p99",
+      "weight": 3,
+      "transition": "F -> F",
+      "evidence": [
+        "native-final/performance/personal-native-profile.json",
+        "native-quiet-repeat/performance/personal-final-native-profile.json"
+      ],
+      "controlledBaseline": "F",
+      "previousEvidenceInherited": false
+    },
+    {
+      "platform": "Android Personal",
+      "criterion": "input",
+      "weight": 3,
+      "transition": "F -> P",
+      "evidence": "native-input-personal-final.json",
+      "controlledBaseline": "F",
+      "previousEvidenceInherited": false
+    },
+    {
+      "platform": "Android Personal",
+      "criterion": "faces",
+      "weight": 7,
+      "transition": "P -> P",
+      "evidence": "native-input-personal-final.json",
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": false
+    },
+    {
+      "platform": "Android Personal",
+      "criterion": "pips",
+      "weight": 4,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Android Personal",
+      "criterion": "double",
+      "weight": 4,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Android Personal",
+      "criterion": "schedule",
+      "weight": 5,
+      "transition": "U -> U",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Android Personal",
+      "criterion": "peak",
+      "weight": 2,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Android Personal",
+      "criterion": "reduced",
+      "weight": 2,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Android Personal",
+      "criterion": "background",
+      "weight": 2,
+      "transition": "U -> U",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Android Personal",
+      "criterion": "speaker",
+      "weight": 4,
+      "transition": "U -> U",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Android Personal",
+      "criterion": "brand",
+      "weight": 3,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Android Personal",
+      "criterion": "surfaces",
+      "weight": 3,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Android Personal",
+      "criterion": "palettes",
+      "weight": 3,
+      "transition": "U -> U",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Android Personal",
+      "criterion": "focusContrast",
+      "weight": 3,
+      "transition": "U -> U",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Android Personal",
+      "criterion": "haptics",
+      "weight": 3,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Android Personal",
+      "criterion": "stack",
+      "weight": 3,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Android Personal",
+      "criterion": "invalid",
+      "weight": 2,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Android Personal",
+      "criterion": "layout",
+      "weight": 4,
+      "transition": "U -> P",
+      "evidence": "native-viewports/personal.json",
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": false
+    },
+    {
+      "platform": "Android Personal",
+      "criterion": "visible",
+      "weight": 3,
+      "transition": "U -> P",
+      "evidence": "native-viewports/personal.json",
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": false
+    },
+    {
+      "platform": "Android Personal",
+      "criterion": "reverse",
+      "weight": 2,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Android Personal",
+      "criterion": "homeOnce",
+      "weight": 2,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Android Personal",
+      "criterion": "medal",
+      "weight": 3,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Android Commercial",
+      "criterion": "paths",
+      "weight": 8,
+      "transition": "U -> U",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Android Commercial",
+      "criterion": "captures",
+      "weight": 5,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Android Commercial",
+      "criterion": "home",
+      "weight": 4,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Android Commercial",
+      "criterion": "number",
+      "weight": 3,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Android Commercial",
+      "criterion": "p50",
+      "weight": 4,
+      "transition": "F -> F",
+      "evidence": [
+        "native-final/performance/commercial-native-profile.json",
+        "native-quiet-repeat/performance/commercial-final-native-profile.json"
+      ],
+      "controlledBaseline": "P",
+      "previousEvidenceInherited": false
+    },
+    {
+      "platform": "Android Commercial",
+      "criterion": "p95",
+      "weight": 6,
+      "transition": "F -> F",
+      "evidence": [
+        "native-final/performance/commercial-native-profile.json",
+        "native-quiet-repeat/performance/commercial-final-native-profile.json"
+      ],
+      "controlledBaseline": "F",
+      "previousEvidenceInherited": false
+    },
+    {
+      "platform": "Android Commercial",
+      "criterion": "p99",
+      "weight": 3,
+      "transition": "F -> F",
+      "evidence": [
+        "native-final/performance/commercial-native-profile.json",
+        "native-quiet-repeat/performance/commercial-final-native-profile.json"
+      ],
+      "controlledBaseline": "F",
+      "previousEvidenceInherited": false
+    },
+    {
+      "platform": "Android Commercial",
+      "criterion": "input",
+      "weight": 3,
+      "transition": "F -> F",
+      "evidence": "native-input-commercial-final.json",
+      "controlledBaseline": "F",
+      "previousEvidenceInherited": false
+    },
+    {
+      "platform": "Android Commercial",
+      "criterion": "faces",
+      "weight": 7,
+      "transition": "P -> P",
+      "evidence": "native-input-commercial-final.json",
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": false
+    },
+    {
+      "platform": "Android Commercial",
+      "criterion": "pips",
+      "weight": 4,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Android Commercial",
+      "criterion": "double",
+      "weight": 4,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Android Commercial",
+      "criterion": "schedule",
+      "weight": 5,
+      "transition": "U -> U",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Android Commercial",
+      "criterion": "peak",
+      "weight": 2,
+      "transition": "U -> U",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Android Commercial",
+      "criterion": "reduced",
+      "weight": 2,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Android Commercial",
+      "criterion": "background",
+      "weight": 2,
+      "transition": "U -> U",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Android Commercial",
+      "criterion": "speaker",
+      "weight": 4,
+      "transition": "U -> U",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Android Commercial",
+      "criterion": "brand",
+      "weight": 3,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Android Commercial",
+      "criterion": "surfaces",
+      "weight": 3,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Android Commercial",
+      "criterion": "palettes",
+      "weight": 3,
+      "transition": "U -> U",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Android Commercial",
+      "criterion": "focusContrast",
+      "weight": 3,
+      "transition": "U -> U",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Android Commercial",
+      "criterion": "haptics",
+      "weight": 3,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Android Commercial",
+      "criterion": "stack",
+      "weight": 3,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Android Commercial",
+      "criterion": "invalid",
+      "weight": 2,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Android Commercial",
+      "criterion": "layout",
+      "weight": 4,
+      "transition": "U -> P",
+      "evidence": "native-viewports/commercial.json",
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": false
+    },
+    {
+      "platform": "Android Commercial",
+      "criterion": "visible",
+      "weight": 3,
+      "transition": "U -> P",
+      "evidence": "native-viewports/commercial.json",
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": false
+    },
+    {
+      "platform": "Android Commercial",
+      "criterion": "reverse",
+      "weight": 2,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Android Commercial",
+      "criterion": "homeOnce",
+      "weight": 2,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    },
+    {
+      "platform": "Android Commercial",
+      "criterion": "medal",
+      "weight": 3,
+      "transition": "P -> P",
+      "evidence": null,
+      "controlledBaseline": "U",
+      "previousEvidenceInherited": true
+    }
+  ],
+  "artifacts": [
+    {
+      "edition": "personal",
+      "applicationId": "com.smvmsoftware.ludoarena",
+      "path": "dist/phase-10B/android/Ludo-Arena-Personal-Refined.apk",
+      "bytes": 4528503,
+      "sha256": "0e3ffc285e7515ab48f0ba01541b2770fe8a94f3869be2091cf9a27a645806d2",
+      "web": "dist/phase-10B/web/personal/browser",
+      "pwa": "dist/phase-10B/pwa/personal/browser",
+      "precacheSha256": "51bdcea68c55497110aff6f630a04fcfc828062a229d074469d3bd2645fb0f08",
+      "precacheEntries": 81,
+      "signerSha256": "d396edb73f7ca71049a8feceab77dbbb748347120c4b56539a50185aa491ab77",
+      "debugSigned": true,
+      "alignment16KiB": "PASS"
+    },
+    {
+      "edition": "commercial",
+      "applicationId": "com.smvmsoftware.ludoarena.commercial",
+      "path": "dist/phase-10B/android/Ludo-Arena-Commercial-Refined.apk",
+      "bytes": 4528007,
+      "sha256": "92e82e0c12f2c9523d9664c92f1b3c4aac9ec586e6e68c9c9caed657b2d23da0",
+      "web": "dist/phase-10B/web/commercial/browser",
+      "pwa": "dist/phase-10B/pwa/commercial/browser",
+      "precacheSha256": "2857bb9e97e498cd3a5164fd42f871a5e8ef99ccd9ffd3d6b1095923bccf1a8d",
+      "precacheEntries": 81,
+      "signerSha256": "d396edb73f7ca71049a8feceab77dbbb748347120c4b56539a50185aa491ab77",
+      "debugSigned": true,
+      "alignment16KiB": "PASS",
+      "commercialPolicyScripts": [
+        44,
+        46
+      ]
+    }
+  ]
+}

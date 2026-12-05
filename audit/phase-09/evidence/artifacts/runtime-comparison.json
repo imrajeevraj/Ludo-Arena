@@ -1,0 +1,92 @@
+{
+  "ignores": [
+    "generated service-worker timestamp",
+    "ZIP container metadata and APK signing blocks"
+  ],
+  "editions": {
+    "personal": {
+      "web": {
+        "compared": 88,
+        "different": [
+          "chunk-B4NYSPSC.js",
+          "chunk-C3RX2TQU.js",
+          "chunk-CC4WX7KD.js",
+          "chunk-E2D7CGWX.js",
+          "chunk-LUHCC3JC.js",
+          "chunk-Q3G6LCIL.js",
+          "chunk-QK6MZGGA.js",
+          "chunk-TGOXT5G4.js",
+          "chunk-VPLUNWPB.js",
+          "chunk-XF3UGNBX.js",
+          "index.html",
+          "main-IK5EOTXG.js",
+          "main-LBYAKZBV.js",
+          "ngsw.json"
+        ],
+        "matches": false
+      },
+      "qaApk": {
+        "compared": 101,
+        "different": [
+          "assets/public/chunk-B4NYSPSC.js",
+          "assets/public/chunk-C3RX2TQU.js",
+          "assets/public/chunk-CC4WX7KD.js",
+          "assets/public/chunk-E2D7CGWX.js",
+          "assets/public/chunk-LUHCC3JC.js",
+          "assets/public/chunk-Q3G6LCIL.js",
+          "assets/public/chunk-QK6MZGGA.js",
+          "assets/public/chunk-TGOXT5G4.js",
+          "assets/public/chunk-VPLUNWPB.js",
+          "assets/public/chunk-XF3UGNBX.js",
+          "assets/public/index.html",
+          "assets/public/main-IK5EOTXG.js",
+          "assets/public/main-LBYAKZBV.js",
+          "assets/public/ngsw.json"
+        ],
+        "matches": false
+      }
+    },
+    "commercial": {
+      "web": {
+        "compared": 88,
+        "different": [
+          "chunk-2Y24FHID.js",
+          "chunk-BJZPWSOO.js",
+          "chunk-BWTFZDAT.js",
+          "chunk-CVMXBE4Q.js",
+          "chunk-HPIDXYJS.js",
+          "chunk-R3LFOCMF.js",
+          "chunk-TPVOIZ6I.js",
+          "chunk-W7FUTSAX.js",
+          "chunk-XHBHRB4G.js",
+          "chunk-YVUXWYRE.js",
+          "index.html",
+          "main-K4A3IGYQ.js",
+          "main-O7QWBCZ2.js",
+          "ngsw.json"
+        ],
+        "matches": false
+      },
+      "qaApk": {
+        "compared": 101,
+        "different": [
+          "assets/public/chunk-2Y24FHID.js",
+          "assets/public/chunk-BJZPWSOO.js",
+          "assets/public/chunk-BWTFZDAT.js",
+          "assets/public/chunk-CVMXBE4Q.js",
+          "assets/public/chunk-HPIDXYJS.js",
+          "assets/public/chunk-R3LFOCMF.js",
+          "assets/public/chunk-TPVOIZ6I.js",
+          "assets/public/chunk-W7FUTSAX.js",
+          "assets/public/chunk-XHBHRB4G.js",
+          "assets/public/chunk-YVUXWYRE.js",
+          "assets/public/index.html",
+          "assets/public/main-K4A3IGYQ.js",
+          "assets/public/main-O7QWBCZ2.js",
+          "assets/public/ngsw.json"
+        ],
+        "matches": false
+      }
+    }
+  }
+}

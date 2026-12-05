@@ -1,0 +1,42 @@
+[
+  {
+    "category": "Player names and active match",
+    "storage": "LocalStorage or native checkpoint",
+    "retention": "Until replacement or discard",
+    "deletion": "Discard from Home or app-data controls",
+    "applicationTransmission": "No transfer observed in the browser verification window",
+    "backup": "Android gameplay and preference records excluded"
+  },
+  {
+    "category": "Profiles, avatars and Career",
+    "storage": "Edition-specific IndexedDB or checkpoint",
+    "retention": "Up to 12 profiles, 100 history rows and 20,000 completion receipts",
+    "deletion": "Career controls",
+    "applicationTransmission": "No transfer observed in the browser verification window",
+    "backup": "Android gameplay and preference records excluded"
+  },
+  {
+    "category": "Preferences",
+    "storage": "LocalStorage or app-private checkpoint",
+    "retention": "Until changed or app data cleared",
+    "deletion": "Settings and platform storage controls",
+    "applicationTransmission": "No transfer observed in the browser verification window",
+    "backup": "Android gameplay and preference records excluded"
+  },
+  {
+    "category": "Cached files",
+    "storage": "Service-worker cache",
+    "retention": "Service worker version and browser retention",
+    "deletion": "Browser site data controls",
+    "applicationTransmission": "No transfer observed in the browser verification window",
+    "backup": "Android gameplay and preference records excluded"
+  },
+  {
+    "category": "Diagnostics",
+    "storage": "Local browser or Android diagnostics",
+    "retention": "Platform retention",
+    "deletion": "Platform controls",
+    "applicationTransmission": "No transfer observed in the browser verification window",
+    "backup": "Android gameplay and preference records excluded"
+  }
+]

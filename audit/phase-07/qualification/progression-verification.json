@@ -1,0 +1,13 @@
+{
+  "policyVersion": 1,
+  "baseXp": 20,
+  "firstPlaceXp": 30,
+  "tokenHomeXp": 5,
+  "captureXp": 2,
+  "maximumCreditedCaptures": 10,
+  "maximumXpPerMatch": 90,
+  "curve": "100 × (level − 1)²",
+  "boundaryEvaluations": 10000,
+  "achievementDefinitions": 10,
+  "oldAwardsRecalculated": false
+}

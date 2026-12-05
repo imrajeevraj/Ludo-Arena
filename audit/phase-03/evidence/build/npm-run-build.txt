@@ -1,0 +1,25 @@
+
+> ludo-arena@0.0.0 build
+> ng build
+
+> Building...
+√ Building...
+Initial chunk files | Names            |  Raw size | Estimated transfer size
+main-OVLC75RZ.js    | main             | 287.68 kB |                64.60 kB
+chunk-TCPOX4SC.js   | -                | 158.17 kB |                45.84 kB
+chunk-FQGG5HCE.js   | -                |  36.60 kB |                10.09 kB
+styles-RF2LNZKS.css | styles           |  21.68 kB |                 4.74 kB
+
+                    | Initial total    | 504.13 kB |               125.28 kB
+
+Lazy chunk files    | Names            |  Raw size | Estimated transfer size
+chunk-TLCV2AOE.js   | expert-strategy  |   3.94 kB |                 1.33 kB
+chunk-4QTQR6BM.js   | ai-search-worker |   1.14 kB |               513 bytes
+
+Application bundle generation complete. [3.381 seconds] - 2026-11-27T09:27:14.051Z
+
+▲ [WARNING] bundle initial exceeded maximum budget. Budget 500.00 kB was not met by 4.13 kB with a total of 504.13 kB.
+
+
+Output location: D:\Ludo\dist\ludo-arena
+

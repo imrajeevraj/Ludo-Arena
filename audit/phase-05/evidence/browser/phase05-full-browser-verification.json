@@ -1,0 +1,1046 @@
+{
+  "chromeVersion": "158.0.8127.37",
+  "pageErrorsCount": 0,
+  "pageErrors": [],
+  "all14MandatoryViewportsPassed": true,
+  "allIntermediateViewportsPassed": true,
+  "clsBoardTopDeltaPx": 0,
+  "winnerFitsLandscape844x390": true,
+  "viewportMatrix14After": [
+    {
+      "category": "Extra-small mobile",
+      "group": "mobile-portrait",
+      "name": "xs-mobile-320x568",
+      "width": 320,
+      "height": 568,
+      "innerWidth": 320,
+      "innerHeight": 568,
+      "scrollWidth": 320,
+      "scrollHeight": 568,
+      "horizontalOverflowPx": 0,
+      "verticalOverflowPx": 0,
+      "boardWidth": 300,
+      "boardHeight": 300,
+      "boardTop": 100,
+      "aspectRatioValid": true,
+      "cellSizePx": 20,
+      "cellCount": 225,
+      "safeStartEmblems": 4,
+      "starEmblems": 4,
+      "entryArrows": 4,
+      "dicePodsOverlapping": false,
+      "playerPanelsOverlapping": false,
+      "topbarClipped": false,
+      "footerClipped": false,
+      "diceOffScreen": false,
+      "moveChoiceCount": 3,
+      "minMoveChoiceHeightPx": 32,
+      "settingsModalUnclipped": true,
+      "passed": true
+    },
+    {
+      "category": "Standard mobile",
+      "group": "mobile-portrait",
+      "name": "std-mobile-360x800",
+      "width": 360,
+      "height": 800,
+      "innerWidth": 360,
+      "innerHeight": 800,
+      "scrollWidth": 360,
+      "scrollHeight": 800,
+      "horizontalOverflowPx": 0,
+      "verticalOverflowPx": 0,
+      "boardWidth": 350,
+      "boardHeight": 350,
+      "boardTop": 182,
+      "aspectRatioValid": true,
+      "cellSizePx": 23.33,
+      "cellCount": 225,
+      "safeStartEmblems": 4,
+      "starEmblems": 4,
+      "entryArrows": 4,
+      "dicePodsOverlapping": false,
+      "playerPanelsOverlapping": false,
+      "topbarClipped": false,
+      "footerClipped": false,
+      "diceOffScreen": false,
+      "moveChoiceCount": 3,
+      "minMoveChoiceHeightPx": 40,
+      "settingsModalUnclipped": true,
+      "passed": true
+    },
+    {
+      "category": "Modern mobile",
+      "group": "mobile-portrait",
+      "name": "modern-mobile-390x844",
+      "width": 390,
+      "height": 844,
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "scrollWidth": 390,
+      "scrollHeight": 844,
+      "horizontalOverflowPx": 0,
+      "verticalOverflowPx": 0,
+      "boardWidth": 380,
+      "boardHeight": 380,
+      "boardTop": 189,
+      "aspectRatioValid": true,
+      "cellSizePx": 25.33,
+      "cellCount": 225,
+      "safeStartEmblems": 4,
+      "starEmblems": 4,
+      "entryArrows": 4,
+      "dicePodsOverlapping": false,
+      "playerPanelsOverlapping": false,
+      "topbarClipped": false,
+      "footerClipped": false,
+      "diceOffScreen": false,
+      "moveChoiceCount": 3,
+      "minMoveChoiceHeightPx": 40,
+      "settingsModalUnclipped": true,
+      "passed": true
+    },
+    {
+      "category": "Large mobile",
+      "group": "mobile-portrait",
+      "name": "large-mobile-430x932",
+      "width": 430,
+      "height": 932,
+      "innerWidth": 430,
+      "innerHeight": 932,
+      "scrollWidth": 430,
+      "scrollHeight": 932,
+      "horizontalOverflowPx": 0,
+      "verticalOverflowPx": 0,
+      "boardWidth": 420,
+      "boardHeight": 420,
+      "boardTop": 213,
+      "aspectRatioValid": true,
+      "cellSizePx": 28,
+      "cellCount": 225,
+      "safeStartEmblems": 4,
+      "starEmblems": 4,
+      "entryArrows": 4,
+      "dicePodsOverlapping": false,
+      "playerPanelsOverlapping": false,
+      "topbarClipped": false,
+      "footerClipped": false,
+      "diceOffScreen": false,
+      "moveChoiceCount": 3,
+      "minMoveChoiceHeightPx": 40,
+      "settingsModalUnclipped": true,
+      "passed": true
+    },
+    {
+      "category": "Small landscape",
+      "group": "mobile-landscape",
+      "name": "small-landscape-568x320",
+      "width": 568,
+      "height": 320,
+      "innerWidth": 568,
+      "innerHeight": 320,
+      "scrollWidth": 568,
+      "scrollHeight": 320,
+      "horizontalOverflowPx": 0,
+      "verticalOverflowPx": 0,
+      "boardWidth": 224,
+      "boardHeight": 224,
+      "boardTop": 36,
+      "aspectRatioValid": true,
+      "cellSizePx": 14.93,
+      "cellCount": 225,
+      "safeStartEmblems": 4,
+      "starEmblems": 4,
+      "entryArrows": 4,
+      "dicePodsOverlapping": false,
+      "playerPanelsOverlapping": false,
+      "topbarClipped": false,
+      "footerClipped": false,
+      "diceOffScreen": false,
+      "moveChoiceCount": 3,
+      "minMoveChoiceHeightPx": 28,
+      "settingsModalUnclipped": true,
+      "passed": true
+    },
+    {
+      "category": "Mobile landscape",
+      "group": "mobile-landscape",
+      "name": "mobile-landscape-667x375",
+      "width": 667,
+      "height": 375,
+      "innerWidth": 667,
+      "innerHeight": 375,
+      "scrollWidth": 667,
+      "scrollHeight": 375,
+      "horizontalOverflowPx": 0,
+      "verticalOverflowPx": 0,
+      "boardWidth": 279,
+      "boardHeight": 279,
+      "boardTop": 36,
+      "aspectRatioValid": true,
+      "cellSizePx": 18.6,
+      "cellCount": 225,
+      "safeStartEmblems": 4,
+      "starEmblems": 4,
+      "entryArrows": 4,
+      "dicePodsOverlapping": false,
+      "playerPanelsOverlapping": false,
+      "topbarClipped": false,
+      "footerClipped": false,
+      "diceOffScreen": false,
+      "moveChoiceCount": 3,
+      "minMoveChoiceHeightPx": 28,
+      "settingsModalUnclipped": true,
+      "passed": true
+    },
+    {
+      "category": "Modern landscape",
+      "group": "mobile-landscape",
+      "name": "modern-landscape-844x390",
+      "width": 844,
+      "height": 390,
+      "innerWidth": 844,
+      "innerHeight": 390,
+      "scrollWidth": 844,
+      "scrollHeight": 390,
+      "horizontalOverflowPx": 0,
+      "verticalOverflowPx": 0,
+      "boardWidth": 294,
+      "boardHeight": 294,
+      "boardTop": 36,
+      "aspectRatioValid": true,
+      "cellSizePx": 19.6,
+      "cellCount": 225,
+      "safeStartEmblems": 4,
+      "starEmblems": 4,
+      "entryArrows": 4,
+      "dicePodsOverlapping": false,
+      "playerPanelsOverlapping": false,
+      "topbarClipped": false,
+      "footerClipped": false,
+      "diceOffScreen": false,
+      "moveChoiceCount": 3,
+      "minMoveChoiceHeightPx": 28,
+      "settingsModalUnclipped": true,
+      "passed": true
+    },
+    {
+      "category": "Large mobile landscape",
+      "group": "mobile-landscape",
+      "name": "large-landscape-932x430",
+      "width": 932,
+      "height": 430,
+      "innerWidth": 932,
+      "innerHeight": 430,
+      "scrollWidth": 932,
+      "scrollHeight": 430,
+      "horizontalOverflowPx": 0,
+      "verticalOverflowPx": 0,
+      "boardWidth": 334,
+      "boardHeight": 334,
+      "boardTop": 36,
+      "aspectRatioValid": true,
+      "cellSizePx": 22.27,
+      "cellCount": 225,
+      "safeStartEmblems": 4,
+      "starEmblems": 4,
+      "entryArrows": 4,
+      "dicePodsOverlapping": false,
+      "playerPanelsOverlapping": false,
+      "topbarClipped": false,
+      "footerClipped": false,
+      "diceOffScreen": false,
+      "moveChoiceCount": 3,
+      "minMoveChoiceHeightPx": 28,
+      "settingsModalUnclipped": true,
+      "passed": true
+    },
+    {
+      "category": "Tablet portrait",
+      "group": "tablet",
+      "name": "tablet-portrait-768x1024",
+      "width": 768,
+      "height": 1024,
+      "innerWidth": 768,
+      "innerHeight": 1024,
+      "scrollWidth": 768,
+      "scrollHeight": 1024,
+      "horizontalOverflowPx": 0,
+      "verticalOverflowPx": 0,
+      "boardWidth": 640,
+      "boardHeight": 640,
+      "boardTop": 173,
+      "aspectRatioValid": true,
+      "cellSizePx": 42.67,
+      "cellCount": 225,
+      "safeStartEmblems": 4,
+      "starEmblems": 4,
+      "entryArrows": 4,
+      "dicePodsOverlapping": false,
+      "playerPanelsOverlapping": false,
+      "topbarClipped": false,
+      "footerClipped": false,
+      "diceOffScreen": false,
+      "moveChoiceCount": 3,
+      "minMoveChoiceHeightPx": 40,
+      "settingsModalUnclipped": true,
+      "passed": true
+    },
+    {
+      "category": "Tablet landscape",
+      "group": "tablet",
+      "name": "tablet-landscape-1024x768",
+      "width": 1024,
+      "height": 768,
+      "innerWidth": 1024,
+      "innerHeight": 768,
+      "scrollWidth": 1024,
+      "scrollHeight": 768,
+      "horizontalOverflowPx": 0,
+      "verticalOverflowPx": 0,
+      "boardWidth": 552,
+      "boardHeight": 552,
+      "boardTop": 90,
+      "aspectRatioValid": true,
+      "cellSizePx": 36.8,
+      "cellCount": 225,
+      "safeStartEmblems": 4,
+      "starEmblems": 4,
+      "entryArrows": 4,
+      "dicePodsOverlapping": false,
+      "playerPanelsOverlapping": false,
+      "topbarClipped": false,
+      "footerClipped": false,
+      "diceOffScreen": false,
+      "moveChoiceCount": 3,
+      "minMoveChoiceHeightPx": 40,
+      "settingsModalUnclipped": true,
+      "passed": true
+    },
+    {
+      "category": "Desktop minimum",
+      "group": "desktop",
+      "name": "desktop-min-1280x720",
+      "width": 1280,
+      "height": 720,
+      "innerWidth": 1280,
+      "innerHeight": 720,
+      "scrollWidth": 1280,
+      "scrollHeight": 720,
+      "horizontalOverflowPx": 0,
+      "verticalOverflowPx": 0,
+      "boardWidth": 576,
+      "boardHeight": 576,
+      "boardTop": 54,
+      "aspectRatioValid": true,
+      "cellSizePx": 38.4,
+      "cellCount": 225,
+      "safeStartEmblems": 4,
+      "starEmblems": 4,
+      "entryArrows": 4,
+      "dicePodsOverlapping": false,
+      "playerPanelsOverlapping": false,
+      "topbarClipped": false,
+      "footerClipped": false,
+      "diceOffScreen": false,
+      "moveChoiceCount": 3,
+      "minMoveChoiceHeightPx": 40,
+      "settingsModalUnclipped": true,
+      "passed": true
+    },
+    {
+      "category": "Laptop",
+      "group": "desktop",
+      "name": "laptop-1366x768",
+      "width": 1366,
+      "height": 768,
+      "innerWidth": 1366,
+      "innerHeight": 768,
+      "scrollWidth": 1366,
+      "scrollHeight": 768,
+      "horizontalOverflowPx": 0,
+      "verticalOverflowPx": 0,
+      "boardWidth": 624,
+      "boardHeight": 624,
+      "boardTop": 54,
+      "aspectRatioValid": true,
+      "cellSizePx": 41.6,
+      "cellCount": 225,
+      "safeStartEmblems": 4,
+      "starEmblems": 4,
+      "entryArrows": 4,
+      "dicePodsOverlapping": false,
+      "playerPanelsOverlapping": false,
+      "topbarClipped": false,
+      "footerClipped": false,
+      "diceOffScreen": false,
+      "moveChoiceCount": 3,
+      "minMoveChoiceHeightPx": 40,
+      "settingsModalUnclipped": true,
+      "passed": true
+    },
+    {
+      "category": "Full HD",
+      "group": "desktop",
+      "name": "fullhd-1920x1080",
+      "width": 1920,
+      "height": 1080,
+      "innerWidth": 1920,
+      "innerHeight": 1080,
+      "scrollWidth": 1920,
+      "scrollHeight": 1080,
+      "horizontalOverflowPx": 0,
+      "verticalOverflowPx": 0,
+      "boardWidth": 840,
+      "boardHeight": 840,
+      "boardTop": 102,
+      "aspectRatioValid": true,
+      "cellSizePx": 56,
+      "cellCount": 225,
+      "safeStartEmblems": 4,
+      "starEmblems": 4,
+      "entryArrows": 4,
+      "dicePodsOverlapping": false,
+      "playerPanelsOverlapping": false,
+      "topbarClipped": false,
+      "footerClipped": false,
+      "diceOffScreen": false,
+      "moveChoiceCount": 3,
+      "minMoveChoiceHeightPx": 40,
+      "settingsModalUnclipped": true,
+      "passed": true
+    },
+    {
+      "category": "QHD desktop",
+      "group": "desktop",
+      "name": "qhd-2560x1440",
+      "width": 2560,
+      "height": 1440,
+      "innerWidth": 2560,
+      "innerHeight": 1440,
+      "scrollWidth": 2560,
+      "scrollHeight": 1440,
+      "horizontalOverflowPx": 0,
+      "verticalOverflowPx": 0,
+      "boardWidth": 840,
+      "boardHeight": 840,
+      "boardTop": 282,
+      "aspectRatioValid": true,
+      "cellSizePx": 56,
+      "cellCount": 225,
+      "safeStartEmblems": 4,
+      "starEmblems": 4,
+      "entryArrows": 4,
+      "dicePodsOverlapping": false,
+      "playerPanelsOverlapping": false,
+      "topbarClipped": false,
+      "footerClipped": false,
+      "diceOffScreen": false,
+      "moveChoiceCount": 3,
+      "minMoveChoiceHeightPx": 40,
+      "settingsModalUnclipped": true,
+      "passed": true
+    }
+  ],
+  "intermediateViewportResults": [
+    {
+      "category": "Breakpoint 539x400",
+      "name": "bp-539x400",
+      "width": 539,
+      "height": 400,
+      "horizontalOverflowPx": 0,
+      "verticalOverflowPx": 0,
+      "boardWidth": 215,
+      "dicePodsOverlapping": false,
+      "passed": true
+    },
+    {
+      "category": "Breakpoint 540x400",
+      "name": "bp-540x400",
+      "width": 540,
+      "height": 400,
+      "horizontalOverflowPx": 0,
+      "verticalOverflowPx": 0,
+      "boardWidth": 216,
+      "dicePodsOverlapping": false,
+      "passed": true
+    },
+    {
+      "category": "Square 600x600",
+      "name": "bp-600x600",
+      "width": 600,
+      "height": 600,
+      "horizontalOverflowPx": 0,
+      "verticalOverflowPx": 0,
+      "boardWidth": 300,
+      "dicePodsOverlapping": false,
+      "passed": true
+    },
+    {
+      "category": "Breakpoint 767x800",
+      "name": "bp-767x800",
+      "width": 767,
+      "height": 800,
+      "horizontalOverflowPx": 0,
+      "verticalOverflowPx": 0,
+      "boardWidth": 508,
+      "dicePodsOverlapping": false,
+      "passed": true
+    },
+    {
+      "category": "Landscape 900x520",
+      "name": "bp-900x520",
+      "width": 900,
+      "height": 520,
+      "horizontalOverflowPx": 0,
+      "verticalOverflowPx": 0,
+      "boardWidth": 380,
+      "dicePodsOverlapping": false,
+      "passed": true
+    },
+    {
+      "category": "Landscape 900x521",
+      "name": "bp-900x521",
+      "width": 900,
+      "height": 521,
+      "horizontalOverflowPx": 0,
+      "verticalOverflowPx": 0,
+      "boardWidth": 377,
+      "dicePodsOverlapping": false,
+      "passed": true
+    }
+  ],
+  "accessibility": {
+    "lightContrasts": [
+      {
+        "name": "Home Subtitle (.subtitle)",
+        "theme": "light",
+        "requiredRatio": 4.5,
+        "measuredRatio": 7.05,
+        "passed": true
+      },
+      {
+        "name": "Home Eyebrow (.eyebrow)",
+        "theme": "light",
+        "requiredRatio": 4.5,
+        "measuredRatio": 7.05,
+        "passed": true
+      },
+      {
+        "name": "Primary CTA (.home-actions .primary-button, .home-actions button)",
+        "theme": "light",
+        "requiredRatio": 4.5,
+        "measuredRatio": 6.7,
+        "passed": true
+      },
+      {
+        "name": "Home Nav Link (.home-links button)",
+        "theme": "light",
+        "requiredRatio": 4.5,
+        "measuredRatio": 7.05,
+        "passed": true
+      },
+      {
+        "name": "Home Status Strip (.home-status-strip)",
+        "theme": "light",
+        "requiredRatio": 4.5,
+        "measuredRatio": 7.05,
+        "passed": true
+      }
+    ],
+    "darkContrasts": [
+      {
+        "name": "Home Subtitle (.subtitle)",
+        "theme": "dark",
+        "requiredRatio": 4.5,
+        "measuredRatio": 9.81,
+        "passed": true
+      },
+      {
+        "name": "Home Eyebrow (.eyebrow)",
+        "theme": "dark",
+        "requiredRatio": 4.5,
+        "measuredRatio": 9.81,
+        "passed": true
+      },
+      {
+        "name": "Primary CTA (.home-actions .primary-button, .home-actions button)",
+        "theme": "dark",
+        "requiredRatio": 4.5,
+        "measuredRatio": 11.28,
+        "passed": true
+      },
+      {
+        "name": "Home Nav Link (.home-links button)",
+        "theme": "dark",
+        "requiredRatio": 4.5,
+        "measuredRatio": 9.81,
+        "passed": true
+      },
+      {
+        "name": "Home Status Strip (.home-status-strip)",
+        "theme": "dark",
+        "requiredRatio": 4.5,
+        "measuredRatio": 9.81,
+        "passed": true
+      }
+    ],
+    "allContrastsPassed": true,
+    "modalAccessibility": {
+      "initialFocusInsideModal": true,
+      "focusTrappedAfterTabs": true,
+      "rulesModalClosesOnEscape": true,
+      "focusRestoredToTrigger": true,
+      "winnerFitsLandscape": true
+    },
+    "zoomChecks": [
+      {
+        "zoomPct": 100,
+        "effectiveViewport": "1280x720",
+        "horizontalOverflowPx": 0,
+        "ctaVisible": true,
+        "passed": true
+      },
+      {
+        "zoomPct": 125,
+        "effectiveViewport": "1024x576",
+        "horizontalOverflowPx": 0,
+        "ctaVisible": true,
+        "passed": true
+      },
+      {
+        "zoomPct": 150,
+        "effectiveViewport": "853x480",
+        "horizontalOverflowPx": 0,
+        "ctaVisible": true,
+        "passed": true
+      },
+      {
+        "zoomPct": 200,
+        "effectiveViewport": "640x360",
+        "horizontalOverflowPx": 0,
+        "ctaVisible": true,
+        "passed": true
+      }
+    ],
+    "visionDeficiencies": [
+      {
+        "deficiency": "protanopia",
+        "tokenNumeralsRendered": true,
+        "textTurnBadgeRendered": true,
+        "safeShieldShapesRendered": true,
+        "passed": true
+      },
+      {
+        "deficiency": "deuteranopia",
+        "tokenNumeralsRendered": true,
+        "textTurnBadgeRendered": true,
+        "safeShieldShapesRendered": true,
+        "passed": true
+      },
+      {
+        "deficiency": "tritanopia",
+        "tokenNumeralsRendered": true,
+        "textTurnBadgeRendered": true,
+        "safeShieldShapesRendered": true,
+        "passed": true
+      },
+      {
+        "deficiency": "achromatopsia",
+        "tokenNumeralsRendered": true,
+        "textTurnBadgeRendered": true,
+        "safeShieldShapesRendered": true,
+        "passed": true
+      }
+    ]
+  },
+  "pwaReport": {
+    "manifest": {
+      "id": "./",
+      "name": "Ludo Arena",
+      "short_name": "Ludo Arena",
+      "description": "Premium offline and local-multiplayer Ludo board game with tactical AI opponents, fair Classic dice, and instant session resume.",
+      "display": "standalone",
+      "orientation": "any",
+      "theme_color": "#0C1528",
+      "background_color": "#0C1528",
+      "scope": "./",
+      "start_url": "./",
+      "categories": [
+        "games",
+        "board"
+      ],
+      "icons": [
+        {
+          "src": "icons/ludo-arena.svg",
+          "sizes": "any",
+          "type": "image/svg+xml",
+          "purpose": "any"
+        },
+        {
+          "src": "icons/icon-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        },
+        {
+          "src": "icons/icon-512x512.png",
+          "sizes": "512x512",
+          "type": "image/png",
+          "purpose": "any"
+        },
+        {
+          "src": "icons/icon-maskable-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "maskable"
+        },
+        {
+          "src": "icons/icon-maskable-512x512.png",
+          "sizes": "512x512",
+          "type": "image/png",
+          "purpose": "maskable"
+        }
+      ]
+    },
+    "iconChecks": [
+      {
+        "src": "icons/ludo-arena.svg",
+        "declaredSizes": "any",
+        "purpose": "any",
+        "status": 200,
+        "naturalWidth": null,
+        "naturalHeight": null
+      },
+      {
+        "src": "icons/icon-192x192.png",
+        "declaredSizes": "192x192",
+        "purpose": "any",
+        "status": 200,
+        "naturalWidth": 192,
+        "naturalHeight": 192
+      },
+      {
+        "src": "icons/icon-512x512.png",
+        "declaredSizes": "512x512",
+        "purpose": "any",
+        "status": 200,
+        "naturalWidth": 512,
+        "naturalHeight": 512
+      },
+      {
+        "src": "icons/icon-maskable-192x192.png",
+        "declaredSizes": "192x192",
+        "purpose": "maskable",
+        "status": 200,
+        "naturalWidth": 192,
+        "naturalHeight": 192
+      },
+      {
+        "src": "icons/icon-maskable-512x512.png",
+        "declaredSizes": "512x512",
+        "purpose": "maskable",
+        "status": 200,
+        "naturalWidth": 512,
+        "naturalHeight": 512
+      }
+    ],
+    "appleHref": "icons/apple-touch-icon.png",
+    "appleStatus": 200,
+    "appleDimensions": "180x180",
+    "serviceWorkerActivated": true,
+    "offlineReloadSucceeded": true,
+    "offlineSvgAssetsLoaded": true,
+    "offlineHardAiGameplaySucceeded": true
+  },
+  "performance": {
+    "warmDiceFrameStats": {
+      "samples": 121,
+      "medianFps": 129.87,
+      "p50Ms": 7.7,
+      "p95Ms": 8.5,
+      "p99Ms": 8.8,
+      "maxMs": 24.2,
+      "droppedFrameRatioPct": 0
+    },
+    "warmHopCaptureFrameStats": {
+      "samples": 207,
+      "medianFps": 129.87,
+      "p50Ms": 7.7,
+      "p95Ms": 8.6,
+      "p99Ms": 16.5,
+      "maxMs": 23,
+      "droppedFrameRatioPct": 0
+    },
+    "cdpTraceEventsCount": 57398,
+    "cdpMetrics": {
+      "LayoutDurationSec": 0.0327,
+      "RecalcStyleDurationSec": 0.1285,
+      "ScriptDurationSec": 0.1238,
+      "JSHeapUsedBytes": 14255100
+    }
+  },
+  "workflows27": [
+    {
+      "id": 1,
+      "name": "Home to two-player human match",
+      "status": "PASS",
+      "detail": {
+        "podCount": 2
+      }
+    },
+    {
+      "id": 2,
+      "name": "Home to three-player mixed match",
+      "status": "PASS",
+      "detail": {
+        "podCount": 3
+      }
+    },
+    {
+      "id": 3,
+      "name": "Home to four-player match",
+      "status": "PASS",
+      "detail": {
+        "podCount": 4
+      }
+    },
+    {
+      "id": 4,
+      "name": "Human versus EASY AI",
+      "status": "PASS",
+      "detail": {
+        "difficulty": "easy",
+        "aiTurnResolved": true
+      }
+    },
+    {
+      "id": 5,
+      "name": "Human versus MEDIUM AI",
+      "status": "PASS",
+      "detail": {
+        "difficulty": "medium",
+        "aiTurnResolved": true
+      }
+    },
+    {
+      "id": 6,
+      "name": "Human versus HARD AI",
+      "status": "PASS",
+      "detail": {
+        "difficulty": "hard",
+        "aiTurnResolved": true
+      }
+    },
+    {
+      "id": 7,
+      "name": "Custom probability setup and reset",
+      "status": "PASS",
+      "detail": {
+        "customApplied": true,
+        "resetVal": "35"
+      }
+    },
+    {
+      "id": 8,
+      "name": "Save and exit to Home",
+      "status": "PASS",
+      "detail": {
+        "hasContinueCard": true
+      }
+    },
+    {
+      "id": 9,
+      "name": "Continue Game without reload",
+      "status": "PASS",
+      "detail": {
+        "resumedWithoutReload": true
+      }
+    },
+    {
+      "id": 10,
+      "name": "Resume after browser reload",
+      "status": "PASS",
+      "detail": {
+        "hydratedAfterReload": true
+      }
+    },
+    {
+      "id": 11,
+      "name": "Replay preserving configuration",
+      "status": "PASS",
+      "detail": {
+        "advantagePreservedOnReplay": true
+      }
+    },
+    {
+      "id": 12,
+      "name": "Restart confirmation workflow",
+      "status": "PASS",
+      "detail": {
+        "returnedToSetupCleanly": true
+      }
+    },
+    {
+      "id": 13,
+      "name": "Settings in Home",
+      "status": "PASS",
+      "detail": {
+        "openedAndDismissed": true
+      }
+    },
+    {
+      "id": 14,
+      "name": "Settings during gameplay",
+      "status": "PASS",
+      "detail": {
+        "updatedMidGameQuality": "HIGH"
+      }
+    },
+    {
+      "id": 15,
+      "name": "Light and dark theme switching without clobbering save",
+      "status": "PASS",
+      "detail": {
+        "savePreservedByteForByte": true
+      }
+    },
+    {
+      "id": 16,
+      "name": "Mobile portrait gameplay (390x844)",
+      "status": "PASS",
+      "detail": {
+        "boardWidth": 380,
+        "overflowPx": 0
+      }
+    },
+    {
+      "id": 17,
+      "name": "Mobile landscape gameplay (844x390)",
+      "status": "PASS",
+      "detail": {
+        "boardWidth": 294,
+        "overflowPx": 0
+      }
+    },
+    {
+      "id": 18,
+      "name": "Tablet gameplay (1024x768)",
+      "status": "PASS",
+      "detail": {
+        "boardWidth": 552,
+        "overflowPx": 0
+      }
+    },
+    {
+      "id": 19,
+      "name": "Desktop gameplay (1920x1080)",
+      "status": "PASS",
+      "detail": {
+        "boardWidth": 840,
+        "overflowPx": 0
+      }
+    },
+    {
+      "id": 20,
+      "name": "Keyboard-only match flow",
+      "status": "PASS",
+      "detail": {
+        "tabStopsUnder15": true,
+        "completedAndReplayedViaKeyboard": true
+      }
+    },
+    {
+      "id": 21,
+      "name": "Reduced-motion gameplay",
+      "status": "PASS",
+      "detail": {
+        "reducedMotionRollElapsedMs": 60
+      }
+    },
+    {
+      "id": 22,
+      "name": "Storage failure and memory-only gameplay",
+      "status": "PASS",
+      "detail": {
+        "memoryOnlyPlayAndResumeSucceeded": true
+      }
+    },
+    {
+      "id": 23,
+      "name": "Offline PWA startup, assets, lazy AI, and gameplay",
+      "status": "PASS",
+      "detail": {
+        "offlineReloadSucceeded": true,
+        "offlineSvgAssetsLoaded": true
+      }
+    },
+    {
+      "id": 24,
+      "name": "Game completion and result presentation",
+      "status": "PASS",
+      "detail": {
+        "trophySvgLoaded": true
+      }
+    },
+    {
+      "id": 25,
+      "name": "Backgrounding and foreground recovery",
+      "status": "PASS",
+      "detail": {
+        "recoveryMs": 100
+      }
+    },
+    {
+      "id": 26,
+      "name": "Viewport resize during dice animation",
+      "status": "PASS",
+      "detail": {
+        "settledCleanly": true
+      }
+    },
+    {
+      "id": 27,
+      "name": "Orientation rotation (390x844 -> 844x390) during token movement",
+      "status": "PASS",
+      "detail": {
+        "finalTokenPos": 8,
+        "landscapeOverflowAfterRotationPx": 0
+      }
+    }
+  ],
+  "all27WorkflowsPassed": true,
+  "crossBrowser": {
+    "googleChrome": {
+      "status": "VERIFIED",
+      "version": "158.0.8127.37",
+      "passed": true
+    },
+    "microsoftEdge": {
+      "status": "VERIFIED",
+      "browserVersion": "158.0.4370.45",
+      "executablePath": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+      "landscape844x390OverflowPx": 0,
+      "landscape844x390BoardPx": 294,
+      "laptop1366x768OverflowPx": 0,
+      "laptop1366x768BoardPx": 624,
+      "passed": true
+    },
+    "firefox": {
+      "status": "UNVERIFIED",
+      "reason": "Playwright Firefox protocol build not bundled in devDependencies"
+    },
+    "webkitSafari": {
+      "status": "UNVERIFIED",
+      "reason": "Windows host without physical macOS/iOS Safari or WebKit browser binary"
+    },
+    "physicalAndroidChrome": {
+      "status": "UNVERIFIED",
+      "reason": "No physical Android handset attached (deferred to Phase 06)"
+    },
+    "physicalIosSafari": {
+      "status": "UNVERIFIED",
+      "reason": "No physical iOS device attached"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+﻿{
+    "status":  "PASS",
+    "tool":  "actionlint",
+    "version":  "1.7.11",
+    "checks":  [
+                   "ci.yml",
+                   "android-ci.yml",
+                   "extended-qualification.yml",
+                   "release-candidate.yml"
+               ],
+    "remoteExecution":  "NOT VERIFIED"
+}

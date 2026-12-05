@@ -1,0 +1,24 @@
+{
+  "edition": "commercial",
+  "count": 5,
+  "installedSha256": "84b6befedead357e3a63870602b63327e21d5b6b28b3f08932c0745d616766f4",
+  "visualQuality": "REDUCED_MOTION",
+  "offline": true,
+  "status": "PASS",
+  "pageErrors": [],
+  "board": "hexagonal-arena",
+  "stats": {
+    "totalRolls": 742,
+    "totalMoves": 584,
+    "totalCaptures": 9,
+    "totalSixes": 124
+  },
+  "ranking": [
+    2,
+    3,
+    4,
+    5,
+    1
+  ],
+  "durationMs": 85368
+}

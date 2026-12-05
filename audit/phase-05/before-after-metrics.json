@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "Ludo Arena",
+  "phase": "Phase 05 — Complete UI/UX Enhancement & Accessibility Remediation",
+  "comparison": {
+    "verifiedCompletionPct": { "before": 85.6, "after": 91.95, "delta": 6.35 },
+    "criticalDefectsRemaining": { "before": 0, "after": 0, "delta": 0 },
+    "activeDefectsRemaining": { "before": 9, "after": 3, "delta": -6 },
+    "designDecisionsPending": { "before": 1, "after": 0, "delta": -1 },
+    "automatedTestSuites": { "before": 47, "after": 54, "delta": 7 },
+    "automatedTestsTotal": { "before": 174, "after": 186, "delta": 12 },
+    "coverageStatementsPct": { "before": 93.72, "after": 94.87, "delta": 1.15 },
+    "coverageBranchesPct": { "before": 89.35, "after": 90.02, "delta": 0.67 },
+    "coverageFunctionsPct": { "before": 92.83, "after": 94.78, "delta": 1.95 },
+    "coverageLinesPct": { "before": 95.11, "after": 96.02, "delta": 0.91 },
+    "initialBundleRawKB": { "before": 476.07, "after": 439.26, "delta": -36.81 },
+    "initialBundleTransferKB": { "before": 119.79, "after": 110.04, "delta": -9.75 },
+    "headroomUnder500KBBudgetKB": { "before": 23.93, "after": 60.74, "delta": 36.81 },
+    "mandatory14ViewportsZeroOverflowCount": { "before": 6, "after": 14, "delta": 8 },
+    "landscape844x390VertOverflowPx": { "before": 130, "after": 0, "delta": -130 },
+    "laptop1366x768VertOverflowPx": { "before": 97, "after": 0, "delta": -97 },
+    "fullHd1920x1080BoardWidthPx": { "before": 560, "after": 840, "delta": 280 },
+    "homeSubtitleLightContrastRatio": { "before": 4.27, "after": 7.05, "delta": 2.78 },
+    "modalFocusContainmentAndEscapeClose": { "before": false, "after": true },
+    "safeSquaresVisuallyMarkedOnBoard": { "before": 4, "after": 8, "delta": 4 },
+    "pwaManifestIconsDeclared": { "before": 1, "after": 5, "delta": 4 },
+    "hopCaptureFrameTimingP99Ms": { "before": 69.6, "after": 16.5, "delta": -53.1 },
+    "gameplayDroppedFrameRatioPct": { "before": 0.43, "after": 0.0, "delta": -0.43 }
+  }
+}

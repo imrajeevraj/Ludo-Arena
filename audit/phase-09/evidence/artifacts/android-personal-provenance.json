@@ -1,0 +1,49 @@
+{
+  "edition": "personal",
+  "version": "1.0.0-beta.1",
+  "checkoutHead": "dd0686d920fae75064a126aecfb6975325a7c0f4",
+  "workingTreeDirty": false,
+  "node": "v20.20.0",
+  "lockfileSha256": "89ff5626158dc304274669cc84f4a9f2d47b28cb04d993f136550ebf95f749ab",
+  "artifacts": [
+    {
+      "artifactName": "LudoArena-1.0.0-beta.1-debug.apk",
+      "gradleOutputPath": "android/app/build/outputs/apk/debug/app-debug.apk",
+      "distributionPath": "dist/phase09-android-artifacts/personal/LudoArena-1.0.0-beta.1-debug.apk",
+      "buildType": "debug",
+      "signingStatus": "DEBUG_SIGNED",
+      "sizeBytes": 4377203,
+      "sizeMB": 4.17,
+      "sha256": "80e0b7ec82f9e8a079095b2521f080c7007d3a4e902c7bb00ec041ac2c8b56ea",
+      "checkoutHead": "dd0686d920fae75064a126aecfb6975325a7c0f4",
+      "workingTreeDirty": false,
+      "builtAt": "2026-12-03T10:08:02.490Z"
+    },
+    {
+      "artifactName": "LudoArena-1.0.0-beta.1-release-unsigned.apk",
+      "gradleOutputPath": "android/app/build/outputs/apk/release/app-release-unsigned.apk",
+      "distributionPath": "dist/phase09-android-artifacts/personal/LudoArena-1.0.0-beta.1-release-unsigned.apk",
+      "buildType": "release-apk",
+      "signingStatus": "UNSIGNED_NOT_DISTRIBUTABLE",
+      "sizeBytes": 3417901,
+      "sizeMB": 3.26,
+      "sha256": "c40ca3d0e86b62dca810ee609e751a7675b5ec5512dacfbf33b9dbfa26dd370a",
+      "checkoutHead": "dd0686d920fae75064a126aecfb6975325a7c0f4",
+      "workingTreeDirty": false,
+      "builtAt": "2026-12-03T10:08:02.490Z"
+    },
+    {
+      "artifactName": "LudoArena-1.0.0-beta.1-release.aab",
+      "gradleOutputPath": "android/app/build/outputs/bundle/release/app-release.aab",
+      "distributionPath": "dist/phase09-android-artifacts/personal/LudoArena-1.0.0-beta.1-release.aab",
+      "buildType": "release-aab",
+      "signingStatus": "UNSIGNED_REQUIRES_UPLOAD_KEY",
+      "sizeBytes": 3291381,
+      "sizeMB": 3.14,
+      "sha256": "ba3a3cc9f6a7d1a2d5432a3575d8442cac908487e66a89b6a085c500baa341d1",
+      "checkoutHead": "dd0686d920fae75064a126aecfb6975325a7c0f4",
+      "workingTreeDirty": false,
+      "builtAt": "2026-12-03T10:08:02.490Z"
+    }
+  ]
+}

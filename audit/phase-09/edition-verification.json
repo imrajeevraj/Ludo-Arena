@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "webWorkerEdition": {
+    "personal": "personal",
+    "commercial": "commercial"
+  },
+  "nativePackageIds": {
+    "personal": "com.smvmsoftware.ludoarena",
+    "commercial": "com.smvmsoftware.ludoarena.commercial"
+  },
+  "baseApkBridge": null,
+  "publicOrigins": "NOT VERIFIED"
+}

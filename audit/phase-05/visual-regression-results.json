@@ -1,0 +1,127 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "Ludo Arena",
+  "phase": "Phase 05 — Complete UI/UX Enhancement & Accessibility Remediation",
+  "summary": {
+    "beforeAfterMatchedPairs": 15,
+    "categorizedViewportAndThemeScreenshots": 27,
+    "totalScreenshotsCaptured": 57,
+    "clsBoardTopDeltaPx": 0,
+    "unexpectedRegressions": 0
+  },
+  "beforeAfterPairs": [
+    {
+      "id": 1,
+      "scenario": "Home screen — Ivory Arena Light (1366x768)",
+      "before": "audit/phase-05/evidence/before/01-home-light-1366x768.png",
+      "after": "audit/phase-05/evidence/after/01-home-light-1366x768.png",
+      "verifiedImprovements": ["Original Ludo Arena crest & emblem SVG", "7.05:1 subtitle contrast vs 4.27:1 before", "3 game-mode cards with original SVG badges"]
+    },
+    {
+      "id": 2,
+      "scenario": "Rules / How to Play modal — Light (1366x768)",
+      "before": "audit/phase-05/evidence/before/02-rules-modal-light-1366x768.png",
+      "after": "audit/phase-05/evidence/after/02-rules-modal-light-1366x768.png",
+      "verifiedImprovements": ["AccessibleDialogDirective focus trap + Escape dismissal (REC-019)", "Explicit all-8-safe-squares rule disclosure (REC-017)"]
+    },
+    {
+      "id": 3,
+      "scenario": "Settings modal — Light (1366x768)",
+      "before": "audit/phase-05/evidence/before/03-settings-modal-light-1366x768.png",
+      "after": "audit/phase-05/evidence/after/03-settings-modal-light-1366x768.png",
+      "verifiedImprovements": ["Visual Quality (Auto/High/Medium/Low) & Master Volume controls", "Strict preference/save isolation"]
+    },
+    {
+      "id": 4,
+      "scenario": "Home screen — Midnight Arena Dark (1366x768)",
+      "before": "audit/phase-05/evidence/before/04-home-dark-1366x768.png",
+      "after": "audit/phase-05/evidence/after/04-home-dark-1366x768.png",
+      "verifiedImprovements": ["Midnight Arena #0C1528 obsidian & #F3C56C warm-gold surface tokens", ">=9.81:1 measured contrast"]
+    },
+    {
+      "id": 5,
+      "scenario": "Match Setup — Classic Fair Mode & Player Roster (1366x768)",
+      "before": "audit/phase-05/evidence/before/05-setup-classic-players-light-1366x768.png",
+      "after": "audit/phase-05/evidence/after/05-setup-classic-players-light-1366x768.png",
+      "verifiedImprovements": ["Player slot avatars (red/green/yellow/blue)", "Full 6-face transparent dice probability breakdown"]
+    },
+    {
+      "id": 6,
+      "scenario": "Match Setup — Custom Probability Disclosure (1366x768)",
+      "before": "audit/phase-05/evidence/before/06-setup-custom-probability-1366x768.png",
+      "after": "audit/phase-05/evidence/after/06-setup-custom-probability-1366x768.png",
+      "verifiedImprovements": ["Explicit Advantage disclosure badge", "Reset to Preset Defaults button + inline validation"]
+    },
+    {
+      "id": 7,
+      "scenario": "Active Gameplay — Laptop (1366x768)",
+      "before": "audit/phase-05/evidence/before/07-active-gameplay-1366x768.png",
+      "after": "audit/phase-05/evidence/after/07-active-gameplay-1366x768.png",
+      "verifiedImprovements": ["0px vertical overflow vs 97px before (REC-021)", "624x624 board vs 533x533 before", "All 8 safe squares & pos 51 entry arrows marked (REC-017/030)", "Home/Captured counters in player pods (REC-029)"]
+    },
+    {
+      "id": 8,
+      "scenario": "Home screen — Save & Exit Continue Saved Match card (1366x768)",
+      "before": "audit/phase-05/evidence/before/08-save-exit-continue-home-1366x768.png",
+      "after": "audit/phase-05/evidence/after/08-save-exit-continue-home-1366x768.png",
+      "verifiedImprovements": ["Elevated Saved Match card with player count, active turn color, and instant Continue Game CTA"]
+    },
+    {
+      "id": 9,
+      "scenario": "Mobile Portrait Gameplay (390x844)",
+      "before": "audit/phase-05/evidence/before/09-mobile-portrait-390x844.png",
+      "after": "audit/phase-05/evidence/after/09-mobile-portrait-390x844.png",
+      "verifiedImprovements": ["380x380 board with >=40px move-choice pills and token numerals 1..4"]
+    },
+    {
+      "id": 10,
+      "scenario": "Modern Mobile Landscape Gameplay (844x390 — REC-021 primary target)",
+      "before": "audit/phase-05/evidence/before/10-mobile-landscape-844x390-overflow.png",
+      "after": "audit/phase-05/evidence/after/10-mobile-landscape-844x390-fixed.png",
+      "verifiedImprovements": ["3-column side-flanking CSS Grid", "0px overflow vs 130px before", "0 pod overlaps vs overlapping dice pods before", "294x294 board vs 240x240 before"]
+    },
+    {
+      "id": 11,
+      "scenario": "Small Mobile Landscape Gameplay (568x320 — REC-021 stress target)",
+      "before": "audit/phase-05/evidence/before/11-small-landscape-568x320-overflow.png",
+      "after": "audit/phase-05/evidence/after/11-small-landscape-568x320-fixed.png",
+      "verifiedImprovements": ["0px overflow vs 130px before", "224x224 board vs 170x170 before", "28px accessible move-choice pills"]
+    },
+    {
+      "id": 12,
+      "scenario": "Tablet Portrait Gameplay (768x1024)",
+      "before": "audit/phase-05/evidence/before/12-tablet-portrait-768x1024.png",
+      "after": "audit/phase-05/evidence/after/12-tablet-portrait-768x1024.png",
+      "verifiedImprovements": ["640x640 board vs 560x560 before (+14.3% board width)", "0px overflow"]
+    },
+    {
+      "id": 13,
+      "scenario": "Tablet Landscape Gameplay (1024x768 — REC-021 target)",
+      "before": "audit/phase-05/evidence/before/13-tablet-landscape-1024x768-overflow.png",
+      "after": "audit/phase-05/evidence/after/13-tablet-landscape-1024x768-fixed.png",
+      "verifiedImprovements": ["0px overflow vs 97px before", "552x552 centered board with side-flanking pods"]
+    },
+    {
+      "id": 14,
+      "scenario": "Full HD Desktop Gameplay (1920x1080)",
+      "before": "audit/phase-05/evidence/before/14-desktop-fullhd-1920x1080.png",
+      "after": "audit/phase-05/evidence/after/14-desktop-fullhd-1920x1080.png",
+      "verifiedImprovements": ["840x840 board vs 560x560 before (+50% board width)", "0px overflow"]
+    },
+    {
+      "id": 15,
+      "scenario": "Winner Celebration Modal (1366x768)",
+      "before": "audit/phase-05/evidence/before/15-winner-screen-1366x768.png",
+      "after": "audit/phase-05/evidence/after/15-winner-screen-1366x768.png",
+      "verifiedImprovements": ["Original victory-trophy.svg", "Factual AggregateMatchStats (turns, rolls, captures)", "AccessibleDialogDirective focus containment"]
+    }
+  ],
+  "categorizedDirectories": {
+    "desktop": "audit/phase-05/evidence/screenshots/desktop/",
+    "tablet": "audit/phase-05/evidence/screenshots/tablet/",
+    "mobilePortrait": "audit/phase-05/evidence/screenshots/mobile-portrait/",
+    "mobileLandscape": "audit/phase-05/evidence/screenshots/mobile-landscape/",
+    "lightTheme": "audit/phase-05/evidence/screenshots/light-theme/",
+    "darkTheme": "audit/phase-05/evidence/screenshots/dark-theme/"
+  }
+}

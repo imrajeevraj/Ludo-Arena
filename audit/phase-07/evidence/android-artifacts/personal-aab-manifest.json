@@ -1,0 +1,7 @@
+﻿{
+    "edition":  "personal",
+    "manifestEntry":  "base/manifest/AndroidManifest.xml",
+    "applicationId":  "com.smvmsoftware.ludoarena",
+    "unsigned":  true,
+    "sha256":  "4c6ad59183999d75aa7007239c29427711baed594659468eefdfc0f5ab08e402"
+}

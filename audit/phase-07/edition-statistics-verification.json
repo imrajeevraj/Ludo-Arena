@@ -1,0 +1,99 @@
+{
+  "apps": {
+    "personal": "com.smvmsoftware.ludoarena",
+    "commercial": "com.smvmsoftware.ludoarena.commercial"
+  },
+  "webInitialBundleKB": {
+    "personal": 496.23,
+    "commercial": 495.82
+  },
+  "isolatedCareerDatabases": [
+    "ludo-arena-career-personal",
+    "ludo-arena-career-commercial"
+  ],
+  "webDeployment": "Distinct origins recommended because the existing save slot and service worker scope are origin-wide.",
+  "commercialLedgerRejectsAsymmetricAndForeignRecords": true,
+  "unit": "evidence/tests/automated-tests.txt",
+  "browser": {
+    "personal": {
+      "edition": "personal",
+      "browser": "158.0.8127.37",
+      "testedViewport": [
+        390,
+        844
+      ],
+      "profileSetup": true,
+      "authoritativeRolls": 1,
+      "automaticMoves": 1,
+      "xp": 70,
+      "simultaneousCompletionTabs": true,
+      "duplicateRecords": 0,
+      "duplicateRewards": 0,
+      "replayNewIdentity": true,
+      "offlineServiceWorkerCareer": true,
+      "historyDetails": true,
+      "editionSpecificDatabase": true,
+      "deletionRedactedRecord": true,
+      "pageErrors": []
+    },
+    "commercial": {
+      "edition": "commercial",
+      "browser": "158.0.8127.37",
+      "testedViewport": [
+        390,
+        844
+      ],
+      "profileSetup": true,
+      "authoritativeRolls": 1,
+      "automaticMoves": 1,
+      "xp": 70,
+      "simultaneousCompletionTabs": true,
+      "duplicateRecords": 0,
+      "duplicateRewards": 0,
+      "replayNewIdentity": true,
+      "offlineServiceWorkerCareer": true,
+      "historyDetails": true,
+      "editionSpecificDatabase": true,
+      "deletionRedactedRecord": true,
+      "refusedTaggedAndUntaggedAsymmetricSave": true,
+      "pageErrors": []
+    }
+  },
+  "native": {
+    "personal": {
+      "edition": "personal",
+      "applicationId": "com.smvmsoftware.ludoarena",
+      "installedSha256": "457afee234e04b5c0eb59758324fbe56ea23285eab8024e7ef97357c913fc905",
+      "airplaneMode": true,
+      "checkpointBeforeLedger": true,
+      "restartAfterBlockedLedgerWrite": true,
+      "restartAfterLedgerCommit": true,
+      "automaticMoves": 1,
+      "rolls": 1,
+      "xp": 70,
+      "duplicateRecords": 0,
+      "duplicateRewards": 0,
+      "replayCreatedNewSession": true,
+      "traditionalReplay": true,
+      "profileHistoryUi": true
+    },
+    "commercial": {
+      "edition": "commercial",
+      "applicationId": "com.smvmsoftware.ludoarena.commercial",
+      "installedSha256": "995959a3ba13de8c6faa2f5d68ef570637fe1b815f038499c57e2615ecc7e5eb",
+      "airplaneMode": true,
+      "checkpointBeforeLedger": true,
+      "restartAfterBlockedLedgerWrite": true,
+      "restartAfterLedgerCommit": true,
+      "automaticMoves": 1,
+      "rolls": 1,
+      "xp": 70,
+      "duplicateRecords": 0,
+      "duplicateRewards": 0,
+      "replayCreatedNewSession": true,
+      "traditionalReplay": true,
+      "profileHistoryUi": true
+    }
+  },
+  "independentAndroidArtifacts": "evidence/android-artifacts/artifacts.json"
+}

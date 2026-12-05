@@ -1,0 +1,251 @@
+Automatically searching for and using Vitest configuration file.
+> Building...
+√ Building...
+Initial chunk files                                                        | Names                                                                   |  Raw size
+chunk-LJ3M72ZU.js                                                          | -                                                                       | 329.52 kB | 
+styles.css                                                                 | styles                                                                  |  23.12 kB | 
+chunk-2WLY6CIA.js                                                          | -                                                                       |  21.09 kB | 
+chunk-HK5VZTZN.js                                                          | -                                                                       |  19.98 kB | 
+spec-app-core-persistence-game-save-v2-validator.js                        | spec-app-core-persistence-game-save-v2-validator                        |  17.15 kB | 
+chunk-2QCISVF4.js                                                          | -                                                                       |  16.48 kB | 
+chunk-Y43RNH4T.js                                                          | -                                                                       |  16.18 kB | 
+chunk-P4RSVH4O.js                                                          | -                                                                       |  15.33 kB | 
+spec-tests-regression-ui-compatibility-phase01-compatibility.regression.js | spec-tests-regression-ui-compatibility-phase01-compatibility.regression |  12.86 kB | 
+chunk-A6SVVW7K.js                                                          | -                                                                       |  12.64 kB | 
+spec-app-core-persistence-game-save-migrator.js                            | spec-app-core-persistence-game-save-migrator                            |  11.90 kB | 
+spec-tests-regression-persistence-session-lifecycle.regression.js          | spec-tests-regression-persistence-session-lifecycle.regression          |  11.40 kB | 
+chunk-RMAKF3G6.js                                                          | -                                                                       |  10.95 kB | 
+chunk-4WH4ZMSD.js                                                          | -                                                                       |  10.94 kB | 
+chunk-366C3A5W.js                                                          | -                                                                       |  10.90 kB | 
+spec-tests-regression-ai-ai-session-isolation.regression.js                | spec-tests-regression-ai-ai-session-isolation.regression                |  10.25 kB | 
+chunk-RGYPLEX3.js                                                          | -                                                                       |  10.20 kB | 
+spec-app-core-services-animation-engine.js                                 | spec-app-core-services-animation-engine                                 |   9.11 kB | 
+chunk-XGGLYJS3.js                                                          | -                                                                       |   8.78 kB | 
+chunk-S2BY4IZO.js                                                          | -                                                                       |   8.61 kB | 
+chunk-GYAEMZ54.js                                                          | -                                                                       |   8.40 kB | 
+chunk-OS2N4SLI.js                                                          | -                                                                       |   8.16 kB | 
+spec-app-core-ai-engine-threat-analyzer.js                                 | spec-app-core-ai-engine-threat-analyzer                                 |   7.73 kB | 
+spec-tests-regression-persistence-persistence-integrity.regression.js      | spec-tests-regression-persistence-persistence-integrity.regression      |   7.48 kB | 
+spec-tests-regression-animation-recovery-animation-recovery.regression.js  | spec-tests-regression-animation-recovery-animation-recovery.regression  |   7.35 kB | 
+chunk-5QEIZR6P.js                                                          | -                                                                       |   7.33 kB | 
+spec-app-core-state-game-session.facade.js                                 | spec-app-core-state-game-session.facade                                 |   7.26 kB | 
+spec-tests-regression-dice-validation-dice-validation.regression.js        | spec-tests-regression-dice-validation-dice-validation.regression        |   7.19 kB | 
+chunk-FWYH45BO.js                                                          | -                                                                       |   7.10 kB | 
+chunk-LQTXR7AW.js                                                          | -                                                                       |   7.09 kB | 
+spec-app-core-engine-game-engine.js                                        | spec-app-core-engine-game-engine                                        |   6.68 kB | 
+spec-app-core-engine-game-save-validator.js                                | spec-app-core-engine-game-save-validator                                |   6.33 kB | 
+spec-app-core-persistence-storage-adapter.js                               | spec-app-core-persistence-storage-adapter                               |   6.19 kB | 
+spec-app-core-persistence-resilient-storage.adapter.js                     | spec-app-core-persistence-resilient-storage.adapter                     |   5.90 kB | 
+spec-app-core-ai-simulation-simulation-engine.js                           | spec-app-core-ai-simulation-simulation-engine                           |   5.81 kB | 
+spec-tests-regression-persistence-multi-tab-persistence.regression.js      | spec-tests-regression-persistence-multi-tab-persistence.regression      |   5.61 kB | 
+spec-app-core-ai-strategies-expert-strategy.js                             | spec-app-core-ai-strategies-expert-strategy                             |   5.59 kB | 
+chunk-UJWZXGXA.js                                                          | -                                                                       |   5.51 kB | 
+spec-tests-regression-ai-ai-persistence-compatibility.regression.js        | spec-tests-regression-ai-ai-persistence-compatibility.regression        |   5.21 kB | 
+spec-tests-regression-bot-authorization-bot-authorization.regression.js    | spec-tests-regression-bot-authorization-bot-authorization.regression    |   5.05 kB | 
+spec-app-core-ai-engine-move-evaluator.js                                  | spec-app-core-ai-engine-move-evaluator                                  |   4.88 kB | 
+spec-tests-regression-persistence-checkpoint-recovery.regression.js        | spec-tests-regression-persistence-checkpoint-recovery.regression        |   4.85 kB | 
+spec-app-core-ai-engine-ai-state-snapshot.js                               | spec-app-core-ai-engine-ai-state-snapshot                               |   4.84 kB | 
+chunk-RSTWSNOR.js                                                          | -                                                                       |   4.75 kB | 
+spec-tests-regression-player-ranking-player-ranking.regression.js          | spec-tests-regression-player-ranking-player-ranking.regression          |   4.66 kB | 
+spec-app-core-ai-services-ai-performance.js                                | spec-app-core-ai-services-ai-performance                                |   4.35 kB | 
+spec-tests-regression-turn-management-turn-management.regression.js        | spec-tests-regression-turn-management-turn-management.regression        |   4.31 kB | 
+spec-app-core-ai-strategies-hard-strategy.js                               | spec-app-core-ai-strategies-hard-strategy                               |   4.25 kB | 
+spec-app-core-ai-simulation-ai-differential.js                             | spec-app-core-ai-simulation-ai-differential                             |   4.17 kB | 
+spec-app-core-ai-engine-board-analyzer.js                                  | spec-app-core-ai-engine-board-analyzer                                  |   4.00 kB | 
+spec-app-core-services-preferences.service.js                              | spec-app-core-services-preferences.service                              |   3.92 kB | 
+chunk-7VLH4ESE.js                                                          | -                                                                       |   3.60 kB | 
+spec-app-core-state-game-session.store.js                                  | spec-app-core-state-game-session.store                                  |   3.25 kB | 
+spec-app-core-ai-strategies-medium-strategy.js                             | spec-app-core-ai-strategies-medium-strategy                             |   3.23 kB | 
+spec-tests-simulation-full-match-full-match.simulation.js                  | spec-tests-simulation-full-match-full-match.simulation                  |   2.79 kB | 
+spec-app-core-ai-strategies-easy-strategy.js                               | spec-app-core-ai-strategies-easy-strategy                               |   2.60 kB | 
+spec-tests-simulation-dice-distribution-dice-distribution.simulation.js    | spec-tests-simulation-dice-distribution-dice-distribution.simulation    |   2.31 kB | 
+spec-app-core-ai-engine-probability-analyzer.js                            | spec-app-core-ai-engine-probability-analyzer                            |   2.30 kB | 
+chunk-OTLP3AWG.js                                                          | -                                                                       |   2.06 kB | 
+spec-app-app.js                                                            | spec-app-app                                                            |   1.87 kB | 
+chunk-E6TY2U3P.js                                                          | -                                                                       |   1.77 kB | 
+chunk-ACA3FLI3.js                                                          | -                                                                       |   1.73 kB | 
+init-testbed.js                                                            | init-testbed                                                            |   1.21 kB | 
+spec-app-core-services-game-persistence.service.js                         | spec-app-core-services-game-persistence.service                         |   1.19 kB | 
+vitest-mock-patch.js                                                       | vitest-mock-patch                                                       | 974 bytes | 
+chunk-ICMJCWJS.js                                                          | -                                                                       | 241 bytes | 
+chunk-RAAU4XD5.js                                                          | -                                                                       | 162 bytes | 
+
+                                                                           | Initial total                                                           | 800.59 kB
+
+Lazy chunk files                                                           | Names                                                                   |  Raw size
+chunk-HJH2FEGP.js                                                          | ai-search-worker                                                        | 692 bytes | 
+chunk-LAQ7IRAM.js                                                          | expert-strategy                                                         | 458 bytes | 
+
+Application bundle generation complete. [3.498 seconds] - 2026-11-27T09:27:19.347Z
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90mD:/Ludo[39m
+      [2mCoverage enabled with [22m[33mv8[39m
+
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/ai/services/ai-performance.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 125[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/ai/simulation/ai-differential.spec.ts [2m([22m[2m1 test[22m[2m)[22m[33m 790[2mms[22m[39m
+     [33m[2m✓[22m[39m verifies 0 rule mismatches across 5,000 reachable multi-player game states and all 6 dice faces (30,000+ transitions) [33m 789[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/tests/regression/ui-compatibility/phase01-compatibility.regression.spec.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 1063[2mms[22m[39m
+     [33m[2m✓[22m[39m verifies Home, Setup, 2P/3P/4P modes, Quick Preset, themes, sound toggle, rules/settings dialogs, and all 4 board orientations [33m 529[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/tests/regression/ai/ai-persistence-compatibility.regression.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 752[2mms[22m[39m
+     [33m[2m✓[22m[39m preserves Save & Continue, Replay difficulty, and deterministic mid-turn computer token selection [33m 510[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/tests/regression/bot-authorization/bot-authorization.regression.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 203[2mms[22m[39m
+[90mstderr[2m | src/tests/regression/animation-recovery/animation-recovery.regression.spec.ts[2m > [22m[2mPhase 00 Regression — Animation Fault Recovery & Epoch Isolation (REC-003, REC-011)[2m > [22m[2mREC-003a: Dice animation failure restores engine.phase from ROLLING to a playable state
+[22m[39mDice animation failed; settling visual die face with authoritative roll. Error: Simulated WebGL/timer fault
+    at D:/Ludo/src/tests/regression/animation-recovery/animation-recovery.regression.spec.ts:21:70
+    at [90mfile:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:302:11
+    at [90mfile:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:1903:26
+    at [90mfile:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:2326:20
+    at new Promise (<anonymous>)
+    at runWithCancel [90m(file:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:2323:10[90m)[39m
+    at [90mfile:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:2305:20
+    at new Promise (<anonymous>)
+    at runWithTimeout [90m(file:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:2272:10[90m)[39m
+    at [90mfile:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:2956:64
+
+[90mstderr[2m | src/tests/regression/animation-recovery/animation-recovery.regression.spec.ts[2m > [22m[2mPhase 00 Regression — Animation Fault Recovery & Epoch Isolation (REC-003, REC-011)[2m > [22m[2mREC-003b: Token hop animation failure does not leave animatingMove=true and engine stuck in MOVING
+[22m[39mToken hop animation failed; completing selected legal move deterministically. Error: Simulated hop animation fault
+    at D:/Ludo/src/tests/regression/animation-recovery/animation-recovery.regression.spec.ts:41:76
+    at [90mfile:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:302:11
+    at [90mfile:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:1903:26
+    at [90mfile:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:2326:20
+    at new Promise (<anonymous>)
+    at runWithCancel [90m(file:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:2323:10[90m)[39m
+    at [90mfile:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:2305:20
+    at new Promise (<anonymous>)
+    at runWithTimeout [90m(file:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:2272:10[90m)[39m
+    at [90mfile:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:2956:64
+
+[90mstderr[2m | src/tests/regression/animation-recovery/animation-recovery.regression.spec.ts[2m > [22m[2mPhase 00 Regression — Animation Fault Recovery & Epoch Isolation (REC-003, REC-011)[2m > [22m[2mP01.4: Dice animation failure preserves the single authoritative dice roll without re-rolling
+[22m[39mDice animation failed; settling visual die face with authoritative roll. Error: Dice render failure
+    at D:/Ludo/src/tests/regression/animation-recovery/animation-recovery.regression.spec.ts:82:70
+    at [90mfile:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:302:11
+    at [90mfile:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:1903:26
+    at [90mfile:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:2326:20
+    at new Promise (<anonymous>)
+    at runWithCancel [90m(file:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:2323:10[90m)[39m
+    at [90mfile:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:2305:20
+    at new Promise (<anonymous>)
+    at runWithTimeout [90m(file:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:2272:10[90m)[39m
+    at [90mfile:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:2956:64
+
+[90mstderr[2m | src/tests/regression/animation-recovery/animation-recovery.regression.spec.ts[2m > [22m[2mPhase 00 Regression — Animation Fault Recovery & Epoch Isolation (REC-003, REC-011)[2m > [22m[2mP01.4: Capture animation, audio, and visual-effect failures preserve committed captures without duplication
+[22m[39mToken hop animation failed; completing selected legal move deterministically. Error: Audio hardware failure
+    at _GameAudioService.<anonymous> (D:/Ludo/src/tests/regression/animation-recovery/animation-recovery.regression.spec.ts:110:13)
+    at _GameAudioService.play [90m(file:///D:/Ludo/[39mnode_modules/[4m@vitest/spy[24m/dist/index.js:332:34[90m)[39m
+    at _TokenAnimationService.animateTokenHops (D:/Ludo/src/app/core/services/token-animation.service.ts:211:16)
+    at _App.selectToken (D:/Ludo/src/app/app.ts:648:33)
+    at D:/Ludo/src/tests/regression/animation-recovery/animation-recovery.regression.spec.ts:113:22
+    at [90mfile:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:302:11
+    at [90mfile:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:1903:26
+    at [90mfile:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:2326:20
+    at new Promise (<anonymous>)
+    at runWithCancel [90m(file:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:2323:10[90m)[39m
+
+[90mstderr[2m | src/tests/regression/animation-recovery/animation-recovery.regression.spec.ts[2m > [22m[2mPhase 00 Regression — Animation Fault Recovery & Epoch Isolation (REC-003, REC-011)[2m > [22m[2mP01.4: Capture animation, audio, and visual-effect failures preserve committed captures without duplication
+[22m[39mCapture animation failed; preserving committed capture and snapping visuals. Error: Capture anim error
+    at D:/Ludo/src/tests/regression/animation-recovery/animation-recovery.regression.spec.ts:108:75
+    at [90mfile:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:302:11
+    at [90mfile:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:1903:26
+    at [90mfile:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:2326:20
+    at new Promise (<anonymous>)
+    at runWithCancel [90m(file:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:2323:10[90m)[39m
+    at [90mfile:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:2305:20
+    at new Promise (<anonymous>)
+    at runWithTimeout [90m(file:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:2272:10[90m)[39m
+    at [90mfile:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:2956:64
+Audio playback error ignored to preserve turn integrity. Error: Audio hardware failure
+    at _GameAudioService.<anonymous> (D:/Ludo/src/tests/regression/animation-recovery/animation-recovery.regression.spec.ts:110:13)
+    at _GameAudioService.play [90m(file:///D:/Ludo/[39mnode_modules/[4m@vitest/spy[24m/dist/index.js:332:34[90m)[39m
+    at _App.safePlaySound (D:/Ludo/src/app/app.ts:1213:18)
+    at _App.selectToken (D:/Ludo/src/app/app.ts:758:12)
+    at D:/Ludo/src/tests/regression/animation-recovery/animation-recovery.regression.spec.ts:113:5
+    at [90mfile:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:1903:20
+
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/tests/regression/turn-management/turn-management.regression.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 427[2mms[22m[39m
+     [33m[2m✓[22m[39m REC-024b: Saved match with >6 consecutive sixes under "No three-sixes rule" restores cleanly [33m 344[2mms[22m[39m
+[90mstderr[2m | src/tests/regression/animation-recovery/animation-recovery.regression.spec.ts[2m > [22m[2mPhase 00 Regression — Animation Fault Recovery & Epoch Isolation (REC-003, REC-011)[2m > [22m[2mP01.4: Visual effects exception during hop recovers deterministically and moves token once
+[22m[39mToken hop animation failed; completing selected legal move deterministically. Error: Effects failure
+    at _VisualEffectsService.<anonymous> (D:/Ludo/src/tests/regression/animation-recovery/animation-recovery.regression.spec.ts:138:13)
+    at _VisualEffectsService.spawnLandingPulse [90m(file:///D:/Ludo/[39mnode_modules/[4m@vitest/spy[24m/dist/index.js:332:34[90m)[39m
+    at _TokenAnimationService.animateTokenHops (D:/Ludo/src/app/core/services/token-animation.service.ts:254:20)
+[90m    at runNextTicks (node:internal/process/task_queues:60:5)[39m
+[90m    at processTimers (node:internal/timers:516:9)[39m
+    at _App.selectToken (D:/Ludo/src/app/app.ts:648:7)
+    at D:/Ludo/src/tests/regression/animation-recovery/animation-recovery.regression.spec.ts:141:5
+    at [90mfile:///D:/Ludo/[39mnode_modules/[4m@vitest/runner[24m/dist/chunk-artifact.js:1903:20
+
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/tests/regression/animation-recovery/animation-recovery.regression.spec.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 421[2mms[22m[39m
+[90mstderr[2m | src/tests/regression/persistence/persistence-integrity.regression.spec.ts[2m > [22m[2mPhase 00 Regression — Persistence & State Integrity (REC-004, REC-007, REC-009, REC-010, REC-014, REC-016, REC-018)[2m > [22m[2mREC-007a: Rejects corrupted save where player.finished count disagrees with tokens at position 57
+[22m[39mSaved Ludo game rejected (FINISHED_COUNT_MISMATCH); discarding corrupt snapshot.
+
+[90mstderr[2m | src/tests/regression/persistence/persistence-integrity.regression.spec.ts[2m > [22m[2mPhase 00 Regression — Persistence & State Integrity (REC-004, REC-007, REC-009, REC-010, REC-014, REC-016, REC-018)[2m > [22m[2mREC-007b: Rejects or recovers save stuck in SELECTING_TOKEN when no legal moves exist for saved dice
+[22m[39mSaved Ludo game rejected (SELECTING_TOKEN_NO_LEGAL_MOVES); discarding corrupt snapshot.
+
+[90mstderr[2m | src/tests/regression/persistence/persistence-integrity.regression.spec.ts[2m > [22m[2mPhase 00 Regression — Persistence & State Integrity (REC-004, REC-007, REC-009, REC-010, REC-014, REC-016, REC-018)[2m > [22m[2mREC-007c: Rejects save with duplicate ranking IDs or completed player set as active turn
+[22m[39mSaved Ludo game rejected (DUPLICATE_RANKING_IDS); discarding corrupt snapshot.
+
+[90mstderr[2m | src/tests/regression/persistence/persistence-integrity.regression.spec.ts[2m > [22m[2mPhase 00 Regression — Persistence & State Integrity (REC-004, REC-007, REC-009, REC-010, REC-014, REC-016, REC-018)[2m > [22m[2mREC-016: Rejects non-numeric customBlueSix/customRedSix types in persisted state
+[22m[39mSaved Ludo game rejected (INVALID_CUSTOM_BLUE_SIX); discarding corrupt snapshot.
+
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/tests/regression/persistence/persistence-integrity.regression.spec.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 247[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/tests/regression/persistence/checkpoint-recovery.regression.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 179[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/tests/regression/persistence/session-lifecycle.regression.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 667[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/services/animation-engine.spec.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 2724[2mms[22m[39m
+     [33m[2m✓[22m[39m 3 & 6. Every logical step produces an animated cell transition for 1 through 6 steps [33m 719[2mms[22m[39m
+     [33m[2m✓[22m[39m 7. Turn switches only after movement completes [33m 758[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/engine/game-engine.spec.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 87[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/tests/simulation/full-match/full-match.simulation.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 78[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/ai/strategies/expert-strategy.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/tests/regression/ai/ai-session-isolation.regression.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 58[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/tests/regression/dice-validation/dice-validation.regression.spec.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 35[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/app.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 39[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/state/game-session.facade.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 29[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/persistence/storage-adapter.spec.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+[90mstderr[2m | src/app/core/engine/game-save-validator.spec.ts[2m > [22m[2mP01.6 — Saved-Game Cross-Field Invariant Validator (REC-007, REC-016, REC-024b)[2m > [22m[2mdiscards corrupt snapshots on boot without mutating engine state or allowing invalid snapshots to re-enter gameplay
+[22m[39mSaved Ludo game rejected (SELECTING_TOKEN_NO_LEGAL_MOVES); discarding corrupt snapshot.
+
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/engine/game-save-validator.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/tests/regression/persistence/multi-tab-persistence.regression.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/tests/simulation/dice-distribution/dice-distribution.simulation.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 24[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/ai/engine/board-analyzer.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/ai/simulation/simulation-engine.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/persistence/game-save-migrator.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/ai/engine/probability-analyzer.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/persistence/game-save-v2-validator.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/services/preferences.service.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/ai/engine/threat-analyzer.spec.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/tests/regression/player-ranking/player-ranking.regression.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/ai/strategies/easy-strategy.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/ai/strategies/hard-strategy.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/persistence/resilient-storage.adapter.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/ai/engine/ai-state-snapshot.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/ai/strategies/medium-strategy.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [31m❯[39m [30m[46m ludo-arena [49m[39m src/app/core/ai/engine/move-evaluator.spec.ts [2m([22m[2m4 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 9[2mms[22m[39m
+     [32m✓[39m prioritizes match-winning final-token completion above all other moves[32m 1[2mms[22m[39m
+     [32m✓[39m scores double-stack capture and high-progress capture higher than low-progress capture[32m 1[2mms[22m[39m
+[31m     [31m×[31m prioritizes releasing a second token on a 6 over creeping an existing safe or early token[39m[32m 6[2mms[22m[39m
+     [32m✓[39m rewards escaping immediate danger and entering the invincible home lane[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/services/game-persistence.service.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[46m ludo-arena [49m[39m src/app/core/state/game-session.store.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 2[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[46m ludo-arena [49m[39m src/app/core/ai/engine/move-evaluator.spec.ts[2m > [22mP03.4 — Multi-Factor MoveEvaluator & Context-Sensitive Scoring[2m > [22mprioritizes releasing a second token on a 6 over creeping an existing safe or early token
+[31m[1mAssertionError[22m: expected 54.2 to be greater than 80[39m
+[36m [2m❯[22m src/app/core/ai/engine/move-evaluator.spec.ts:[2m89:51[22m[39m
+    [90m 87|[39m     [35mconst[39m releaseToken1 [33m=[39m breakdowns[33m.[39m[34mfind[39m(b [33m=>[39m b[33m.[39mtokenIndex [33m===[39m [34m1[39m)[33m![39m[33m;[39m
+    [90m 88|[39m
+    [90m 89|[39m     [34mexpect[39m(releaseToken1[33m.[39mcomponents[33m.[39mreleaseBonus)[33m.[39m[34mtoBeGreaterThan[39m([34m80[39m)[33m;[39m
+    [90m   |[39m                                                   [31m^[39m
+    [90m 90|[39m     expect(releaseToken1.totalScore).toBeGreaterThan(advanceToken0.tot…
+    [90m 91|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m37 passed[39m[22m[90m (38)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m153 passed[39m[22m[90m (154)[39m
+[2m   Start at [22m 14:57:19
+[2m   Duration [22m 5.88s[2m (transform 959ms, setup 1.25s, import 2.79s, tests 8.04s, environment 31.63s)[22m
+

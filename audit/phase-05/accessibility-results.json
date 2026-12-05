@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "Ludo Arena",
+  "phase": "Phase 05 — Complete UI/UX Enhancement & Accessibility Remediation",
+  "standard": "WCAG 2.2 Level AA",
+  "defectsRemediated": ["REC-019", "REC-027", "REC-017"],
+  "summary": {
+    "allContrastProbesPassed": true,
+    "minMeasuredLightContrastRatio": 6.7,
+    "homeSubtitleLightContrastBefore": 4.27,
+    "homeSubtitleLightContrastAfter": 7.05,
+    "minMeasuredDarkContrastRatio": 9.81,
+    "modalFocusContainmentPassed": true,
+    "keyboardOnlyMatchWorkflowPassed": true,
+    "maxTabStopsToPrimaryGameplayControl": 14,
+    "zoom100To200ReflowPassed": true,
+    "colorVisionSimulationsPassed": 4,
+    "reducedMotionGameplayPassed": true
+  },
+  "contrastProbes": {
+    "lightTheme": [
+      { "element": "Home Subtitle (.subtitle)", "required": 4.5, "before": 4.27, "after": 7.05, "passed": true },
+      { "element": "Home Eyebrow (.eyebrow)", "required": 4.5, "after": 7.05, "passed": true },
+      { "element": "Primary CTA (.primary-button)", "required": 4.5, "after": 6.7, "passed": true },
+      { "element": "Home Nav Link (.home-links button)", "required": 4.5, "after": 7.05, "passed": true },
+      { "element": "Home Status Strip (.home-status-strip)", "required": 4.5, "after": 7.05, "passed": true }
+    ],
+    "darkTheme": [
+      { "element": "Home Subtitle (.subtitle)", "required": 4.5, "after": 9.81, "passed": true },
+      { "element": "Home Eyebrow (.eyebrow)", "required": 4.5, "after": 9.81, "passed": true },
+      { "element": "Primary CTA (.primary-button)", "required": 4.5, "after": 11.28, "passed": true },
+      { "element": "Home Nav Link (.home-links button)", "required": 4.5, "after": 9.81, "passed": true },
+      { "element": "Home Status Strip (.home-status-strip)", "required": 4.5, "after": 9.81, "passed": true }
+    ]
+  },
+  "modalAccessibility": {
+    "directive": "AccessibleDialogDirective (src/app/shared/directives/accessible-dialog.directive.ts)",
+    "dialogsCovered": ["Rules / How to Play", "Settings", "Replace Saved Match Confirmation", "Restart / Discard Confirmation", "Winner Celebration"],
+    "initialFocusInsideModal": true,
+    "focusTrappedAfterTabs": true,
+    "rulesModalClosesOnEscape": true,
+    "focusRestoredToTrigger": true,
+    "backgroundSiblingsAriaHidden": true,
+    "winnerFitsLandscape844x390": true
+  },
+  "pointerTargets": {
+    "primaryButtonsMinPx": 44,
+    "roundIconControlsPx": 44,
+    "moveChoicePillsPortraitMinHeightPx": 40,
+    "moveChoicePillsXs320MinHeightPx": 32,
+    "moveChoicePillsLandscapeMinHeightPx": 28,
+    "singleLegalMovePillRenderedWhenCellsUnder24Px": true
+  },
+  "zoomReflow": [
+    { "zoomPct": 100, "effectiveViewport": "1280x720", "horizontalOverflowPx": 0, "ctaVisible": true, "passed": true },
+    { "zoomPct": 125, "effectiveViewport": "1024x576", "horizontalOverflowPx": 0, "ctaVisible": true, "passed": true },
+    { "zoomPct": 150, "effectiveViewport": "853x480", "horizontalOverflowPx": 0, "ctaVisible": true, "passed": true },
+    { "zoomPct": 200, "effectiveViewport": "640x360", "horizontalOverflowPx": 0, "ctaVisible": true, "passed": true }
+  ],
+  "colorVisionIndependence": [
+    { "simulation": "protanopia", "tokenNumerals1To4": true, "textTurnBadge": true, "safeShieldAndStarEmblems": true, "passed": true },
+    { "simulation": "deuteranopia", "tokenNumerals1To4": true, "textTurnBadge": true, "safeShieldAndStarEmblems": true, "passed": true },
+    { "simulation": "tritanopia", "tokenNumerals1To4": true, "textTurnBadge": true, "safeShieldAndStarEmblems": true, "passed": true },
+    { "simulation": "achromatopsia", "tokenNumerals1To4": true, "textTurnBadge": true, "safeShieldAndStarEmblems": true, "passed": true }
+  ],
+  "explicitLimitations": {
+    "physicalScreenReaders": {
+      "status": "UNVERIFIED",
+      "assistiveTech": ["NVDA", "JAWS", "VoiceOver", "TalkBack"],
+      "reason": "DOM ARIA semantics, role=dialog, aria-live=polite, and keyboard navigation are verified via Vitest + Chrome CDP, while physical screen-reader speech output requires human assistive-technology testing."
+    }
+  },
+  "rawEvidencePath": "audit/phase-05/evidence/browser/phase05-full-browser-verification.json"
+}

@@ -1,0 +1,42 @@
+{
+  "edition": "commercial",
+  "status": "PASS",
+  "scope": "Two consecutive matches and one replay at default motion with all seats controlled by shipped AI.",
+  "actualDice": true,
+  "matches": [
+    {
+      "elapsedMs": 456003,
+      "stats": {
+        "totalRolls": 166,
+        "totalMoves": 137,
+        "totalCaptures": 3,
+        "totalSixes": 29
+      },
+      "ranking": [
+        2,
+        1
+      ],
+      "uninterrupted": true,
+      "uniqueHistoryRecord": true,
+      "profileRewards": 0
+    },
+    {
+      "elapsedMs": 450989,
+      "stats": {
+        "totalRolls": 162,
+        "totalMoves": 146,
+        "totalCaptures": 0,
+        "totalSixes": 24
+      },
+      "ranking": [
+        2,
+        1
+      ],
+      "uninterrupted": true,
+      "uniqueHistoryRecord": true,
+      "profileRewards": 0
+    }
+  ],
+  "errors": [],
+  "apkSha256": "bfca1f5fa40645cd44f04f3c39ef016a72127e41e3330be530e8674ccef229aa"
+}

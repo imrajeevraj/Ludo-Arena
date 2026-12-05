@@ -1,0 +1,36 @@
+{
+  "cases": [
+    {
+      "edition": "personal",
+      "matches": 5000,
+      "repeatedTransactions": 1000,
+      "readBacks": 295,
+      "rejected": 0,
+      "wins": 2500,
+      "xp": 285000,
+      "partitions": 8,
+      "retainedMatches": 100,
+      "retainedReceipts": 5000,
+      "payloadBytes": 178834,
+      "reducerP95Ms": 0.47080000000005384
+    },
+    {
+      "edition": "commercial",
+      "matches": 5000,
+      "repeatedTransactions": 1000,
+      "readBacks": 295,
+      "rejected": 218,
+      "wins": 2500,
+      "xp": 285000,
+      "partitions": 4,
+      "retainedMatches": 100,
+      "retainedReceipts": 5000,
+      "payloadBytes": 187853,
+      "reducerP95Ms": 0.3868000000002212
+    }
+  ],
+  "duplicateRecords": 0,
+  "duplicateXP": 0,
+  "duplicateAchievements": 0,
+  "accountingMismatches": 0
+}

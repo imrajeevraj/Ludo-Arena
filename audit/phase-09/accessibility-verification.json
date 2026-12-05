@@ -1,0 +1,202 @@
+{
+  "status": "NOT VERIFIED",
+  "standard": "WCAG 2.2 AA",
+  "legacyAutomatedChecks": {
+    "lightContrasts": [
+      {
+        "name": "Home Subtitle (.subtitle)",
+        "theme": "light",
+        "requiredRatio": 4.5,
+        "measuredRatio": 7.05,
+        "passed": true
+      },
+      {
+        "name": "Home Eyebrow (.eyebrow)",
+        "theme": "light",
+        "requiredRatio": 4.5,
+        "measuredRatio": 7.05,
+        "passed": true
+      },
+      {
+        "name": "Primary CTA (.home-actions .primary-button, .home-actions button)",
+        "theme": "light",
+        "requiredRatio": 4.5,
+        "measuredRatio": 6.7,
+        "passed": true
+      },
+      {
+        "name": "Home Nav Link (.home-links button)",
+        "theme": "light",
+        "requiredRatio": 4.5,
+        "measuredRatio": 7.05,
+        "passed": true
+      },
+      {
+        "name": "Home Status Strip (.home-status-strip)",
+        "theme": "light",
+        "requiredRatio": 4.5,
+        "measuredRatio": 7.05,
+        "passed": true
+      }
+    ],
+    "darkContrasts": [
+      {
+        "name": "Home Subtitle (.subtitle)",
+        "theme": "dark",
+        "requiredRatio": 4.5,
+        "measuredRatio": 10.39,
+        "passed": true
+      },
+      {
+        "name": "Home Eyebrow (.eyebrow)",
+        "theme": "dark",
+        "requiredRatio": 4.5,
+        "measuredRatio": 10.39,
+        "passed": true
+      },
+      {
+        "name": "Primary CTA (.home-actions .primary-button, .home-actions button)",
+        "theme": "dark",
+        "requiredRatio": 4.5,
+        "measuredRatio": 11.28,
+        "passed": true
+      },
+      {
+        "name": "Home Nav Link (.home-links button)",
+        "theme": "dark",
+        "requiredRatio": 4.5,
+        "measuredRatio": 10.39,
+        "passed": true
+      },
+      {
+        "name": "Home Status Strip (.home-status-strip)",
+        "theme": "dark",
+        "requiredRatio": 4.5,
+        "measuredRatio": 10.39,
+        "passed": true
+      }
+    ],
+    "allContrastsPassed": true,
+    "modalAccessibility": {
+      "initialFocusInsideModal": true,
+      "focusTrappedAfterTabs": true,
+      "rulesModalClosesOnEscape": true,
+      "focusRestoredToTrigger": true,
+      "winnerFitsLandscape": true
+    },
+    "zoomChecks": [
+      {
+        "zoomPct": 100,
+        "effectiveViewport": "1280x720",
+        "horizontalOverflowPx": 0,
+        "ctaVisible": true,
+        "passed": true
+      },
+      {
+        "zoomPct": 125,
+        "effectiveViewport": "1024x576",
+        "horizontalOverflowPx": 0,
+        "ctaVisible": true,
+        "passed": true
+      },
+      {
+        "zoomPct": 150,
+        "effectiveViewport": "853x480",
+        "horizontalOverflowPx": 0,
+        "ctaVisible": true,
+        "passed": true
+      },
+      {
+        "zoomPct": 200,
+        "effectiveViewport": "640x360",
+        "horizontalOverflowPx": 0,
+        "ctaVisible": true,
+        "passed": true
+      }
+    ],
+    "visionDeficiencies": [
+      {
+        "deficiency": "protanopia",
+        "tokenNumeralsRendered": true,
+        "textTurnBadgeRendered": true,
+        "safeShieldShapesRendered": true,
+        "passed": true
+      },
+      {
+        "deficiency": "deuteranopia",
+        "tokenNumeralsRendered": true,
+        "textTurnBadgeRendered": true,
+        "safeShieldShapesRendered": true,
+        "passed": true
+      },
+      {
+        "deficiency": "tritanopia",
+        "tokenNumeralsRendered": true,
+        "textTurnBadgeRendered": true,
+        "safeShieldShapesRendered": true,
+        "passed": true
+      },
+      {
+        "deficiency": "achromatopsia",
+        "tokenNumeralsRendered": true,
+        "textTurnBadgeRendered": true,
+        "safeShieldShapesRendered": true,
+        "passed": true
+      }
+    ]
+  },
+  "expandedKeyboardTouchCases": [
+    {
+      "edition": "commercial",
+      "browser": "chrome",
+      "fixtureResult": "PASS"
+    },
+    {
+      "edition": "personal",
+      "browser": "chrome",
+      "fixtureResult": "PASS"
+    },
+    {
+      "edition": "commercial",
+      "browser": "chromium",
+      "fixtureResult": "PASS"
+    },
+    {
+      "edition": "personal",
+      "browser": "chromium",
+      "fixtureResult": "PASS"
+    },
+    {
+      "edition": "commercial",
+      "browser": "edge",
+      "fixtureResult": "PASS"
+    },
+    {
+      "edition": "personal",
+      "browser": "edge",
+      "fixtureResult": "PASS"
+    },
+    {
+      "edition": "commercial",
+      "browser": "firefox",
+      "fixtureResult": "PASS"
+    },
+    {
+      "edition": "personal",
+      "browser": "firefox",
+      "fixtureResult": "PASS"
+    },
+    {
+      "edition": "commercial",
+      "browser": "webkit",
+      "fixtureResult": "PASS"
+    },
+    {
+      "edition": "personal",
+      "browser": "webkit",
+      "fixtureResult": "PASS"
+    }
+  ],
+  "humanScreenReader": "BLOCKED",
+  "fullConformance": "NOT VERIFIED"
+}

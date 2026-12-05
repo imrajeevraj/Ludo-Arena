@@ -1,0 +1,159 @@
+Automatically searching for and using Vitest configuration file.
+> Building...
+√ Building...
+Initial chunk files                                                                | Names                                                                           |  Raw size
+chunk-VKJFJ7FE.js                                                                  | -                                                                               | 423.09 kB | 
+styles.css                                                                         | styles                                                                          |  30.75 kB | 
+chunk-3SIHSYU2.js                                                                  | -                                                                               |  25.03 kB | 
+chunk-KJ5W7EH5.js                                                                  | -                                                                               |  23.85 kB | 
+chunk-Q23BVAYH.js                                                                  | -                                                                               |  23.01 kB | 
+chunk-2N4UPTCJ.js                                                                  | -                                                                               |  21.87 kB | 
+spec-app-core-persistence-game-save-v2-validator.js                                | spec-app-core-persistence-game-save-v2-validator                                |  17.24 kB | 
+chunk-OPFW223Z.js                                                                  | -                                                                               |  17.20 kB | 
+chunk-NB2G6XAV.js                                                                  | -                                                                               |  14.15 kB | 
+spec-tests-regression-ui-compatibility-phase01-compatibility.regression.js         | spec-tests-regression-ui-compatibility-phase01-compatibility.regression         |  13.49 kB | 
+chunk-QVE5VZ6R.js                                                                  | -                                                                               |  13.01 kB | 
+chunk-R5ZUL37U.js                                                                  | -                                                                               |  12.78 kB | 
+chunk-QI5S6OP7.js                                                                  | -                                                                               |  12.38 kB | 
+spec-tests-regression-persistence-session-lifecycle.regression.js                  | spec-tests-regression-persistence-session-lifecycle.regression                  |  12.08 kB | 
+spec-app-core-persistence-game-save-migrator.js                                    | spec-app-core-persistence-game-save-migrator                                    |  12.08 kB | 
+chunk-SMUH2E7V.js                                                                  | -                                                                               |  11.91 kB | 
+spec-app-core-platform-storage-native-storage-adapter.js                           | spec-app-core-platform-storage-native-storage-adapter                           |  11.51 kB | 
+chunk-IUPYK5V5.js                                                                  | -                                                                               |  11.48 kB | 
+chunk-CBPWZ5MC.js                                                                  | -                                                                               |  11.23 kB | 
+spec-tests-regression-ui-compatibility-design-system-and-responsive.js             | spec-tests-regression-ui-compatibility-design-system-and-responsive             |  11.06 kB | 
+spec-tests-regression-ai-ai-session-isolation.regression.js                        | spec-tests-regression-ai-ai-session-isolation.regression                        |  10.98 kB | 
+spec-app-shared-directives-dialog-focus.regression.js                              | spec-app-shared-directives-dialog-focus.regression                              |  10.97 kB | 
+chunk-P24VDCGC.js                                                                  | -                                                                               |  10.61 kB | 
+chunk-S64TE4XW.js                                                                  | -                                                                               |  10.50 kB | 
+chunk-Q63O7AO2.js                                                                  | -                                                                               |  10.09 kB | 
+spec-app-core-services-animation-engine.js                                         | spec-app-core-services-animation-engine                                         |   9.73 kB | 
+spec-tests-regression-ai-ai-persistence-compatibility.regression.js                | spec-tests-regression-ai-ai-persistence-compatibility.regression                |   9.33 kB | 
+chunk-DQNVBJJG.js                                                                  | -                                                                               |   9.22 kB | 
+spec-tests-regression-ui-compatibility-theme-and-session-ux.js                     | spec-tests-regression-ui-compatibility-theme-and-session-ux                     |   9.11 kB | 
+chunk-KOJWOTZN.js                                                                  | -                                                                               |   8.97 kB | 
+chunk-GGBLKEXJ.js                                                                  | -                                                                               |   8.87 kB | 
+chunk-3TKLKNKO.js                                                                  | -                                                                               |   8.69 kB | 
+spec-tests-regression-animation-recovery-rec020-background-lifecycle.regression.js | spec-tests-regression-animation-recovery-rec020-background-lifecycle.regression |   8.54 kB | 
+chunk-P4SN3AN4.js                                                                  | -                                                                               |   8.44 kB | 
+spec-app-core-career-career.js                                                     | spec-app-core-career-career                                                     |   8.42 kB | 
+spec-tests-regression-persistence-persistence-integrity.regression.js              | spec-tests-regression-persistence-persistence-integrity.regression              |   8.08 kB | 
+chunk-7JCCRNBK.js                                                                  | -                                                                               |   7.95 kB | 
+spec-tests-regression-animation-recovery-animation-recovery.regression.js          | spec-tests-regression-animation-recovery-animation-recovery.regression          |   7.95 kB | 
+spec-app-core-services-token-path-animation.js                                     | spec-app-core-services-token-path-animation                                     |   7.89 kB | 
+spec-tests-regression-dice-validation-dice-validation.regression.js                | spec-tests-regression-dice-validation-dice-validation.regression                |   7.83 kB | 
+spec-app-core-ai-engine-threat-analyzer.js                                         | spec-app-core-ai-engine-threat-analyzer                                         |   7.79 kB | 
+chunk-UT65N7ZL.js                                                                  | -                                                                               |   7.58 kB | 
+chunk-HQIBOB25.js                                                                  | -                                                                               |   7.57 kB | 
+spec-app-core-state-game-session.facade.js                                         | spec-app-core-state-game-session.facade                                         |   7.47 kB | 
+spec-app-core-animation-animation-scheduler.js                                     | spec-app-core-animation-animation-scheduler                                     |   7.03 kB | 
+spec-app-core-ai-strategies-expert-strategy.js                                     | spec-app-core-ai-strategies-expert-strategy                                     |   7.02 kB | 
+spec-app-core-engine-game-save-validator.js                                        | spec-app-core-engine-game-save-validator                                        |   6.93 kB | 
+chunk-KYHTPQ3B.js                                                                  | -                                                                               |   6.78 kB | 
+spec-app-core-engine-game-engine.js                                                | spec-app-core-engine-game-engine                                                |   6.75 kB | 
+spec-tests-regression-android-android-session-recovery.regression.js               | spec-tests-regression-android-android-session-recovery.regression               |   6.70 kB | 
+spec-app-core-persistence-storage-adapter.js                                       | spec-app-core-persistence-storage-adapter                                       |   6.52 kB | 
+chunk-VTZXLUOB.js                                                                  | -                                                                               |   6.46 kB | 
+chunk-ZBSBVMDH.js                                                                  | -                                                                               |   6.38 kB | 
+chunk-YXMYYFAK.js                                                                  | -                                                                               |   6.30 kB | 
+spec-app-core-persistence-resilient-storage.adapter.js                             | spec-app-core-persistence-resilient-storage.adapter                             |   6.26 kB | 
+spec-app-features-game-game-board-geometry.js                                      | spec-app-features-game-game-board-geometry                                      |   6.07 kB | 
+spec-app-core-platform-navigation-android-back-navigation.js                       | spec-app-core-platform-navigation-android-back-navigation                       |   5.97 kB | 
+spec-tests-regression-animation-recovery-rec026-board-optimization.regression.js   | spec-tests-regression-animation-recovery-rec026-board-optimization.regression   |   5.96 kB | 
+spec-tests-regression-persistence-multi-tab-persistence.regression.js              | spec-tests-regression-persistence-multi-tab-persistence.regression              |   5.90 kB | 
+spec-app-core-engine-traditional-rules.js                                          | spec-app-core-engine-traditional-rules                                          |   5.89 kB | 
+spec-app-core-ai-simulation-simulation-engine.js                                   | spec-app-core-ai-simulation-simulation-engine                                   |   5.87 kB | 
+chunk-SR7LESXJ.js                                                                  | -                                                                               |   5.84 kB | 
+spec-tests-regression-bot-authorization-bot-authorization.regression.js            | spec-tests-regression-bot-authorization-bot-authorization.regression            |   5.66 kB | 
+spec-app-core-platform-system-ui-android-insets.js                                 | spec-app-core-platform-system-ui-android-insets                                 |   5.64 kB | 
+spec-app-core-platform-storage-native-migration.js                                 | spec-app-core-platform-storage-native-migration                                 |   5.62 kB | 
+chunk-26HFFIXX.js                                                                  | -                                                                               |   5.58 kB | 
+chunk-73OQB2N5.js                                                                  | -                                                                               |   5.58 kB | 
+spec-app-core-platform-storage-native-checkpoint-durability.js                     | spec-app-core-platform-storage-native-checkpoint-durability                     |   5.46 kB | 
+spec-tests-regression-persistence-checkpoint-recovery.regression.js                | spec-tests-regression-persistence-checkpoint-recovery.regression                |   5.45 kB | 
+spec-tests-regression-android-android-permission-verification.js                   | spec-tests-regression-android-android-permission-verification                   |   5.12 kB | 
+spec-app-core-services-pwa-installation.js                                         | spec-app-core-services-pwa-installation                                         |   5.04 kB | 
+chunk-UU6YZVKP.js                                                                  | -                                                                               |   5.00 kB | 
+spec-app-core-ai-engine-move-evaluator.js                                          | spec-app-core-ai-engine-move-evaluator                                          |   4.94 kB | 
+spec-app-core-platform-lifecycle-android-lifecycle.js                              | spec-app-core-platform-lifecycle-android-lifecycle                              |   4.92 kB | 
+spec-tests-regression-turn-management-turn-management.regression.js                | spec-tests-regression-turn-management-turn-management.regression                |   4.91 kB | 
+spec-app-core-ai-engine-ai-state-snapshot.js                                       | spec-app-core-ai-engine-ai-state-snapshot                                       |   4.90 kB | 
+spec-app-core-ai-strategies-hard-strategy.js                                       | spec-app-core-ai-strategies-hard-strategy                                       |   4.89 kB | 
+chunk-RSTWSNOR.js                                                                  | -                                                                               |   4.75 kB | 
+spec-tests-regression-player-ranking-player-ranking.regression.js                  | spec-tests-regression-player-ranking-player-ranking.regression                  |   4.72 kB | 
+spec-tests-regression-ui-compatibility-keyboard-gameplay.regression.js             | spec-tests-regression-ui-compatibility-keyboard-gameplay.regression             |   4.60 kB | 
+spec-app-core-ai-services-ai-performance.js                                        | spec-app-core-ai-services-ai-performance                                        |   4.41 kB | 
+chunk-BKZNK52Y.js                                                                  | -                                                                               |   4.33 kB | 
+chunk-OWPNXCNR.js                                                                  | -                                                                               |   4.29 kB | 
+spec-app-core-ai-simulation-ai-differential.js                                     | spec-app-core-ai-simulation-ai-differential                                     |   4.23 kB | 
+spec-app-app.js                                                                    | spec-app-app                                                                    |   4.16 kB | 
+chunk-35XEMM5S.js                                                                  | -                                                                               |   4.14 kB | 
+spec-app-core-animation-dice-orientation.js                                        | spec-app-core-animation-dice-orientation                                        |   4.12 kB | 
+spec-app-core-services-preferences.service.js                                      | spec-app-core-services-preferences.service                                      |   4.10 kB | 
+spec-app-core-ai-engine-board-analyzer.js                                          | spec-app-core-ai-engine-board-analyzer                                          |   4.06 kB | 
+chunk-5YCGW74J.js                                                                  | -                                                                               |   4.04 kB | 
+spec-app-core-platform-platform-detection.js                                       | spec-app-core-platform-platform-detection                                       |   4.04 kB | 
+spec-app-features-game-player-panel.js                                             | spec-app-features-game-player-panel                                             |   3.77 kB | 
+spec-app-core-platform-feedback-haptic-feedback.js                                 | spec-app-core-platform-feedback-haptic-feedback                                 |   3.69 kB | 
+chunk-7VLH4ESE.js                                                                  | -                                                                               |   3.60 kB | 
+spec-tests-regression-animation-recovery-animation-ai-coordination.regression.js   | spec-tests-regression-animation-recovery-animation-ai-coordination.regression   |   3.52 kB | 
+spec-app-core-platform-storage-native-storage-ordering.js                          | spec-app-core-platform-storage-native-storage-ordering                          |   3.47 kB | 
+spec-app-core-animation-animation-clock.js                                         | spec-app-core-animation-animation-clock                                         |   3.38 kB | 
+chunk-TVRFNTVC.js                                                                  | -                                                                               |   3.30 kB | 
+spec-app-core-ai-strategies-medium-strategy.js                                     | spec-app-core-ai-strategies-medium-strategy                                     |   3.29 kB | 
+spec-app-core-state-game-session.store.js                                          | spec-app-core-state-game-session.store                                          |   3.25 kB | 
+spec-tests-simulation-full-match-full-match.simulation.js                          | spec-tests-simulation-full-match-full-match.simulation                          |   2.85 kB | 
+spec-app-core-ai-strategies-easy-strategy.js                                       | spec-app-core-ai-strategies-easy-strategy                                       |   2.66 kB | 
+spec-app-core-engine-board-geometry.js                                             | spec-app-core-engine-board-geometry                                             |   2.61 kB | 
+spec-app-core-platform-feedback-native-audio-lifecycle.js                          | spec-app-core-platform-feedback-native-audio-lifecycle                          |   2.59 kB | 
+chunk-Z66WIKQH.js                                                                  | -                                                                               |   2.48 kB | 
+spec-app-core-platform-pwa-platform-pwa-isolation.js                               | spec-app-core-platform-pwa-platform-pwa-isolation                               |   2.44 kB | 
+spec-app-core-ai-engine-probability-analyzer.js                                    | spec-app-core-ai-engine-probability-analyzer                                    |   2.36 kB | 
+spec-tests-simulation-dice-distribution-dice-distribution.simulation.js            | spec-tests-simulation-dice-distribution-dice-distribution.simulation            |   2.34 kB | 
+spec-app-core-animation-easing.js                                                  | spec-app-core-animation-easing                                                  |   2.28 kB | 
+chunk-TBMSZT2B.js                                                                  | -                                                                               |   2.06 kB | 
+chunk-WUNUZTH6.js                                                                  | -                                                                               |   1.98 kB | 
+chunk-XPZNXV7U.js                                                                  | -                                                                               |   1.92 kB | 
+chunk-E6TY2U3P.js                                                                  | -                                                                               |   1.77 kB | 
+chunk-7GDIZZTW.js                                                                  | -                                                                               |   1.75 kB | 
+chunk-3LZ3MN4W.js                                                                  | -                                                                               |   1.73 kB | 
+chunk-EY3T4KH4.js                                                                  | -                                                                               |   1.53 kB | 
+spec-app-core-services-game-persistence.service.js                                 | spec-app-core-services-game-persistence.service                                 |   1.37 kB | 
+init-testbed.js                                                                    | init-testbed                                                                    |   1.21 kB | 
+vitest-mock-patch.js                                                               | vitest-mock-patch                                                               | 974 bytes | 
+chunk-IAEDXVWY.js                                                                  | -                                                                               | 767 bytes | 
+chunk-J5Y4KUDR.js                                                                  | -                                                                               | 541 bytes | 
+chunk-4V6X7LOT.js                                                                  | -                                                                               | 457 bytes | 
+chunk-ICMJCWJS.js                                                                  | -                                                                               | 241 bytes | 
+chunk-HV6YFIWL.js                                                                  | -                                                                               | 124 bytes | 
+
+                                                                                   | Initial total                                                                   |   1.27 MB
+
+Lazy chunk files                                                                   | Names                                                                           |  Raw size
+chunk-G2UYZM5N.js                                                                  | career-component                                                                |  54.26 kB | 
+chunk-U4SQDEP5.js                                                                  | ai-search-worker                                                                | 752 bytes | 
+chunk-KCZY4DTQ.js                                                                  | expert-strategy                                                                 | 548 bytes | 
+chunk-UVVPSFTF.js                                                                  | career-ledger                                                                   | 506 bytes | 
+chunk-LNYYUDW2.js                                                                  | expectimax-engine                                                               | 402 bytes | 
+chunk-W64ZUH3S.js                                                                  | career-storage                                                                  | 216 bytes | 
+chunk-PPLXOU72.js                                                                  | capacitor-kv-driver                                                             | 188 bytes | 
+
+Application bundle generation complete. [21.030 seconds] - 2026-11-30T13:39:33.674Z
+
+
+ RUN  v4.1.12 D:/Ludo
+
+node : Not implemented: navigation to another Document
+At line:4 char:1
++ node node_modules/@angular/cli/bin/ng.js test --watch=false *> dist/p ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Not implemented...nother Document:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Not implemented: navigation to another Document
+
+ Test Files  69 passed (69)
+      Tests  228 passed (228)
+   Start at  19:09:35
+   Duration  35.50s (transform 16.31s, setup 7.00s, import 17.99s, tests 61.48s, environment 349.43s)
+

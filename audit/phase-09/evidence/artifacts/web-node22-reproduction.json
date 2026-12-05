@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "node": "v22.23.5",
+  "editions": {
+    "personal": {
+      "precacheHashesMatched": 77,
+      "appData": {
+        "edition": "personal",
+        "version": "1.0.0-beta.1"
+      }
+    },
+    "commercial": {
+      "precacheHashesMatched": 77,
+      "appData": {
+        "edition": "commercial",
+        "version": "1.0.0-beta.1"
+      }
+    }
+  }
+}

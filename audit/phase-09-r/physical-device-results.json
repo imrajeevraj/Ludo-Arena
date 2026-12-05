@@ -1,0 +1,27 @@
+{
+  "status": "BLOCKED",
+  "inventory": {
+    "observedAt": "2026-12-04T01:37:57.6625122+05:30",
+    "command": "adb devices -l",
+    "attachedEmulators": [
+      "emulator-5556          device product:sdk_gphone64_x86_64 model:sdk_gphone64_x86_64 device:emu64xa transport_id:2"
+    ],
+    "physicalDevices": 0,
+    "status": "BLOCKED"
+  },
+  "qualifyingPhysicalDevicesTested": 0,
+  "required": [
+    "Low-tier supported Android",
+    "mid-tier Android",
+    "high-tier/high-refresh Android"
+  ],
+  "dependencies": [
+    "Attached owner-approved physical devices",
+    "Human hardware feedback verification"
+  ],
+  "evidence": [
+    "11_PHYSICAL_ANDROID_DEVICE_MATRIX.md",
+    "12_PHYSICAL_DEVICE_QUALIFICATION_REPORT.md",
+    "evidence/physical-devices/inventory.json"
+  ]
+}

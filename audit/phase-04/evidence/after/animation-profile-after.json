@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "1.0.0",
+  "mode": "after",
+  "browserVersion": "158.0.8127.37",
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "pageErrorsCount": 0,
+  "pageErrors": [],
+  "diceRollProfile": {
+    "actionDurationMs": 1504.1,
+    "samples": 97,
+    "medianFps": 142.86,
+    "p50Ms": 7,
+    "p95Ms": 20.8,
+    "p99Ms": 402.8,
+    "maxMs": 402.8,
+    "droppedFrameRatioPct": 4.12,
+    "longTaskCount": 1,
+    "longTasksMs": [
+      404
+    ],
+    "setTimeoutCalls": 96,
+    "rafCalls": 382,
+    "domNodes": 850,
+    "heapUsedBytes": 10256108
+  },
+  "sixStepHopAndCaptureProfile": {
+    "actionDurationMs": 1390.6,
+    "samples": 198,
+    "medianFps": 144.93,
+    "p50Ms": 6.9,
+    "p95Ms": 7.1,
+    "p99Ms": 69.6,
+    "maxMs": 451.5,
+    "droppedFrameRatioPct": 1.01,
+    "longTaskCount": 1,
+    "longTasksMs": [
+      440
+    ],
+    "setTimeoutCalls": 123,
+    "rafCalls": 564,
+    "domNodes": 850,
+    "heapUsedBytes": 15789395
+  },
+  "idleProfile": {
+    "setTimeoutCallsWhenIdle": 0,
+    "rafCallsWhenIdleExcludingSampler": 0,
+    "domNodes": 850,
+    "heapUsedBytes": 15824095
+  },
+  "cdpMetrics": {
+    "LayoutCount": 115,
+    "RecalcStyleCount": 412,
+    "LayoutDuration": 0.0149,
+    "RecalcStyleDuration": 0.0967,
+    "ScriptDuration": 0.5115,
+    "TaskDuration": 1.0345,
+    "Nodes": 4254,
+    "JSHeapUsedSize": 14381216
+  }
+}

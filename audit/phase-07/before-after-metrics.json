@@ -1,0 +1,135 @@
+{
+  "baseline": "bb0ab33fc402fbf1e35a3506469e1cddf9b51f0c",
+  "automatedTests": {
+    "before": 221,
+    "after": 228
+  },
+  "browserWorkflows": {
+    "before": 27,
+    "after": 27
+  },
+  "webInitialBundleKB": {
+    "before": {
+      "personal": 477.66,
+      "commercial": 477.25
+    },
+    "after": {
+      "personal": 496.23,
+      "commercial": 495.82
+    }
+  },
+  "regressionMatches": {
+    "before": 70000,
+    "after": 70000
+  },
+  "persistenceRoundTrips": {
+    "before": 182712,
+    "after": 182712
+  },
+  "measuredProgression": {
+    "before": null,
+    "after": {
+      "cases": [
+        {
+          "edition": "personal",
+          "matches": 5000,
+          "repeatedTransactions": 1000,
+          "readBacks": 295,
+          "rejected": 0,
+          "wins": 2500,
+          "xp": 285000,
+          "partitions": 8,
+          "retainedMatches": 100,
+          "retainedReceipts": 5000,
+          "payloadBytes": 178834,
+          "reducerP95Ms": 0.47080000000005384
+        },
+        {
+          "edition": "commercial",
+          "matches": 5000,
+          "repeatedTransactions": 1000,
+          "readBacks": 295,
+          "rejected": 218,
+          "wins": 2500,
+          "xp": 285000,
+          "partitions": 4,
+          "retainedMatches": 100,
+          "retainedReceipts": 5000,
+          "payloadBytes": 187853,
+          "reducerP95Ms": 0.3868000000002212
+        }
+      ],
+      "duplicateRecords": 0,
+      "duplicateXP": 0,
+      "duplicateAchievements": 0,
+      "accountingMismatches": 0
+    }
+  },
+  "completionEstimatePercent": {
+    "before": 95.2,
+    "after": 95.2
+  },
+  "scorecard": [
+    {
+      "category": "Architecture and maintainability",
+      "weight": 10,
+      "earned": 9.75
+    },
+    {
+      "category": "Core game engine",
+      "weight": 18,
+      "earned": 17.9
+    },
+    {
+      "category": "Dice probability and integrity",
+      "weight": 8,
+      "earned": 8
+    },
+    {
+      "category": "Computer AI",
+      "weight": 7,
+      "earned": 6.85
+    },
+    {
+      "category": "Animation system",
+      "weight": 10,
+      "earned": 9.95
+    },
+    {
+      "category": "UI/UX and accessibility",
+      "weight": 10,
+      "earned": 9.65
+    },
+    {
+      "category": "Persistence and state integrity",
+      "weight": 8,
+      "earned": 8
+    },
+    {
+      "category": "Security",
+      "weight": 7,
+      "earned": 6
+    },
+    {
+      "category": "Testing and quality assurance",
+      "weight": 8,
+      "earned": 7.95
+    },
+    {
+      "category": "PWA and offline support",
+      "weight": 4,
+      "earned": 3.9
+    },
+    {
+      "category": "Native Android readiness",
+      "weight": 6,
+      "earned": 4.75
+    },
+    {
+      "category": "CI/CD and release engineering",
+      "weight": 4,
+      "earned": 2.5
+    }
+  ],
+  "reasoning": "Prior category weights and evidenced credit were carried forward. New feature evidence fills Phase 07 scope without resolving reserved qualification gaps."
+}

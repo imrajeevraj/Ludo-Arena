@@ -1,0 +1,33 @@
+{
+  "before": {
+    "suites": 67,
+    "passingTests": 205,
+    "androidAssertions": 30,
+    "browserWorkflows": 27,
+    "regressionMatches": 70000,
+    "persistenceRoundTrips": 188029,
+    "initialBundleKB": 473.35
+  },
+  "after": {
+    "suites": 68,
+    "passingTests": 221,
+    "coveragePct": {
+      "lines": 95.98,
+      "statements": 94.8,
+      "functions": 94.82,
+      "branches": 90.25,
+      "branchesTrue": 100
+    },
+    "browserWorkflows": 27,
+    "androidFinalPackageVerified": {
+      "personal": true,
+      "commercial": true
+    },
+    "regressionMatches": 70000,
+    "persistenceRoundTrips": 182712,
+    "initialBundleKB": {
+      "personal": 477.66,
+      "commercial": 477.25
+    }
+  }
+}

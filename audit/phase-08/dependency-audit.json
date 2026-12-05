@@ -1,0 +1,56 @@
+{
+  "counts": {
+    "full": 0,
+    "production": 0
+  },
+  "full": {
+    "auditReportVersion": 2,
+    "vulnerabilities": {},
+    "metadata": {
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "dependencies": {
+        "prod": 39,
+        "dev": 629,
+        "optional": 155,
+        "peer": 3,
+        "peerOptional": 0,
+        "total": 696
+      }
+    }
+  },
+  "production": {
+    "auditReportVersion": 2,
+    "vulnerabilities": {},
+    "metadata": {
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "dependencies": {
+        "prod": 39,
+        "dev": 629,
+        "optional": 155,
+        "peer": 3,
+        "peerOptional": 0,
+        "total": 696
+      }
+    }
+  },
+  "androidOsv": {
+    "status": "COMPLETE",
+    "source": "https://api.osv.dev/v1/querybatch",
+    "matched": [],
+    "scanned": 52
+  }
+}

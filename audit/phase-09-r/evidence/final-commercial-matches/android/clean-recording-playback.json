@@ -1,0 +1,62 @@
+{
+  "browser": "158.0.8127.89",
+  "recordings": [
+    {
+      "file": "audit/phase-09-r/evidence/final-commercial-matches/recordings/commercial-4-release-uninterrupted.mp4",
+      "sha256": "32e370152d730e097a54232a6e97490eab1db0e425d81312032b02efa5b7a161",
+      "durationSeconds": 383.652289,
+      "width": 540,
+      "height": 960,
+      "frames": [
+        {
+          "label": "opening",
+          "at": 0.4,
+          "sha256": "33edf86e6a3ef8e633df52b33386ea0e97fe5623794edcb648aae73c5a9a32ab"
+        },
+        {
+          "label": "terminal",
+          "at": 383.502289,
+          "sha256": "c4655d1b87fed8512dfd0e62656d3e3d09f7c8548ef5edc6ab6f2d25e7ae4f90"
+        }
+      ]
+    },
+    {
+      "file": "audit/phase-09-r/evidence/final-commercial-matches/recordings/commercial-6-release-uninterrupted.mp4",
+      "sha256": "fdf999d84f3918e901d43cc7b948753796be14315febf094a80c5ffed57de77a",
+      "durationSeconds": 1058.995611,
+      "width": 540,
+      "height": 960,
+      "frames": [
+        {
+          "label": "opening",
+          "at": 0.4,
+          "sha256": "989575affe6072092c7bb9147586759ccd1371d648a48c98569bf2ba162790b2"
+        },
+        {
+          "label": "terminal",
+          "at": 1058.845611,
+          "sha256": "8c655cda65fbb1968707f7f719c55c0f27a5da719a612548c215136642b177a3"
+        }
+      ]
+    },
+    {
+      "file": "audit/phase-09-r/evidence/final-commercial-matches/recordings/commercial-8-release-uninterrupted.mp4",
+      "sha256": "c7862a0e862c32225abd216e786cde07e9c33947a4546d5767947347b77f323b",
+      "durationSeconds": 2781.780644,
+      "width": 540,
+      "height": 960,
+      "frames": [
+        {
+          "label": "opening",
+          "at": 0.4,
+          "sha256": "534c99eecadaad61028e4ce0e97df8367aff4f0436f4e3092f48ea9793629003"
+        },
+        {
+          "label": "terminal",
+          "at": 2781.630644,
+          "sha256": "5e5e28edc460b67efc1a7278446dcfd0ab76eff70390ad07e0405d7808fd5cb5"
+        }
+      ]
+    }
+  ]
+}

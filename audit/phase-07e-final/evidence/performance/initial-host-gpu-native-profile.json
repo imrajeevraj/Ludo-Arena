@@ -1,0 +1,106 @@
+{
+  "edition": "personal",
+  "renderer": "GLES: Google (NVIDIA Corporation), Android Emulator OpenGL ES Translator (NVIDIA GeForce RTX 3050 6GB Laptop GPU/PCIe/SSE2), OpenGL ES 3.1 (4.5.0 NVIDIA 621.40)",
+  "installedSha256": "bc2bb62d8c152d840b236302bb9f976433edd056cd34d247c5a658f10bfa5052",
+  "results": [
+    {
+      "count": 4,
+      "name": "idle-board",
+      "idleSchedulerCallbacks": 0,
+      "stages": {
+        "window": {
+          "durationMs": null,
+          "frame": {
+            "samples": 5,
+            "p50Ms": 16.700000000000728,
+            "p95Ms": 1033.2999999999993,
+            "p99Ms": 1033.2999999999993,
+            "maximumMs": 1033.2999999999993
+          },
+          "scheduler": {
+            "samples": 0,
+            "p50Ms": null,
+            "p95Ms": null,
+            "p99Ms": null,
+            "maximumMs": null
+          },
+          "estimatedDroppedFrameRatio": 0.9242424242424242,
+          "maximumSimultaneousElements": 0
+        }
+      }
+    },
+    {
+      "count": 4,
+      "name": "six-step",
+      "speed": "relaxed",
+      "controlledFace": 6,
+      "displayedFace": 6,
+      "expectedFinalState": true,
+      "idleSchedulerCallbacks": 0,
+      "stages": {
+        "dice": {
+          "durationMs": 1536.3000000000466,
+          "frame": {
+            "samples": 56,
+            "p50Ms": 16.700000000000273,
+            "p95Ms": 66.79999999999973,
+            "p99Ms": 133.29999999999973,
+            "maximumMs": 133.29999999999973
+          },
+          "scheduler": {
+            "samples": 47,
+            "p50Ms": 0.39999999990686774,
+            "p95Ms": 5,
+            "p99Ms": 16.699999999953434,
+            "maximumMs": 16.699999999953434
+          },
+          "estimatedDroppedFrameRatio": 0.4105263157894737,
+          "maximumSimultaneousElements": 1
+        },
+        "forward": {
+          "durationMs": 1373.6000000000931,
+          "frame": {
+            "samples": 50,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 66.60000000000036,
+            "p99Ms": 300,
+            "maximumMs": 300
+          },
+          "scheduler": {
+            "samples": 50,
+            "p50Ms": 0.19999999995343387,
+            "p95Ms": 3.299999999930151,
+            "p99Ms": 4.300000000046566,
+            "maximumMs": 4.300000000046566
+          },
+          "estimatedDroppedFrameRatio": 0.4186046511627907,
+          "maximumSimultaneousElements": 1
+        },
+        "window": {
+          "durationMs": null,
+          "frame": {
+            "samples": 118,
+            "p50Ms": 16.699999999999818,
+            "p95Ms": 66.70000000000027,
+            "p99Ms": 133.29999999999973,
+            "maximumMs": 300
+          },
+          "scheduler": {
+            "samples": 101,
+            "p50Ms": 0.2000000000698492,
+            "p95Ms": 4.299999999930151,
+            "p99Ms": 7.299999999930151,
+            "maximumMs": 16.699999999953434
+          },
+          "estimatedDroppedFrameRatio": 0.4187192118226601,
+          "maximumSimultaneousElements": 0
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "scope": "Targeted native fixtures at real frame cadence. Controlled dice draws only in this profile.",
+  "expectedFrameRateHz": 60,
+  "status": "FAIL",
+  "error": "Error: Timeout clicking selector: .move-choice:not([disabled])[0]\n    at click (file:///D:/Ludo/scripts/android/run-android-emulator-e2e.mjs:167:11)\n    at async measure (file:///D:/Ludo/scripts/android/verify-phase07ef-profile.mjs:172:58)\n    at async profileNativeGameplay (file:///D:/Ludo/scripts/android/verify-phase07ef-profile.mjs:214:9)\n    at async file:///D:/Ludo/scripts/android/run-android-emulator-e2e.mjs:310:3"
+}

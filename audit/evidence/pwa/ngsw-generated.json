@@ -1,0 +1,63 @@
+{
+  "configVersion": 1,
+  "timestamp": 1795636333603,
+  "index": "/index.html",
+  "assetGroups": [
+    {
+      "name": "app",
+      "installMode": "prefetch",
+      "updateMode": "prefetch",
+      "cacheQueryOptions": {
+        "ignoreVary": true
+      },
+      "urls": [
+        "/index.html",
+        "/main-3U535OGN.js",
+        "/manifest.webmanifest",
+        "/styles-RF2LNZKS.css"
+      ],
+      "patterns": []
+    },
+    {
+      "name": "assets",
+      "installMode": "lazy",
+      "updateMode": "prefetch",
+      "cacheQueryOptions": {
+        "ignoreVary": true
+      },
+      "urls": [
+        "/icons/ludo-arena.svg",
+        "/icons/ludo-pattern.svg"
+      ],
+      "patterns": []
+    }
+  ],
+  "dataGroups": [],
+  "hashTable": {
+    "/icons/ludo-arena.svg": "071639cc05f02a605779d9188c572c00fa232608",
+    "/icons/ludo-pattern.svg": "7d70974657f08762230bff1630e895c5cc426b84",
+    "/index.html": "5290e43433e7350f65d08ae9d80329f16c6e17ed",
+    "/main-3U535OGN.js": "9104b5f885cfa6854734ab13b82bc954197a472c",
+    "/manifest.webmanifest": "33a808f06c11cd637485536fbd311b1819c2eed6",
+    "/styles-RF2LNZKS.css": "ba1363de093b0a5196f315379d7fa73f6772624d"
+  },
+  "navigationUrls": [
+    {
+      "positive": true,
+      "regex": "^\\/.*$"
+    },
+    {
+      "positive": false,
+      "regex": "^\\/(?:.+\\/)?[^/]*\\.[^/]*$"
+    },
+    {
+      "positive": false,
+      "regex": "^\\/(?:.+\\/)?[^/]*__[^/]*$"
+    },
+    {
+      "positive": false,
+      "regex": "^\\/(?:.+\\/)?[^/]*__[^/]*\\/.*$"
+    }
+  ],
+  "navigationRequestStrategy": "performance"
+}

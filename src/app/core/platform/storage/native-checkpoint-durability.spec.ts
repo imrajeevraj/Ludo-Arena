@@ -147,6 +147,7 @@ describe('P06.3 §3 — Authoritative Pending-Roll Checkpoint Durability on Andr
     expect(app.engine.phase).toBe('WAITING_FOR_ROLL');
     expect(app.engine.stats.totalRolls).toBe(0);
     expect(app.validTokens).toEqual([]);
+    expect(app.storageWarningMessage()).toContain('Dice rolls stay pending');
     expect(JSON.parse(nativeDisk.get(SAVE_STORAGE_KEY)!).engine.pendingRoll).toBeUndefined();
     expect(clock.pendingCount()).toBe(0);
   });

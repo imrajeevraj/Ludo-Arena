@@ -402,7 +402,13 @@ export class App implements OnInit, OnDestroy {
   }
 
   storageWarningMessage(): string | null {
-    return this.persistence.storageHealth().durable ? null : STORAGE_UNAVAILABLE_WARNING;
+    return this.persistence.storageHealth().durable ? null : this.storageUnavailableMessage();
+  }
+
+  private storageUnavailableMessage(): string {
+    return this.platform.isAndroidNative()
+      ? 'Device storage is unavailable. Dice rolls stay pending until they can be saved.'
+      : STORAGE_UNAVAILABLE_WARNING;
   }
 
   hasResumableMatch(): boolean {
@@ -1154,7 +1160,7 @@ export class App implements OnInit, OnDestroy {
         this.engine.dice = previousDice;
         this.engine.phase = 'WAITING_FOR_ROLL';
         this.rolling = false;
-        this.announcement = STORAGE_UNAVAILABLE_WARNING;
+        this.announcement = this.storageUnavailableMessage();
         this.flushPendingForfeits();
         this.backNavigation.flushQueuedBackRequestIfIdle();
         this.refresh();
@@ -1628,7 +1634,7 @@ export class App implements OnInit, OnDestroy {
       }
     });
     if (!res.ok && res.reason === 'STORAGE_FAILED') {
-      this.announcement = STORAGE_UNAVAILABLE_WARNING;
+      this.announcement = this.storageUnavailableMessage();
       this.refresh();
     }
   }
@@ -1694,7 +1700,7 @@ export class App implements OnInit, OnDestroy {
           this.announcement =
             'Match was modified in another tab; local exit paused without overwriting newer save.';
         } else {
-          this.announcement = STORAGE_UNAVAILABLE_WARNING;
+          this.announcement = this.storageUnavailableMessage();
         }
       } else if (this.platform.isAndroidNative() && this.persistence.hasPendingNativeWrites()) {
         this.announcement = 'Saving game?';
@@ -1702,11 +1708,11 @@ export class App implements OnInit, OnDestroy {
         void this.persistence.flushPendingWrites().then(saved => {
           if (this.screen !== 'home' || this.turnSequence !== turn) return;
           this.sessionFacade.refreshStoredSummaries();
-          this.announcement = saved ? 'Game saved.' : STORAGE_UNAVAILABLE_WARNING;
+          this.announcement = saved ? 'Game saved.' : this.storageUnavailableMessage();
           this.refresh();
         });
       } else if (!pauseRes.durable) {
-        this.announcement = STORAGE_UNAVAILABLE_WARNING;
+        this.announcement = this.storageUnavailableMessage();
       } else {
         this.announcement = 'Game saved.';
       }

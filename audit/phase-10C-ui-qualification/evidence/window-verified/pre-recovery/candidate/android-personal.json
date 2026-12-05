@@ -1,0 +1,29 @@
+{
+  "platform": "android",
+  "edition": "personal",
+  "sourceCommit": "8dfe70307d2ca5a34fa8658caf26c950535a73e9",
+  "expectedInteractions": 100,
+  "status": "FAIL",
+  "samples": [],
+  "errors": [
+    "AssertionError [ERR_ASSERTION]: Android displayed a system error over the test surface\n    at verifyWindow (file:///D:/Ludo/audit/scripts/phase10c-dice-benchmark.mjs:38:10)\n    at file:///D:/Ludo/audit/scripts/phase10c-dice-benchmark.mjs:174:3"
+  ],
+  "windowChecks": [
+    {
+      "samples": 0,
+      "clear": false,
+      "window": "Window #6 Window{7981bcc u0 Application Not Responding: com.google.android.apps.nexuslauncher}:"
+    }
+  ],
+  "artifactSha256": "9c46d6fdbaee02c9ed04d0906572591a8cba7bc38738e7c1d9319966d69c238f",
+  "androidApi": "36",
+  "environment": {
+    "userAgent": "Mozilla/5.0 (Linux; Android 16; sdk_gphone64_x86_64 Build/BE4B.251210.005; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/158.0.8127.46 Mobile Safari/537.36",
+    "width": 411,
+    "height": 914,
+    "dpr": 2.625,
+    "platform": "Linux x86_64",
+    "standalone": false
+  },
+  "elapsedMs": 121842
+}

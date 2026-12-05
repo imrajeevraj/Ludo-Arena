@@ -51,7 +51,7 @@ try{
   priorAirplane=adb(['shell','settings','get','global','airplane_mode_on']);
   adb(['shell','cmd','connectivity','airplane-mode','enable']);await nativePage();
  }else{
-  browser=await chromium.launch();context=await browser.newContext({viewport:{width:390,height:844},hasTouch:true});
+  browser=await chromium.launch({channel:process.env.LUDO_QA_CHROMIUM_CHANNEL});context=await browser.newContext({viewport:{width:390,height:844},hasTouch:true});
   page=await context.newPage();page.on('pageerror',e=>report.errors.push(e.message));
  }
  report.stage='open';

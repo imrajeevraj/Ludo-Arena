@@ -1,0 +1,2435 @@
+{
+  "scope": "FrameTimeline records matched by app layer or process. Thread-name matches without a process name are unattributed.",
+  "traces": [
+    {
+      "file": "audit/phase-10C-ui-qualification/evidence/perfetto/performance/phase10c-baseline-commercial-1.perfetto-trace",
+      "sha256": "9b67acfa3e163ca2f03d95201ae9e23685a78ce0ee5d52eca29e4d52a48cbfd7",
+      "frames": [
+        {
+          "process": "/system/bin/surfaceflinger",
+          "layer": null,
+          "presentation": "Early Present",
+          "jank": "Prediction Error",
+          "frames": 188,
+          "mean_duration_ms": 8.099,
+          "max_duration_ms": 11.93
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "layer": "TX - com.smvmsoftware.ludoarena.commercial/com.smvmsoftware.ludoarena.MainActivity#2352",
+          "presentation": "Late Present",
+          "jank": "Prediction Error, App Deadline Missed, Buffer Stuffing",
+          "frames": 146,
+          "mean_duration_ms": 65.628,
+          "max_duration_ms": 150.373
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "layer": "TX - com.smvmsoftware.ludoarena.commercial/com.smvmsoftware.ludoarena.MainActivity#2352",
+          "presentation": "Late Present",
+          "jank": "Prediction Error, Buffer Stuffing",
+          "frames": 40,
+          "mean_duration_ms": 54.237,
+          "max_duration_ms": 65.008
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "layer": null,
+          "presentation": "On-time Present",
+          "jank": "None",
+          "frames": 10,
+          "mean_duration_ms": 12.705,
+          "max_duration_ms": 14.714
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "layer": "TX - com.smvmsoftware.ludoarena.commercial/com.smvmsoftware.ludoarena.MainActivity#2352",
+          "presentation": "Late Present",
+          "jank": "App Deadline Missed, Buffer Stuffing",
+          "frames": 9,
+          "mean_duration_ms": 68.035,
+          "max_duration_ms": 87.445
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "layer": null,
+          "presentation": "Late Present",
+          "jank": "SurfaceFlinger CPU Deadline Missed",
+          "frames": 4,
+          "mean_duration_ms": 17.639,
+          "max_duration_ms": 20.778
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "layer": "TX - com.smvmsoftware.ludoarena.commercial/com.smvmsoftware.ludoarena.MainActivity#2352",
+          "presentation": "Late Present",
+          "jank": "SurfaceFlinger CPU Deadline Missed, App Deadline Missed, Buffer Stuffing",
+          "frames": 3,
+          "mean_duration_ms": 56.275,
+          "max_duration_ms": 64.006
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "layer": "TX - com.smvmsoftware.ludoarena.commercial/com.smvmsoftware.ludoarena.MainActivity#2352",
+          "presentation": "Late Present",
+          "jank": "Buffer Stuffing",
+          "frames": 1,
+          "mean_duration_ms": 55.439,
+          "max_duration_ms": 55.439
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "layer": "TX - com.smvmsoftware.ludoarena.commercial/com.smvmsoftware.ludoarena.MainActivity#2352",
+          "presentation": "Late Present",
+          "jank": "SurfaceFlinger CPU Deadline Missed, Buffer Stuffing",
+          "frames": 1,
+          "mean_duration_ms": 66.71,
+          "max_duration_ms": 66.71
+        }
+      ],
+      "scheduling": [
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "RenderThread",
+          "slices": 2296,
+          "cpu_ms": 4972.978
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "VizWebView",
+          "slices": 1332,
+          "cpu_ms": 852.074
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "surfaceflinger",
+          "slices": 942,
+          "cpu_ms": 824.88
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "rena.commercial",
+          "slices": 1090,
+          "cpu_ms": 653.049
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "Chrome_IOThread",
+          "slices": 1025,
+          "cpu_ms": 354.063
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "Chrome_InProcGp",
+          "slices": 238,
+          "cpu_ms": 343.926
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "RegionSampling",
+          "slices": 328,
+          "cpu_ms": 251.299
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "app",
+          "slices": 535,
+          "cpu_ms": 229.586
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "TimerDispatch",
+          "slices": 386,
+          "cpu_ms": 185.765
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "binder:618_2",
+          "slices": 644,
+          "cpu_ms": 167.047
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "binder:618_1",
+          "slices": 535,
+          "cpu_ms": 157.842
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "RenderEngine",
+          "slices": 125,
+          "cpu_ms": 153.974
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "AudioTrack",
+          "slices": 872,
+          "cpu_ms": 128.163
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "AudioTrack",
+          "slices": 850,
+          "cpu_ms": 121.063
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "Jit thread pool",
+          "slices": 379,
+          "cpu_ms": 118.123
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "binder:20477_5",
+          "slices": 348,
+          "cpu_ms": 110.672
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "HeapTaskDaemon",
+          "slices": 64,
+          "cpu_ms": 103.996
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "BckgrndExec HP",
+          "slices": 400,
+          "cpu_ms": 49.132
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "binder:20477_4",
+          "slices": 155,
+          "cpu_ms": 44.438
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "GPU completion",
+          "slices": 406,
+          "cpu_ms": 40.474
+        }
+      ],
+      "traceLoss": []
+    },
+    {
+      "file": "audit/phase-10C-ui-qualification/evidence/perfetto/performance/phase10c-baseline-commercial-2.perfetto-trace",
+      "sha256": "168f37771a33cf971dda2ae5ed1658689e9f75a6ec7bbe2524cdda0ade41248c",
+      "frames": [
+        {
+          "process": "/system/bin/surfaceflinger",
+          "layer": null,
+          "presentation": "Early Present",
+          "jank": "Prediction Error",
+          "frames": 184,
+          "mean_duration_ms": 8.137,
+          "max_duration_ms": 11.277
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "layer": "TX - com.smvmsoftware.ludoarena.commercial/com.smvmsoftware.ludoarena.MainActivity#2367",
+          "presentation": "Late Present",
+          "jank": "Prediction Error, App Deadline Missed, Buffer Stuffing",
+          "frames": 141,
+          "mean_duration_ms": 66.075,
+          "max_duration_ms": 178.76
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "layer": "TX - com.smvmsoftware.ludoarena.commercial/com.smvmsoftware.ludoarena.MainActivity#2367",
+          "presentation": "Late Present",
+          "jank": "Prediction Error, Buffer Stuffing",
+          "frames": 39,
+          "mean_duration_ms": 54.966,
+          "max_duration_ms": 77.644
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "layer": null,
+          "presentation": "On-time Present",
+          "jank": "None",
+          "frames": 13,
+          "mean_duration_ms": 12.614,
+          "max_duration_ms": 15.21
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "layer": "TX - com.smvmsoftware.ludoarena.commercial/com.smvmsoftware.ludoarena.MainActivity#2367",
+          "presentation": "Late Present",
+          "jank": "App Deadline Missed, Buffer Stuffing",
+          "frames": 13,
+          "mean_duration_ms": 67.36,
+          "max_duration_ms": 84.737
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "layer": null,
+          "presentation": "Late Present",
+          "jank": "SurfaceFlinger CPU Deadline Missed",
+          "frames": 5,
+          "mean_duration_ms": 18.493,
+          "max_duration_ms": 20.651
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "layer": "TX - com.smvmsoftware.ludoarena.commercial/com.smvmsoftware.ludoarena.MainActivity#2367",
+          "presentation": "Late Present",
+          "jank": "SurfaceFlinger CPU Deadline Missed, App Deadline Missed, Buffer Stuffing",
+          "frames": 5,
+          "mean_duration_ms": 59.156,
+          "max_duration_ms": 70.056
+        }
+      ],
+      "scheduling": [
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "RenderThread",
+          "slices": 2137,
+          "cpu_ms": 4987.766
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "VizWebView",
+          "slices": 1366,
+          "cpu_ms": 901.434
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "Jit thread pool",
+          "slices": 591,
+          "cpu_ms": 839.433
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "surfaceflinger",
+          "slices": 943,
+          "cpu_ms": 829.345
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "rena.commercial",
+          "slices": 1086,
+          "cpu_ms": 640.604
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "Chrome_IOThread",
+          "slices": 1047,
+          "cpu_ms": 349.848
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "Chrome_InProcGp",
+          "slices": 201,
+          "cpu_ms": 319.053
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "RegionSampling",
+          "slices": 344,
+          "cpu_ms": 284.157
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "app",
+          "slices": 539,
+          "cpu_ms": 224.313
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "TimerDispatch",
+          "slices": 378,
+          "cpu_ms": 185.941
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "binder:618_3",
+          "slices": 607,
+          "cpu_ms": 166.787
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "RenderEngine",
+          "slices": 123,
+          "cpu_ms": 163.973
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "binder:618_1",
+          "slices": 548,
+          "cpu_ms": 151.329
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "AudioTrack",
+          "slices": 877,
+          "cpu_ms": 130.133
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "binder:20625_1",
+          "slices": 306,
+          "cpu_ms": 85.697
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "binder:20625_3",
+          "slices": 490,
+          "cpu_ms": 78.046
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "BckgrndExec HP",
+          "slices": 399,
+          "cpu_ms": 48.788
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "GPU completion",
+          "slices": 413,
+          "cpu_ms": 41.447
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "AudioTrack",
+          "slices": 270,
+          "cpu_ms": 39.778
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "Chrome_DevTools",
+          "slices": 101,
+          "cpu_ms": 22.937
+        }
+      ],
+      "traceLoss": []
+    },
+    {
+      "file": "audit/phase-10C-ui-qualification/evidence/perfetto/performance/phase10c-baseline-commercial-3.perfetto-trace",
+      "sha256": "4a7c60afaf70680e81edfe2a319c104a15628ebf2a61af1b7d23265aa3026db9",
+      "frames": [
+        {
+          "process": "/system/bin/surfaceflinger",
+          "layer": null,
+          "presentation": "Early Present",
+          "jank": "Prediction Error",
+          "frames": 239,
+          "mean_duration_ms": 7.847,
+          "max_duration_ms": 12.071
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "layer": "TX - com.smvmsoftware.ludoarena.commercial/com.smvmsoftware.ludoarena.MainActivity#2382",
+          "presentation": "Late Present",
+          "jank": "Prediction Error, Buffer Stuffing",
+          "frames": 130,
+          "mean_duration_ms": 44.444,
+          "max_duration_ms": 86.731
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "layer": "TX - com.smvmsoftware.ludoarena.commercial/com.smvmsoftware.ludoarena.MainActivity#2382",
+          "presentation": "Late Present",
+          "jank": "Prediction Error, App Deadline Missed, Buffer Stuffing",
+          "frames": 107,
+          "mean_duration_ms": 54.927,
+          "max_duration_ms": 124.051
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "layer": null,
+          "presentation": "On-time Present",
+          "jank": "None",
+          "frames": 11,
+          "mean_duration_ms": 12.32,
+          "max_duration_ms": 13.583
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "layer": "TX - com.smvmsoftware.ludoarena.commercial/com.smvmsoftware.ludoarena.MainActivity#2382",
+          "presentation": "Late Present",
+          "jank": "App Deadline Missed, Buffer Stuffing",
+          "frames": 9,
+          "mean_duration_ms": 51.579,
+          "max_duration_ms": 62.529
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "layer": null,
+          "presentation": "Late Present",
+          "jank": "SurfaceFlinger CPU Deadline Missed",
+          "frames": 2,
+          "mean_duration_ms": 17.487,
+          "max_duration_ms": 20.212
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "layer": "TX - com.smvmsoftware.ludoarena.commercial/com.smvmsoftware.ludoarena.MainActivity#2382",
+          "presentation": "Late Present",
+          "jank": "Buffer Stuffing",
+          "frames": 2,
+          "mean_duration_ms": 47.613,
+          "max_duration_ms": 55.339
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "layer": "TX - com.smvmsoftware.ludoarena.commercial/com.smvmsoftware.ludoarena.MainActivity#2382",
+          "presentation": "Late Present",
+          "jank": "SurfaceFlinger CPU Deadline Missed, App Deadline Missed, Buffer Stuffing",
+          "frames": 2,
+          "mean_duration_ms": 65.44,
+          "max_duration_ms": 77.911
+        }
+      ],
+      "scheduling": [
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "RenderThread",
+          "slices": 2625,
+          "cpu_ms": 4591.361
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "VizWebView",
+          "slices": 1587,
+          "cpu_ms": 1055.596
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "Jit thread pool",
+          "slices": 817,
+          "cpu_ms": 1037.544
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "surfaceflinger",
+          "slices": 1130,
+          "cpu_ms": 971.49
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "rena.commercial",
+          "slices": 1322,
+          "cpu_ms": 724.916
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "Chrome_IOThread",
+          "slices": 1211,
+          "cpu_ms": 387.339
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "Chrome_InProcGp",
+          "slices": 221,
+          "cpu_ms": 347.697
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "RegionSampling",
+          "slices": 347,
+          "cpu_ms": 244.721
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "app",
+          "slices": 518,
+          "cpu_ms": 218.186
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "TimerDispatch",
+          "slices": 382,
+          "cpu_ms": 183.506
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "binder:618_4",
+          "slices": 665,
+          "cpu_ms": 159.623
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "RenderEngine",
+          "slices": 122,
+          "cpu_ms": 152.173
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "binder:618_1",
+          "slices": 624,
+          "cpu_ms": 151.767
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "AudioTrack",
+          "slices": 868,
+          "cpu_ms": 116.96
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "binder:20776_6",
+          "slices": 330,
+          "cpu_ms": 92.918
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "binder:20776_3",
+          "slices": 258,
+          "cpu_ms": 69.607
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "BckgrndExec HP",
+          "slices": 497,
+          "cpu_ms": 59.456
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "GPU completion",
+          "slices": 528,
+          "cpu_ms": 45.705
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "binder:20776_4",
+          "slices": 101,
+          "cpu_ms": 22.93
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "Chrome_DevTools",
+          "slices": 110,
+          "cpu_ms": 22.815
+        }
+      ],
+      "traceLoss": []
+    },
+    {
+      "file": "audit/phase-10C-ui-qualification/evidence/perfetto/performance/phase10c-baseline-personal-1.perfetto-trace",
+      "sha256": "3eb2e7313f90a9aacb158644a7b3dd2d99cd79f09f801a4ce1fe652e9073d565",
+      "frames": [
+        {
+          "process": "/system/bin/surfaceflinger",
+          "layer": null,
+          "presentation": "Early Present",
+          "jank": "Prediction Error",
+          "frames": 252,
+          "mean_duration_ms": 6.513,
+          "max_duration_ms": 12.03
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "layer": "TX - com.smvmsoftware.ludoarena/com.smvmsoftware.ludoarena.MainActivity#2299",
+          "presentation": "Late Present",
+          "jank": "Prediction Error, Buffer Stuffing",
+          "frames": 145,
+          "mean_duration_ms": 43.164,
+          "max_duration_ms": 67.713
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "layer": "TX - com.smvmsoftware.ludoarena/com.smvmsoftware.ludoarena.MainActivity#2299",
+          "presentation": "Late Present",
+          "jank": "Prediction Error, App Deadline Missed, Buffer Stuffing",
+          "frames": 105,
+          "mean_duration_ms": 54.34,
+          "max_duration_ms": 199.799
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "layer": null,
+          "presentation": "On-time Present",
+          "jank": "None",
+          "frames": 7,
+          "mean_duration_ms": 12.876,
+          "max_duration_ms": 15.948
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "layer": "TX - com.smvmsoftware.ludoarena/com.smvmsoftware.ludoarena.MainActivity#2299",
+          "presentation": "Late Present",
+          "jank": "App Deadline Missed, Buffer Stuffing",
+          "frames": 7,
+          "mean_duration_ms": 60.497,
+          "max_duration_ms": 86.1
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "layer": null,
+          "presentation": "Late Present",
+          "jank": "Prediction Error",
+          "frames": 1,
+          "mean_duration_ms": 14.661,
+          "max_duration_ms": 14.661
+        }
+      ],
+      "scheduling": [
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "RenderThread",
+          "slices": 2753,
+          "cpu_ms": 4406.858
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "VizWebView",
+          "slices": 1662,
+          "cpu_ms": 1023.819
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "surfaceflinger",
+          "slices": 1101,
+          "cpu_ms": 942.546
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "tware.ludoarena",
+          "slices": 1388,
+          "cpu_ms": 710.719
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "Jit thread pool",
+          "slices": 656,
+          "cpu_ms": 597.268
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "Chrome_IOThread",
+          "slices": 1222,
+          "cpu_ms": 390.074
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "Chrome_InProcGp",
+          "slices": 223,
+          "cpu_ms": 323.175
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "RegionSampling",
+          "slices": 287,
+          "cpu_ms": 209.952
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "app",
+          "slices": 489,
+          "cpu_ms": 202.314
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "TimerDispatch",
+          "slices": 366,
+          "cpu_ms": 179.144
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "binder:618_4",
+          "slices": 633,
+          "cpu_ms": 157.418
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "binder:618_2",
+          "slices": 588,
+          "cpu_ms": 142.945
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "RenderEngine",
+          "slices": 121,
+          "cpu_ms": 137.207
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "AudioTrack",
+          "slices": 845,
+          "cpu_ms": 122.361
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "binder:19803_3",
+          "slices": 720,
+          "cpu_ms": 121.546
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "binder:19803_4",
+          "slices": 290,
+          "cpu_ms": 65.963
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "BckgrndExec HP",
+          "slices": 497,
+          "cpu_ms": 59.69
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "GPU completion",
+          "slices": 537,
+          "cpu_ms": 46.757
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "AudioThread",
+          "slices": 111,
+          "cpu_ms": 21.049
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "Chrome_DevTools",
+          "slices": 102,
+          "cpu_ms": 20.708
+        }
+      ],
+      "traceLoss": []
+    },
+    {
+      "file": "audit/phase-10C-ui-qualification/evidence/perfetto/performance/phase10c-baseline-personal-2.perfetto-trace",
+      "sha256": "85207135a8b856ef5334649ded62c74237d960e864aa4dfc1c2fa8e1ff37c3a7",
+      "frames": [
+        {
+          "process": "/system/bin/surfaceflinger",
+          "layer": null,
+          "presentation": "Early Present",
+          "jank": "Prediction Error",
+          "frames": 225,
+          "mean_duration_ms": 7.001,
+          "max_duration_ms": 11.793
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "layer": "TX - com.smvmsoftware.ludoarena/com.smvmsoftware.ludoarena.MainActivity#2312",
+          "presentation": "Late Present",
+          "jank": "Prediction Error, Buffer Stuffing",
+          "frames": 113,
+          "mean_duration_ms": 44.606,
+          "max_duration_ms": 65.408
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "layer": "TX - com.smvmsoftware.ludoarena/com.smvmsoftware.ludoarena.MainActivity#2312",
+          "presentation": "Late Present",
+          "jank": "Prediction Error, App Deadline Missed, Buffer Stuffing",
+          "frames": 110,
+          "mean_duration_ms": 59.72,
+          "max_duration_ms": 159.878
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "layer": null,
+          "presentation": "On-time Present",
+          "jank": "None",
+          "frames": 11,
+          "mean_duration_ms": 12.42,
+          "max_duration_ms": 14.01
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "layer": "TX - com.smvmsoftware.ludoarena/com.smvmsoftware.ludoarena.MainActivity#2312",
+          "presentation": "Late Present",
+          "jank": "App Deadline Missed, Buffer Stuffing",
+          "frames": 7,
+          "mean_duration_ms": 49.048,
+          "max_duration_ms": 54.399
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "layer": "TX - com.smvmsoftware.ludoarena/com.smvmsoftware.ludoarena.MainActivity#2312",
+          "presentation": "Late Present",
+          "jank": "Buffer Stuffing",
+          "frames": 4,
+          "mean_duration_ms": 48.902,
+          "max_duration_ms": 56.103
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "layer": null,
+          "presentation": "Late Present",
+          "jank": "SurfaceFlinger CPU Deadline Missed",
+          "frames": 2,
+          "mean_duration_ms": 16.955,
+          "max_duration_ms": 17.123
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "layer": "TX - com.smvmsoftware.ludoarena/com.smvmsoftware.ludoarena.MainActivity#2312",
+          "presentation": "Late Present",
+          "jank": "SurfaceFlinger CPU Deadline Missed, App Deadline Missed, Buffer Stuffing",
+          "frames": 2,
+          "mean_duration_ms": 56.075,
+          "max_duration_ms": 56.196
+        }
+      ],
+      "scheduling": [
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "RenderThread",
+          "slices": 2580,
+          "cpu_ms": 4546.68
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "Jit thread pool",
+          "slices": 653,
+          "cpu_ms": 1110.111
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "VizWebView",
+          "slices": 1611,
+          "cpu_ms": 1095.609
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "surfaceflinger",
+          "slices": 1061,
+          "cpu_ms": 1000.29
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "tware.ludoarena",
+          "slices": 1299,
+          "cpu_ms": 767.14
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "Chrome_IOThread",
+          "slices": 1304,
+          "cpu_ms": 414.263
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "Chrome_InProcGp",
+          "slices": 251,
+          "cpu_ms": 345.599
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "app",
+          "slices": 534,
+          "cpu_ms": 251.06
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "RegionSampling",
+          "slices": 319,
+          "cpu_ms": 213.818
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "TimerDispatch",
+          "slices": 385,
+          "cpu_ms": 210.781
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "binder:618_4",
+          "slices": 640,
+          "cpu_ms": 187.4
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "binder:618_3",
+          "slices": 589,
+          "cpu_ms": 172.101
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "RenderEngine",
+          "slices": 122,
+          "cpu_ms": 162.829
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "AudioTrack",
+          "slices": 889,
+          "cpu_ms": 135.936
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "binder:19952_4",
+          "slices": 377,
+          "cpu_ms": 102.9
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "binder:19952_3",
+          "slices": 293,
+          "cpu_ms": 74.471
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "BckgrndExec HP",
+          "slices": 476,
+          "cpu_ms": 60.751
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "GPU completion",
+          "slices": 484,
+          "cpu_ms": 56.069
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "binder:19952_5",
+          "slices": 107,
+          "cpu_ms": 30.327
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "Chrome_DevTools",
+          "slices": 115,
+          "cpu_ms": 26.594
+        }
+      ],
+      "traceLoss": []
+    },
+    {
+      "file": "audit/phase-10C-ui-qualification/evidence/perfetto/performance/phase10c-baseline-personal-3.perfetto-trace",
+      "sha256": "7ebc78b790ba03b839798599fe6e00f3d217a861dca40426b0cd2ab44e98cf30",
+      "frames": [
+        {
+          "process": "/system/bin/surfaceflinger",
+          "layer": null,
+          "presentation": "Early Present",
+          "jank": "Prediction Error",
+          "frames": 241,
+          "mean_duration_ms": 6.784,
+          "max_duration_ms": 11.938
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "layer": "TX - com.smvmsoftware.ludoarena/com.smvmsoftware.ludoarena.MainActivity#2325",
+          "presentation": "Late Present",
+          "jank": "Prediction Error, Buffer Stuffing",
+          "frames": 128,
+          "mean_duration_ms": 44.189,
+          "max_duration_ms": 84.605
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "layer": "TX - com.smvmsoftware.ludoarena/com.smvmsoftware.ludoarena.MainActivity#2325",
+          "presentation": "Late Present",
+          "jank": "Prediction Error, App Deadline Missed, Buffer Stuffing",
+          "frames": 111,
+          "mean_duration_ms": 54.318,
+          "max_duration_ms": 131.546
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "layer": null,
+          "presentation": "On-time Present",
+          "jank": "None",
+          "frames": 11,
+          "mean_duration_ms": 12.921,
+          "max_duration_ms": 15.881
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "layer": "TX - com.smvmsoftware.ludoarena/com.smvmsoftware.ludoarena.MainActivity#2325",
+          "presentation": "Late Present",
+          "jank": "App Deadline Missed, Buffer Stuffing",
+          "frames": 6,
+          "mean_duration_ms": 47.37,
+          "max_duration_ms": 58.883
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "layer": "TX - com.smvmsoftware.ludoarena/com.smvmsoftware.ludoarena.MainActivity#2325",
+          "presentation": "Late Present",
+          "jank": "Buffer Stuffing",
+          "frames": 5,
+          "mean_duration_ms": 47.01,
+          "max_duration_ms": 62.866
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "layer": null,
+          "presentation": "Late Present",
+          "jank": "SurfaceFlinger CPU Deadline Missed",
+          "frames": 1,
+          "mean_duration_ms": 17.027,
+          "max_duration_ms": 17.027
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "layer": "TX - com.smvmsoftware.ludoarena/com.smvmsoftware.ludoarena.MainActivity#2325",
+          "presentation": "Late Present",
+          "jank": "SurfaceFlinger CPU Deadline Missed, Buffer Stuffing",
+          "frames": 1,
+          "mean_duration_ms": 40.705,
+          "max_duration_ms": 40.705
+        }
+      ],
+      "scheduling": [
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "RenderThread",
+          "slices": 2665,
+          "cpu_ms": 4649.34
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "VizWebView",
+          "slices": 1684,
+          "cpu_ms": 1054.49
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "surfaceflinger",
+          "slices": 1147,
+          "cpu_ms": 1000.095
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "Jit thread pool",
+          "slices": 680,
+          "cpu_ms": 860.42
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "tware.ludoarena",
+          "slices": 1414,
+          "cpu_ms": 765.562
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "Chrome_IOThread",
+          "slices": 1299,
+          "cpu_ms": 415.462
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "Chrome_InProcGp",
+          "slices": 266,
+          "cpu_ms": 346.273
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "app",
+          "slices": 528,
+          "cpu_ms": 244.295
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "RegionSampling",
+          "slices": 323,
+          "cpu_ms": 204.874
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "binder:618_2",
+          "slices": 729,
+          "cpu_ms": 200.852
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "TimerDispatch",
+          "slices": 386,
+          "cpu_ms": 196.796
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "RenderEngine",
+          "slices": 126,
+          "cpu_ms": 157.279
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "binder:618_3",
+          "slices": 567,
+          "cpu_ms": 155.754
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "AudioTrack",
+          "slices": 862,
+          "cpu_ms": 124.513
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "binder:20100_7",
+          "slices": 297,
+          "cpu_ms": 85.238
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "binder:20100_5",
+          "slices": 290,
+          "cpu_ms": 77.642
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "BckgrndExec HP",
+          "slices": 505,
+          "cpu_ms": 62.042
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "GPU completion",
+          "slices": 514,
+          "cpu_ms": 51.52
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "binder:20100_3",
+          "slices": 367,
+          "cpu_ms": 30.504
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "Chrome_ChildIOT",
+          "slices": 94,
+          "cpu_ms": 21.545
+        }
+      ],
+      "traceLoss": []
+    },
+    {
+      "file": "audit/phase-10C-ui-qualification/evidence/perfetto/performance/phase10c-candidate-commercial-1.perfetto-trace",
+      "sha256": "a6e059d7332945368701eb65b6884406577251eb39f4af7fb917f1d2115e33a6",
+      "frames": [
+        {
+          "process": "/system/bin/surfaceflinger",
+          "layer": null,
+          "presentation": "Early Present",
+          "jank": "Prediction Error",
+          "frames": 199,
+          "mean_duration_ms": 8.342,
+          "max_duration_ms": 12.189
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "layer": "TX - com.smvmsoftware.ludoarena.commercial/com.smvmsoftware.ludoarena.MainActivity#2462",
+          "presentation": "Late Present",
+          "jank": "Prediction Error, App Deadline Missed, Buffer Stuffing",
+          "frames": 124,
+          "mean_duration_ms": 67.279,
+          "max_duration_ms": 201.123
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "layer": "TX - com.smvmsoftware.ludoarena.commercial/com.smvmsoftware.ludoarena.MainActivity#2462",
+          "presentation": "Late Present",
+          "jank": "Prediction Error, Buffer Stuffing",
+          "frames": 73,
+          "mean_duration_ms": 44.81,
+          "max_duration_ms": 59.874
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "layer": null,
+          "presentation": "On-time Present",
+          "jank": "None",
+          "frames": 9,
+          "mean_duration_ms": 12.642,
+          "max_duration_ms": 14.382
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "layer": "TX - com.smvmsoftware.ludoarena.commercial/com.smvmsoftware.ludoarena.MainActivity#2462",
+          "presentation": "Late Present",
+          "jank": "App Deadline Missed, Buffer Stuffing",
+          "frames": 9,
+          "mean_duration_ms": 62.257,
+          "max_duration_ms": 99.708
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "layer": null,
+          "presentation": "Late Present",
+          "jank": "SurfaceFlinger CPU Deadline Missed",
+          "frames": 1,
+          "mean_duration_ms": 17.486,
+          "max_duration_ms": 17.486
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "layer": "TX - com.smvmsoftware.ludoarena.commercial/com.smvmsoftware.ludoarena.MainActivity#2462",
+          "presentation": "Late Present",
+          "jank": "SurfaceFlinger CPU Deadline Missed, Buffer Stuffing",
+          "frames": 1,
+          "mean_duration_ms": 55.763,
+          "max_duration_ms": 55.763
+        }
+      ],
+      "scheduling": [
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "RenderThread",
+          "slices": 2382,
+          "cpu_ms": 4378.765
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "Jit thread pool",
+          "slices": 1191,
+          "cpu_ms": 1649.194
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "VizWebView",
+          "slices": 1432,
+          "cpu_ms": 970.665
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "surfaceflinger",
+          "slices": 935,
+          "cpu_ms": 894.743
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "rena.commercial",
+          "slices": 1183,
+          "cpu_ms": 748.162
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "Chrome_IOThread",
+          "slices": 1056,
+          "cpu_ms": 409.803
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "Chrome_InProcGp",
+          "slices": 303,
+          "cpu_ms": 403.683
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "RegionSampling",
+          "slices": 329,
+          "cpu_ms": 260.748
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "app",
+          "slices": 505,
+          "cpu_ms": 231.651
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "TimerDispatch",
+          "slices": 371,
+          "cpu_ms": 201.595
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "binder:618_5",
+          "slices": 656,
+          "cpu_ms": 186.318
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "binder:618_2",
+          "slices": 554,
+          "cpu_ms": 178.857
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "RenderEngine",
+          "slices": 121,
+          "cpu_ms": 163.385
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "AudioTrack",
+          "slices": 851,
+          "cpu_ms": 139.349
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "AudioTrack",
+          "slices": 848,
+          "cpu_ms": 129.624
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "binder:21823_4",
+          "slices": 367,
+          "cpu_ms": 102.478
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "BckgrndExec HP",
+          "slices": 413,
+          "cpu_ms": 57.888
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "binder:21823_1",
+          "slices": 433,
+          "cpu_ms": 52.904
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "binder:21823_2",
+          "slices": 147,
+          "cpu_ms": 42.599
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "GPU completion",
+          "slices": 414,
+          "cpu_ms": 40.989
+        }
+      ],
+      "traceLoss": []
+    },
+    {
+      "file": "audit/phase-10C-ui-qualification/evidence/perfetto/performance/phase10c-candidate-commercial-2.perfetto-trace",
+      "sha256": "a7d3a25e0b0887e1a7002604ebae6e51c58f7822310cddbf2f0f36639331d99f",
+      "frames": [
+        {
+          "process": "/system/bin/surfaceflinger",
+          "layer": null,
+          "presentation": "Early Present",
+          "jank": "Prediction Error",
+          "frames": 215,
+          "mean_duration_ms": 7.885,
+          "max_duration_ms": 12.09
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "layer": "TX - com.smvmsoftware.ludoarena.commercial/com.smvmsoftware.ludoarena.MainActivity#2477",
+          "presentation": "Late Present",
+          "jank": "Prediction Error, App Deadline Missed, Buffer Stuffing",
+          "frames": 123,
+          "mean_duration_ms": 60.862,
+          "max_duration_ms": 141.373
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "layer": "TX - com.smvmsoftware.ludoarena.commercial/com.smvmsoftware.ludoarena.MainActivity#2477",
+          "presentation": "Late Present",
+          "jank": "Prediction Error, Buffer Stuffing",
+          "frames": 90,
+          "mean_duration_ms": 46.802,
+          "max_duration_ms": 76.622
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "layer": null,
+          "presentation": "On-time Present",
+          "jank": "None",
+          "frames": 11,
+          "mean_duration_ms": 11.575,
+          "max_duration_ms": 14.957
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "layer": "TX - com.smvmsoftware.ludoarena.commercial/com.smvmsoftware.ludoarena.MainActivity#2477",
+          "presentation": "Late Present",
+          "jank": "App Deadline Missed, Buffer Stuffing",
+          "frames": 7,
+          "mean_duration_ms": 52.304,
+          "max_duration_ms": 64.884
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "layer": null,
+          "presentation": "Late Present",
+          "jank": "SurfaceFlinger CPU Deadline Missed",
+          "frames": 4,
+          "mean_duration_ms": 19.211,
+          "max_duration_ms": 22.005
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "layer": "TX - com.smvmsoftware.ludoarena.commercial/com.smvmsoftware.ludoarena.MainActivity#2477",
+          "presentation": "Late Present",
+          "jank": "Buffer Stuffing",
+          "frames": 4,
+          "mean_duration_ms": 50.203,
+          "max_duration_ms": 59.278
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "layer": "TX - com.smvmsoftware.ludoarena.commercial/com.smvmsoftware.ludoarena.MainActivity#2477",
+          "presentation": "Late Present",
+          "jank": "SurfaceFlinger CPU Deadline Missed, App Deadline Missed, Buffer Stuffing",
+          "frames": 3,
+          "mean_duration_ms": 53.888,
+          "max_duration_ms": 56.645
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "layer": "TX - com.smvmsoftware.ludoarena.commercial/com.smvmsoftware.ludoarena.MainActivity#2477",
+          "presentation": "Late Present",
+          "jank": "SurfaceFlinger CPU Deadline Missed, Buffer Stuffing",
+          "frames": 1,
+          "mean_duration_ms": 39.848,
+          "max_duration_ms": 39.848
+        }
+      ],
+      "scheduling": [
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "RenderThread",
+          "slices": 2506,
+          "cpu_ms": 4353.662
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "Jit thread pool",
+          "slices": 906,
+          "cpu_ms": 1328.82
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "VizWebView",
+          "slices": 1474,
+          "cpu_ms": 1008.304
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "surfaceflinger",
+          "slices": 1060,
+          "cpu_ms": 917.654
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "rena.commercial",
+          "slices": 1229,
+          "cpu_ms": 726.764
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "Chrome_IOThread",
+          "slices": 1109,
+          "cpu_ms": 382.737
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "Chrome_InProcGp",
+          "slices": 252,
+          "cpu_ms": 346.64
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "RegionSampling",
+          "slices": 324,
+          "cpu_ms": 236.119
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "app",
+          "slices": 534,
+          "cpu_ms": 231.533
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "binder:618_3",
+          "slices": 769,
+          "cpu_ms": 217.615
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "TimerDispatch",
+          "slices": 376,
+          "cpu_ms": 185.523
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "RenderEngine",
+          "slices": 122,
+          "cpu_ms": 154.403
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "AudioTrack",
+          "slices": 857,
+          "cpu_ms": 127.127
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "binder:618_5",
+          "slices": 400,
+          "cpu_ms": 99.837
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "binder:21965_5",
+          "slices": 339,
+          "cpu_ms": 97.972
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "BckgrndExec HP",
+          "slices": 455,
+          "cpu_ms": 62.477
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "binder:21965_3",
+          "slices": 438,
+          "cpu_ms": 57.104
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "GPU completion",
+          "slices": 503,
+          "cpu_ms": 47.129
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "binder:21965_6",
+          "slices": 120,
+          "cpu_ms": 41.168
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "AudioTrack",
+          "slices": 173,
+          "cpu_ms": 28.976
+        }
+      ],
+      "traceLoss": []
+    },
+    {
+      "file": "audit/phase-10C-ui-qualification/evidence/perfetto/performance/phase10c-candidate-commercial-3.perfetto-trace",
+      "sha256": "47eee8e33f738c7886423b5ae260ed88a4b3cde6ed8f100c59393d327547c85f",
+      "frames": [
+        {
+          "process": "/system/bin/surfaceflinger",
+          "layer": null,
+          "presentation": "Early Present",
+          "jank": "Prediction Error",
+          "frames": 226,
+          "mean_duration_ms": 8.019,
+          "max_duration_ms": 11.99
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "layer": "TX - com.smvmsoftware.ludoarena.commercial/com.smvmsoftware.ludoarena.MainActivity#2492",
+          "presentation": "Late Present",
+          "jank": "Prediction Error, App Deadline Missed, Buffer Stuffing",
+          "frames": 127,
+          "mean_duration_ms": 58.727,
+          "max_duration_ms": 119.379
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "layer": "TX - com.smvmsoftware.ludoarena.commercial/com.smvmsoftware.ludoarena.MainActivity#2492",
+          "presentation": "Late Present",
+          "jank": "Prediction Error, Buffer Stuffing",
+          "frames": 98,
+          "mean_duration_ms": 43.768,
+          "max_duration_ms": 100.972
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "layer": null,
+          "presentation": "On-time Present",
+          "jank": "None",
+          "frames": 7,
+          "mean_duration_ms": 12.192,
+          "max_duration_ms": 14.194
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "layer": "TX - com.smvmsoftware.ludoarena.commercial/com.smvmsoftware.ludoarena.MainActivity#2492",
+          "presentation": "Late Present",
+          "jank": "App Deadline Missed, Buffer Stuffing",
+          "frames": 5,
+          "mean_duration_ms": 59.692,
+          "max_duration_ms": 79.895
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "layer": null,
+          "presentation": "Late Present",
+          "jank": "SurfaceFlinger CPU Deadline Missed",
+          "frames": 2,
+          "mean_duration_ms": 19.442,
+          "max_duration_ms": 21.265
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "layer": "TX - com.smvmsoftware.ludoarena.commercial/com.smvmsoftware.ludoarena.MainActivity#2492",
+          "presentation": "Late Present",
+          "jank": "SurfaceFlinger CPU Deadline Missed, App Deadline Missed, Buffer Stuffing",
+          "frames": 2,
+          "mean_duration_ms": 46.226,
+          "max_duration_ms": 53.511
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "layer": "TX - com.smvmsoftware.ludoarena.commercial/com.smvmsoftware.ludoarena.MainActivity#2492",
+          "presentation": "Late Present",
+          "jank": "App Deadline Missed",
+          "frames": 1,
+          "mean_duration_ms": 27.423,
+          "max_duration_ms": 27.423
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "layer": "TX - com.smvmsoftware.ludoarena.commercial/com.smvmsoftware.ludoarena.MainActivity#2492",
+          "presentation": "Late Present",
+          "jank": "Buffer Stuffing",
+          "frames": 1,
+          "mean_duration_ms": 44.957,
+          "max_duration_ms": 44.957
+        }
+      ],
+      "scheduling": [
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "RenderThread",
+          "slices": 2496,
+          "cpu_ms": 4567.627
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "Jit thread pool",
+          "slices": 826,
+          "cpu_ms": 1175.666
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "VizWebView",
+          "slices": 1578,
+          "cpu_ms": 1062.563
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "surfaceflinger",
+          "slices": 1049,
+          "cpu_ms": 977.965
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "rena.commercial",
+          "slices": 1293,
+          "cpu_ms": 773.381
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "Chrome_IOThread",
+          "slices": 1170,
+          "cpu_ms": 408.343
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "Chrome_InProcGp",
+          "slices": 205,
+          "cpu_ms": 268.729
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "RegionSampling",
+          "slices": 337,
+          "cpu_ms": 255.675
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "app",
+          "slices": 515,
+          "cpu_ms": 242.384
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "binder:618_2",
+          "slices": 779,
+          "cpu_ms": 220.532
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "TimerDispatch",
+          "slices": 376,
+          "cpu_ms": 198.573
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "RenderEngine",
+          "slices": 124,
+          "cpu_ms": 174.433
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "AudioTrack",
+          "slices": 864,
+          "cpu_ms": 130.161
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "binder:618_3",
+          "slices": 299,
+          "cpu_ms": 93.796
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "binder:22111_2",
+          "slices": 570,
+          "cpu_ms": 91.183
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "binder:22111_3",
+          "slices": 224,
+          "cpu_ms": 61.936
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "BckgrndExec HP",
+          "slices": 468,
+          "cpu_ms": 59.739
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "GPU completion",
+          "slices": 488,
+          "cpu_ms": 54.591
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "binder:22111_5",
+          "slices": 216,
+          "cpu_ms": 52.429
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "binder:618_5",
+          "slices": 146,
+          "cpu_ms": 49.599
+        }
+      ],
+      "traceLoss": []
+    },
+    {
+      "file": "audit/phase-10C-ui-qualification/evidence/perfetto/performance/phase10c-candidate-personal-1.perfetto-trace",
+      "sha256": "71c9217ac6995b4d84e7035580921d1083bd6e29b5e42b4b362ec4ab92ca45d1",
+      "frames": [
+        {
+          "process": "/system/bin/surfaceflinger",
+          "layer": null,
+          "presentation": "Early Present",
+          "jank": "Prediction Error",
+          "frames": 183,
+          "mean_duration_ms": 8.4,
+          "max_duration_ms": 12.625
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "layer": "TX - com.smvmsoftware.ludoarena/com.smvmsoftware.ludoarena.MainActivity#2409",
+          "presentation": "Late Present",
+          "jank": "Prediction Error, App Deadline Missed, Buffer Stuffing",
+          "frames": 158,
+          "mean_duration_ms": 67.805,
+          "max_duration_ms": 181.914
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "layer": "TX - com.smvmsoftware.ludoarena/com.smvmsoftware.ludoarena.MainActivity#2409",
+          "presentation": "Late Present",
+          "jank": "Prediction Error, Buffer Stuffing",
+          "frames": 23,
+          "mean_duration_ms": 58.438,
+          "max_duration_ms": 71.836
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "layer": null,
+          "presentation": "On-time Present",
+          "jank": "None",
+          "frames": 8,
+          "mean_duration_ms": 12.308,
+          "max_duration_ms": 15.188
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "layer": "TX - com.smvmsoftware.ludoarena/com.smvmsoftware.ludoarena.MainActivity#2409",
+          "presentation": "Late Present",
+          "jank": "App Deadline Missed, Buffer Stuffing",
+          "frames": 7,
+          "mean_duration_ms": 80.25,
+          "max_duration_ms": 191.05
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "layer": null,
+          "presentation": "Late Present",
+          "jank": "SurfaceFlinger CPU Deadline Missed",
+          "frames": 1,
+          "mean_duration_ms": 22.085,
+          "max_duration_ms": 22.085
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "layer": "TX - com.smvmsoftware.ludoarena/com.smvmsoftware.ludoarena.MainActivity#2409",
+          "presentation": "Late Present",
+          "jank": "Buffer Stuffing",
+          "frames": 1,
+          "mean_duration_ms": 54.658,
+          "max_duration_ms": 54.658
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "layer": "TX - com.smvmsoftware.ludoarena/com.smvmsoftware.ludoarena.MainActivity#2409",
+          "presentation": "Late Present",
+          "jank": "SurfaceFlinger CPU Deadline Missed, App Deadline Missed, Buffer Stuffing",
+          "frames": 1,
+          "mean_duration_ms": 80.045,
+          "max_duration_ms": 80.045
+        }
+      ],
+      "scheduling": [
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "RenderThread",
+          "slices": 2216,
+          "cpu_ms": 4843.809
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "VizWebView",
+          "slices": 1304,
+          "cpu_ms": 843.781
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "surfaceflinger",
+          "slices": 911,
+          "cpu_ms": 828.791
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "tware.ludoarena",
+          "slices": 941,
+          "cpu_ms": 597.557
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "Jit thread pool",
+          "slices": 461,
+          "cpu_ms": 393.968
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "Chrome_InProcGp",
+          "slices": 214,
+          "cpu_ms": 361.213
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "Chrome_IOThread",
+          "slices": 984,
+          "cpu_ms": 323.47
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "RegionSampling",
+          "slices": 355,
+          "cpu_ms": 282.015
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "app",
+          "slices": 530,
+          "cpu_ms": 217.207
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "binder:618_3",
+          "slices": 671,
+          "cpu_ms": 197.599
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "TimerDispatch",
+          "slices": 374,
+          "cpu_ms": 185.809
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "RenderEngine",
+          "slices": 123,
+          "cpu_ms": 179.246
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "binder:618_2",
+          "slices": 476,
+          "cpu_ms": 141.832
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "AudioTrack",
+          "slices": 852,
+          "cpu_ms": 133.357
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "AudioTrack",
+          "slices": 865,
+          "cpu_ms": 119.252
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "binder:21161_1",
+          "slices": 518,
+          "cpu_ms": 86.129
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "binder:21161_4",
+          "slices": 192,
+          "cpu_ms": 57.531
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "BckgrndExec HP",
+          "slices": 383,
+          "cpu_ms": 52.819
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "binder:21161_5",
+          "slices": 187,
+          "cpu_ms": 50.732
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "GPU completion",
+          "slices": 407,
+          "cpu_ms": 43.749
+        }
+      ],
+      "traceLoss": []
+    },
+    {
+      "file": "audit/phase-10C-ui-qualification/evidence/perfetto/performance/phase10c-candidate-personal-2.perfetto-trace",
+      "sha256": "bce7da1a7d9a83da16334d367ddeedc126638fc6c5bea4d03cee35f806385248",
+      "frames": [
+        {
+          "process": "/system/bin/surfaceflinger",
+          "layer": null,
+          "presentation": "Early Present",
+          "jank": "Prediction Error",
+          "frames": 220,
+          "mean_duration_ms": 7.818,
+          "max_duration_ms": 12.498
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "layer": "TX - com.smvmsoftware.ludoarena/com.smvmsoftware.ludoarena.MainActivity#2422",
+          "presentation": "Late Present",
+          "jank": "Prediction Error, App Deadline Missed, Buffer Stuffing",
+          "frames": 111,
+          "mean_duration_ms": 62.359,
+          "max_duration_ms": 145.313
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "layer": "TX - com.smvmsoftware.ludoarena/com.smvmsoftware.ludoarena.MainActivity#2422",
+          "presentation": "Late Present",
+          "jank": "Prediction Error, Buffer Stuffing",
+          "frames": 108,
+          "mean_duration_ms": 42.601,
+          "max_duration_ms": 103.369
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "layer": null,
+          "presentation": "On-time Present",
+          "jank": "None",
+          "frames": 10,
+          "mean_duration_ms": 13.19,
+          "max_duration_ms": 15.61
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "layer": "TX - com.smvmsoftware.ludoarena/com.smvmsoftware.ludoarena.MainActivity#2422",
+          "presentation": "Late Present",
+          "jank": "App Deadline Missed, Buffer Stuffing",
+          "frames": 5,
+          "mean_duration_ms": 62.396,
+          "max_duration_ms": 71.024
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "layer": null,
+          "presentation": "Late Present",
+          "jank": "SurfaceFlinger CPU Deadline Missed",
+          "frames": 4,
+          "mean_duration_ms": 18.098,
+          "max_duration_ms": 19.317
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "layer": "TX - com.smvmsoftware.ludoarena/com.smvmsoftware.ludoarena.MainActivity#2422",
+          "presentation": "Late Present",
+          "jank": "Buffer Stuffing",
+          "frames": 4,
+          "mean_duration_ms": 43.979,
+          "max_duration_ms": 51.763
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "layer": "TX - com.smvmsoftware.ludoarena/com.smvmsoftware.ludoarena.MainActivity#2422",
+          "presentation": "Late Present",
+          "jank": "SurfaceFlinger CPU Deadline Missed, App Deadline Missed, Buffer Stuffing",
+          "frames": 2,
+          "mean_duration_ms": 57.034,
+          "max_duration_ms": 67.036
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "layer": "TX - com.smvmsoftware.ludoarena/com.smvmsoftware.ludoarena.MainActivity#2422",
+          "presentation": "Late Present",
+          "jank": "SurfaceFlinger CPU Deadline Missed, Buffer Stuffing",
+          "frames": 2,
+          "mean_duration_ms": 42.609,
+          "max_duration_ms": 50.63
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "layer": "TX - com.smvmsoftware.ludoarena/com.smvmsoftware.ludoarena.MainActivity#2422",
+          "presentation": "Late Present",
+          "jank": "App Deadline Missed",
+          "frames": 1,
+          "mean_duration_ms": 19.649,
+          "max_duration_ms": 19.649
+        }
+      ],
+      "scheduling": [
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "RenderThread",
+          "slices": 2485,
+          "cpu_ms": 4462.165
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "Jit thread pool",
+          "slices": 948,
+          "cpu_ms": 1492.06
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "VizWebView",
+          "slices": 1521,
+          "cpu_ms": 999.924
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "surfaceflinger",
+          "slices": 1037,
+          "cpu_ms": 917.138
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "tware.ludoarena",
+          "slices": 1358,
+          "cpu_ms": 764.885
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "Chrome_IOThread",
+          "slices": 1172,
+          "cpu_ms": 389.159
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "Chrome_InProcGp",
+          "slices": 270,
+          "cpu_ms": 331.655
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "RegionSampling",
+          "slices": 329,
+          "cpu_ms": 251.593
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "app",
+          "slices": 488,
+          "cpu_ms": 224.503
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "binder:618_2",
+          "slices": 768,
+          "cpu_ms": 220.871
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "TimerDispatch",
+          "slices": 370,
+          "cpu_ms": 177.508
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "RenderEngine",
+          "slices": 124,
+          "cpu_ms": 158.376
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "AudioTrack",
+          "slices": 882,
+          "cpu_ms": 125.793
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "binder:618_5",
+          "slices": 458,
+          "cpu_ms": 117.382
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "binder:21304_3",
+          "slices": 387,
+          "cpu_ms": 109.496
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "binder:21304_1",
+          "slices": 306,
+          "cpu_ms": 81.823
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "GPU completion",
+          "slices": 497,
+          "cpu_ms": 54.917
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "BckgrndExec HP",
+          "slices": 462,
+          "cpu_ms": 53.619
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena.commercial",
+          "thread": "AudioTrack",
+          "slices": 261,
+          "cpu_ms": 42.657
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "Chrome_DevTools",
+          "slices": 137,
+          "cpu_ms": 25.378
+        }
+      ],
+      "traceLoss": []
+    },
+    {
+      "file": "audit/phase-10C-ui-qualification/evidence/perfetto/performance/phase10c-candidate-personal-3.perfetto-trace",
+      "sha256": "4f7e801b6f3bc0884c4de05ba890b2590783131e90c16d8b1b2357dcba1a325a",
+      "frames": [
+        {
+          "process": "/system/bin/surfaceflinger",
+          "layer": null,
+          "presentation": "Early Present",
+          "jank": "Prediction Error",
+          "frames": 225,
+          "mean_duration_ms": 7.71,
+          "max_duration_ms": 11.833
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "layer": "TX - com.smvmsoftware.ludoarena/com.smvmsoftware.ludoarena.MainActivity#2435",
+          "presentation": "Late Present",
+          "jank": "Prediction Error, App Deadline Missed, Buffer Stuffing",
+          "frames": 112,
+          "mean_duration_ms": 54.717,
+          "max_duration_ms": 133.611
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "layer": "TX - com.smvmsoftware.ludoarena/com.smvmsoftware.ludoarena.MainActivity#2435",
+          "presentation": "Late Present",
+          "jank": "Prediction Error, Buffer Stuffing",
+          "frames": 111,
+          "mean_duration_ms": 45.091,
+          "max_duration_ms": 64.073
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "layer": null,
+          "presentation": "On-time Present",
+          "jank": "None",
+          "frames": 15,
+          "mean_duration_ms": 12.877,
+          "max_duration_ms": 16.201
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "layer": "TX - com.smvmsoftware.ludoarena/com.smvmsoftware.ludoarena.MainActivity#2435",
+          "presentation": "Late Present",
+          "jank": "App Deadline Missed, Buffer Stuffing",
+          "frames": 11,
+          "mean_duration_ms": 52.058,
+          "max_duration_ms": 61.388
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "layer": null,
+          "presentation": "Late Present",
+          "jank": "SurfaceFlinger CPU Deadline Missed",
+          "frames": 7,
+          "mean_duration_ms": 18.407,
+          "max_duration_ms": 21.617
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "layer": "TX - com.smvmsoftware.ludoarena/com.smvmsoftware.ludoarena.MainActivity#2435",
+          "presentation": "Late Present",
+          "jank": "SurfaceFlinger CPU Deadline Missed, App Deadline Missed, Buffer Stuffing",
+          "frames": 7,
+          "mean_duration_ms": 49.936,
+          "max_duration_ms": 58.703
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "layer": "TX - com.smvmsoftware.ludoarena/com.smvmsoftware.ludoarena.MainActivity#2435",
+          "presentation": "Late Present",
+          "jank": "Buffer Stuffing",
+          "frames": 4,
+          "mean_duration_ms": 48.178,
+          "max_duration_ms": 59.161
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "layer": null,
+          "presentation": "Late Present",
+          "jank": "Prediction Error",
+          "frames": 1,
+          "mean_duration_ms": 17.119,
+          "max_duration_ms": 17.119
+        }
+      ],
+      "scheduling": [
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "RenderThread",
+          "slices": 2657,
+          "cpu_ms": 4508.273
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "VizWebView",
+          "slices": 1744,
+          "cpu_ms": 1027.96
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "surfaceflinger",
+          "slices": 1097,
+          "cpu_ms": 936.676
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "Jit thread pool",
+          "slices": 847,
+          "cpu_ms": 904.598
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "tware.ludoarena",
+          "slices": 1207,
+          "cpu_ms": 684.468
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "Chrome_IOThread",
+          "slices": 1183,
+          "cpu_ms": 355.367
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "Chrome_InProcGp",
+          "slices": 254,
+          "cpu_ms": 337.421
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "app",
+          "slices": 553,
+          "cpu_ms": 229.048
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "RegionSampling",
+          "slices": 340,
+          "cpu_ms": 225.449
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "binder:618_5",
+          "slices": 831,
+          "cpu_ms": 205.797
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "TimerDispatch",
+          "slices": 387,
+          "cpu_ms": 196.236
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "RenderEngine",
+          "slices": 122,
+          "cpu_ms": 147.484
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "binder:21445_2",
+          "slices": 747,
+          "cpu_ms": 129.807
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "AudioTrack",
+          "slices": 893,
+          "cpu_ms": 113.268
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "binder:618_1",
+          "slices": 429,
+          "cpu_ms": 106.066
+        },
+        {
+          "process": "/system/bin/surfaceflinger",
+          "thread": "BckgrndExec HP",
+          "slices": 491,
+          "cpu_ms": 57.56
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "GPU completion",
+          "slices": 496,
+          "cpu_ms": 48.981
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "binder:21445_1",
+          "slices": 194,
+          "cpu_ms": 46.754
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "binder:21445_5",
+          "slices": 80,
+          "cpu_ms": 22.677
+        },
+        {
+          "process": "com.smvmsoftware.ludoarena",
+          "thread": "Chrome_ChildIOT",
+          "slices": 104,
+          "cpu_ms": 19.639
+        }
+      ],
+      "traceLoss": []
+    }
+  ]
+}

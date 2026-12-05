@@ -1,6 +1,6 @@
 # Regression evidence
 
-The final application suite has no passing receipt yet. The additional tests exercise the native durability boundary, cancellation while fading, the dice tone sequence under three cadences and intermediate motion on all seven player counts. Optimized packages retain both editions, the branded Android resources and the fair-only Commercial payload scan. Type checks, release checks and offline recovery have independent machine-readable evidence.
+307 application tests passed in the final suite. The additional tests exercise the native durability boundary, cancellation while fading, the dice tone sequence under three cadences and intermediate motion on all seven player counts. Optimized packages retain both editions, the branded Android resources and the fair-only Commercial payload scan. Type checks, release checks and offline recovery have independent machine-readable evidence. [Final application test receipt](evidence/unit-final.txt)
 
 | Seats | Matches | Rolls | Moves | Captures |
 | --- | --- | --- | --- | --- |

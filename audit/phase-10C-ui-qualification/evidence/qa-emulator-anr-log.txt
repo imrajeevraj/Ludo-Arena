@@ -1,0 +1,5 @@
+﻿ACTIVITY MANAGER LAST ANR (dumpsys activity lastanr)
+  <no ANR has occurred since boot>
+  Window #6 Window{a018451 u0 Application Not Responding: com.android.systemui}:
+    WindowStateAnimator{3a0a430 Application Not Responding: com.android.systemui}:
+       mAnimationIsEntrance=true      mSurface=Surface(name=Application Not Responding: com.android.systemui#85)/@0xa8cb8a9

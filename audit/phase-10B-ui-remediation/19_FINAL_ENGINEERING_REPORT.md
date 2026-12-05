@@ -13,7 +13,7 @@
 
 The first visible dice press can occur while the native checkpoint is outstanding. The spin and authoritative face continue through the durable commit guard. The tumble cue uses one reproducible sweep. Forward motion retains the engine path including Home entry.
 
-The final application suite has no passing receipt yet. The independent simulation ran 700 completed engine matches. Standalone path receipts cover 168 successful track and Home fixtures. Native checks covered all seven player counts in both orientations on the API 36 test emulator. Manual focus and contrast coverage is incomplete. Speaker synchronization, hardware vibration and TalkBack remain unverified.
+307 application tests passed in the final suite. The independent simulation ran 700 completed engine matches. Standalone path receipts cover 168 successful track and Home fixtures. Native checks covered all seven player counts in both orientations on the API 36 test emulator. Manual focus and contrast coverage is incomplete. Speaker synchronization, hardware vibration and TalkBack remain unverified. [Final application test receipt](evidence/unit-final.txt)
 
 | Platform | Run | Samples | First visual feedback p95 ms | First spin p95 ms | Receipt |
 | --- | --- | --- | --- | --- | --- |

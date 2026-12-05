@@ -9,8 +9,10 @@ import runpy
 import subprocess
 from zipfile import ZipFile
 
-ROOT = Path('dist/phase-10B')
-AUDIT = Path('audit/phase-10B-ui-remediation')
+PHASE = os.environ.get('LUDO_ARTIFACT_PHASE', '10B')
+AUDIT_DIRS = {'10B': 'phase-10B-ui-remediation', '10C': 'phase-10C-ui-qualification'}
+ROOT = Path(f'dist/phase-{PHASE}')
+AUDIT = Path('audit') / AUDIT_DIRS[PHASE]
 SDK = Path(os.environ.get('ANDROID_HOME', Path(os.environ['LOCALAPPDATA']) / 'Android/Sdk'))
 TOOLS = SDK / 'build-tools/36.1.0'
 source_ref = os.environ.get('LUDO_PHASE10B_SOURCE_COMMIT', 'HEAD')
@@ -68,7 +70,7 @@ for edition in ('personal', 'commercial'):
 
 manifest = dict(status='PASS', sourceCommit=SOURCE, verifiedAt=datetime.now(timezone.utc).isoformat(), artifacts=records)
 save(ROOT / 'android/BUILD_MANIFEST.json', manifest)
-save(AUDIT / '17_BUILD_MANIFEST.json', manifest)
+save(AUDIT / ('17_BUILD_MANIFEST.json' if PHASE == '10B' else 'evidence/candidate/build-manifest.json'), manifest)
 (ROOT / 'android/SHA256SUMS.txt').write_text(''.join(
     f"{r['sha256']}  {Path(r['path']).name}\n" for r in records), encoding='ascii')
 print(SOURCE, [(r['edition'], r['bytes']) for r in records])

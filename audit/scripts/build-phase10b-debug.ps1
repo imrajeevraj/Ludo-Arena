@@ -1,6 +1,6 @@
 ﻿param(
     [ValidateSet('personal','commercial')][string]$Edition,
-    [ValidateSet('dist/phase-10B','dist/phase-10B-staged')][string]$ArtifactRoot = 'dist/phase-10B'
+    [ValidateSet('dist/phase-10B','dist/phase-10B-staged','dist/phase-10C')][string]$ArtifactRoot = 'dist/phase-10B'
 )
 
 $ErrorActionPreference = 'Stop'

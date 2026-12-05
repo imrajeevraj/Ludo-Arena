@@ -1,0 +1,7 @@
+{
+  "status": "FAIL",
+  "edition": "personal",
+  "applicationId": "com.smvmsoftware.ludoarena",
+  "error": "Timeout waiting for selector: .home-screen",
+  "elapsedMs": 172863
+}

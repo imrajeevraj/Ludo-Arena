@@ -1,0 +1,1245 @@
+{
+  "status": "PASS",
+  "precacheSha256": "96e01db737d6fde202bf8676404d977a8e52581a5367665140fdeeba986ecfd1",
+  "samples": [
+    {
+      "face": 1,
+      "input": 207.40000000596046,
+      "accepted": 288.7999999821186,
+      "motion": 288.90000000596046,
+      "trusted": true,
+      "audio": [
+        {
+          "at": 281,
+          "pitch": 440,
+          "start": 0
+        },
+        {
+          "at": 551.0999999940395,
+          "pitch": 440,
+          "start": 0.24
+        },
+        {
+          "at": 1215.0999999940395,
+          "pitch": 440,
+          "start": 0.912
+        },
+        {
+          "at": 1449,
+          "pitch": 440,
+          "start": 1.1413333333333333
+        },
+        {
+          "at": 1648.699999988079,
+          "pitch": 440,
+          "start": 1.3413333333333333
+        },
+        {
+          "at": 1756.699999988079,
+          "pitch": 440,
+          "start": 1.4506666666666668
+        }
+      ]
+    },
+    {
+      "face": 2,
+      "input": 204.09999999403954,
+      "accepted": 248.59999999403954,
+      "motion": 248.59999999403954,
+      "trusted": true,
+      "audio": [
+        {
+          "at": 244.90000000596046,
+          "pitch": 440,
+          "start": 0
+        },
+        {
+          "at": 512.3000000119209,
+          "pitch": 440,
+          "start": 0.24
+        },
+        {
+          "at": 1177.5999999940395,
+          "pitch": 440,
+          "start": 0.9013333333333333
+        },
+        {
+          "at": 1392.0999999940395,
+          "pitch": 440,
+          "start": 1.12
+        },
+        {
+          "at": 1598,
+          "pitch": 440,
+          "start": 1.3306666666666667
+        },
+        {
+          "at": 1598.2000000178814,
+          "pitch": 440,
+          "start": 1.3306666666666667
+        },
+        {
+          "at": 1799.9000000059605,
+          "pitch": 440,
+          "start": 1.5306666666666666
+        },
+        {
+          "at": 1914.5999999940395,
+          "pitch": 440,
+          "start": 1.64
+        }
+      ]
+    },
+    {
+      "face": 3,
+      "input": 267.40000000596046,
+      "accepted": 317.80000001192093,
+      "motion": 317.90000000596046,
+      "trusted": true,
+      "audio": [
+        {
+          "at": 312.7000000178814,
+          "pitch": 440,
+          "start": 0
+        },
+        {
+          "at": 579.5,
+          "pitch": 440,
+          "start": 0.24
+        },
+        {
+          "at": 1246.5,
+          "pitch": 440,
+          "start": 0.912
+        },
+        {
+          "at": 1468.4000000059605,
+          "pitch": 440,
+          "start": 1.1306666666666667
+        },
+        {
+          "at": 1668.800000011921,
+          "pitch": 440,
+          "start": 1.3306666666666667
+        },
+        {
+          "at": 1669,
+          "pitch": 440,
+          "start": 1.3306666666666667
+        },
+        {
+          "at": 1875,
+          "pitch": 440,
+          "start": 1.5413333333333334
+        },
+        {
+          "at": 1875.0999999940395,
+          "pitch": 440,
+          "start": 1.5413333333333334
+        },
+        {
+          "at": 2074.7000000178814,
+          "pitch": 440,
+          "start": 1.7413333333333334
+        },
+        {
+          "at": 2190.9000000059605,
+          "pitch": 440,
+          "start": 1.8506666666666667
+        }
+      ]
+    },
+    {
+      "face": 4,
+      "input": 233.2000000178814,
+      "accepted": 294.60000002384186,
+      "motion": 294.60000002384186,
+      "trusted": true,
+      "audio": [
+        {
+          "at": 289.30000001192093,
+          "pitch": 440,
+          "start": 0
+        },
+        {
+          "at": 557.9000000059605,
+          "pitch": 440,
+          "start": 0.24
+        },
+        {
+          "at": 1227.800000011921,
+          "pitch": 440,
+          "start": 0.912
+        },
+        {
+          "at": 1436.300000011921,
+          "pitch": 440,
+          "start": 1.112
+        },
+        {
+          "at": 1642.6000000238419,
+          "pitch": 440,
+          "start": 1.32
+        },
+        {
+          "at": 1642.7000000178814,
+          "pitch": 440,
+          "start": 1.32
+        },
+        {
+          "at": 1842.7000000178814,
+          "pitch": 440,
+          "start": 1.52
+        },
+        {
+          "at": 1842.800000011921,
+          "pitch": 440,
+          "start": 1.52
+        },
+        {
+          "at": 2049.2000000178814,
+          "pitch": 440,
+          "start": 1.7306666666666666
+        },
+        {
+          "at": 2049.300000011921,
+          "pitch": 440,
+          "start": 1.7306666666666666
+        },
+        {
+          "at": 2247.7000000178814,
+          "pitch": 440,
+          "start": 1.9306666666666668
+        },
+        {
+          "at": 2366.5,
+          "pitch": 440,
+          "start": 2.050666666666667
+        }
+      ]
+    },
+    {
+      "face": 5,
+      "input": 224.30000001192093,
+      "accepted": 265.5,
+      "motion": 265.5,
+      "trusted": true,
+      "audio": [
+        {
+          "at": 260,
+          "pitch": 440,
+          "start": 0
+        },
+        {
+          "at": 525.3000000119209,
+          "pitch": 440,
+          "start": 0.24
+        },
+        {
+          "at": 1196.0999999940395,
+          "pitch": 440,
+          "start": 0.912
+        },
+        {
+          "at": 1407.199999988079,
+          "pitch": 440,
+          "start": 1.12
+        },
+        {
+          "at": 1616.199999988079,
+          "pitch": 440,
+          "start": 1.3306666666666667
+        },
+        {
+          "at": 1616.300000011921,
+          "pitch": 440,
+          "start": 1.3306666666666667
+        },
+        {
+          "at": 1812,
+          "pitch": 440,
+          "start": 1.5306666666666666
+        },
+        {
+          "at": 1812.0999999940395,
+          "pitch": 440,
+          "start": 1.5306666666666666
+        },
+        {
+          "at": 2020.5999999940395,
+          "pitch": 440,
+          "start": 1.7306666666666666
+        },
+        {
+          "at": 2020.800000011921,
+          "pitch": 440,
+          "start": 1.7306666666666666
+        },
+        {
+          "at": 2221.199999988079,
+          "pitch": 440,
+          "start": 1.9413333333333334
+        },
+        {
+          "at": 2221.300000011921,
+          "pitch": 440,
+          "start": 1.9413333333333334
+        },
+        {
+          "at": 2421.199999988079,
+          "pitch": 440,
+          "start": 2.1413333333333333
+        },
+        {
+          "at": 2536.199999988079,
+          "pitch": 440,
+          "start": 2.2506666666666666
+        }
+      ]
+    },
+    {
+      "face": 6,
+      "input": 208.5,
+      "accepted": 252.10000002384186,
+      "motion": 252.10000002384186,
+      "trusted": true,
+      "audio": [
+        {
+          "at": 247.5,
+          "pitch": 440,
+          "start": 0
+        },
+        {
+          "at": 518.8000000119209,
+          "pitch": 440,
+          "start": 0.25066666666666665
+        },
+        {
+          "at": 1179.300000011921,
+          "pitch": 440,
+          "start": 0.912
+        },
+        {
+          "at": 1654.4000000059605,
+          "pitch": 440,
+          "start": 1.3813333333333333
+        },
+        {
+          "at": 1850.2000000178814,
+          "pitch": 440,
+          "start": 1.5813333333333333
+        },
+        {
+          "at": 1850.4000000059605,
+          "pitch": 440,
+          "start": 1.5813333333333333
+        },
+        {
+          "at": 2058,
+          "pitch": 440,
+          "start": 1.792
+        },
+        {
+          "at": 2058.2000000178814,
+          "pitch": 440,
+          "start": 1.792
+        },
+        {
+          "at": 2258.7000000178814,
+          "pitch": 440,
+          "start": 1.992
+        },
+        {
+          "at": 2258.800000011921,
+          "pitch": 440,
+          "start": 1.992
+        },
+        {
+          "at": 2465.7000000178814,
+          "pitch": 440,
+          "start": 2.192
+        },
+        {
+          "at": 2465.7000000178814,
+          "pitch": 440,
+          "start": 2.192
+        },
+        {
+          "at": 2663,
+          "pitch": 440,
+          "start": 2.392
+        },
+        {
+          "at": 2663.100000023842,
+          "pitch": 440,
+          "start": 2.392
+        },
+        {
+          "at": 2866.2000000178814,
+          "pitch": 440,
+          "start": 2.6
+        },
+        {
+          "at": 2985.300000011921,
+          "pitch": 440,
+          "start": 2.712
+        },
+        {
+          "at": 2985.300000011921,
+          "pitch": 440,
+          "start": 2.7920000000000003
+        }
+      ]
+    },
+    {
+      "face": 1,
+      "input": 224.80000001192093,
+      "accepted": 273.19999998807907,
+      "motion": 273.19999998807907,
+      "trusted": true,
+      "audio": [
+        {
+          "at": 267.40000000596046,
+          "pitch": 440,
+          "start": 0
+        },
+        {
+          "at": 536.5,
+          "pitch": 440,
+          "start": 0.25066666666666665
+        },
+        {
+          "at": 1199.199999988079,
+          "pitch": 440,
+          "start": 0.912
+        },
+        {
+          "at": 1416.9000000059605,
+          "pitch": 440,
+          "start": 1.1306666666666667
+        },
+        {
+          "at": 1621.9000000059605,
+          "pitch": 440,
+          "start": 1.3306666666666667
+        },
+        {
+          "at": 1738.800000011921,
+          "pitch": 440,
+          "start": 1.4506666666666668
+        }
+      ]
+    },
+    {
+      "face": 2,
+      "input": 212.69999998807907,
+      "accepted": 252.40000000596046,
+      "motion": 252.40000000596046,
+      "trusted": true,
+      "audio": [
+        {
+          "at": 248.7999999821186,
+          "pitch": 440,
+          "start": 0
+        },
+        {
+          "at": 519.0999999940395,
+          "pitch": 440,
+          "start": 0.25066666666666665
+        },
+        {
+          "at": 1185.699999988079,
+          "pitch": 440,
+          "start": 0.92
+        },
+        {
+          "at": 1397,
+          "pitch": 440,
+          "start": 1.1306666666666667
+        },
+        {
+          "at": 1601.5999999940395,
+          "pitch": 440,
+          "start": 1.3306666666666667
+        },
+        {
+          "at": 1601.699999988079,
+          "pitch": 440,
+          "start": 1.3306666666666667
+        },
+        {
+          "at": 1805.5,
+          "pitch": 440,
+          "start": 1.5413333333333334
+        },
+        {
+          "at": 1921.7999999821186,
+          "pitch": 440,
+          "start": 1.6506666666666667
+        }
+      ]
+    },
+    {
+      "face": 3,
+      "input": 233.5,
+      "accepted": 286.5,
+      "motion": 286.5,
+      "trusted": true,
+      "audio": [
+        {
+          "at": 282.2000000178814,
+          "pitch": 440,
+          "start": 0
+        },
+        {
+          "at": 549.5,
+          "pitch": 440,
+          "start": 0.24
+        },
+        {
+          "at": 1221,
+          "pitch": 440,
+          "start": 0.912
+        },
+        {
+          "at": 1428.6000000238419,
+          "pitch": 440,
+          "start": 1.12
+        },
+        {
+          "at": 1636.4000000059605,
+          "pitch": 440,
+          "start": 1.3306666666666667
+        },
+        {
+          "at": 1636.4000000059605,
+          "pitch": 440,
+          "start": 1.3306666666666667
+        },
+        {
+          "at": 1835.300000011921,
+          "pitch": 440,
+          "start": 1.5306666666666666
+        },
+        {
+          "at": 1835.300000011921,
+          "pitch": 440,
+          "start": 1.5306666666666666
+        },
+        {
+          "at": 2041.800000011921,
+          "pitch": 440,
+          "start": 1.7413333333333334
+        },
+        {
+          "at": 2158.800000011921,
+          "pitch": 440,
+          "start": 1.8506666666666667
+        }
+      ]
+    },
+    {
+      "face": 4,
+      "input": 203.30000001192093,
+      "accepted": 245.2000000178814,
+      "motion": 245.2000000178814,
+      "trusted": true,
+      "audio": [
+        {
+          "at": 241.30000001192093,
+          "pitch": 440,
+          "start": 0
+        },
+        {
+          "at": 509.09999999403954,
+          "pitch": 440,
+          "start": 0.24
+        },
+        {
+          "at": 1175.0999999940395,
+          "pitch": 440,
+          "start": 0.912
+        },
+        {
+          "at": 1389.9000000059605,
+          "pitch": 440,
+          "start": 1.12
+        },
+        {
+          "at": 1598.4000000059605,
+          "pitch": 440,
+          "start": 1.3306666666666667
+        },
+        {
+          "at": 1598.5,
+          "pitch": 440,
+          "start": 1.3306666666666667
+        },
+        {
+          "at": 1801.800000011921,
+          "pitch": 440,
+          "start": 1.5306666666666666
+        },
+        {
+          "at": 1801.9000000059605,
+          "pitch": 440,
+          "start": 1.5306666666666666
+        },
+        {
+          "at": 2003.4000000059605,
+          "pitch": 440,
+          "start": 1.7306666666666666
+        },
+        {
+          "at": 2003.4000000059605,
+          "pitch": 440,
+          "start": 1.7306666666666666
+        },
+        {
+          "at": 2204.0999999940395,
+          "pitch": 440,
+          "start": 1.9306666666666668
+        },
+        {
+          "at": 2319.9000000059605,
+          "pitch": 440,
+          "start": 2.050666666666667
+        }
+      ]
+    },
+    {
+      "face": 5,
+      "input": 224.69999998807907,
+      "accepted": 279.59999999403954,
+      "motion": 279.59999999403954,
+      "trusted": true,
+      "audio": [
+        {
+          "at": 273.19999998807907,
+          "pitch": 440,
+          "start": 0
+        },
+        {
+          "at": 545.0999999940395,
+          "pitch": 440,
+          "start": 0.21066666666666667
+        },
+        {
+          "at": 1209.699999988079,
+          "pitch": 440,
+          "start": 0.88
+        },
+        {
+          "at": 1421.0999999940395,
+          "pitch": 440,
+          "start": 1.0906666666666667
+        },
+        {
+          "at": 1624.300000011921,
+          "pitch": 440,
+          "start": 1.2906666666666666
+        },
+        {
+          "at": 1624.300000011921,
+          "pitch": 440,
+          "start": 1.2906666666666666
+        },
+        {
+          "at": 1825.9000000059605,
+          "pitch": 440,
+          "start": 1.4906666666666666
+        },
+        {
+          "at": 1826,
+          "pitch": 440,
+          "start": 1.4906666666666666
+        },
+        {
+          "at": 2033.300000011921,
+          "pitch": 440,
+          "start": 1.7013333333333334
+        },
+        {
+          "at": 2033.300000011921,
+          "pitch": 440,
+          "start": 1.7013333333333334
+        },
+        {
+          "at": 2232.9000000059605,
+          "pitch": 440,
+          "start": 1.9013333333333333
+        },
+        {
+          "at": 2233,
+          "pitch": 440,
+          "start": 1.9013333333333333
+        },
+        {
+          "at": 2438.699999988079,
+          "pitch": 440,
+          "start": 2.112
+        },
+        {
+          "at": 2555.699999988079,
+          "pitch": 440,
+          "start": 2.2213333333333334
+        }
+      ]
+    },
+    {
+      "face": 6,
+      "input": 219.5,
+      "accepted": 267,
+      "motion": 267,
+      "trusted": true,
+      "audio": [
+        {
+          "at": 261.69999998807907,
+          "pitch": 440,
+          "start": 0
+        },
+        {
+          "at": 531,
+          "pitch": 440,
+          "start": 0.25066666666666665
+        },
+        {
+          "at": 1200.0999999940395,
+          "pitch": 440,
+          "start": 0.92
+        },
+        {
+          "at": 1670.5999999940395,
+          "pitch": 440,
+          "start": 1.392
+        },
+        {
+          "at": 1871.9000000059605,
+          "pitch": 440,
+          "start": 1.592
+        },
+        {
+          "at": 1872,
+          "pitch": 440,
+          "start": 1.592
+        },
+        {
+          "at": 2074.4000000059605,
+          "pitch": 440,
+          "start": 1.792
+        },
+        {
+          "at": 2074.4000000059605,
+          "pitch": 440,
+          "start": 1.792
+        },
+        {
+          "at": 2282.199999988079,
+          "pitch": 440,
+          "start": 2
+        },
+        {
+          "at": 2282.4000000059605,
+          "pitch": 440,
+          "start": 2
+        },
+        {
+          "at": 2485.9000000059605,
+          "pitch": 440,
+          "start": 2.2
+        },
+        {
+          "at": 2486,
+          "pitch": 440,
+          "start": 2.2
+        },
+        {
+          "at": 2685.699999988079,
+          "pitch": 440,
+          "start": 2.4
+        },
+        {
+          "at": 2685.800000011921,
+          "pitch": 440,
+          "start": 2.4
+        },
+        {
+          "at": 2891.5999999940395,
+          "pitch": 440,
+          "start": 2.6106666666666665
+        },
+        {
+          "at": 3002,
+          "pitch": 440,
+          "start": 2.72
+        },
+        {
+          "at": 3002.0999999940395,
+          "pitch": 440,
+          "start": 2.8000000000000003
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "launchMs": [
+    189.91760000000022,
+    185.82819999999992
+  ],
+  "surfaces": {
+    "settings": 110.48879999999917,
+    "theme": 74.93149999999878,
+    "saveAndExit": 98.51599999999962,
+    "resume": 124.74959999999919,
+    "replay": 73.84859999999753
+  },
+  "settingsAudit": [
+    {
+      "theme": "light",
+      "focus": [
+        {
+          "label": "Light theme · Change",
+          "insideDialog": true,
+          "visible": true,
+          "outline": "solid",
+          "outlineWidth": "3px",
+          "outlineColor": "rgb(29, 78, 216)"
+        },
+        {
+          "label": "animationSpeed",
+          "insideDialog": true,
+          "visible": true,
+          "outline": "solid",
+          "outlineWidth": "3px",
+          "outlineColor": "rgb(29, 78, 216)"
+        },
+        {
+          "label": "visualQuality",
+          "insideDialog": true,
+          "visible": true,
+          "outline": "solid",
+          "outlineWidth": "3px",
+          "outlineColor": "rgb(29, 78, 216)"
+        },
+        {
+          "label": "On · Change",
+          "insideDialog": true,
+          "visible": true,
+          "outline": "solid",
+          "outlineWidth": "3px",
+          "outlineColor": "rgb(29, 78, 216)"
+        }
+      ],
+      "colors": [
+        {
+          "label": "Game settings",
+          "foreground": [
+            19,
+            30,
+            50
+          ],
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "ratio": 16.67
+        },
+        {
+          "label": "Theme",
+          "foreground": [
+            19,
+            30,
+            50
+          ],
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "ratio": 16.67
+        },
+        {
+          "label": "Animation speed",
+          "foreground": [
+            19,
+            30,
+            50
+          ],
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "ratio": 16.67
+        },
+        {
+          "label": "Animation quality",
+          "foreground": [
+            19,
+            30,
+            50
+          ],
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "ratio": 16.67
+        },
+        {
+          "label": "Mute all",
+          "foreground": [
+            19,
+            30,
+            50
+          ],
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "ratio": 16.67
+        },
+        {
+          "label": "",
+          "foreground": [
+            19,
+            30,
+            50
+          ],
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "ratio": 16.67
+        },
+        {
+          "label": "",
+          "foreground": [
+            19,
+            30,
+            50
+          ],
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "ratio": 16.67
+        },
+        {
+          "label": "",
+          "foreground": [
+            19,
+            30,
+            50
+          ],
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "ratio": 16.67
+        },
+        {
+          "label": "Haptic feedback",
+          "foreground": [
+            19,
+            30,
+            50
+          ],
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "ratio": 16.67
+        },
+        {
+          "label": "",
+          "foreground": [
+            19,
+            30,
+            50
+          ],
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "ratio": 16.67
+        },
+        {
+          "label": "Consecutive sixes",
+          "foreground": [
+            19,
+            30,
+            50
+          ],
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "ratio": 16.67
+        },
+        {
+          "label": "Computer difficulty",
+          "foreground": [
+            19,
+            30,
+            50
+          ],
+          "background": [
+            255,
+            255,
+            255
+          ],
+          "ratio": 16.67
+        }
+      ]
+    },
+    {
+      "theme": "dark",
+      "focus": [
+        {
+          "label": "animationSpeed",
+          "insideDialog": true,
+          "visible": true,
+          "outline": "solid",
+          "outlineWidth": "3px",
+          "outlineColor": "rgb(253, 224, 71)"
+        },
+        {
+          "label": "visualQuality",
+          "insideDialog": true,
+          "visible": true,
+          "outline": "solid",
+          "outlineWidth": "3px",
+          "outlineColor": "rgb(253, 224, 71)"
+        },
+        {
+          "label": "On · Change",
+          "insideDialog": true,
+          "visible": true,
+          "outline": "solid",
+          "outlineWidth": "3px",
+          "outlineColor": "rgb(253, 224, 71)"
+        },
+        {
+          "label": "Master volume percentage",
+          "insideDialog": true,
+          "visible": true,
+          "outline": "solid",
+          "outlineWidth": "3px",
+          "outlineColor": "rgb(253, 224, 71)"
+        }
+      ],
+      "colors": [
+        {
+          "label": "Game settings",
+          "foreground": [
+            237,
+            242,
+            250
+          ],
+          "background": [
+            26,
+            41,
+            67
+          ],
+          "ratio": 12.95
+        },
+        {
+          "label": "Theme",
+          "foreground": [
+            237,
+            242,
+            250
+          ],
+          "background": [
+            26,
+            41,
+            67
+          ],
+          "ratio": 12.95
+        },
+        {
+          "label": "Animation speed",
+          "foreground": [
+            237,
+            242,
+            250
+          ],
+          "background": [
+            26,
+            41,
+            67
+          ],
+          "ratio": 12.95
+        },
+        {
+          "label": "Animation quality",
+          "foreground": [
+            237,
+            242,
+            250
+          ],
+          "background": [
+            26,
+            41,
+            67
+          ],
+          "ratio": 12.95
+        },
+        {
+          "label": "Mute all",
+          "foreground": [
+            237,
+            242,
+            250
+          ],
+          "background": [
+            26,
+            41,
+            67
+          ],
+          "ratio": 12.95
+        },
+        {
+          "label": "",
+          "foreground": [
+            237,
+            242,
+            250
+          ],
+          "background": [
+            26,
+            41,
+            67
+          ],
+          "ratio": 12.95
+        },
+        {
+          "label": "",
+          "foreground": [
+            237,
+            242,
+            250
+          ],
+          "background": [
+            26,
+            41,
+            67
+          ],
+          "ratio": 12.95
+        },
+        {
+          "label": "",
+          "foreground": [
+            237,
+            242,
+            250
+          ],
+          "background": [
+            26,
+            41,
+            67
+          ],
+          "ratio": 12.95
+        },
+        {
+          "label": "Haptic feedback",
+          "foreground": [
+            237,
+            242,
+            250
+          ],
+          "background": [
+            26,
+            41,
+            67
+          ],
+          "ratio": 12.95
+        },
+        {
+          "label": "",
+          "foreground": [
+            237,
+            242,
+            250
+          ],
+          "background": [
+            26,
+            41,
+            67
+          ],
+          "ratio": 12.95
+        },
+        {
+          "label": "Consecutive sixes",
+          "foreground": [
+            237,
+            242,
+            250
+          ],
+          "background": [
+            26,
+            41,
+            67
+          ],
+          "ratio": 12.95
+        },
+        {
+          "label": "Computer difficulty",
+          "foreground": [
+            237,
+            242,
+            250
+          ],
+          "background": [
+            26,
+            41,
+            67
+          ],
+          "ratio": 12.95
+        }
+      ]
+    }
+  ],
+  "playerManagementRows": 4,
+  "gainCaptures": [
+    {
+      "gain": 100,
+      "filename": "audit/phase-10C-ui-qualification/evidence/candidate/pwa-gain-personal-gain-100.webm",
+      "bytes": 22911,
+      "oscillatorStarts": 8
+    },
+    {
+      "gain": 200,
+      "filename": "audit/phase-10C-ui-qualification/evidence/candidate/pwa-gain-personal-gain-200.webm",
+      "bytes": 22904,
+      "oscillatorStarts": 8
+    },
+    {
+      "gain": 250,
+      "filename": "audit/phase-10C-ui-qualification/evidence/candidate/pwa-gain-personal-gain-250.webm",
+      "bytes": 23863,
+      "oscillatorStarts": 8
+    },
+    {
+      "gain": 300,
+      "filename": "audit/phase-10C-ui-qualification/evidence/candidate/pwa-gain-personal-gain-300.webm",
+      "bytes": 23863,
+      "oscillatorStarts": 8
+    },
+    {
+      "gain": 0,
+      "filename": "audit/phase-10C-ui-qualification/evidence/candidate/pwa-gain-personal-gain-0.webm",
+      "bytes": 688,
+      "oscillatorStarts": 0
+    }
+  ]
+}

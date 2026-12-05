@@ -9,6 +9,7 @@ import { prepareTableFinish } from '../../scripts/android/verify-phase07-career.
 
 const [site, output] = process.argv.slice(2);
 const captureGain = process.argv.includes('--capture-gain');
+const auditSurfaces = process.argv.includes('--audit-surfaces');
 const pathArgument = process.argv.indexOf('--paths');
 const pathFixtures = pathArgument === -1 ? null : JSON.parse(readFileSync(process.argv[pathArgument + 1]));
 const root = path.resolve(site);
@@ -34,6 +35,47 @@ const report = {
   errors: []
 };
 let context, cdp, installed;
+async function inspectSettings(app) {
+  const focus = [];
+  for (let i = 0; i < 4; i++) {
+    await app.keyboard.press('Tab');
+    focus.push(await app.evaluate(() => {
+      const element = document.activeElement;
+      const style = getComputedStyle(element);
+      return { label: element.getAttribute('aria-label') || element.getAttribute('name') || element.textContent.trim(),
+        insideDialog: Boolean(element.closest('.settings-modal')), visible: element.matches(':focus-visible'),
+        outline: style.outlineStyle, outlineWidth: style.outlineWidth, outlineColor: style.outlineColor };
+    }));
+  }
+  const colors = await app.locator('.settings-modal').evaluate(dialog => {
+    const rgba = value => /^rgba?\(/.test(value) ? value.match(/[\d.]+/g).map(Number) : null;
+    const luminance = (channels) => channels.slice(0, 3).reduce((total, value, index) => {
+      const s = value / 255;
+      return total + [0.2126, 0.7152, 0.0722][index] * (s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4);
+    }, 0);
+    return [...dialog.querySelectorAll('h2,.setting-row')].map(element => {
+      const foreground = rgba(getComputedStyle(element).color);
+      let background;
+      for (let ancestor = element; ancestor; ancestor = ancestor.parentElement) {
+        const style = getComputedStyle(ancestor);
+        if (style.backgroundImage !== 'none' || style.opacity !== '1') break;
+        const color = rgba(style.backgroundColor);
+        if (!color || color[3] === 0) continue;
+        if (color[3] === undefined || color[3] === 1) background = color;
+        break;
+      }
+      const contrast = foreground && background && (foreground[3] === undefined || foreground[3] === 1)
+        ? [luminance(foreground), luminance(background)].sort((a, b) => b - a) : null;
+      return { label: [...element.childNodes].filter(node => node.nodeType === Node.TEXT_NODE)
+        .map(node => node.textContent.trim()).join(' '), foreground, background,
+        ratio: contrast ? Math.round((contrast[0] + .05) / (contrast[1] + .05) * 100) / 100 : null };
+    });
+  });
+  const theme = await app.locator('.app-shell').evaluate(element => element.classList.contains('dark-theme') ? 'dark' : 'light');
+  await app.screenshot({ path: output.replace(/\.json$/, `-settings-focus-${theme}.png`) });
+  return { theme, focus, colors };
+}
+
 function checkPath(points, frames) {
   let progress = 0;
   for (const [row, col] of frames) {
@@ -272,9 +314,11 @@ try {
     await measure('settings', () => app.getByRole('button', { name: 'Game settings', exact: true }).tap(),
       () => app.getByRole('dialog', { name: 'Game settings' }).waitFor());
     await app.screenshot({ path: output.replace(/\.json$/, '-settings.png') });
+    if (auditSurfaces) report.settingsAudit = [await inspectSettings(app)];
     const dark = await app.locator('.app-shell').evaluate(el => el.classList.contains('dark-theme'));
     await measure('theme', () => app.locator('.settings-modal .setting-row').first().locator('button').tap(),
       () => app.waitForFunction(previous => document.querySelector('.app-shell').classList.contains('dark-theme') !== previous, dark));
+    if (auditSurfaces) report.settingsAudit.push(await inspectSettings(app));
     report.playerManagementRows = await app.locator('[aria-label="Manage match players"] .match-player-row').count();
     assert.equal(report.playerManagementRows, 4);
     await app.locator('.modal-close').tap();

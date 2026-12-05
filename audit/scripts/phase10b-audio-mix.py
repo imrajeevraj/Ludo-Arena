@@ -1,11 +1,12 @@
-"""Decode software recordings from the installed Phase 10B PWA mixer."""
+"""Decode digital recordings from an installed PWA mixer qualification run."""
 import json
 import re
+import sys
 from pathlib import Path
 import av
 import numpy as np
 
-ROOT = Path('audit/phase-10B-ui-remediation/evidence')
+ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path('audit/phase-10B-ui-remediation/evidence')
 rows = []
 for recording in sorted(ROOT.glob('pwa-gain-*-gain-*.webm')):
     gain = int(re.search(r'-(\d+)\.webm$', recording.name).group(1))

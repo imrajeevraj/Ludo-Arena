@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "sourceCommit": "8dfe70307d2ca5a34fa8658caf26c950535a73e9",
+  "verifiedAt": "2026-12-05T11:26:15.835921+00:00",
+  "artifacts": [
+    {
+      "edition": "personal",
+      "applicationId": "com.smvmsoftware.ludoarena",
+      "path": "dist/phase-10C/android/Ludo-Arena-Personal-Refined.apk",
+      "bytes": 4581767,
+      "sha256": "9c46d6fdbaee02c9ed04d0906572591a8cba7bc38738e7c1d9319966d69c238f",
+      "web": "dist/phase-10C/web/personal/browser",
+      "pwa": "dist/phase-10C/pwa/personal/browser",
+      "precacheSha256": "96e01db737d6fde202bf8676404d977a8e52581a5367665140fdeeba986ecfd1",
+      "precacheEntries": 81,
+      "signerSha256": "d396edb73f7ca71049a8feceab77dbbb748347120c4b56539a50185aa491ab77",
+      "debugSigned": true,
+      "alignment16KiB": "PASS"
+    },
+    {
+      "edition": "commercial",
+      "applicationId": "com.smvmsoftware.ludoarena.commercial",
+      "path": "dist/phase-10C/android/Ludo-Arena-Commercial-Refined.apk",
+      "bytes": 4527883,
+      "sha256": "290c10fd0bc7c34b4b00e28224e3ccc120a61b531d5ed3c2ec42f99deba0b598",
+      "web": "dist/phase-10C/web/commercial/browser",
+      "pwa": "dist/phase-10C/pwa/commercial/browser",
+      "precacheSha256": "c44fd911e80fbc27ef22d9eb4772f440bd7b0b8082bdb40c6fb5cad6b60fd0aa",
+      "precacheEntries": 81,
+      "signerSha256": "d396edb73f7ca71049a8feceab77dbbb748347120c4b56539a50185aa491ab77",
+      "debugSigned": true,
+      "alignment16KiB": "PASS",
+      "commercialPolicyScripts": [
+        44,
+        46
+      ]
+    }
+  ]
+}

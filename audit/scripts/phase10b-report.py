@@ -457,8 +457,9 @@ The Android memory samples cover the application process during play. WebView re
 [Authoritative prior gate](../phase-09-r/28_FINAL_PRODUCTION_RELEASE_GATE_MATRIX.md)
 """)
 unit=EVIDENCE/'unit-final.txt'
-unit_text=unit.read_text(encoding='utf-8-sig',errors='replace') if unit.is_file() else ''
-unit_count=re.search(r'Tests\s+(\d+) passed',unit_text)
+unit_raw=unit.read_bytes() if unit.is_file() else b''
+unit_text=unit_raw.decode('utf-16' if unit_raw.startswith((b'\xff\xfe',b'\xfe\xff')) else 'utf-8-sig',errors='replace')
+unit_count=re.search(r'Tests\s+(\d+) passed', re.sub(r'\x1b\[[0-9;]*m', '', unit_text))
 test_summary=f"{unit_count[1]} application tests passed in the final suite." if unit_count else 'The final application suite has no passing receipt yet.'
 engine_receipts = read(EVIDENCE / 'engine-matches.json', [])
 engine_summary = table(['Seats', 'Matches', 'Rolls', 'Moves', 'Captures'],

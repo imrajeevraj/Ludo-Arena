@@ -1,0 +1,12 @@
+{
+  "status": "FAIL",
+  "edition": "commercial",
+  "applicationId": "com.smvmsoftware.ludoarena.commercial",
+  "fromSha256": "92e82e0c12f2c9523d9664c92f1b3c4aac9ec586e6e68c9c9caed657b2d23da0",
+  "toSha256": "290c10fd0bc7c34b4b00e28224e3ccc120a61b531d5ed3c2ec42f99deba0b598",
+  "checkpointPreserved": true,
+  "careerPreserved": true,
+  "nativeForegroundCycles": 200,
+  "error": "Expected persisted state did not arrive",
+  "elapsedMs": 124091
+}

@@ -5,7 +5,7 @@ import path from 'node:path';
 import { setTimeout as pause } from 'node:timers/promises';
 import { createProfileMatch, waitFor } from './verify-phase07-career.mjs';
 
-export async function verifyPhase09Lifecycle({ adb, connectWebViewCdp, PKG, ACTIVITY, CDP_PORT, mode }) {
+export async function verifyPhase09Lifecycle({ adb, adbScreencap, connectWebViewCdp, PKG, ACTIVITY, CDP_PORT, mode }) {
   const edition = PKG.endsWith('.commercial') ? 'commercial' : 'personal';
   const root = process.env.LUDO_QA_EVIDENCE ?? 'audit/phase-09/evidence';
   const directory = path.join(root, 'android');
@@ -109,6 +109,48 @@ export async function verifyPhase09Lifecycle({ adb, connectWebViewCdp, PKG, ACTI
         await client.page.waitForSelector('.radial-field');
         assert.deepEqual(checkpoint().engine, original.engine);
         assert.deepEqual(career(), originalCareer);
+      }
+      if (process.argv.includes('--phase10c-pending-recovery')) {
+        await client.page.evaluate(() => {
+          const draw = crypto.getRandomValues.bind(crypto);
+          crypto.getRandomValues = values => values instanceof Uint32Array && values.length === 1
+            ? values.fill(0xf0000000) : draw(values);
+          const bridge = window.Capacitor;
+          const invoke = bridge.nativePromise;
+          bridge.nativePromise = function (plugin, method, options) {
+            const pending = invoke.apply(this, arguments);
+            if (plugin !== 'DurableCheckpoint' || method !== 'setItem' || options?.key !== 'ludo-arena-save' ||
+                !JSON.parse(options.value).engine.pendingRoll) return pending;
+            return pending.then(() => {
+              window.ludoPendingCheckpointWritten = true;
+              return new Promise(() => {});
+            });
+          };
+        });
+        await client.page.click('button[aria-label^="Roll dice for Arena QA"]:not([disabled])');
+        await waitFor(() => client.page.evaluate(() => window.ludoPendingCheckpointWritten), Boolean);
+        const pending = checkpoint();
+        assert.equal(pending.engine.pendingRoll.dice, 6);
+        assert.equal(pending.engine.stats.totalRolls, 0);
+        assert.equal(await client.page.evaluate(() => document.querySelector('button.dice-3d-stage.is-rolling')
+          ?.getAttribute('aria-label').endsWith('showing 1')), true);
+        const screenshot = path.join(directory, `${edition}-pending-roll-preview.png`);
+        adbScreencap(screenshot);
+        await client.browser.close();
+        client = null;
+        adb(['shell', 'am', 'force-stop', PKG]);
+        client = await start();
+        await client.page.waitForSelector('.move-choice:not([disabled])');
+        const restored = await waitFor(checkpoint, save => save.engine.phase === 'SELECTING_TOKEN' && !save.engine.pendingRoll);
+        assert.equal(restored.engine.dice, 6);
+        assert.equal(restored.sessionId, original.sessionId);
+        assert.equal(restored.engine.stats.totalRolls, original.engine.stats.totalRolls);
+        await client.page.click('.move-choice:not([disabled])');
+        const moved = await waitFor(checkpoint, save => save.engine.stats.totalMoves === 1);
+        assert.equal(moved.engine.stats.totalRolls, 1);
+        assert.equal(moved.engine.players[0].tokens[0], 0);
+        assert.deepEqual(career(), originalCareer);
+        report.pendingRollForceStop = { face: 6, unexposedBeforeAcknowledgment: true, committedRolls: 1, committedMoves: 1, screenshot };
       }
     } else {
       const duration = Number(process.env.LUDO_ANDROID_SOAK_SECONDS ?? 28800);

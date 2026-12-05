@@ -1,0 +1,15 @@
+{
+  "platform": "android",
+  "edition": "personal",
+  "sourceCommit": "b15c7b547a49d8c9b6870643f38b1343ab53aa97",
+  "expectedInteractions": 100,
+  "status": "FAIL",
+  "samples": [],
+  "errors": [
+    "AssertionError [ERR_ASSERTION]: QA WebView DevTools did not connect\n    at open (file:///D:/Ludo/audit/scripts/phase10c-dice-benchmark.mjs:60:12)\n    at async file:///D:/Ludo/audit/scripts/phase10c-dice-benchmark.mjs:164:3"
+  ],
+  "windowChecks": [],
+  "artifactSha256": "0e3ffc285e7515ab48f0ba01541b2770fe8a94f3869be2091cf9a27a645806d2",
+  "androidApi": "36",
+  "elapsedMs": 101304
+}

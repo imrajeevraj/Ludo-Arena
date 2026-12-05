@@ -318,7 +318,7 @@ if (finalProfile) {
 
 if (phase09Native) {
   const { verifyPhase09Lifecycle } = await import('./verify-phase09-lifecycle.mjs');
-  await verifyPhase09Lifecycle({ adb, connectWebViewCdp, PKG, ACTIVITY, CDP_PORT, mode: phase09Native });
+  await verifyPhase09Lifecycle({ adb, adbScreencap, connectWebViewCdp, PKG, ACTIVITY, CDP_PORT, mode: phase09Native });
   process.exit(0);
 }
 

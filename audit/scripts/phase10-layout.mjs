@@ -15,7 +15,7 @@ const server=createServer((req,res)=>{
  res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream'}).end(readFileSync(file));
 });
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
-const browser=await chromium.launch();
+const browser=await chromium.launch({ channel: process.env.LUDO_QA_CHROMIUM_CHANNEL });
 const sizes=[[320,568],[360,640],[360,800],[390,844],[412,915],[600,960],[768,1024],[1024,768],[1280,720],[1366,768],[1920,1080],[2560,1440],[568,320],[844,390],[800,800]];
 const rows=[];
 try{

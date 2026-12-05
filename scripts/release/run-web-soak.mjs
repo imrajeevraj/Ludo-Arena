@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { appendFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import path from 'node:path';
@@ -12,8 +13,12 @@ assert.ok(['personal', 'commercial'].includes(edition));
 assert.ok(['online', 'offline', 'lifecycle'].includes(mode));
 const seconds = Number(durationArg);
 assert.ok(Number.isSafeInteger(seconds) && seconds > 0);
+const limitArgument = process.argv.find(arg => arg.startsWith('--max-seconds='));
+const maxSeconds = limitArgument ? Number(limitArgument.split('=')[1]) : seconds;
+assert.ok(Number.isSafeInteger(maxSeconds) && maxSeconds >= seconds);
 const root = path.resolve(process.env.LUDO_QA_WEB_ROOT ?? 'dist/phase09-web', edition, 'browser');
 assert.ok(existsSync(path.join(root, 'index.html')));
+const precacheSha256 = createHash('sha256').update(readFileSync(path.join(root, 'ngsw.json'))).digest('hex');
 const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
   '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.png': 'image/png' };
 const server = createServer((req, res) => {
@@ -29,7 +34,7 @@ const started = performance.now();
 const totals = { completedMatches: 0, restarts: 0, savedAndResumed: 0, foregrounds: 0, rolls: 0, moves: 0, captures: 0 };
 const log = (status, extra = {}) => appendFileSync(output, JSON.stringify({
   edition, mode, status, requiredMs: 1000 * seconds, elapsedMs: Math.round(performance.now() - started),
-  timestamp: new Date().toISOString(), totals, ...extra
+  maximumMs: 1000 * maxSeconds, precacheSha256, timestamp: new Date().toISOString(), totals, ...extra
 }) + '\n');
 let browser;
 try {
@@ -98,7 +103,8 @@ try {
   while (true) {
     const observedAt = Date.now();
     assert.ok(observedAt - lastObservedAt < 120_000, 'Host observation paused for two minutes');
-    if (performance.now() - started >= 1000 * seconds) break;
+    const elapsedSeconds = (performance.now() - started) / 1000;
+    if (elapsedSeconds >= maxSeconds || (elapsedSeconds >= seconds && totals.completedMatches > 0)) break;
     lastObservedAt = observedAt;
     assert.deepEqual(errors, []);
     const current = await checkpoint();

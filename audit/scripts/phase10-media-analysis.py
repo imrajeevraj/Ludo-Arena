@@ -2,15 +2,16 @@
 from pathlib import Path
 from collections import Counter
 import json, math
+import sys
 import av
 import numpy as np
 
-root=Path('audit/phase-10-ui-refinement/evidence')
+root=Path(sys.argv[1]) if len(sys.argv)>1 else Path('audit/phase-10-ui-refinement/evidence')
 def pct(values,q):
  return round(sorted(values)[math.ceil(len(values)*q)-1],3) if values else None
 def distribution(x):
  return dict(samples=len(x),p50=pct(x,.5),p95=pct(x,.95),p99=pct(x,.99),over50=sum(v>50 for v in x))
-for folder in ('desktop-before','desktop-final','mobile-touch-before','mobile-touch-final'):
+for folder in (sys.argv[2:] or ['desktop-before','desktop-final','mobile-touch-before','mobile-touch-final']):
  path=root/folder
  raw=json.loads((path/'timeline.json').read_text())
  actions={}

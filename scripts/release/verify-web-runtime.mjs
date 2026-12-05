@@ -130,8 +130,14 @@ try {
   assert.equal((await checkpoint()).sessionId, before.sessionId);
   report.checks.offlineColdPageAndCheckpoint = true;
   await context.setOffline(false);
+  await page.waitForFunction(() => navigator.onLine);
   manifest = next;
-  assert.equal(await checkUpdate().catch(() => false), false);
+  // A worker can finish its offline check after the document is back online.
+  // Require an actual interrupted asset request before scoring the recovery fixture.
+  for (let attempt = 0; attempt < 3 && interruptedAssetRequests === 0; attempt++) {
+    if (attempt > 0) await page.waitForTimeout(250);
+    assert.equal(await checkUpdate().catch(() => false), false);
+  }
   assert.ok(interruptedAssetRequests > 0);
   assert.equal(await page.locator('.update-banner').count(), 0);
   assert.equal((await checkpoint()).sessionId, before.sessionId);

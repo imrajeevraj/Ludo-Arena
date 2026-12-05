@@ -1,4 +1,4 @@
-﻿import assert from 'node:assert/strict';
+import assert from 'node:assert/strict';
 import { writeFileSync } from 'node:fs';
 import { GameEngine } from '../../src/app/core/engine/game-engine';
 import { boardTypeForPlayerCount,colorsForBoardType,Player } from '../../src/app/core/models/game.models';
@@ -42,4 +42,4 @@ for(let count=2;count<=8;count++){
  }
  results.push(totals);
 }
-writeFileSync('audit/phase-10-ui-refinement/evidence/engine-matches.json',JSON.stringify(results,null,2));
+writeFileSync(process.argv[2] ?? 'audit/phase-10-ui-refinement/evidence/engine-matches.json',JSON.stringify(results,null,2));

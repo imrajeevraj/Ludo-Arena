@@ -44,7 +44,9 @@ export async function verifyPhase09Lifecycle({ adb, connectWebViewCdp, PKG, ACTI
     }) + '\n');
   }
   try {
-    const from = mode === 'upgrade' ? apk('phase08') : apk('phase09');
+    const from = mode === 'upgrade' && process.env.LUDO_UPGRADE_FROM_DIR
+      ? path.join(process.env.LUDO_UPGRADE_FROM_DIR, edition, 'LudoArena-1.0.0-beta.1-debug.apk')
+      : mode === 'upgrade' ? apk('phase08') : apk('phase09');
     // Preparing a QA fixture may replace a newer debug APK left by an earlier
     // run. The install under test below omits the downgrade flag.
     const prepareInstall = mode === 'upgrade' ? ['install', '-r', '-d', from] : ['install', '-r', from];

@@ -1,4 +1,4 @@
-﻿import assert from 'node:assert/strict';
+import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {mkdirSync,readFileSync,writeFileSync} from 'node:fs';
@@ -19,14 +19,17 @@ try {
  adb('shell','cmd','connectivity','airplane-mode','enable');
  for(const edition of ['personal','commercial']){
   const title=edition[0].toUpperCase()+edition.slice(1);
-  const apk=path.resolve('dist/android/Ludo-Arena-'+title+'-UI-Refined.apk');
+  const apk=process.argv.includes('--phase10b')
+   ? path.resolve('dist/phase-10B/android/Ludo-Arena-'+title+'-Refined.apk')
+   : path.resolve('dist/android/Ludo-Arena-'+title+'-UI-Refined.apk');
   const pkg='com.smvmsoftware.ludoarena'+(edition==='commercial'?'.commercial':'');
   adb('install','-r',apk);
   const installed=adb('shell','pm','path',pkg).replace(/^package:/,'');
   const installedSha256=adb('shell','sha256sum',installed).split(' ')[0];
   assert.equal(installedSha256,createHash('sha256').update(readFileSync(apk)).digest('hex'));
   const port=9492;
-  for(const count of [2,5,7]){
+  const counts=process.argv.includes('--extended') ? [2,7,8] : [2,5,7];
+  for(const count of counts){
    const report={edition,count,installedSha256,visualQuality:'REDUCED_MOTION',offline:true,status:'FAIL',pageErrors:[]};
    const save=()=>JSON.parse(adb('shell','run-as',pkg,'cat','files/ludo-arena-checkpoints/ludo-arena-save.json'));
    const receipt=path.join(output,edition+'-'+count+'.json');

@@ -1,0 +1,79 @@
+[
+  {
+    "count": 2,
+    "board": "classic-square",
+    "games": 100,
+    "rolls": 17256,
+    "moves": 15098,
+    "captures": 275,
+    "home": 596,
+    "forfeits": 0,
+    "releases": 1053
+  },
+  {
+    "count": 3,
+    "board": "classic-square",
+    "games": 100,
+    "rolls": 28522,
+    "moves": 24600,
+    "captures": 723,
+    "home": 912,
+    "forfeits": 25,
+    "releases": 1831
+  },
+  {
+    "count": 4,
+    "board": "classic-square",
+    "games": 100,
+    "rolls": 44057,
+    "moves": 37161,
+    "captures": 1521,
+    "home": 1322,
+    "forfeits": 25,
+    "releases": 3021
+  },
+  {
+    "count": 5,
+    "board": "hexagonal-arena",
+    "games": 100,
+    "rolls": 93800,
+    "moves": 84621,
+    "captures": 3775,
+    "home": 1690,
+    "forfeits": 25,
+    "releases": 5670
+  },
+  {
+    "count": 6,
+    "board": "hexagonal-arena",
+    "games": 100,
+    "rolls": 128932,
+    "moves": 115221,
+    "captures": 6082,
+    "home": 2124,
+    "forfeits": 25,
+    "releases": 8372
+  },
+  {
+    "count": 7,
+    "board": "octagonal-arena",
+    "games": 100,
+    "rolls": 236350,
+    "moves": 218893,
+    "captures": 11598,
+    "home": 2487,
+    "forfeits": 25,
+    "releases": 14286
+  },
+  {
+    "count": 8,
+    "board": "octagonal-arena",
+    "games": 100,
+    "rolls": 315049,
+    "moves": 290365,
+    "captures": 17222,
+    "home": 2889,
+    "forfeits": 25,
+    "releases": 20313
+  }
+]

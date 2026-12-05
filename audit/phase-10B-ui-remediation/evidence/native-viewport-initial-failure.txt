@@ -1,0 +1,31 @@
+node : node:internal/errors:984
+At line:2 char:1630
++ ... 'Continue'; node audit/scripts/phase10-native-ui.mjs --phase10b --lay ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (node:internal/errors:984:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  const err = new Error(message);
+              ^
+
+Error: Command failed: <Android SDK>\platform-tools\adb.exe -s emulator-5554 shell wm size 
+reset
+    at genericNodeError (node:internal/errors:984:15)
+    at wrappedFn (node:internal/errors:538:14)
+    at checkExecSyncError (node:child_process:891:11)
+    at execFileSync (node:child_process:927:15)
+    at adb (file:///D:/Ludo/audit/scripts/phase10-native-ui.mjs:12:22)
+    at file:///D:/Ludo/audit/scripts/phase10-native-ui.mjs:151:4 {
+  status: 224,
+  signal: null,
+  output: [
+    null,
+    'cmd: Failure calling service window: Broken pipe (32)\r\n',
+    ''
+  ],
+  pid: 17716,
+  stdout: 'cmd: Failure calling service window: Broken pipe (32)\r\n',
+  stderr: ''
+}
+
+Node.js v20.20.0

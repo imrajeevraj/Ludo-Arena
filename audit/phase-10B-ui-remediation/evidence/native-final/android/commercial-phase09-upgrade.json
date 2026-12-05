@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "edition": "commercial",
+  "applicationId": "com.smvmsoftware.ludoarena.commercial",
+  "fromSha256": "84b6befedead357e3a63870602b63327e21d5b6b28b3f08932c0745d616766f4",
+  "toSha256": "92e82e0c12f2c9523d9664c92f1b3c4aac9ec586e6e68c9c9caed657b2d23da0",
+  "checkpointPreserved": true,
+  "careerPreserved": true,
+  "nativeForegroundCycles": 200,
+  "elapsedMs": 128205
+}

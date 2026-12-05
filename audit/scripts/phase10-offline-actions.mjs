@@ -10,6 +10,8 @@ import {waitForPrecache} from '../../scripts/release/wait-for-precache.mjs';
 const [site,output]=process.argv.slice(2),root=path.resolve(site);
 const native=process.argv.includes('--native');
 const diagnose=process.argv.includes('--diagnostics');
+const probeInput=process.argv.includes('--probe-input');
+const facesOnly=process.argv.includes('--faces-only');
 const pkg='com.smvmsoftware.ludoarena'+(site.toLowerCase().includes('commercial')?'.commercial':'');
 const serial=process.env.ANDROID_SERIAL||'emulator-5554';
 const adbPath=path.join(process.env.ANDROID_HOME||path.join(process.env.LOCALAPPDATA,'Android','Sdk'),'platform-tools','adb.exe');
@@ -64,7 +66,9 @@ try{
  if(!native)await context.setOffline(true);
  if(native)for(let i=0;i<40&&!checkpoint();i++)await delay(250);
  const seed=native?checkpoint():await page.evaluate(()=>JSON.parse(localStorage.getItem('ludo-arena-save')));
- for(const [i,name] of ['face1','face2','face3','face4','face5','face6','single','multiple','home','invalid','stack','winner','reduced'].entries()){
+ const cases=['face1','face2','face3','face4','face5','face6'];
+ if(!facesOnly)cases.push('single','multiple','home','invalid','stack','winner','reduced');
+ for(const [i,name] of cases.entries()){
   const face=i<6?i+1:['single','multiple'].includes(name)?5:name==='invalid'?6:name==='stack'?3:1;
   const save=structuredClone(seed);save.revision+=100*(i+1);
   const [a,b,c]=save.engine.players;
@@ -86,10 +90,22 @@ try{
   if(session)await session.send('Performance.enable');
   const metrics=async()=>session?Object.fromEntries((await session.send('Performance.getMetrics')).metrics.map(m=>[m.name,m.value])):null;
   const before=await metrics();
-  await page.evaluate(face=>{
+  await page.evaluate(({face,probeInput})=>{
    const source=crypto.getRandomValues.bind(crypto);
    crypto.getRandomValues=arr=>arr instanceof Uint32Array&&arr.length===1?arr.fill(Math.floor((face-.5)*0x100000000/6)):source(arr);
    const q=window.observation={frames:[],stages:[],tones:[],haptics:[],numbers:[],home:0,start:null,first:null};
+   const control=document.querySelector('button.dice-3d-stage:enabled');
+   const lift=control?.querySelector('.dice-lift-wrapper');
+   const cube=control?.querySelector('.dice-cube');
+   const initialLift=lift?.style.transform;
+   const initialRotation=cube?.style.transform;
+   if(probeInput){
+    q.input={trusted:false,firstPress:null,firstSpin:null};
+    control.addEventListener('click', event=>{
+     q.start=performance.now();
+     q.input.trusted=event.isTrusted;
+    },{capture:true,once:true});
+   }
    const oscStart=OscillatorNode.prototype.start, set=AudioParam.prototype.setValueAtTime, freq=new WeakMap();
    AudioParam.prototype.setValueAtTime=function(v,...args){freq.set(this,v);return set.call(this,v,...args)};
    OscillatorNode.prototype.start=function(...args){q.tones.push({at:performance.now(),freq:freq.get(this.frequency)});return oscStart.apply(this,args)};
@@ -108,6 +124,10 @@ try{
     const kind=dice?'dice':hop?'forward':document.querySelector('.captured-traveler')?'reverse':'idle';
     if(q.start!==null&&kind!=='idle'&&prev)q.frames.push(t-prev);
     if(q.start!==null&&dice&&q.first===null)q.first=performance.now();
+    if(q.input?.trusted && q.start!==null){
+     if(q.input.firstPress===null && lift?.style.transform!==initialLift)q.input.firstPress=performance.now();
+     if(q.input.firstSpin===null && cube?.style.transform!==initialRotation)q.input.firstSpin=performance.now();
+    }
     if(stage!==kind){q.stages.push(kind);stage=kind;}
     if(hop){
      q.numbers.push(hop.textContent.trim());
@@ -117,8 +137,9 @@ try{
     for(const e of document.querySelectorAll('.home-celebration-anchor'))if(!homes.has(e)){q.home++;homes.add(e);}
     prev=t;requestAnimationFrame(frame);
    }requestAnimationFrame(frame);
-  },face);
-  await button.evaluate(el=>{window.observation.start=performance.now();el.click();el.click();});
+  },{face,probeInput});
+  if(probeInput) await button.click();
+  else await button.evaluate(el=>{window.observation.start=performance.now();el.click();el.click();});
   let choices=[];
   if(face===6&&name!=='invalid'||name==='stack'){
    await page.locator('.move-choice').first().waitFor();

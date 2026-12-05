@@ -46,7 +46,8 @@ async function installObserver(page, controlledFace, observeFeedback = false, ob
     let previous;
     const report = window.ludoProfileQA = {
       stages: Object.fromEntries([...Object.keys(selectors), 'window'].map(key => [key, newStage()])),
-      pendingSchedulerCallbacks: 0, face: null, animationFailures: [], audio: [], haptics: [], homeCelebrations: []
+      pendingSchedulerCallbacks: 0, face: null, animationFailures: [], audio: [], haptics: [], homeCelebrations: [],
+      checkpoints: [], input: { roll: null, firstPress: null, firstSpin: null, selection: null }
     };
     const pending = new Set();
     const longTaskObserver = observeLongTasks && typeof PerformanceObserver === 'function' &&
@@ -114,13 +115,34 @@ async function installObserver(page, controlledFace, observeFeedback = false, ob
     observer.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
     report.stages.window.start = performance.now();
     active.add('window');
-    let sampler;
+    let sampler, rollLift, rollCube, priorLift, priorSpin;
+    function recordInput(event) {
+      if (!event.isTrusted || !(event.target instanceof Element)) return;
+      const dice = event.target.closest('.dice-3d-stage:not(:disabled)');
+      if (dice && report.input.roll === null) {
+        report.input.roll = performance.now();
+        rollLift = dice.querySelector('.dice-lift-wrapper');
+        rollCube = dice.querySelector('.dice-cube');
+        priorLift = rollLift?.style.transform;
+        priorSpin = rollCube?.style.transform;
+      }
+      if (event.target.closest('.move-choice:not(:disabled)') && report.input.selection === null) {
+        report.input.selection = performance.now();
+      }
+    }
+    if (feedback) document.addEventListener('click', recordInput, true);
     function sample(timestamp) {
       if (previous !== undefined) {
         for (const key of active) {
           const stage = report.stages[key];
           if (stage.intervals.length < 1000) stage.intervals.push(timestamp - previous);
         }
+      }
+      if (rollLift && report.input.firstPress === null && rollLift.style.transform !== priorLift) {
+        report.input.firstPress = performance.now();
+      }
+      if (rollCube && report.input.firstSpin === null && rollCube.style.transform !== priorSpin) {
+        report.input.firstSpin = performance.now();
       }
       previous = timestamp;
       sampler = frame(sample);
@@ -150,13 +172,22 @@ async function installObserver(page, controlledFace, observeFeedback = false, ob
     const nativePromise = bridge?.nativePromise;
     if (nativePromise) {
       bridge.nativePromise = function (plugin, method, options) {
-        if (plugin === 'Haptics') report.haptics.push({ ms: performance.now(), method, options });
-        return nativePromise.apply(this, arguments);
+        const now = performance.now();
+        if (plugin === 'Haptics') report.haptics.push({ ms: now, method, options });
+        const result = nativePromise.apply(this, arguments);
+        if (plugin === 'DurableCheckpoint' && method === 'setItem' && options?.key === 'ludo-arena-save') {
+          result.then(
+            () => report.checkpoints.push({ startMs: now, durationMs: performance.now() - now, completed: true }),
+            () => report.checkpoints.push({ startMs: now, durationMs: performance.now() - now, completed: false })
+          );
+        }
+        return result;
       };
     }
     window.ludoProfileCleanup = () => {
       observer.disconnect();
       longTaskObserver?.disconnect();
+      if (feedback) document.removeEventListener('click', recordInput, true);
       cancel(sampler);
       window.requestAnimationFrame = frame;
       window.cancelAnimationFrame = cancel;
@@ -178,6 +209,7 @@ export async function profileNativeGameplay({ adb, adbScreencap, connectWebViewC
   const observeFeedback = process.argv.includes('--feedback');
   const measureBrowserWork = process.argv.includes('--diagnostics');
   const systemTrace = process.argv.includes('--phase09r-system-trace');
+  const repeatForward = process.argv.includes('--repeat-forward');
   const cpuTrace = process.argv.includes('--phase09-render-trace');
   const shadowProbe = process.argv.find(arg => arg.startsWith('--phase09r-static-shadows='))
     ?.split('=')[1];
@@ -295,9 +327,10 @@ export async function profileNativeGameplay({ adb, adbScreencap, connectWebViewC
     assert.deepEqual(observed.animationFailures, []);
     if (speed !== 'reduced') assert.equal(observed.face, face);
     const measurements = Object.fromEntries(Object.entries(observed.stages)
-      .filter(([, stage]) => stage.start !== null).map(([key, stage]) => [key, summarize(stage, focusedTrace)]));
+      .filter(([, stage]) => stage.start !== null).map(([key, stage]) => [key, summarize(stage, focusedTrace || repeatForward)]));
     const feedback = observeFeedback ? {
       audio: observed.audio, haptics: observed.haptics, homeCelebrations: observed.homeCelebrations,
+      checkpoints: observed.checkpoints, input: observed.input,
       stageBoundariesMs: Object.fromEntries(Object.entries(observed.stages)
         .filter(([, stage]) => stage.start !== null).map(([key, stage]) => [key, [stage.start, stage.end]]))
     } : undefined;
@@ -362,7 +395,7 @@ export async function profileNativeGameplay({ adb, adbScreencap, connectWebViewC
       assert.equal(idle.pendingSchedulerCallbacks, 0);
       report.results.push({ count, name: 'idle-board', idleSchedulerCallbacks: idle.pendingSchedulerCallbacks,
         stages: { window: summarize(idle.stages.window) } });
-      if (focusedTrace) {
+      if (focusedTrace || repeatForward) {
         for (let iteration = 0; iteration < 3; iteration++) {
           await measure(base, count, 'six-step', 'relaxed', 6, [12, -1, -1, -1],
             ['dice', 'forward'], save => assert.equal(save.engine.players[0].tokens[0], 18));

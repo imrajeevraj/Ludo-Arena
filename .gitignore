@@ -63,3 +63,6 @@ android/capacitor-cordova-android-plugins/
 
 # Phase 10 gameplay videos and uncompressed software audio captures are local QA evidence.
 /audit/phase-10-ui-refinement/evidence/**/*.webm
+
+# Long Phase 10B gameplay captures stay with the local verification workspace.
+/audit/phase-10B-ui-remediation/evidence/*-trace/page*.webm

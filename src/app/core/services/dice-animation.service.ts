@@ -54,6 +54,8 @@ export const DEFAULT_DICE_TIMING: DiceTimingProfile = {
   settleMs: 115
 };
 
+const PRESS_START_SCALE = 0.96;
+
 @Injectable({ providedIn: 'root' })
 export class DiceAnimationService {
   private readonly scheduler: AnimationScheduler;
@@ -110,6 +112,12 @@ export class DiceAnimationService {
 
   getFaceForPlayer(playerId: number): number {
     return this.faceByPlayer()[playerId] ?? 1;
+  }
+
+  /** Acknowledge a locked roll without exposing the result while its save is pending. */
+  prepareRoll(playerId: number): void {
+    const face = this.getFaceForPlayer(playerId);
+    this.publishFace(playerId, face, 'PRESSING', PRESS_START_SCALE);
   }
 
   getRotationForPlayer(playerId: number): Dice3DRotation {
@@ -256,7 +264,7 @@ export class DiceAnimationService {
     const spinZ = spinDirectionZ + targetBaseRot.z;
 
     const cycleFaces = [1, 2, 3, 4, 5, 6].filter(f => f !== storedResult);
-    let lastTumbleTick = 0;
+    let tumbleStarted = false;
     let settleAudioPlayed = false;
 
     const emitFrame = (
@@ -298,7 +306,7 @@ export class DiceAnimationService {
             durationMs: timing.pressMs,
             onUpdate: t => {
               const e = easeInCubic(t);
-              emitFrame('PRESSING', 0.02 * e, 1 - 0.09 * e, 2.5 * e, 0, startFace);
+              emitFrame('PRESSING', 0.02 * e, lerp(PRESS_START_SCALE, 0.91, e), 2.5 * e, 0, startFace);
             }
           },
           {
@@ -324,9 +332,8 @@ export class DiceAnimationService {
             onUpdate: t => {
               const decel = 1 - Math.pow(1 - t, 2.2);
               const idx = Math.floor(t * cycleFaces.length * 1.6) % cycleFaces.length;
-              const tickBucket = Math.floor(t * 3);
-              if (tickBucket > lastTumbleTick) {
-                lastTumbleTick = tickBucket;
+              if (!tumbleStarted && t < 1) {
+                tumbleStarted = true;
                 this.safePlay(audio, 'dice-tumble');
               }
               emitFrame(
@@ -410,13 +417,17 @@ export class DiceAnimationService {
   private commitSettledFace(playerId: number, finalResult: number, targetBaseRot: Dice3DRotation): void {
     this.faceByPlayer.update(prev => ({ ...prev, [playerId]: finalResult }));
     this.rotationByPlayer.update(prev => ({ ...prev, [playerId]: { ...targetBaseRot } }));
+    this.publishFace(playerId, finalResult, 'IDLE', 1);
+  }
+
+  private publishFace(playerId: number, face: number, stage: DiceRollStage, scale: number): void {
     this.snapshot.set({
       playerId,
-      stage: 'IDLE',
-      targetValue: finalResult,
-      visibleValue: finalResult,
-      rotation: { ...targetBaseRot },
-      scale: 1,
+      stage,
+      targetValue: face,
+      visibleValue: face,
+      rotation: { ...DICE_FACE_ROTATIONS[face] },
+      scale,
       liftPx: 0,
       shadowScale: 1,
       shadowBlurPx: 4,

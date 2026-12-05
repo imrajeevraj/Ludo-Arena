@@ -115,6 +115,7 @@ import { TokenHighlightComponent } from './token-highlight.component';
 
     .token-marker.state-jumping,
     .token-marker.state-landing,
+    .token-marker.state-entering_home,
     .token-marker.state-captured {
       transition: none;
       will-change: transform;

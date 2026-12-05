@@ -45,6 +45,39 @@ export const SOUND_GAIN_MULTIPLIERS: Readonly<Record<GameSound, number>> = Objec
   'ui-tap': 2.0
 });
 
+type SoundTone = readonly [
+  startHz: number, endHz: number, seconds: number, shape: OscillatorType, peak: number, delay?: number
+];
+const DICE_ACTIVATION: readonly SoundTone[] = [[340, 520, 0.06, 'triangle', 0.13]];
+const TOKEN_LANDING: readonly SoundTone[] = [[540, 380, 0.055, 'sine', 0.12]];
+const GAME_CUES: Readonly<Record<GameSound, readonly SoundTone[]>> = {
+  roll: DICE_ACTIVATION,
+  'dice-activate': DICE_ACTIVATION,
+  'dice-tumble': [[280, 340, 0.12, 'triangle', 0.095]],
+  'dice-settle': [[220, 140, 0.085, 'triangle', 0.145]],
+  'token-takeoff': [[440, 590, 0.048, 'sine', 0.1]],
+  move: TOKEN_LANDING,
+  'token-land': TOKEN_LANDING,
+  'safe-star': [[784, 1046.5, 0.12, 'sine', 0.125]],
+  'home-entry': [[587.33, 880, 0.11, 'triangle', 0.125]],
+  capture: [[720, 220, 0.18, 'sawtooth', 0.135], [520, 880, 0.14, 'triangle', 0.11, 0.04]],
+  'reverse-capture': [[660, 250, 0.21, 'triangle', 0.12]],
+  'extra-turn': [[659.25, 783.99, 0.095, 'triangle', 0.12], [783.99, 987.77, 0.12, 'triangle', 0.125, 0.08]],
+  'turn-notify': [[523.25, 659.25, 0.09, 'sine', 0.115]],
+  home: [
+    [523.25, 659.25, 0.095, 'triangle', 0.125],
+    [659.25, 783.99, 0.105, 'triangle', 0.13, 0.08],
+    [783.99, 1046.5, 0.17, 'triangle', 0.14, 0.16]
+  ],
+  victory: [
+    [523.25, 523.25, 0.11, 'triangle', 0.13],
+    [659.25, 659.25, 0.11, 'triangle', 0.13, 0.11],
+    [783.99, 783.99, 0.11, 'triangle', 0.135, 0.22],
+    [1046.5, 1046.5, 0.27, 'triangle', 0.145, 0.34]
+  ],
+  'ui-tap': [[620, 780, 0.032, 'sine', 0.105]]
+};
+
 export interface AudioGraphDiagnostics {
   readonly initialized: boolean;
   readonly contextState: AudioContextState | 'uninitialized';
@@ -117,7 +150,7 @@ export class GameAudioService {
   private musicBusGain: GainNode | null = null;
   private sfxCompressor: DynamicsCompressorNode | null = null;
   private activeVoices = 0;
-  private readonly activeOscillators = new Set<OscillatorNode>();
+  private readonly activeOscillators = new Map<OscillatorNode, { gain: GainNode; start: number; releasing: boolean }>();
   private readonly lastPlayedAtMs = new Map<GameSound, number>();
   private suppressionDepth = 0;
   private backgrounded = false;
@@ -243,7 +276,7 @@ export class GameAudioService {
 
   suspendForBackground(): void {
     this.backgrounded = true;
-    this.cancelActiveSounds();
+    this.cancelActiveSounds(true);
     if (this.context && this.context.state === 'running') {
       try {
         void Promise.resolve(this.context.suspend()).catch(() => undefined);
@@ -264,16 +297,27 @@ export class GameAudioService {
     }
   }
 
-  cancelActiveSounds(): void {
-    for (const osc of [...this.activeOscillators]) {
+  cancelActiveSounds(immediate = false): void {
+    const now = this.context?.currentTime ?? 0;
+    for (const [osc, voice] of this.activeOscillators) {
+      if (!immediate && voice.releasing) continue;
       try {
-        osc.stop();
-        osc.disconnect();
+        const volume = voice.gain.gain;
+        if (!immediate && voice.start <= now && typeof volume.cancelAndHoldAtTime === 'function') {
+          volume.cancelAndHoldAtTime(now);
+          volume.linearRampToValueAtTime(0, now + 0.01);
+          osc.stop(now + 0.01);
+          voice.releasing = true;
+          continue;
+        } else {
+          osc.stop();
+          osc.disconnect();
+        }
       } catch {
         // Already stopped
       }
+      this.activeOscillators.delete(osc);
     }
-    this.activeOscillators.clear();
     this.activeVoices = 0;
   }
 
@@ -317,58 +361,8 @@ export class GameAudioService {
       this.playedCount++;
       this.lastEventSound = sound;
 
-      switch (sound) {
-        case 'roll':
-        case 'dice-activate':
-          this.playTone(ctx, now, 340, 520, 0.06, 'triangle', 0.13 * ratio);
-          break;
-        case 'dice-tumble':
-          this.playTone(ctx, now, 280, 340, 0.036, 'triangle', 0.095 * ratio);
-          break;
-        case 'dice-settle':
-          this.playTone(ctx, now, 220, 140, 0.085, 'triangle', 0.145 * ratio);
-          break;
-        case 'token-takeoff':
-          this.playTone(ctx, now, 440, 590, 0.048, 'sine', 0.1 * ratio);
-          break;
-        case 'move':
-        case 'token-land':
-          this.playTone(ctx, now, 540, 380, 0.055, 'sine', 0.12 * ratio);
-          break;
-        case 'safe-star':
-          this.playTone(ctx, now, 784, 1046.5, 0.12, 'sine', 0.125 * ratio);
-          break;
-        case 'home-entry':
-          this.playTone(ctx, now, 587.33, 880, 0.11, 'triangle', 0.125 * ratio);
-          break;
-        case 'capture':
-          this.playTone(ctx, now, 720, 220, 0.18, 'sawtooth', 0.135 * ratio);
-          this.playTone(ctx, now + 0.04, 520, 880, 0.14, 'triangle', 0.11 * ratio);
-          break;
-        case 'reverse-capture':
-          this.playTone(ctx, now, 660, 250, 0.21, 'triangle', 0.12 * ratio);
-          break;
-        case 'extra-turn':
-          this.playTone(ctx, now, 659.25, 783.99, 0.095, 'triangle', 0.12 * ratio);
-          this.playTone(ctx, now + 0.08, 783.99, 987.77, 0.12, 'triangle', 0.125 * ratio);
-          break;
-        case 'turn-notify':
-          this.playTone(ctx, now, 523.25, 659.25, 0.09, 'sine', 0.115 * ratio);
-          break;
-        case 'home':
-          this.playTone(ctx, now, 523.25, 659.25, 0.095, 'triangle', 0.125 * ratio);
-          this.playTone(ctx, now + 0.08, 659.25, 783.99, 0.105, 'triangle', 0.13 * ratio);
-          this.playTone(ctx, now + 0.16, 783.99, 1046.5, 0.17, 'triangle', 0.14 * ratio);
-          break;
-        case 'victory':
-          this.playTone(ctx, now, 523.25, 523.25, 0.11, 'triangle', 0.13 * ratio);
-          this.playTone(ctx, now + 0.11, 659.25, 659.25, 0.11, 'triangle', 0.13 * ratio);
-          this.playTone(ctx, now + 0.22, 783.99, 783.99, 0.11, 'triangle', 0.135 * ratio);
-          this.playTone(ctx, now + 0.34, 1046.5, 1046.5, 0.27, 'triangle', 0.145 * ratio);
-          break;
-        case 'ui-tap':
-          this.playTone(ctx, now, 620, 780, 0.032, 'sine', 0.105 * ratio);
-          break;
+      for (const [startHz, endHz, seconds, shape, peak, delay = 0] of GAME_CUES[sound]) {
+        this.playTone(ctx, now + delay, startHz, endHz, seconds, shape, peak * ratio);
       }
     } catch {
       console.warn('Game sound could not be played.');
@@ -461,9 +455,10 @@ export class GameAudioService {
     gain.connect(this.sfxBusGain ?? ctx.destination);
 
     this.activeVoices++;
-    this.activeOscillators.add(osc);
+    const voice = { gain, start: startTime, releasing: false };
+    this.activeOscillators.set(osc, voice);
     osc.onended = () => {
-      if (this.activeOscillators.delete(osc)) {
+      if (this.activeOscillators.delete(osc) && !voice.releasing) {
         this.activeVoices = Math.max(0, this.activeVoices - 1);
       }
       try {

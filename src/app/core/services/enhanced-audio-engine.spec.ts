@@ -26,6 +26,8 @@ class MockAudioParam {
     this.value = value;
     this.events.push({ type: 'ramp', value, time });
   });
+  cancelAndHoldAtTime = vi.fn();
+  linearRampToValueAtTime = vi.fn();
 }
 
 class MockGainNode {
@@ -114,6 +116,28 @@ describe('Enhanced Web Audio Engine & Persistent Audio Settings', () => {
     localStorage.clear();
     TestBed.resetTestingModule();
     (globalThis as { AudioContext?: unknown }).AudioContext = originalAudioContext;
+  });
+
+  it('fades a sounding voice on restart, drops future notes, and suspends without residual voices', () => {
+    const audio = new GameAudioService();
+    audio.hapticsEnabled = false;
+    audio.play('victory');
+    const ctx = RichMockAudioContext.lastInstance!;
+    const [first, ...future] = ctx.oscillators;
+    const firstVoiceGain = ctx.gains[3].gain;
+    audio.cancelActiveSounds();
+
+    expect(firstVoiceGain.cancelAndHoldAtTime).toHaveBeenCalledWith(ctx.currentTime);
+    expect(firstVoiceGain.linearRampToValueAtTime).toHaveBeenCalledWith(0, ctx.currentTime + 0.01);
+    expect(first.stop).toHaveBeenLastCalledWith(ctx.currentTime + 0.01);
+    for (const note of future) expect(note.stop).toHaveBeenLastCalledWith();
+    expect(audio.activeVoiceCount()).toBe(0);
+
+    audio.play('dice-tumble');
+    audio.suspendForBackground();
+    expect(first.stop).toHaveBeenLastCalledWith();
+    expect(ctx.oscillators.at(-1)?.stop).toHaveBeenLastCalledWith();
+    expect(audio.activeVoiceCount()).toBe(0);
   });
 
   it('routes gameplay SFX through a GainNode (>1.0) and DynamicsCompressorNode limiter while keeping music independent', () => {

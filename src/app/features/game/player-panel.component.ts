@@ -91,17 +91,18 @@ import { TurnIndicatorComponent } from './turn-indicator.component';
             [class.dice-ready]="canRoll()"
             [class.dice-disabled]="!canRoll() && !isPlayerDiceAnimating()"
             [class.dice-rolling]="isPlayerDiceAnimating()">
+            @let frame = activeDice();
             <app-dice-3d
-              [value]="effectiveDiceValue()"
+              [value]="frame?.visibleValue ?? diceValue()"
               [label]="'Roll dice for ' + player().name"
               [disabled]="!canRoll()"
               [rolling]="isPlayerDiceAnimating()"
-              [rotation]="effectiveRotation()"
-              [scale]="effectiveScale()"
-              [liftPx]="effectiveLiftPx()"
-              [shadowScale]="effectiveShadowScale()"
-              [shadowBlurPx]="effectiveShadowBlurPx()"
-              [shadowOpacity]="effectiveShadowOpacity()"
+              [rotation]="frame?.rotation ?? settledRotation()"
+              [scale]="frame?.scale ?? 1"
+              [liftPx]="frame?.liftPx ?? 0"
+              [shadowScale]="frame?.shadowScale ?? 1"
+              [shadowBlurPx]="frame?.shadowBlurPx ?? 4"
+              [shadowOpacity]="frame?.shadowOpacity ?? 0.35"
               (roll)="roll.emit(player().id)" />
           </div>
         }
@@ -201,49 +202,14 @@ export class PlayerPanelComponent implements OnDestroy {
     return isBot ? 'THINKING...' : 'YOUR TURN';
   });
 
-  readonly isPlayerDiceAnimating = computed(() => {
+  readonly activeDice = computed(() => {
     const snap = this.diceAnim.snapshot();
-    return this.rolling() || (snap.playerId === this.player().id && snap.stage !== 'IDLE');
+    return snap.playerId === this.player().id && snap.stage !== 'IDLE' ? snap : null;
   });
 
-  readonly effectiveDiceValue = computed(() => {
-    const snap = this.diceAnim.snapshot();
-    if (snap.playerId === this.player().id && snap.stage !== 'IDLE') {
-      return snap.visibleValue;
-    }
-    return this.diceValue();
+  readonly settledRotation = computed<Dice3DRotation | null>(() => {
+    return this.diceAnim.rotationByPlayer()[this.player().id] ?? null;
   });
 
-  readonly effectiveRotation = computed<Dice3DRotation>(() => {
-    const snap = this.diceAnim.snapshot();
-    if (snap.playerId === this.player().id && snap.stage !== 'IDLE') {
-      return snap.rotation;
-    }
-    return this.diceAnim.getRotationForPlayer(this.player().id);
-  });
-
-  readonly effectiveScale = computed(() => {
-    const snap = this.diceAnim.snapshot();
-    return snap.playerId === this.player().id && snap.stage !== 'IDLE' ? snap.scale : 1;
-  });
-
-  readonly effectiveLiftPx = computed(() => {
-    const snap = this.diceAnim.snapshot();
-    return snap.playerId === this.player().id && snap.stage !== 'IDLE' ? snap.liftPx : 0;
-  });
-
-  readonly effectiveShadowScale = computed(() => {
-    const snap = this.diceAnim.snapshot();
-    return snap.playerId === this.player().id && snap.stage !== 'IDLE' ? snap.shadowScale : 1;
-  });
-
-  readonly effectiveShadowBlurPx = computed(() => {
-    const snap = this.diceAnim.snapshot();
-    return snap.playerId === this.player().id && snap.stage !== 'IDLE' ? snap.shadowBlurPx : 4;
-  });
-
-  readonly effectiveShadowOpacity = computed(() => {
-    const snap = this.diceAnim.snapshot();
-    return snap.playerId === this.player().id && snap.stage !== 'IDLE' ? snap.shadowOpacity : 0.35;
-  });
+  readonly isPlayerDiceAnimating = computed(() => this.rolling() || this.activeDice() !== null);
 }

@@ -1123,6 +1123,8 @@ export class App implements OnInit, OnDestroy {
     this.rolling = true;
     this.engine.phase = 'ROLLING';
     this.announcement = `${activePlayer.name} is rolling...`;
+    const reducedMotion = this.isReducedMotion();
+    if (!reducedMotion) this.diceAnimation.prepareRoll(playerIdAtStart);
 
     const result = (this.engine.boardId === 'classic-square' ? this.diceService.roll(activePlayer.color)
       : this.diceService.roll(activePlayer.color, undefined, this.engine.boardId)) as ValidDiceValue;
@@ -1151,7 +1153,7 @@ export class App implements OnInit, OnDestroy {
         activePlayer.id,
         result,
         this.audio,
-        this.isReducedMotion()
+        reducedMotion || document.hidden || !this.androidLifecycle.isActive()
       );
     } catch (error) {
       if (

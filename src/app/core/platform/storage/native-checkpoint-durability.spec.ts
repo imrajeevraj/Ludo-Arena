@@ -70,6 +70,8 @@ describe('P06.3 §3 — Authoritative Pending-Roll Checkpoint Durability on Andr
     // Force authoritative roll = 6
     app1.diceService.setRandomSource(() => 0.99);
     const rollPromise = app1.rollDice();
+    expect(app1.diceAnimation.snapshot()).toMatchObject({ stage: 'PRESSING', visibleValue: 1 });
+    expect(JSON.parse(nativeDisk.get(SAVE_STORAGE_KEY)!).engine.pendingRoll).toBeFalsy();
 
     // Allow native pendingRoll flush (2ms) while dice rAF clock is frozen at t=0ms!
     await new Promise(resolve => setTimeout(resolve, 12));

@@ -3,7 +3,8 @@ import { ManualFrameClock } from '../animation/animation-clock';
 import { AnimationQualityService } from '../animation/animation-quality.service';
 import { AnimationScheduler } from '../animation/animation-scheduler';
 import { GameEngine } from '../engine/game-engine';
-import { HEXAGONAL_ARENA_BOARD, pointToOverlayCoord } from '../engine/board-definitions';
+import { HEXAGONAL_ARENA_BOARD, pointToOverlayCoord, radialCell } from '../engine/board-definitions';
+import { boardTypeForPlayerCount, colorsForBoardType, VALID_DICE_FACES } from '../models/game.models';
 import {
   getPlayerYardSlotDisplayCoord,
   isDisplayCenterCell,
@@ -15,6 +16,44 @@ import { TokenAnimationService } from './token-animation.service';
 import { VisualEffectsService } from './visual-effects.service';
 
 describe('P04.4 & P04.5 — Token Path Movement, Multi-Capture Return & Tracked Visual Effects', () => {
+  it.each([2, 3, 4, 5, 6, 7, 8])('follows every intermediate cell and exact finish at %d seats', async seats => {
+    const board = boardTypeForPlayerCount(seats);
+    const engine = new GameEngine(3, true, 'traditional-v2', board);
+    engine.start(colorsForBoardType(board).slice(0, seats).map((color, index) => ({
+      id: index + 1, color, name: color, type: 'human', tokens: [-1, -1, -1, -1], finished: 0, captured: 0
+    })), board);
+    const color = engine.currentPlayer.color;
+    const display = ([row, col]: [number, number]) => board === 'classic-square'
+      ? toDisplayCoord(color, row, col)
+      : pointToOverlayCoord(radialCell(engine.boardDefinition, row, col)!.point);
+    const clock = new ManualFrameClock(0);
+    const animation = new TokenAnimationService(new AnimationScheduler(clock));
+    for (const face of VALID_DICE_FACES) {
+      for (const from of [3, engine.route.homeStart - 1, engine.route.finish - face]) {
+        const path = engine.getStepCoordinates(color, from, face).map(display);
+        const start = display(engine.getCoordinate(color, from)!);
+        const move = animation.animateTokenHops({
+          playerId: 1, tokenIndex: 0, color, isHomeRelease: false,
+          startDisplayCoord: start, stepDisplayCoords: path
+        });
+        while (clock.pendingCount()) {
+          clock.advance(1000 / 60);
+          const motion = animation.activeMotion();
+          if (!motion || motion.phase === 'SETTLING') continue;
+          const [row, col] = motion.stepIndex === 0 ? start : path[motion.stepIndex - 1];
+          const [targetRow, targetCol] = path[motion.stepIndex];
+          const cross = (motion.displayRow - row) * (targetCol - col) -
+            (motion.displayCol - col) * (targetRow - row);
+          expect(Math.abs(cross)).toBeLessThan(1e-8);
+        }
+        await move;
+        expect(path).toHaveLength(face);
+        expect(path.at(-1)).toEqual(display(engine.getCoordinate(color, from + face)!));
+        expect(animation.visitedDisplaySteps()).toEqual(path);
+      }
+    }
+  });
+
   it.each([false, true])('centers the radial Home effect on its fractional cell with reduced motion %s', async reducedMotion => {
     const clock = new ManualFrameClock(0);
     const scheduler = new AnimationScheduler(clock);

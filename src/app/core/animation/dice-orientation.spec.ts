@@ -6,6 +6,26 @@ import { getFrontFacingDieFace } from './easing';
 import { DICE_FACE_ROTATIONS, DiceAnimationService } from '../services/dice-animation.service';
 
 describe('P04.3 — 3D Dice Animation Engine (All 36 Face Transitions, Stages & Recovery)', () => {
+  it.each([16, 83, 130])('emits one rolling sweep and impact at a %d ms frame cadence', async frameMs => {
+    const clock = new ManualFrameClock(0);
+    const dice = new DiceAnimationService(new AnimationScheduler(clock));
+    const sounds: string[] = [];
+    const audio = { play: (sound: string) => sounds.push(sound) } as never;
+    dice.setInitialFaces([[1, 3]]);
+    dice.prepareRoll(1);
+    expect(dice.snapshot()).toMatchObject({
+      stage: 'PRESSING', visibleValue: 3, rotation: DICE_FACE_ROTATIONS[3]
+    });
+    expect(dice.snapshot().scale).toBeLessThan(1);
+
+    const playing = dice.animateRoll(1, 6, audio);
+    while (clock.pendingCount()) clock.advance(frameMs);
+
+    expect(await playing).toBe(6);
+    expect(sounds).toEqual(['dice-activate', 'dice-tumble', 'dice-settle']);
+    expect(getFrontFacingDieFace(dice.getRotationForPlayer(1)).face).toBe(6);
+  });
+
   it('settles accurately on the authoritative target face across all 36 (6x6) starting-to-target face transitions (< 0.01 deg error)', async () => {
     const clock = new ManualFrameClock(0);
     const scheduler = new AnimationScheduler(clock);

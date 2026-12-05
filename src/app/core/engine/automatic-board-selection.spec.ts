@@ -254,82 +254,79 @@ describe('Home UI Simplification, 15 Game Configurations & Saved-Match Compatibi
     }
   });
 
-  it('validates all 21 supported game configurations (3 modes × 7 player counts 2–8) end-to-end', async () => {
+  it.each<SetupEntryMode>(['offline', 'friends', 'computer'])('validates every supported board in %s mode end-to-end', async mode => {
     const fixture = TestBed.createComponent(App);
     const app = fixture.componentInstance;
     fixture.detectChanges();
     const host = fixture.nativeElement as HTMLElement;
+    const enter = {
+      offline: () => app.setup(0),
+      friends: () => app.setupFriendsPassAndPlay(),
+      computer: () => app.setupVsComputer()
+    }[mode];
 
-    const entryActions: { mode: SetupEntryMode; enter: () => void }[] = [
-      { mode: 'offline', enter: () => app.setup(0) },
-      { mode: 'friends', enter: () => app.setupFriendsPassAndPlay() },
-      { mode: 'computer', enter: () => app.setupVsComputer() }
-    ];
+    for (const count of SUPPORTED_PLAYER_COUNTS) {
+      localStorage.clear();
+      app.backHome();
+      enter();
+      app.setPlayerCount(count);
+      fixture.detectChanges();
 
-    for (const { mode, enter } of entryActions) {
-      for (const count of SUPPORTED_PLAYER_COUNTS) {
-        localStorage.clear();
-        app.backHome();
-        enter();
-        app.setPlayerCount(count);
-        fixture.detectChanges();
+      expect(app.screen).toBe('setup');
+      expect(app.playerCount).toBe(count);
+      expect(app.setupColors).toHaveLength(count);
+      expect(new Set(app.setupColors).size).toBe(count);
+      expect(host.querySelectorAll('.player-row')).toHaveLength(count);
 
-        expect(app.screen).toBe('setup');
-        expect(app.playerCount).toBe(count);
-        expect(app.setupColors).toHaveLength(count);
-        expect(new Set(app.setupColors).size).toBe(count);
-        expect(host.querySelectorAll('.player-row')).toHaveLength(count);
+      if (mode === 'friends') {
+        expect(app.humanSeatCount).toBe(count);
+        expect(app.computerSeatCount).toBe(0);
+      } else if (mode === 'computer') {
+        expect(app.humanSeatCount).toBe(1);
+        expect(app.computerSeatCount).toBe(count - 1);
+        expect(app.types[0]).toBe('human');
+        expect(app.types.slice(1, count).every(t => t === 'computer')).toBe(true);
+      } else {
+        // Verify Play Offline supports custom human + computer mix at every player count
+        app.onPlayerTypeChange(count - 1, 'computer');
+        expect(app.humanSeatCount).toBe(count - 1);
+        expect(app.computerSeatCount).toBe(1);
+      }
 
-        if (mode === 'friends') {
-          expect(app.humanSeatCount).toBe(count);
-          expect(app.computerSeatCount).toBe(0);
-        } else if (mode === 'computer') {
-          expect(app.humanSeatCount).toBe(1);
-          expect(app.computerSeatCount).toBe(count - 1);
-          expect(app.types[0]).toBe('human');
-          expect(app.types.slice(1, count).every(t => t === 'computer')).toBe(true);
-        } else {
-          // Verify Play Offline supports custom human + computer mix at every player count
-          app.onPlayerTypeChange(count - 1, 'computer');
-          expect(app.humanSeatCount).toBe(count - 1);
-          expect(app.computerSeatCount).toBe(1);
-        }
+      const expectedBoard = resolveAutomaticBoard(count);
+      expect(app.resolvedBoard.boardId).toBe(expectedBoard.boardId);
 
-        const expectedBoard = resolveAutomaticBoard(count);
-        expect(app.resolvedBoard.boardId).toBe(expectedBoard.boardId);
+      app.startGame();
+      app.turnManager.cancelBotSchedule();
+      fixture.detectChanges();
 
-        app.startGame();
-        app.turnManager.cancelBotSchedule();
-        fixture.detectChanges();
+      expect(app.screen).toBe('game');
+      expect(app.engine.boardId).toBe(expectedBoard.boardId);
+      expect(app.engine.boardVersion).toBe(expectedBoard.boardVersion);
+      expect(app.engine.players).toHaveLength(count);
+      for (const player of app.engine.players) {
+        expect(player.tokens).toEqual([-1, -1, -1, -1]);
+        expect(expectedBoard.availableColors).toContain(player.color);
+      }
 
-        expect(app.screen).toBe('game');
-        expect(app.engine.boardId).toBe(expectedBoard.boardId);
-        expect(app.engine.boardVersion).toBe(expectedBoard.boardVersion);
-        expect(app.engine.players).toHaveLength(count);
-        for (const player of app.engine.players) {
-          expect(player.tokens).toEqual([-1, -1, -1, -1]);
-          expect(expectedBoard.availableColors).toContain(player.color);
-        }
-
-        if (count <= 4) {
-          expect(host.querySelector('app-ludo-board')).not.toBeNull();
-          expect(host.querySelector('app-radial-board')).toBeNull();
-          expect(host.querySelectorAll('.quadrant-inactive')).toHaveLength(4 - count);
-        } else {
-          await vi.waitFor(
-            () => {
-              fixture.detectChanges();
-              expect(host.querySelector('app-radial-board')).not.toBeNull();
-            },
-            { timeout: 3000, interval: 25 }
-          );
-          expect(host.querySelector('app-ludo-board')).toBeNull();
-          expect(host.querySelectorAll('app-radial-board app-player-panel')).toHaveLength(count);
-          expect(host.querySelectorAll('app-radial-board .radial-token')).toHaveLength(count * 4);
-          expect(host.querySelectorAll('app-radial-board .seat-inactive')).toHaveLength(
-            expectedBoard.inactiveSeats
-          );
-        }
+      if (count <= 4) {
+        expect(host.querySelector('app-ludo-board')).not.toBeNull();
+        expect(host.querySelector('app-radial-board')).toBeNull();
+        expect(host.querySelectorAll('.quadrant-inactive')).toHaveLength(4 - count);
+      } else {
+        await vi.waitFor(
+          () => {
+            fixture.detectChanges();
+            expect(host.querySelector('app-radial-board')).not.toBeNull();
+          },
+          { timeout: 3000, interval: 25 }
+        );
+        expect(host.querySelector('app-ludo-board')).toBeNull();
+        expect(host.querySelectorAll('app-radial-board app-player-panel')).toHaveLength(count);
+        expect(host.querySelectorAll('app-radial-board .radial-token')).toHaveLength(count * 4);
+        expect(host.querySelectorAll('app-radial-board .seat-inactive')).toHaveLength(
+          expectedBoard.inactiveSeats
+        );
       }
     }
   });

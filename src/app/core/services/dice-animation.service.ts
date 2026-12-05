@@ -55,6 +55,7 @@ export const DEFAULT_DICE_TIMING: DiceTimingProfile = {
 };
 
 const PRESS_START_SCALE = 0.96;
+const PRESS_START_TWIST = 5;
 
 @Injectable({ providedIn: 'root' })
 export class DiceAnimationService {
@@ -114,10 +115,15 @@ export class DiceAnimationService {
     return this.faceByPlayer()[playerId] ?? 1;
   }
 
-  /** Acknowledge a locked roll without exposing the result while its save is pending. */
+  /** A result-independent twist that can run while the pending roll is being saved. */
   prepareRoll(playerId: number): void {
     const face = this.getFaceForPlayer(playerId);
-    this.publishFace(playerId, face, 'PRESSING', PRESS_START_SCALE);
+    this.activeHandle = this.scheduler.scheduleTrack({
+      tag: 'dice-preview',
+      durationMs: DEFAULT_DICE_TIMING.pressMs * this.timeScale,
+      onUpdate: progress => this.publishFace(playerId, face, 'PRESSING',
+        lerp(PRESS_START_SCALE, 0.91, progress), PRESS_START_TWIST + 10 * progress)
+    });
   }
 
   getRotationForPlayer(playerId: number): Dice3DRotation {
@@ -226,7 +232,12 @@ export class DiceAnimationService {
     this.rollingLock = true;
     const runId = ++this.activeRunId;
     const startFace = this.getFaceForPlayer(playerId);
-    const startRot = DICE_FACE_ROTATIONS[startFace] ?? DICE_FACE_ROTATIONS[1];
+    const current = this.snapshot();
+    const preview = current.playerId === playerId && current.stage === 'PRESSING' ? current : null;
+    this.activeHandle?.cancel();
+    this.activeHandle = null;
+    const startRot = preview?.rotation ?? DICE_FACE_ROTATIONS[startFace];
+    const startScale = preview?.scale ?? PRESS_START_SCALE;
     const targetBaseRot = DICE_FACE_ROTATIONS[storedResult];
     const effectiveReduced = reducedMotion || (this.quality?.isReducedMotion() ?? false);
     const capturedSpeedSnap = this.speedPolicy?.captureSnapshot(effectiveReduced);
@@ -263,7 +274,6 @@ export class DiceAnimationService {
     const spinY = extraTurnsY + targetBaseRot.y;
     const spinZ = spinDirectionZ + targetBaseRot.z;
 
-    const cycleFaces = [1, 2, 3, 4, 5, 6].filter(f => f !== storedResult);
     let tumbleStarted = false;
     let settleAudioPlayed = false;
 
@@ -272,8 +282,7 @@ export class DiceAnimationService {
       rotProgress: number,
       scale: number,
       liftPx: number,
-      tiltZ: number,
-      visibleValue: number
+      tiltZ: number
     ) => {
       const currentRotation: Dice3DRotation = {
         x: lerp(startRot.x, spinX, rotProgress),
@@ -285,7 +294,7 @@ export class DiceAnimationService {
         playerId,
         stage,
         targetValue: storedResult,
-        visibleValue,
+        visibleValue: startFace,
         rotation: currentRotation,
         scale,
         liftPx,
@@ -306,7 +315,7 @@ export class DiceAnimationService {
             durationMs: timing.pressMs,
             onUpdate: t => {
               const e = easeInCubic(t);
-              emitFrame('PRESSING', 0.02 * e, lerp(PRESS_START_SCALE, 0.91, e), 2.5 * e, 0, startFace);
+              emitFrame('PRESSING', 0.02 * e, lerp(startScale, 0.91, e), 2.5 * e, 0);
             }
           },
           {
@@ -320,8 +329,7 @@ export class DiceAnimationService {
                 0.02 + 0.18 * e,
                 0.91 + 0.49 * e,
                 -22 * e,
-                18 * Math.sin(t * Math.PI),
-                cycleFaces[0]
+                18 * Math.sin(t * Math.PI)
               );
             }
           },
@@ -331,7 +339,6 @@ export class DiceAnimationService {
             durationMs: timing.tumbleMs,
             onUpdate: t => {
               const decel = 1 - Math.pow(1 - t, 2.2);
-              const idx = Math.floor(t * cycleFaces.length * 1.6) % cycleFaces.length;
               if (!tumbleStarted && t < 1) {
                 tumbleStarted = true;
                 this.safePlay(audio, 'dice-tumble');
@@ -341,8 +348,7 @@ export class DiceAnimationService {
                 0.20 + 0.64 * decel,
                 1.40 - 0.08 * t,
                 -22 - 4 * Math.sin(t * Math.PI),
-                22 * Math.sin(t * Math.PI * 2.5) * (1 - t * 0.5),
-                cycleFaces[idx]
+                22 * Math.sin(t * Math.PI * 2.5) * (1 - t * 0.5)
               );
             }
           },
@@ -357,8 +363,7 @@ export class DiceAnimationService {
                 0.84 + 0.16 * e,
                 1.32 - 0.36 * e,
                 -22 * (1 - e),
-                6 * (1 - e),
-                storedResult
+                6 * (1 - e)
               );
             }
           },
@@ -376,7 +381,7 @@ export class DiceAnimationService {
               const spring = enableBounce ? dampedSpring(t, 6.5, 11) : t;
               const scale = enableBounce ? 0.96 + 0.04 * spring : 1;
               const lift = enableBounce ? 2.2 * (1 - t) * Math.cos(t * Math.PI) : 0;
-              emitFrame('SETTLING', 1, scale, lift, 0, storedResult);
+              emitFrame('SETTLING', 1, scale, lift, 0);
             }
           }
         ],
@@ -420,13 +425,13 @@ export class DiceAnimationService {
     this.publishFace(playerId, finalResult, 'IDLE', 1);
   }
 
-  private publishFace(playerId: number, face: number, stage: DiceRollStage, scale: number): void {
+  private publishFace(playerId: number, face: number, stage: DiceRollStage, scale: number, twist = 0): void {
     this.snapshot.set({
       playerId,
       stage,
       targetValue: face,
       visibleValue: face,
-      rotation: { ...DICE_FACE_ROTATIONS[face] },
+      rotation: { ...DICE_FACE_ROTATIONS[face], z: twist },
       scale,
       liftPx: 0,
       shadowScale: 1,

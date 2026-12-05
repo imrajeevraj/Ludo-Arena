@@ -14,11 +14,18 @@ describe('P04.3 — 3D Dice Animation Engine (All 36 Face Transitions, Stages & 
     dice.setInitialFaces([[1, 3]]);
     dice.prepareRoll(1);
     expect(dice.snapshot()).toMatchObject({
-      stage: 'PRESSING', visibleValue: 3, rotation: DICE_FACE_ROTATIONS[3]
+      stage: 'PRESSING', visibleValue: 3, targetValue: 3
     });
     expect(dice.snapshot().scale).toBeLessThan(1);
+    const onset = dice.snapshot().rotation;
+    clock.advance(20);
+    const preview = dice.snapshot();
+    expect(preview.rotation.z).toBeGreaterThan(onset.z);
+    expect(getFrontFacingDieFace(preview.rotation).face).toBe(3);
+    expect(sounds).toEqual([]);
 
     const playing = dice.animateRoll(1, 6, audio);
+    expect(dice.snapshot()).toMatchObject({ rotation: preview.rotation, scale: preview.scale, visibleValue: 3 });
     while (clock.pendingCount()) clock.advance(frameMs);
 
     expect(await playing).toBe(6);

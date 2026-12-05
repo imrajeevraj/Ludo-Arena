@@ -1,15 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { Dice3DRotation } from '../../core/models/animation.models';
+import { Dice3DRotation, PIP_PATTERNS } from '../../core/models/animation.models';
 import { DICE_FACE_ROTATIONS } from '../../core/services/dice-animation.service';
-
-export const PIP_PATTERNS: Readonly<Record<number, readonly number[]>> = {
-  1: [5],
-  2: [1, 9],
-  3: [1, 5, 9],
-  4: [1, 3, 7, 9],
-  5: [1, 3, 5, 7, 9],
-  6: [1, 3, 4, 6, 7, 9]
-};
 
 @Component({
   selector: 'app-dice-3d',
@@ -69,6 +60,7 @@ export const PIP_PATTERNS: Readonly<Record<number, readonly number[]>> = {
       perspective: 360px;
       cursor: pointer;
       overflow: visible;
+      touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -82,8 +74,10 @@ export const PIP_PATTERNS: Readonly<Record<number, readonly number[]>> = {
       outline-offset: 2px;
     }
 
-    .dice-3d-stage.can-roll:hover .dice-lift-wrapper {
-      filter: brightness(1.05);
+    @media (hover: hover) {
+      .dice-3d-stage.can-roll:hover .cube-face {
+        filter: brightness(1.05);
+      }
     }
 
     .dice-ground-shadow {

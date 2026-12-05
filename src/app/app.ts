@@ -23,7 +23,7 @@ import {
   eagerRankBanner,
   eagerWinnerCelebration
 } from './features/game/classic-board-renderer';
-import { PIP_PATTERNS } from './features/game/dice-3d.component';
+import { PIP_PATTERNS } from './core/models/animation.models';
 import type {
   ActiveRankCelebration,
   RankAnnouncementBannerComponent
@@ -464,7 +464,7 @@ export class App implements OnInit, OnDestroy {
       return;
     }
     if (loadRes.status === 'SUCCESS') {
-      this.enterHydratedSession(loadRes.snapshot);
+      this.enterHydratedSession(loadRes.snapshot, loadRes.durable);
     }
     void this.finishInitialNativePresentation();
   }
@@ -580,7 +580,7 @@ export class App implements OnInit, OnDestroy {
       this.refresh();
       return false;
     }
-    this.enterHydratedSession(loadRes.snapshot);
+    this.enterHydratedSession(loadRes.snapshot, loadRes.durable);
     return true;
   }
 
@@ -1126,11 +1126,14 @@ export class App implements OnInit, OnDestroy {
     const reducedMotion = this.isReducedMotion();
     if (!reducedMotion) this.diceAnimation.prepareRoll(playerIdAtStart);
 
-    const result = (this.engine.boardId === 'classic-square' ? this.diceService.roll(activePlayer.color)
-      : this.diceService.roll(activePlayer.color, undefined, this.engine.boardId)) as ValidDiceValue;
+    const pending = this.sessionStore.pendingRoll();
+    const previousDice = this.engine.dice;
+    const result = pending?.playerId === playerIdAtStart ? pending.dice
+      : (this.engine.boardId === 'classic-square' ? this.diceService.roll(activePlayer.color)
+        : this.diceService.roll(activePlayer.color, undefined, this.engine.boardId)) as ValidDiceValue;
     this.engine.dice = result;
 
-    this.sessionFacade.recordPendingRoll(
+    const checkpoint = this.sessionFacade.recordPendingRoll(
       { playerId: activePlayer.id, dice: result },
       this.diceDisplayByPlayer
     );
@@ -1138,12 +1141,23 @@ export class App implements OnInit, OnDestroy {
     this.refresh();
 
     if (this.platform.isAndroidNative()) {
-      await this.persistence.flushPendingWrites();
+      const saved = await this.persistence.flushPendingWrites();
       if (
         !this.coordinator.isEpochValid(epoch) ||
         this.turnSequence !== turnAtStart ||
         this.screen !== 'game'
       ) {
+        return;
+      }
+      if (!checkpoint.ok || !saved) {
+        this.coordinator.cancelAll();
+        this.engine.dice = previousDice;
+        this.engine.phase = 'WAITING_FOR_ROLL';
+        this.rolling = false;
+        this.announcement = STORAGE_UNAVAILABLE_WARNING;
+        this.flushPendingForfeits();
+        this.backNavigation.flushQueuedBackRequestIfIdle();
+        this.refresh();
         return;
       }
     }
@@ -1773,7 +1787,7 @@ export class App implements OnInit, OnDestroy {
     this.cancelAllAnimations();
     const res = this.sessionFacade.restoreSessionFromStorage();
     if (res.status === 'SUCCESS') {
-      this.enterHydratedSession(res.snapshot);
+      this.enterHydratedSession(res.snapshot, res.durable);
     } else {
       this.sessionStore.setMultiTabConflict(null);
       this.screen = 'home';
@@ -1890,7 +1904,7 @@ export class App implements OnInit, OnDestroy {
     this.refresh();
   }
 
-  private enterHydratedSession(snapshot: PersistedGameV2): void {
+  private enterHydratedSession(snapshot: PersistedGameV2, durable: boolean): void {
     this.audio.withAudioSuppressed(() => {
       this.syncComponentFieldsFromConfiguration(snapshot.configuration);
       this.winnerOverlayDismissed = false;
@@ -1908,7 +1922,7 @@ export class App implements OnInit, OnDestroy {
       this.diceAnimation.setInitialFaces(snapshot.presentation.diceDisplayByPlayer);
 
       const pendingRoll = snapshot.engine.pendingRoll;
-      if (pendingRoll) {
+      if (pendingRoll && (durable || !this.platform.isAndroidNative())) {
         this.displayDice = pendingRoll.dice;
         this.diceDisplayByPlayer.set(pendingRoll.playerId, pendingRoll.dice);
         this.diceAnimation.settleFaceImmediately(pendingRoll.playerId, pendingRoll.dice);

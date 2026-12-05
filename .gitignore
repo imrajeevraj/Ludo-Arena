@@ -66,3 +66,6 @@ android/capacitor-cordova-android-plugins/
 
 # Long Phase 10B gameplay captures stay with the local verification workspace.
 /audit/phase-10B-ui-remediation/evidence/*-trace/page*.webm
+
+# Local-only Android WebView verification script.
+/scripts/release/verify-android-webview-features.mjs
